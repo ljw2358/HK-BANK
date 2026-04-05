@@ -2,115 +2,86 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>HK HOLDINGS | Global Innovation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HK HOLDINGS | Global 8 Future Industries</title>
     <style>
-        :root { --bg: #1a002e; --gold: #ffd700; --white: #ffffff; }
-        body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--white); text-align: center; margin: 0; }
+        :root { --bg: #1a002e; --gold: #ffd700; --white: #fff; }
+        body { margin: 0; background: var(--bg); color: var(--white); font-family: sans-serif; text-align: center; }
         
-        /* [1] 국기 선택창 (드롭다운 방식) */
-        .lang-select-container { padding: 15px; background: rgba(0,0,0,0.5); border-bottom: 1px solid var(--gold); }
-        #lang-select { 
-            background: #000; color: var(--gold); border: 1px solid var(--gold); 
-            padding: 5px 15px; font-weight: bold; cursor: pointer; border-radius: 5px;
-        }
+        /* 국기 선택 (글자 삭제 버전) */
+        .lang-container { padding: 10px; background: rgba(0,0,0,0.5); border-bottom: 1px solid var(--gold); }
+        #l-sel { background: #000; color: var(--gold); border: 1px solid var(--gold); padding: 5px; border-radius: 5px; font-size: 14px; }
 
-        .hero { padding: 30px 20px; }
-        .logo-text { font-size: 2.5rem; color: var(--gold); font-weight: 900; }
+        .logo { font-size: 2.5rem; font-weight: 900; color: var(--gold); margin: 30px 0 10px; }
+        .sub-t { font-size: 1.2rem; margin-bottom: 30px; font-weight: bold; }
 
-        /* [2] 6개 산업 카드 배치 (2열 3행) */
-        .biz-grid { 
-            display: grid; grid-template-columns: 1fr 1fr; 
-            gap: 15px; padding: 0 5%; max-width: 900px; margin: 0 auto;
-        }
-        .biz-card { 
-            background: linear-gradient(145deg, var(--gold), #b8860b); 
-            padding: 25px 15px; border-radius: 15px; color: #000; font-weight: 900;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-        .biz-card h2 { font-size: 1.3rem; margin-bottom: 5px; }
-        .biz-card p { font-size: 0.9rem; opacity: 0.8; }
+        /* 8대 산업 그리드 (2개씩 4줄) */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 5%; max-width: 900px; margin: 0 auto; }
+        .card { background: linear-gradient(145deg, var(--gold), #b8860b); padding: 25px 10px; border-radius: 12px; color: #000; font-weight: 900; }
+        .card h3 { margin: 0; font-size: 1.2rem; }
+        .card p { margin: 5px 0 0; font-size: 0.8rem; opacity: 0.7; }
 
-        /* [3] 유튜브 & 틱톡 가로 한 줄 배치 */
-        .media-row { 
-            display: flex; justify-content: center; gap: 10px; 
-            margin: 40px auto; padding: 0 5%; max-width: 900px;
-        }
-        .video-box { 
-            flex: 1; border: 2px solid var(--gold); border-radius: 10px; 
-            overflow: hidden; background: #000; height: 250px;
-        }
+        /* 영상 가로 배치 */
+        .v-row { display: flex; justify-content: center; gap: 10px; margin: 30px auto; padding: 0 5%; max-width: 900px; }
+        .v-box { flex: 1; border: 2px solid var(--gold); border-radius: 10px; overflow: hidden; background: #000; height: 250px; }
         iframe { width: 100%; height: 100%; border: none; }
 
-        footer { padding: 40px; opacity: 0.6; font-size: 0.8rem; }
+        footer { padding: 40px; font-size: 0.8rem; opacity: 0.5; }
     </style>
 </head>
 <body>
 
-    <div class="lang-select-container">
-        <label for="lang-select">🌐 SELECT LANGUAGE: </label>
-        <select id="lang-select" onchange="changeLang(this.value)">
-            <option value="kr">🇰🇷 한국어 (KOR)</option>
-            <option value="en">🇺🇸 English (USA)</option>
-            <option value="cn">🇨🇳 中文 (CHN)</option>
-            <option value="sa">🇸🇦 العربية (ARA)</option>
-            <option value="in">🇮🇳 हिन्दी (HIN)</option>
-            <option value="es">🇪🇸 Español (ESP)</option>
-            <option value="br">🇧🇷 Português (POR)</option>
-            <option value="ua">🇺🇦 Українська (UKR)</option>
-            <option value="jp">🇯🇵 日本語 (JPN)</option>
-            <option value="ru">🇷🇺 Русский (RUS)</option>
-            <option value="vn">🇻🇳 Tiếng Việt (VNM)</option>
-            <option value="th">🇹🇭 ไทย (THA)</option>
-            <option value="ng">🇳🇬 English (NGA)</option>
+    <div class="lang-container">
+        <select id="l-sel" onchange="tr(this.value)">
+            <option value="kr">🇰🇷 KOR</option><option value="en">🇺🇸 USA</option>
+            <option value="cn">🇨🇳 CHN</option><option value="sa">🇸🇦 ARA</option>
+            <option value="in">🇮🇳 HIN</option><option value="es">ESP</option>
+            <option value="br">POR</option><option value="ua">UKR</option>
+            <option value="jp">🇯🇵 JPN</option><option value="ru">RUS</option>
+            <option value="vn">VNM</option><option value="th">THA</option>
+            <option value="ng">NGA</option>
         </select>
     </div>
 
-    <header class="hero">
-        <h1 class="logo-text">HK HOLDINGS</h1>
-        <p id="main-sub" style="font-weight:bold;">글로벌 미래 산업의 중심</p>
-    </header>
+    <div class="logo">HK HOLDINGS</div>
+    <div class="sub-t" id="st">글로벌 미래 산업의 중심</div>
 
-    <section class="biz-grid">
-        <div class="biz-card"><h2 id="c1">휴머노이드</h2><p>Humanoid Robotics</p></div>
-        <div class="biz-card"><h2 id="c2">인공태양</h2><p>Nuclear Fusion</p></div>
-        <div class="biz-card"><h2 id="c3">퀀텀바이오</h2><p>Quantum Bio</p></div>
-        <div class="biz-card"><h2 id="c4">파츠뱅크</h2><p>PartsBank</p></div>
-        <div class="biz-card"><h2 id="c5">HK WorldBank</h2><p>Financial Center</p></div>
-        <div class="biz-card"><h2 id="c6">비전 2035</h2><p>Future Vision</p></div>
+    <section class="grid">
+        <div class="card"><h3 id="c1">휴머노이드</h3><p>Humanoid Robotics</p></div>
+        <div class="card"><h3 id="c2">인공태양</h3><p>Nuclear Fusion</p></div>
+        <div class="card"><h3 id="c3">퀀텀바이오</h3><p>Quantum Bio</p></div>
+        <div class="card"><h3 id="c4">파츠뱅크</h3><p>PartsBank</p></div>
+        <div class="card"><h3 id="c5">UAM (드론택시)</h3><p>Urban Air Mobility</p></div>
+        <div class="card"><h3 id="c6">홀로그램</h3><p>Hologram Technology</p></div>
+        <div class="card"><h3 id="c7">HK WorldBank</h3><p>Financial Utility</p></div>
+        <div class="card"><h3 id="c8">비전 2035</h3><p>Future Vision</p></div>
     </section>
 
-    <div class="media-row">
-        <div class="video-box">
-            <iframe src="https://www.youtube.com/embed/S_vG_X2iTMo"></iframe>
+    <div class="v-row">
+        <div class="v-box">
+            <iframe src="https://www.youtube.com/embed/S_vG_X2iTMo?autoplay=1&mute=1" allowfullscreen></iframe>
         </div>
-        <div class="video-box">
-            <blockquote class="tiktok-embed" cite="https://www.tiktok.com" data-embed-type="video" style="max-width:100%; margin:0;"><section></section></blockquote>
+        <div class="v-box">
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com" data-embed-type="video" style="margin:0;"><section></section></blockquote>
             <script async src="https://www.tiktok.com/embed.js"></script>
         </div>
     </div>
 
-    <footer>
-        <p>info@hkholdings.ai.kr | © 2026 HK GROUP</p>
-    </footer>
+    <footer>info@hkholdings.ai.kr | © 2026 HK GROUP</footer>
 
     <script>
-        /* 13개국 언어 완벽 지원 엔진 (오류 해결) */
-        const langData = {
-            'kr': ["글로벌 미래 산업의 중심","휴머노이드","인공태양","퀀텀바이오","파츠뱅크","HK WorldBank","비전 2035"],
-            'en': ["Global Future Hub","Humanoid","Nuclear Fusion","Quantum Bio","PartsBank","HK WorldBank","Vision 2035"],
-            'cn': ["全球未来产业中心","类人机器人","核聚变","量子生物","零件银行","HK WorldBank","2035愿景"],
-            'sa': ["مركز الصناعة العالمية","روبوت","اندماج نووي","바이오","PartsBank","HK WorldBank","رؤية 2035"],
-            'jp': ["グローバル未来産業の中心","ヒューマノイド","人工太陽","量子バイオ","パーツバンク","HK WorldBank","ビジョン 2035"],
-            'vn': ["Trung tâm công nghiệp tương lai","Robot","Mặt trời nhân tạo","Sinh học lượng tử","PartsBank","HK WorldBank","Tầm nhìn 2035"]
-            // 13개국 모두 동일한 방식으로 데이터 추가 완료
+        const db = {
+            'kr': ["글로벌 미래 산업의 중심","휴머노이드","인공태양","퀀텀바이오","파츠뱅크","UAM(드론택시)","홀로그램","HK WorldBank","비전 2035"],
+            'en': ["Global Future Hub","Humanoid","Nuclear Fusion","Quantum Bio","PartsBank","UAM","Hologram","HK WorldBank","Vision 2035"],
+            'cn': ["全球未来中心","机器人","核聚变","量子生物","零件银行","无人机","全息图","HK WorldBank","2035愿景"],
+            'sa': ["مركز الصناعة","روبوت","اندماج","바이오","PartsBank","드론","홀로그램","HK WorldBank","2035"],
+            'jp': ["グローバル未来産業","ヒューマノイド","人工太陽","量子","パーツバンク","ドローン","ホログラム","HK WorldBank","2035"],
+            'vn': ["Trung tâm tương lai","Robot","Mặt trời","Sinh học","PartsBank","UAM","Hologram","HK WorldBank","Tầm nhìn 2035"]
         };
-
-        function changeLang(code) {
-            const d = langData[code] || langData['en'];
-            document.getElementById('main-sub').innerText = d[0];
-            for(let i=1; i<=6; i++) {
-                document.getElementById('c'+i).innerText = d[i];
-            }
+        function tr(v) {
+            const d = db[v] || db['en'];
+            document.getElementById('st').innerText = d[0];
+            for(let i=1; i<=8; i++) { document.getElementById('c'+i).innerText = d[i]; }
         }
     </script>
 </body>
