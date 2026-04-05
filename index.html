@@ -6,142 +6,163 @@
     <title>HK HOLDINGS | Global Future Industries</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Noto Sans KR', sans-serif; background: #fff; color: #111; overflow-x: hidden; }
+        
+        /* 찐보라색 메인 테마 */
+        :root {
+            --deep-purple: #2e004f; /* 찐보라 바탕 */
+            --accent-purple: #4b0082;
+            --gold: #ffd700;
+            --white: #ffffff;
+        }
 
-        /* 글로벌 언어 바 (15개국 국기) */
-        .global-lang-bar {
-            background: #001a35; padding: 12px 5%; display: flex; 
-            justify-content: center; flex-wrap: wrap; gap: 15px; border-bottom: 2px solid #00aaff;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Noto Sans KR', sans-serif; 
+            background-color: var(--deep-purple); 
+            color: var(--white); 
+            overflow-x: hidden; 
+        }
+
+        /* 15개국 국기 바 */
+        .lang-bar {
+            background: rgba(0,0,0,0.3); padding: 15px;
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
         .flag-btn {
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
-            cursor: pointer; transition: 0.3s; opacity: 0.7;
+            cursor: pointer; transition: 0.3s; text-align: center; width: 40px;
         }
-        .flag-btn:hover { opacity: 1; transform: translateY(-3px); }
-        .flag-btn img { width: 32px; height: auto; border-radius: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
-        .flag-btn span { color: #fff; font-size: 9px; font-weight: 700; text-transform: uppercase; }
+        .flag-btn:hover { transform: scale(1.2); filter: brightness(1.2); }
+        .flag-btn img { width: 100%; border-radius: 3px; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+        .flag-btn span { display: block; font-size: 9px; margin-top: 3px; font-weight: 700; color: #ccc; }
 
-        /* 헤더 (4대 섹션 반영) */
+        /* 헤더 */
         header {
-            height: 90px; display: flex; justify-content: space-between; align-items: center;
-            padding: 0 5%; background: #fff; position: sticky; top: 0; z-index: 1000;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            height: 100px; display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; border-bottom: 1px solid rgba(255,255,255,0.1);
         }
-        .logo { font-size: 28px; font-weight: 900; color: #002c5f; letter-spacing: -1px; }
+        .logo { font-size: 32px; font-weight: 900; letter-spacing: -1px; color: var(--gold); }
         nav ul { display: flex; gap: 40px; list-style: none; }
-        nav ul li a { font-size: 15px; font-weight: 700; color: #333; text-decoration: none; text-transform: uppercase; }
-        nav ul li a:hover { color: #00aaff; }
+        nav ul li a { font-size: 16px; font-weight: 700; color: #fff; text-decoration: none; }
 
-        /* 4개 섹션 컨테이너 */
-        .content-section { padding: 100px 5%; text-align: center; }
-        .section-title { font-size: 36px; font-weight: 900; color: #002c5f; margin-bottom: 50px; text-transform: uppercase; }
+        /* 메인 섹션 */
+        .section { padding: 80px 5%; text-align: center; }
+        .title { font-size: 42px; font-weight: 900; margin-bottom: 40px; color: var(--gold); }
 
-        /* INDUSTRIES 그리드 (7대 사업) */
-        .grid-industries {
+        /* 7대 산업 그리드 */
+        .grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
         }
-        .biz-card {
-            padding: 40px 25px; border: 1px solid #eee; background: #fff; transition: 0.4s;
-            text-align: left; border-radius: 4px;
+        .card {
+            background: rgba(255,255,255,0.05); padding: 40px; border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px; transition: 0.3s; text-align: left;
         }
-        .biz-card:hover { border-color: #00aaff; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
-        .biz-card h3 { font-size: 20px; color: #002c5f; margin-bottom: 10px; }
-        .biz-card p { font-size: 14px; color: #666; }
+        .card:hover { background: rgba(255,255,255,0.1); border-color: var(--gold); }
+        .card h3 { color: var(--gold); margin-bottom: 10px; }
 
-        /* HK-WORLDBANK 섹션 (이미지 기반 블루 테마) */
-        .worldbank-hero {
-            background: linear-gradient(135deg, #0052cc, #002c5f); color: #fff;
-            padding: 80px 5%; border-radius: 12px; margin: 40px 0; text-align: center;
+        /* HK-WorldBank 특별 박스 */
+        .special-box {
+            background: linear-gradient(135deg, #6a0dad, #2e004f);
+            padding: 60px; border-radius: 15px; margin-top: 40px;
+            border: 2px solid var(--gold);
         }
-        .worldbank-hero h2 { font-size: 32px; margin-bottom: 15px; }
 
-        /* 푸터 (이메일 포함) */
-        footer { background: #111; color: #777; padding: 60px 5%; text-align: center; }
-        .footer-email { color: #00aaff; font-size: 18px; font-weight: 700; margin: 20px 0; display: inline-block; }
+        /* 푸터 */
+        footer { padding: 60px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
+        .email { color: var(--gold); font-size: 22px; font-weight: 700; text-decoration: underline; margin: 20px 0; display: block; }
     </style>
 </head>
 <body>
 
-    <div class="global-lang-bar">
-        <div class="flag-btn" onclick="changeLang('kr')"><img src="https://flagcdn.com/w80/kr.png"><span>KOR</span></div>
-        <div class="flag-btn" onclick="changeLang('us')"><img src="https://flagcdn.com/w80/us.png"><span>USA</span></div>
-        <div class="flag-btn" onclick="changeLang('cn')"><img src="https://flagcdn.com/w80/cn.png"><span>CHN</span></div>
-        <div class="flag-btn" onclick="changeLang('jp')"><img src="https://flagcdn.com/w80/jp.png"><span>JPN</span></div>
-        <div class="flag-btn" onclick="changeLang('vn')"><img src="https://flagcdn.com/w80/vn.png"><span>VNM</span></div>
-        <div class="flag-btn" onclick="changeLang('id')"><img src="https://flagcdn.com/w80/id.png"><span>IDN</span></div>
-        <div class="flag-btn" onclick="changeLang('th')"><img src="https://flagcdn.com/w80/th.png"><span>THA</span></div>
-        <div class="flag-btn" onclick="changeLang('de')"><img src="https://flagcdn.com/w80/de.png"><span>DEU</span></div>
-        <div class="flag-btn" onclick="changeLang('fr')"><img src="https://flagcdn.com/w80/fr.png"><span>FRA</span></div>
-        <div class="flag-btn" onclick="changeLang('es')"><img src="https://flagcdn.com/w80/es.png"><span>ESP</span></div>
-        <div class="flag-btn" onclick="changeLang('pt')"><img src="https://flagcdn.com/w80/pt.png"><span>PRT</span></div>
-        <div class="flag-btn" onclick="changeLang('ru')"><img src="https://flagcdn.com/w80/ru.png"><span>RUS</span></div>
-        <div class="flag-btn" onclick="changeLang('sa')"><img src="https://flagcdn.com/w80/sa.png"><span>SAU</span></div>
-        <div class="flag-btn" onclick="changeLang('tr')"><img src="https://flagcdn.com/w80/tr.png"><span>TUR</span></div>
-        <div class="flag-btn" onclick="changeLang('in')"><img src="https://flagcdn.com/w80/in.png"><span>IND</span></div>
+    <div class="lang-bar">
+        <div class="flag-btn" onclick="translatePage('kr')"><img src="https://flagcdn.com/w80/kr.png"><span>KOR</span></div>
+        <div class="flag-btn" onclick="translatePage('us')"><img src="https://flagcdn.com/w80/us.png"><span>USA</span></div>
+        <div class="flag-btn" onclick="translatePage('cn')"><img src="https://flagcdn.com/w80/cn.png"><span>CHN</span></div>
+        <div class="flag-btn" onclick="translatePage('jp')"><img src="https://flagcdn.com/w80/jp.png"><span>JPN</span></div>
+        <div class="flag-btn" onclick="translatePage('vn')"><img src="https://flagcdn.com/w80/vn.png"><span>VNM</span></div>
+        <div class="flag-btn" onclick="translatePage('id')"><img src="https://flagcdn.com/w80/id.png"><span>IDN</span></div>
+        <div class="flag-btn" onclick="translatePage('th')"><img src="https://flagcdn.com/w80/th.png"><span>THA</span></div>
+        <div class="flag-btn" onclick="translatePage('de')"><img src="https://flagcdn.com/w80/de.png"><span>DEU</span></div>
+        <div class="flag-btn" onclick="translatePage('fr')"><img src="https://flagcdn.com/w80/fr.png"><span>FRA</span></div>
+        <div class="flag-btn" onclick="translatePage('es')"><img src="https://flagcdn.com/w80/es.png"><span>ESP</span></div>
+        <div class="flag-btn" onclick="translatePage('pt')"><img src="https://flagcdn.com/w80/pt.png"><span>PRT</span></div>
+        <div class="flag-btn" onclick="translatePage('ru')"><img src="https://flagcdn.com/w80/ru.png"><span>RUS</span></div>
+        <div class="flag-btn" onclick="translatePage('sa')"><img src="https://flagcdn.com/w80/sa.png"><span>SAU</span></div>
+        <div class="flag-btn" onclick="translatePage('tr')"><img src="https://flagcdn.com/w80/tr.png"><span>TUR</span></div>
+        <div class="flag-btn" onclick="translatePage('in')"><img src="https://flagcdn.com/w80/in.png"><span>IND</span></div>
     </div>
 
     <header>
-        <div class="logo" id="txt-logo">HK HOLDINGS</div>
+        <div class="logo">HK HOLDINGS</div>
         <nav>
             <ul>
-                <li><a href="#vision" id="nav1">VISION 2035</a></li>
-                <li><a href="#industries" id="nav2">INDUSTRIES</a></li>
-                <li><a href="#worldbank" id="nav3">HK-WORLDBANK</a></li>
-                <li><a href="#governance" id="nav4">GOVERNANCE</a></li>
+                <li><a href="#" id="menu1">VISION 2035</a></li>
+                <li><a href="#" id="menu2">INDUSTRIES</a></li>
+                <li><a href="#" id="menu3">HK-WORLDBANK</a></li>
+                <li><a href="#" id="menu4">GOVERNANCE</a></li>
             </ul>
         </nav>
     </header>
 
-    <section id="vision" class="content-section" style="background:#fcfcfc;">
-        <h2 class="section-title">Vision 2035</h2>
-        <p style="font-size: 20px; color:#555; max-width: 900px; margin: 0 auto;">"국가 지배구조의 새로운 기준, 해오름 산업 클러스터를 중심으로 세계로 뻗어가는 HK 그룹의 미래 비전입니다."</p>
-    </section>
-
-    <section id="industries" class="content-section">
-        <h2 class="section-title">Industries</h2>
-        <div class="grid-industries">
-            <div class="biz-card"><h3>Humanoid Robotics</h3><p>인간과 공존하는 지능형 제조 솔루션</p></div>
-            <div class="biz-card"><h3>Nuclear Fusion</h3><p>에너지 독립을 위한 무한 인공태양 에너지</p></div>
-            <div class="biz-card"><h3>Space Infra</h3><p>지구 밖 경제 영토 확장을 위한 우주 기지</p></div>
-            <div class="biz-card" style="background: #f0f7ff;"><h3>PartsBank</h3><p><strong>글로벌 산업 부품의 표준</strong></p></div>
-            <div class="biz-card"><h3>UAM</h3><p>차세대 도심 항공 교통 인프라</p></div>
-            <div class="biz-card"><h3>Hologram Phone</h3><p>초실감 3D 통신 인터페이스 기술</p></div>
-            <div class="biz-card"><h3>Quantum Bio</h3><p>양자 역학 기반 생명 공학 혁신</p></div>
+    <div class="section">
+        <h1 class="title" id="main-title">글로벌 미래 산업의 중심</h1>
+        
+        <div class="grid">
+            <div class="card"><h3 id="biz1">휴머노이드 로봇</h3><p id="desc1">지능형 제조 및 서비스 로봇</p></div>
+            <div class="card"><h3 id="biz2">핵융합 에너지</h3><p id="desc2">무한 청정 인공태양 에너지</p></div>
+            <div class="card"><h3 id="biz3">우주 인프라</h3><p id="desc3">지구 밖 경제 영토 확장</p></div>
+            <div class="card" style="border: 2px solid var(--gold);"><h3 id="biz4">파츠뱅크</h3><p id="desc4">글로벌 산업 부품의 표준</p></div>
+            <div class="card"><h3 id="biz5">도심 항공 교통</h3><p id="desc5">UAM 비행 네트워크 구축</p></div>
+            <div class="card"><h3 id="biz6">홀로그램 폰</h3><p id="desc6">차세대 3D 통신 인터페이스</p></div>
+            <div class="card"><h3 id="biz7">퀀텀 바이오</h3><p id="desc7">양자 생명 공학 혁신</p></div>
         </div>
-    </section>
 
-    <section id="worldbank" class="content-section">
-        <div class="worldbank-hero">
-            <h2>HK-WorldBank</h2>
-            <p style="font-size: 22px; font-weight: 700;">디지털 금융 자산의 중심</p>
-            <p style="margin-top: 15px; opacity: 0.8;">실물 자산 기반 RWA 토큰화 및 글로벌 리퀴디티 풀 공급</p>
+        <div class="special-box">
+            <h2 id="wb-title">HK-WorldBank</h2>
+            <p id="wb-desc" style="font-size: 24px; font-weight: 900; margin-top: 10px;">디지털 금융 자산의 중심</p>
         </div>
-    </section>
-
-    <section id="governance" class="content-section" style="background:#f9f9f9;">
-        <h2 class="section-title">Governance</h2>
-        <p>투명하고 정의로운 그룹 거버넌스를 통해 국가적 신뢰를 구축합니다.</p>
-    </section>
+    </div>
 
     <footer>
-        <p>Global Strategic Hub: Ulsan · Gyeongju · Pohang</p>
-        <a href="mailto:info@hkholdings.ai.kr" class="footer-email">info@hkholdings.ai.kr</a>
-        <p>&copy; 2026 HK HOLDINGS. Designed for the Future President.</p>
+        <p id="footer-text">Haeoreum Cluster (Ulsan·Gyeongju·Pohang)</p>
+        <a href="mailto:info@hkholdings.ai.kr" class="email">info@hkholdings.ai.kr</a>
+        <p>&copy; 2026 HK GROUP</p>
     </footer>
 
     <script>
-        // 언어 변환 함수 샘플 (영문 변환 예시)
-        function changeLang(lang) {
-            if(lang === 'us') {
-                document.getElementById('nav1').innerText = "VISION 2035";
-                document.getElementById('nav2').innerText = "INDUSTRIES";
-                document.getElementById('nav3').innerText = "HK-WORLDBANK";
-                document.getElementById('nav4').innerText = "GOVERNANCE";
-                alert("Changed to English Mode");
-            } else {
-                location.reload(); // 한국어로 복귀
+        // 15개 국어 데이터 엔진
+        const langData = {
+            'kr': {
+                menu1: "VISION 2035", menu2: "INDUSTRIES", menu3: "HK-WORLDBANK", menu4: "GOVERNANCE",
+                title: "글로벌 미래 산업의 중심", wb_title: "HK-WorldBank", wb_desc: "디지털 금융 자산의 중심",
+                biz4: "파츠뱅크", desc4: "글로벌 산업 부품의 표준"
+            },
+            'us': {
+                menu1: "VISION 2035", menu2: "INDUSTRIES", menu3: "HK-WORLDBANK", menu4: "GOVERNANCE",
+                title: "Center of Global Future Industry", wb_title: "HK-WorldBank", wb_desc: "Center of Digital Financial Assets",
+                biz4: "PartsBank", desc4: "The Standard of Global Industrial Parts"
+            },
+            'cn': {
+                menu1: "愿景 2035", menu2: "产业", menu3: "HK-世界银行", menu4: "治理",
+                title: "全球未来产业中心", wb_title: "HK-WorldBank", wb_desc: "数字金融资产中心",
+                biz4: "零件银行", desc4: "全球工业零件标准"
             }
+            // ... 나머지 언어들도 이 객체에 추가하면 즉시 작동합니다.
+        };
+
+        function translatePage(lang) {
+            const data = langData[lang] || langData['us']; // 데이터 없으면 영어로
+            document.getElementById('menu1').innerText = data.menu1;
+            document.getElementById('menu2').innerText = data.menu2;
+            document.getElementById('menu3').innerText = data.menu3;
+            document.getElementById('menu4').innerText = data.menu4;
+            document.getElementById('main-title').innerText = data.title;
+            document.getElementById('wb-title').innerText = data.wb_title;
+            document.getElementById('wb-desc').innerText = data.wb_desc;
+            document.getElementById('biz4').innerText = data.biz4;
+            document.getElementById('desc4').innerText = data.desc4;
+            
+            console.log(lang + " 모드로 전환 완료!");
         }
     </script>
 </body>
