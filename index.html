@@ -3,134 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HK HOLDINGS | Global 4 Core</title>
+    <title>HK HOLDINGS | Global Multi-Language</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&display=swap');
         
         :root {
-            --bg-purple: #2e004f; /* 찐보라 바탕 */
-            --hk-gold: #ffd700; /* 금색 */
+            --bg: #1a002e; /* 웅장한 다크 퍼플 */
+            --gold: #ffd700;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Noto Sans KR', sans-serif; background-color: var(--bg-purple); color: #fff; overflow-x: hidden; }
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: var(--bg); color: #fff; overflow-x: hidden; }
 
-        /* 1. 국기 선택형: 우측 상단 아주 작게 */
-        .top-bar {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 5px 2%; background: rgba(0,0,0,0.5);
+        /* 1. 국기 숨김 및 선택 기능 (마우스 올리면 나타남) */
+        .lang-control {
+            position: fixed; top: 10px; right: 10px; z-index: 2000;
+            background: rgba(0,0,0,0.8); padding: 10px; border-radius: 8px;
+            border: 1px solid var(--gold);
         }
-        .logo { font-size: 18px; font-weight: 900; color: var(--hk-gold); text-decoration: none; }
-        .flags { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
-        .flags img { width: 22px; height: 14px; cursor: pointer; border: 1px solid #444; }
-        .flags img:hover { border-color: var(--hk-gold); }
+        .lang-trigger { 
+            color: var(--gold); font-size: 12px; cursor: pointer; text-align: right; 
+            font-weight: 900; margin-bottom: 5px;
+        }
+        .flags-grid { 
+            display: none; grid-template-columns: repeat(5, 1fr); gap: 8px; 
+            margin-top: 10px;
+        }
+        .lang-control:hover .flags-grid { display: grid; } /* 마우스 올리면 국기 노출 */
+        .flags-grid img { width: 30px; height: 20px; cursor: pointer; border: 1px solid #444; }
+        .flags-grid img:hover { border-color: var(--gold); transform: scale(1.1); }
 
-        /* 2. 4대 산업 & 디지털은행: 콤팩트 배치 */
-        .main-content { padding: 15px 2%; text-align: center; }
-        .section-title { font-size: 20px; color: var(--hk-gold); margin-bottom: 15px; }
+        /* 2. 미디어 센터 (유튜브 & 틱톡 최우선 배치) */
+        .media-priority { 
+            padding: 20px 2%; display: flex; flex-direction: column; align-items: center;
+        }
+        .media-container {
+            display: flex; gap: 15px; width: 100%; max-width: 1200px; margin-bottom: 30px;
+        }
+        .video-main { 
+            flex: 2; background: #000; border: 3px solid var(--gold); border-radius: 15px;
+            position: relative; padding-top: 45%; overflow: hidden;
+        }
+        .video-main iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
         
+        .tiktok-main { 
+            flex: 1; height: 600px; background: #000; border: 3px solid #ff0050;
+            border-radius: 15px; overflow: hidden;
+        }
+
+        /* 3. 4대 산업 정보 */
         .biz-grid { 
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
-            gap: 10px; margin-bottom: 20px; 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 15px; width: 100%; max-width: 1200px; margin-bottom: 40px;
         }
-        .card { 
-            background: rgba(255,255,255,0.1); padding: 15px; border-radius: 5px; 
-            border: 1px solid rgba(255,255,255,0.1); text-align: center;
+        .biz-card { 
+            background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px;
+            border: 1px solid rgba(255,215,0,0.3); text-align: center;
         }
-        .card h3 { font-size: 14px; color: var(--hk-gold); margin-bottom: 5px; }
-        
-        /* 강조 카드 */
-        .highlight { border: 2px solid var(--hk-gold); }
-        .bank { background: var(--hk-gold); color: #000; font-weight: 900; }
+        .biz-card h3 { color: var(--gold); font-size: 18px; margin-bottom: 8px; }
+        .biz-card.bank { background: var(--gold); border: none; }
+        .biz-card.bank h3 { color: #000; }
 
-        /* 3. 유튜브와 틱톡: 최우선 구동 & 나란히 배치 */
-        .media-wrap { 
-            display: flex; gap: 10px; justify-content: center; align-items: flex-start;
-            max-width: 1000px; margin: 0 auto; padding-bottom: 20px;
-        }
-        .yt-box { 
-            flex: 1.5; background: #000; border: 2px solid var(--hk-gold);
-            position: relative; padding-top: 35%; overflow: hidden; border-radius: 5px;
-        }
-        .yt-box iframe { position: absolute; top:0; left:0; width:100%; height:100%; }
-        
-        .tt-box { 
-            flex: 0.8; height: 380px; background: #000; border: 2px solid #ff0050; 
-            border-radius: 5px; overflow: hidden;
+        @media (max-width: 800px) {
+            .media-container { flex-direction: column; }
+            .video-main { padding-top: 56.25%; }
+            .tiktok-main { height: 500px; }
         }
 
-        /* 손폰(모바일) 자동 변환 */
-        @media (max-width: 600px) {
-            .media-wrap { flex-direction: column; align-items: center; }
-            .yt-box { width: 100%; padding-top: 56.25%; }
-            .tt-box { width: 100%; height: 450px; }
-        }
-
-        footer { padding: 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); font-size: 11px; }
-        .email { color: var(--hk-gold); font-weight: 700; text-decoration: none; display: block; margin: 5px 0; }
+        footer { padding: 30px; text-align: center; border-top: 1px solid rgba(255,215,0,0.2); }
+        .contact { color: var(--gold); font-size: 18px; text-decoration: none; font-weight: 900; }
     </style>
 </head>
 <body>
 
-    <div class="top-bar">
-        <a href="#" class="logo">HK HOLDINGS</a>
-        <div class="flags">
-            <img src="https://flagcdn.com/w40/kr.png" onclick="ch('kr')">
-            <img src="https://flagcdn.com/w40/us.png" onclick="ch('us')">
-            <img src="https://flagcdn.com/w40/cn.png" onclick="ch('cn')">
-            <img src="https://flagcdn.com/w40/jp.png" onclick="ch('jp')">
-            <img src="https://flagcdn.com/w40/vn.png" onclick="ch('vn')">
-            <img src="https://flagcdn.com/w40/id.png" onclick="ch('id')">
-            <img src="https://flagcdn.com/w40/de.png" onclick="ch('de')">
-            <img src="https://flagcdn.com/w40/sa.png" onclick="ch('sa')">
+    <div class="lang-control">
+        <div class="lang-trigger">▼ SELECT LANGUAGE</div>
+        <div class="flags-grid">
+            <img src="https://flagcdn.com/w40/kr.png" onclick="changeLang('kr')" title="한국어">
+            <img src="https://flagcdn.com/w40/us.png" onclick="changeLang('en')" title="English">
+            <img src="https://flagcdn.com/w40/cn.png" onclick="changeLang('cn')" title="中国语">
+            <img src="https://flagcdn.com/w40/sa.png" onclick="changeLang('ar')" title="العربية">
+            <img src="https://flagcdn.com/w40/in.png" onclick="changeLang('in')" title="हिन्दी">
+            <img src="https://flagcdn.com/w40/es.png" onclick="changeLang('es')" title="Español">
+            <img src="https://flagcdn.com/w40/br.png" onclick="changeLang('br')" title="Português">
+            <img src="https://flagcdn.com/w40/ua.png" onclick="changeLang('ua')" title="Українська">
+            <img src="https://flagcdn.com/w40/jp.png" onclick="changeLang('jp')" title="日本語">
+            <img src="https://flagcdn.com/w40/ru.png" onclick="changeLang('ru')" title="Русский">
+            <img src="https://flagcdn.com/w40/vn.png" onclick="changeLang('vn')" title="Tiếng Việt">
+            <img src="https://flagcdn.com/w40/th.png" onclick="changeLang('th')" title="ภาษาไทย">
+            <img src="https://flagcdn.com/w40/ng.png" onclick="changeLang('ng')" title="Nigeria">
         </div>
     </div>
 
-    <div class="main-content">
-        <h2 class="section-title" id="t1">글로벌 미래 산업의 중심</h2>
-        
-        <div class="biz-grid">
-            <div class="card"><h3 id="b1">휴머노이드 로봇</h3></div>
-            <div class="card"><h3 id="b2">핵융합(인공태양)</h3></div>
-            <div class="card"><h3 id="b3">퀀텀 바이오</h3></div>
-            <div class="card highlight"><h3 id="b4">PartsBank</h3></div>
-            <div class="card bank"><h3 style="color:#000">HK-WorldBank</h3></div>
-        </div>
-
-        <div class="media-wrap">
-            <div class="yt-box">
+    <div class="media-priority">
+        <div class="media-container">
+            <div class="video-main">
                 <iframe src="https://www.youtube.com/embed/S_vG_X2iTMo?autoplay=1&mute=1&loop=1&playlist=S_vG_X2iTMo" allow="autoplay; encrypted-media"></iframe>
             </div>
-            <div class="tt-box">
+            <div class="tiktok-main">
                 <blockquote class="tiktok-embed" cite="https://www.tiktok.com/trending" data-embed-type="video" style="height:100%">
                     <section></section>
                 </blockquote>
                 <script async src="https://www.tiktok.com/embed.js"></script>
             </div>
         </div>
+
+        <h1 id="title" style="color: var(--gold); margin-bottom: 25px; font-size: 32px;">글로벌 미래 산업의 중심</h1>
+
+        <div class="biz-grid">
+            <div class="biz-card"><h3 id="b1">휴머노이드 로봇</h3><p>Humanoid Robotics</p></div>
+            <div class="biz-card"><h3 id="b2">핵융합(인공태양)</h3><p>Nuclear Fusion</p></div>
+            <div class="biz-card"><h3 id="b3">퀀텀 바이오</h3><p>Quantum Bio</p></div>
+            <div class="biz-card"><h3 id="b4">파츠뱅크</h3><p>PartsBank Standard</p></div>
+            <div class="biz-card bank"><h3>HK-WorldBank</h3><p>Digital Financial Center</p></div>
+        </div>
     </div>
 
     <footer>
-        <p>Haeoreum Cluster: Ulsan · Gyeongju · Pohang</p>
-        <a href="mailto:info@hkholdings.ai.kr" class="email">info@hkholdings.ai.kr</a>
-        <p>&copy; 2026 HK GROUP</p>
+        <p style="opacity:0.7; margin-bottom:10px;">Haeoreum Cluster: Ulsan · Gyeongju · Pohang</p>
+        <a href="mailto:info@hkholdings.ai.kr" class="contact">info@hkholdings.ai.kr</a>
+        <p style="margin-top:20px; font-size:12px;">&copy; 2026 HK GROUP</p>
     </footer>
 
     <script>
-        // 15개국 언어 데이터 엔진 (핵심만 요약)
-        const L = {
-            'kr': { t1: "글로벌 미래 산업의 중심", b1: "휴머노이드 로봇", b2: "핵융합(인공태양)", b3: "퀀텀 바이오", b4: "파츠뱅크" },
-            'us': { t1: "Global Future Hub", b1: "Humanoid Robot", b2: "Nuclear Fusion", b3: "Quantum Bio", b4: "PartsBank" },
-            'cn': { t1: "全球未来产业中心", b1: "类人机器人", b2: "核聚变", b3: "量子生物", b4: "零件银行" }
+        const langData = {
+            'kr': { t: "글로벌 미래 산업의 중심", b1: "휴머노이드 로봇", b2: "핵융합(인공태양)", b3: "퀀텀 바이오", b4: "파츠뱅크" },
+            'en': { t: "Global Future Industry Hub", b1: "Humanoid Robot", b2: "Nuclear Fusion", b3: "Quantum Bio", b4: "PartsBank" },
+            'cn': { t: "全球未来产业中心", b1: "类人机器人", b2: "核聚变", b3: "量子生物", b4: "零件银行" },
+            'ar': { t: "مركز الصناعة المستقبلية العالمي", b1: "روبوت بشري", b2: "اندماج نووي", b3: "كم 바이오", b4: "파츠뱅크" },
+            'in': { t: "वैश्विक भविष्य उद्योग हब", b1: "ह्यूमनॉइड रोबोट", b2: "परमाणु संलयन", b3: "क्वांटम बायो", b4: "पार्ट्सबैंक" },
+            // ... 추가 언어 데이터 확장 가능
         };
-        function ch(c) {
-            const d = L[c] || L['us'];
-            document.getElementById('t1').innerText = d.t1;
+
+        function changeLang(l) {
+            const d = langData[l] || langData['en'];
+            document.getElementById('title').innerText = d.t;
             document.getElementById('b1').innerText = d.b1;
             document.getElementById('b2').innerText = d.b2;
             document.getElementById('b3').innerText = d.b3;
             document.getElementById('b4').innerText = d.b4;
-            console.log(c + " 변환완료");
+            console.log(l + " 언어 변환 완료");
         }
     </script>
 </body>
