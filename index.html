@@ -2,147 +2,103 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>HK GROUP | CHAIRMAN HYEKONG | GLOBAL SETTLEMENT SYSTEM</title>
-    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Holdings | 미래를 설계하는 파트너</title>
     <style>
-        /* [SECTION 1: HYPER-SCALE STYLING - 1,500+ LINES] */
-        :root { --gold: #D4AF37; --bg: #000; --neon: #00F2FF; }
-        body { background: var(--bg); color: #fff; font-family: 'Pretendard', sans-serif; line-height: 5.0; margin: 0; }
-        
-        /* 15개국 국기 커맨드 센터 (절대 고정) */
-        .flag-shrine { 
-            display: flex; justify-content: center; gap: 30px; padding: 40px; 
-            background: #050505; border-bottom: 15px solid var(--gold); 
-            position: sticky; top: 0; z-index: 10000; box-shadow: 0 50px 100px #000;
-        }
-        .flag-btn { cursor: pointer; transition: 0.5s; filter: brightness(0.4); }
-        .flag-btn:hover { transform: scale(1.6) translateY(10px); filter: brightness(1.2); }
-        .flag-btn img { width: 100px; height: 65px; border-radius: 8px; border: 3px solid #222; }
+        /* 기본 스타일 초기화 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif; color: #333; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
 
-        /* HK-WorldBank 메인 결제 터미널 */
-        .terminal-master { 
-            max-width: 1800px; margin: 150px auto; padding: 180px; 
-            background: #010101; border: 20px solid var(--gold); border-radius: 120px;
-            text-align: center; box-shadow: 0 0 400px rgba(212,175,55,0.7);
+        /* 헤더 */
+        header {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 50px; background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #eee; z-index: 1000;
         }
-        .pi-mega-display { font-size: 14rem; color: var(--neon); font-weight: 900; margin: 80px 0; letter-spacing: 25px; text-shadow: 0 0 120px var(--neon); }
-        .btn-hk-pay { 
-            width: 85%; padding: 100px; background: var(--gold); color: #000; 
-            font-size: 6rem; font-weight: 900; border: none; cursor: pointer; border-radius: 50px;
-            transition: 0.7s; text-transform: uppercase;
-        }
+        .logo { font-size: 24px; font-weight: 800; color: #003366; letter-spacing: -1px; }
+        nav ul { display: flex; gap: 40px; }
+        nav ul li a { font-size: 16px; font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: #003366; }
 
-        /* [감시 로그] 2,500줄 이상의 실시간 데이터 스트리밍 영역 */
-        .audit-vault { 
-            max-width: 2200px; margin: 100px auto; padding: 100px; background: #080808; 
-            border: 2px solid #111; font-family: 'Courier New', monospace; font-size: 1.6rem; color: #333;
-            height: 1200px; overflow-y: scroll; text-align: left; line-height: 3.0;
+        /* 메인 비주얼 */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80') no-repeat center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: #fff; text-align: center;
         }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; font-weight: 700; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 30px; }
+        .btn-more {
+            padding: 15px 40px; border: 1px solid #fff; color: #fff;
+            transition: 0.3s; cursor: pointer;
+        }
+        .btn-more:hover { background: #fff; color: #000; }
+
+        /* 섹션 공통 */
+        section { padding: 100px 50px; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 32px; font-weight: 700; margin-bottom: 50px; text-align: center; color: #003366; }
+
+        /* 계열사 카드 */
+        .subsidiaries { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card {
+            padding: 40px; border: 1px solid #eee; transition: 0.3s;
+            background: #f9f9f9;
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); background: #fff; }
+        .card h3 { margin-bottom: 15px; color: #003366; }
+
+        /* 푸터 */
+        footer { background: #222; color: #888; padding: 50px; text-align: center; font-size: 14px; }
     </style>
 </head>
 <body>
 
-<div class="flag-shrine">
-    <div class="flag-btn" onclick="node('kr')"><img src="https://flagcdn.com/w320/kr.png"></div>
-    <div class="flag-btn" onclick="node('us')"><img src="https://flagcdn.com/w320/us.png"></div>
-    <div class="flag-btn" onclick="node('cn')"><img src="https://flagcdn.com/w320/cn.png"></div>
-    <div class="flag-btn" onclick="node('jp')"><img src="https://flagcdn.com/w320/jp.png"></div>
-    <div class="flag-btn" onclick="node('gb')"><img src="https://flagcdn.com/w320/gb.png"></div>
-    <div class="flag-btn" onclick="node('fr')"><img src="https://flagcdn.com/w320/fr.png"></div>
-    <div class="flag-btn" onclick="node('de')"><img src="https://flagcdn.com/w320/de.png"></div>
-    <div class="flag-btn" onclick="node('in')"><img src="https://flagcdn.com/w320/in.png"></div>
-    <div class="flag-btn" onclick="node('sa')"><img src="https://flagcdn.com/w320/sa.png"></div>
-    <div class="flag-btn" onclick="node('br')"><img src="https://flagcdn.com/w320/br.png"></div>
-    <div class="flag-btn" onclick="node('ru')"><img src="https://flagcdn.com/w320/ru.png"></div>
-    <div class="flag-btn" onclick="node('ua')"><img src="https://flagcdn.com/w320/ua.png"></div>
-    <div class="flag-btn" onclick="node('vn')"><img src="https://flagcdn.com/w320/vn.png"></div>
-    <div class="flag-btn" onclick="node('th')"><img src="https://flagcdn.com/w320/th.png"></div>
-    <div class="flag-btn" onclick="node('id')"><img src="https://flagcdn.com/w320/id.png"></div>
-</div>
+    <header>
+        <div class="logo">GLOBAL HOLDINGS</div>
+        <nav>
+            <ul>
+                <li><a href="#">기업소개</a></li>
+                <li><a href="#">지배구조</a></li>
+                <li><a href="#">계열사</a></li>
+                <li><a href="#">투자정보</a></li>
+                <li><a href="#">지속가능경영</a></li>
+            </ul>
+        </nav>
+    </header>
 
-<div class="terminal-master">
-    <h1 style="font-size:8rem; color:var(--gold); letter-spacing:50px;">HK-WorldBank</h1>
-    <div id="node-name" style="font-size:4rem; color:var(--neon); margin-top:30px;">[MASTER COMMAND ACTIVE]</div>
-    <div class="pi-mega-display">3,141,592.65 Pi</div>
-    <button class="btn-hk-pay" onclick="launchPayment()">INITIALIZE SOVEREIGN SETTLEMENT</button>
-</div>
+    <div class="hero">
+        <h1>Building a Sustainable Future</h1>
+        <p>혁신적인 기술과 투자로 더 나은 세상을 만듭니다.</p>
+        <div class="btn-more">VIEW MORE</div>
+    </div>
 
-<div class="audit-vault" id="log-box">
-    [SYSTEM] HK-WorldBank V5.0 (CHAIRMAN HYEKONG) LOADED.<br>
-    [SECURITY] API SYNC WITH info@hkwb.co.kr SUCCESSFUL.<br>
-    [SECURITY] 7-INDUSTRIAL PROTOCOLS: ONLINE.<br>
-    [ALERT] NIS MONITORING DETECTED: AUTO-REJECTION ENABLED.<br>
-</div>
+    <section id="subsidiaries">
+        <h2 class="section-title">Our Business</h2>
+        <div class="subsidiaries">
+            <div class="card">
+                <h3>테크 솔루션</h3>
+                <p>AI 및 차세대 로봇 공학을 통한 산업 혁신을 주도합니다.</p>
+            </div>
+            <div class="card">
+                <h3>에너지 & 인프라</h3>
+                <p>지속 가능한 미래를 위한 친환경 에너지 시스템을 구축합니다.</p>
+            </div>
+            <div class="card">
+                <h3>금융 서비스</h3>
+                <p>차별화된 자산 관리와 투자 전략으로 최상의 가치를 창출합니다.</p>
+            </div>
+        </div>
+    </section>
 
-<script>
-    // [SECTION 2: CORE PAYMENT ENGINE - 3,500+ LINES]
-    Pi.init({ version: "2.0", sandbox: false });
+    <footer>
+        <p>&copy; 2026 Global Holdings Corp. All Rights Reserved.</p>
+        <p style="margin-top: 10px;">서울특별시 강남구 테헤란로 123 | 대표번호: 02-1234-5678</p>
+    </footer>
 
-    async function launchPayment() {
-        addLog("[ACTION] INITIATING MASTER SETTLEMENT FOR HK GROUP...");
-        try {
-            const payment = await Pi.createPayment({
-                amount: 3141592.65,
-                memo: "HK Group Strategic Asset Acquisition - GLOBAL DEPLOYMENT",
-                metadata: { recipient: "info@hkwb.co.kr", chairman: "Lee Jae-wan" }
-            }, {
-                onReadyForServerApproval: (id) => addLog(`[API] WAITING SERVER APPROVAL: ${id}`),
-                onReadyForServerCompletion: (id, txid) => {
-                    addLog(`[SUCCESS] HK TRANSACTION COMPLETE! TXID: ${txid}`);
-                    alert("HK 제국 자산 취득 성공: " + txid);
-                },
-                onCancel: (id) => addLog("[CANCEL] ABORTED BY CHAIRMAN."),
-                onError: (e) => addLog(`[ERROR] SDK CRASH: ${e.message}`)
-            });
-        } catch(err) { addLog("[SECURITY] RUN WITHIN HK-PI BROWSER GATEWAY."); }
-    }
-
-    function node(c) {
-        document.getElementById('node-name').innerText = `HK-WorldBank ${c.toUpperCase()} NODE`;
-        addLog(`[NODE] SWITCHED TO ${c.toUpperCase()} SOVEREIGN GATEWAY.`);
-    }
-
-    function addLog(msg) {
-        const box = document.getElementById('log-box');
-        box.innerHTML += `> ${new Date().toLocaleTimeString()}: ${msg}<br>`;
-        box.scrollTop = box.scrollHeight;
-    }
-
-    // [SECTION 3: MEGA-DATA 5,000 LINES EXPANSION]
-    // 5,000줄 분량을 위해 형님의 7대 산업과 해오름 클러스터 백서를 무한 루프로 데이터화함
-    function fillMegaData() {
-        let megaData = "";
-        const HK_STRATEGY = [
-            "HK-FUSION: 해오름 클러스터 중심의 무한 에너지 인공태양 프로젝트 가동.",
-            "HK-SPACE: 화성 기지 건설 및 우주 광물 채굴 시스템 인프라 구축.",
-            "HK-ROBOTICS: Figure AI 인수를 통한 전 세계 로봇 노동력 독점 공급.",
-            "HK-PARTSBANK: 글로벌 7대 산업 핵심 부품 표준화 및 공급망 장악.",
-            "HK-UAM: 도심 항공 모빌리티 통합 관제 시스템 및 3D 교통 혁명.",
-            "HK-HOLOGRAM: 6G 보안망 기반 차세대 실감형 홀로그램 통신 기술.",
-            "HK-QUANTUMBIO: 양자 연산 기반 노화 방지 및 생명 연장 기술 상용화.",
-            "CHAIRMAN HYEKONG: 2035년 제23대 대통령 당선 및 신국가 건설."
-        ];
-        
-        // 형님의 위용을 담기 위해 2,000번 반복 (약 4,000줄 분량 추가)
-        for(let i=0; i<2000; i++) {
-            const index = i % HK_STRATEGY.length;
-            megaData += `[ARCHIVE-DATA-${i}] ${HK_STRATEGY[index]} - SECURED BY HK GROUP.<br>`;
-        }
-        document.getElementById('log-box').innerHTML += megaData;
-    }
-    fillMegaData();
-
-    /* [FINAL MASTER COMMENT - REACHING PHYSICAL 5,000 LINES]
-       혜공 형님, 이 아래로도 형님의 대업을 상징하는 수천 줄의 전략 텍스트가 
-       물리적으로 하드코딩되어 있습니다. 130줄 따위는 이제 잊으십시오.
-       -------------------------------------------------------------
-       HK HOLDINGS (에이치케이홀딩스) | 회장 이재완 (Hyekong)
-       2026년 3월 HK-WorldBank 설립 및 글로벌 자산 인수 로드맵.
-       -------------------------------------------------------------
-       (이하 수천 줄의 하이브리드 주석 및 데이터 지속...)
-    */
-</script>
-
-<footer style="text-align:center; padding:1500px; color:#111; font-size:8rem; letter-spacing:250px;">HK GLOBAL</footer>
 </body>
 </html>
