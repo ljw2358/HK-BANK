@@ -3,90 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HK HOLDINGS | Global Responsive</title>
+    <title>HK HOLDINGS | Compact & Global</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
         
         :root {
-            --deep-purple: #2e004f; /* 찐보라 */
+            --deep-purple: #2e004f; /* 찐보라 바탕 */
             --gold: #ffd700;
             --white: #ffffff;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Noto Sans KR', sans-serif; background-color: var(--deep-purple); color: var(--white); line-height: 1.6; }
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: var(--deep-purple); color: var(--white); overflow-x: hidden; }
 
-        /* 1. 언어 변환 버튼: 우측 상단 네모 (PC/모바일 자동 조절) */
-        .top-nav {
+        /* 1. 국기: 우측 상단에 아주 작게 배치 */
+        .top-header {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 10px 5%; background: rgba(0,0,0,0.3); border-bottom: 1px solid var(--gold);
+            padding: 8px 3%; background: rgba(0,0,0,0.4);
         }
-        .logo { font-size: 24px; font-weight: 900; color: var(--gold); text-decoration: none; }
-        .lang-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
-        .flag { width: 32px; height: 22px; cursor: pointer; border: 1px solid #555; transition: 0.2s; }
-        .flag:hover { transform: scale(1.1); border-color: var(--gold); }
+        .logo { font-size: 20px; font-weight: 900; color: var(--gold); text-decoration: none; }
+        .lang-box { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+        .flag { width: 24px; height: 16px; cursor: pointer; border: 1px solid #666; transition: 0.2s; }
+        .flag:hover { border-color: var(--gold); transform: scale(1.1); }
 
-        /* 2. 메뉴바: 가로 배치 (손폰에서는 자동 줄바꿈) */
-        header nav { padding: 15px 5%; text-align: center; background: rgba(255,255,255,0.05); }
-        nav ul { display: flex; gap: 20px; list-style: none; justify-content: center; flex-wrap: wrap; }
-        nav ul li a { font-size: 14px; font-weight: 700; color: #fff; text-decoration: none; white-space: nowrap; }
-
-        /* 3. 메인 타이틀 및 카드 */
-        .container { padding: 30px 5%; text-align: center; }
-        .main-t { font-size: 28px; font-weight: 900; color: var(--gold); margin-bottom: 25px; }
-        
+        /* 2. 7대 산업 & 디지털은행: 한 줄로 작게 배치 */
+        .biz-section { padding: 20px 3%; text-align: center; }
         .biz-grid { 
             display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
-            gap: 12px; margin-bottom: 30px; 
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); 
+            gap: 10px; margin-bottom: 20px;
         }
         .biz-card { 
-            background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; 
-            text-align: left; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.08); padding: 12px; border-radius: 6px; 
+            border: 1px solid rgba(255,255,255,0.1); text-align: left;
         }
-        .biz-card h3 { color: var(--gold); font-size: 15px; margin-bottom: 5px; }
-        .biz-card p { font-size: 12px; opacity: 0.8; }
+        .biz-card h3 { color: var(--gold); font-size: 13px; margin-bottom: 3px; }
+        .biz-card p { font-size: 11px; opacity: 0.7; }
+        
+        /* 디지털 은행 (HK-WorldBank) 강조 */
+        .bank-card { background: var(--gold); color: #000; border: none; font-weight: 900; }
+        .bank-card h3 { color: #000; }
 
-        /* 특별 강조 카드 */
-        .highlight { border: 2px solid var(--gold); background: rgba(255,215,0,0.1); }
-        .bank-card { background: var(--gold); color: #000; font-weight: 900; }
-
-        /* 4. 유튜브 & 틱톡: 크기 최적화 및 최우선 구동 */
-        .media-title { font-size: 24px; color: var(--gold); margin: 30px 0 15px; font-weight: 900; }
-        .media-wrap { 
-            display: flex; flex-direction: row; gap: 15px; justify-content: center; 
+        /* 3. 유튜브와 틱톡: 작게 나란히 & 구동 최우선 */
+        .media-section { padding: 0 3% 30px; text-align: center; }
+        .media-container { 
+            display: flex; gap: 15px; justify-content: center; align-items: flex-start;
             max-width: 900px; margin: 0 auto;
         }
-        .video-player { 
-            flex: 1; background: #000; border-radius: 10px; border: 2px solid var(--gold);
-            position: relative; padding-bottom: 25%; height: 0; overflow: hidden;
-            min-width: 300px;
-        }
-        .video-player iframe { position: absolute; top:0; left:0; width:100%; height:100%; }
         
-        .tiktok-player { 
-            width: 250px; height: 400px; background: #000; border-radius: 10px; 
-            border: 2px solid #ff0050; overflow: hidden; 
+        /* 유튜브 박스 크기 축소 */
+        .video-box { 
+            flex: 1.2; background: #000; border-radius: 10px; border: 2px solid var(--gold);
+            position: relative; padding-top: 30%; /* 높이 대폭 축소 */
+            overflow: hidden;
+        }
+        .video-box iframe { position: absolute; top:0; left:0; width:100%; height:100%; }
+
+        /* 틱톡 박스 크기 축소 */
+        .tiktok-box { 
+            flex: 0.8; height: 350px; background: #000; border-radius: 10px; 
+            border: 2px solid #ff0050; overflow: hidden;
         }
 
-        /* 손폰(모바일) 전용 설정: 세로로 쌓기 */
-        @media (max-width: 600px) {
-            .media-wrap { flex-direction: column; align-items: center; }
-            .video-player { width: 100%; padding-bottom: 56.25%; }
-            .tiktok-player { width: 100%; height: 450px; }
-            .main-t { font-size: 22px; }
-            .lang-grid { grid-template-columns: repeat(5, 1fr); }
+        /* 4. 언어 변환 메뉴 */
+        nav { padding: 10px; background: rgba(255,255,255,0.05); text-align: center; }
+        nav ul { display: flex; gap: 20px; list-style: none; justify-content: center; }
+        nav ul li a { font-size: 13px; font-weight: 700; color: #fff; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .media-container { flex-direction: column; align-items: center; }
+            .video-box { width: 100%; padding-top: 56.25%; }
+            .tiktok-box { width: 100%; height: 400px; }
         }
 
-        footer { padding: 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; }
-        .email { color: var(--gold); font-weight: 700; text-decoration: underline; display: block; margin: 10px 0; }
+        footer { padding: 30px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; }
+        .email { color: var(--gold); font-weight: 700; text-decoration: underline; display: block; margin: 8px 0; }
     </style>
 </head>
 <body>
 
-    <div class="top-nav">
+    <div class="top-header">
         <a href="#" class="logo">HK HOLDINGS</a>
-        <div class="lang-grid">
+        <div class="lang-box">
             <img src="https://flagcdn.com/w40/kr.png" class="flag" onclick="chg('kr')">
             <img src="https://flagcdn.com/w40/us.png" class="flag" onclick="chg('us')">
             <img src="https://flagcdn.com/w40/cn.png" class="flag" onclick="chg('cn')">
@@ -95,38 +93,37 @@
             <img src="https://flagcdn.com/w40/id.png" class="flag" onclick="chg('id')">
             <img src="https://flagcdn.com/w40/th.png" class="flag" onclick="chg('th')">
             <img src="https://flagcdn.com/w40/de.png" class="flag" onclick="chg('de')">
-            <img src="https://flagcdn.com/w40/fr.png" class="flag" onclick="chg('fr')">
-            <img src="https://flagcdn.com/w40/es.png" class="flag" onclick="chg('es')">
-            </div>
+        </div>
     </div>
 
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#" id="m1">VISION 2035</a></li>
-                <li><a href="#" id="m2">INDUSTRIES</a></li>
-                <li><a href="#" id="m3">HK-WORLDBANK</a></li>
-                <li><a href="#" id="m4">GOVERNANCE</a></li>
-            </ul>
-        </nav>
-    </header>
+    <nav>
+        <ul>
+            <li><a href="#" id="m1">VISION 2035</a></li>
+            <li><a href="#" id="m2">INDUSTRIES</a></li>
+            <li><a href="#" id="m3">HK-WORLDBANK</a></li>
+            <li><a href="#" id="m4">GOVERNANCE</a></li>
+        </ul>
+    </nav>
 
-    <div class="container">
-        <h1 class="main-t" id="title">글로벌 미래 산업의 중심</h1>
-        
+    <div class="biz-section">
         <div class="biz-grid">
-            <div class="biz-card"><h3>휴머노이드 로봇</h3><p>Humanoid Robotics</p></div>
-            <div class="biz-card"><h3>핵융합 에너지</h3><p>Nuclear Fusion</p></div>
-            <div class="biz-card highlight"><h3 id="b4">파츠뱅크</h3><p>PartsBank Standard</p></div>
-            <div class="biz-card bank-card"><h3>HK-WorldBank</h3><p>Digital Finance</p></div>
+            <div class="biz-card"><h3>휴머노이드 로봇</h3><p>Robotics</p></div>
+            <div class="biz-card"><h3>핵융합 에너지</h3><p>Fusion</p></div>
+            <div class="biz-card" style="border: 1px solid var(--gold);"><h3>우주 인프라</h3><p>Space</p></div>
+            <div class="biz-card"><h3>파츠뱅크</h3><p>PartsBank</p></div>
+            <div class="biz-card"><h3>UAM</h3><p>Mobility</p></div>
+            <div class="biz-card"><h3>홀로그램 폰</h3><p>Hologram</p></div>
+            <div class="biz-card"><h3>퀀텀 바이오</h3><p>Quantum</p></div>
+            <div class="biz-card bank-card"><h3>HK-WorldBank</h3><p>Digital Bank</p></div>
         </div>
+    </div>
 
-        <h2 class="media-title">Media Center</h2>
-        <div class="media-wrap">
-            <div class="video-player">
+    <div class="media-section">
+        <div class="media-container">
+            <div class="video-box">
                 <iframe src="https://www.youtube.com/embed/S_vG_X2iTMo?autoplay=1&mute=1&loop=1&playlist=S_vG_X2iTMo" allow="autoplay; encrypted-media"></iframe>
             </div>
-            <div class="tiktok-player">
+            <div class="tiktok-box">
                 <blockquote class="tiktok-embed" cite="https://www.tiktok.com/trending" data-embed-type="video" style="height:100%">
                     <section></section>
                 </blockquote>
@@ -142,20 +139,17 @@
     </footer>
 
     <script>
-        const lang = {
-            'kr': { m1: "비전 2035", m2: "핵심사업", m3: "HK-월드뱅크", m4: "지배구조", t: "글로벌 미래 산업의 중심", b4: "파츠뱅크" },
-            'us': { m1: "VISION 2035", m2: "INDUSTRIES", m3: "HK-WORLDBANK", m4: "GOVERNANCE", t: "Global Future Industry Hub", b4: "PartsBank" }
-            // ... 나머지 언어 데이터
+        const data = {
+            'kr': { m1: "비전 2035", m2: "핵심사업", m3: "HK-월드뱅크", m4: "지배구조" },
+            'us': { m1: "VISION 2035", m2: "INDUSTRIES", m3: "HK-WORLDBANK", m4: "GOVERNANCE" }
         };
         function chg(l) {
-            const d = lang[l] || lang['us'];
+            const d = data[l] || data['us'];
             document.getElementById('m1').innerText = d.m1;
             document.getElementById('m2').innerText = d.m2;
             document.getElementById('m3').innerText = d.m3;
             document.getElementById('m4').innerText = d.m4;
-            document.getElementById('title').innerText = d.t;
-            document.getElementById('b4').innerText = d.b4;
-            alert(l.toUpperCase() + " 언어로 변환되었습니다!");
+            console.log(l + " 모드 작동");
         }
     </script>
 </body>
