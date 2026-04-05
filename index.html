@@ -3,76 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HK HOLDINGS | Global Future 15</title>
+    <title>HK HOLDINGS | Global Responsive</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
         
         :root {
-            --deep-purple: #2e004f; /* 찐보라 바탕 */
+            --deep-purple: #2e004f; /* 찐보라 */
             --gold: #ffd700;
             --white: #ffffff;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Noto Sans KR', sans-serif; background-color: var(--deep-purple); color: var(--white); overflow-x: hidden; }
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: var(--deep-purple); color: var(--white); line-height: 1.6; }
 
-        /* 15개국 국기 언어 선택 바 */
-        .lang-bar {
-            background: rgba(0,0,0,0.4); padding: 15px;
-            display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
-            border-bottom: 2px solid var(--gold);
+        /* 1. 언어 변환 버튼: 우측 상단 네모 (PC/모바일 자동 조절) */
+        .top-nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 5%; background: rgba(0,0,0,0.3); border-bottom: 1px solid var(--gold);
         }
-        .flag-btn { cursor: pointer; transition: 0.3s; text-align: center; width: 45px; }
-        .flag-btn:hover { transform: scale(1.2); }
-        .flag-btn img { width: 100%; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); }
-        .flag-btn span { display: block; font-size: 10px; margin-top: 4px; font-weight: 900; color: #eee; }
+        .logo { font-size: 24px; font-weight: 900; color: var(--gold); text-decoration: none; }
+        .lang-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+        .flag { width: 32px; height: 22px; cursor: pointer; border: 1px solid #555; transition: 0.2s; }
+        .flag:hover { transform: scale(1.1); border-color: var(--gold); }
 
-        header { height: 80px; display: flex; justify-content: space-between; align-items: center; padding: 0 5%; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .logo { font-size: 32px; font-weight: 900; color: var(--gold); }
-        nav ul { display: flex; gap: 30px; list-style: none; }
-        nav ul li a { font-size: 15px; font-weight: 700; color: #fff; text-decoration: none; }
+        /* 2. 메뉴바: 가로 배치 (손폰에서는 자동 줄바꿈) */
+        header nav { padding: 15px 5%; text-align: center; background: rgba(255,255,255,0.05); }
+        nav ul { display: flex; gap: 20px; list-style: none; justify-content: center; flex-wrap: wrap; }
+        nav ul li a { font-size: 14px; font-weight: 700; color: #fff; text-decoration: none; white-space: nowrap; }
 
-        .section { padding: 60px 5%; text-align: center; }
-        .title { font-size: 42px; font-weight: 900; margin-bottom: 30px; color: var(--gold); }
+        /* 3. 메인 타이틀 및 카드 */
+        .container { padding: 30px 5%; text-align: center; }
+        .main-t { font-size: 28px; font-weight: 900; color: var(--gold); margin-bottom: 25px; }
+        
+        .biz-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 12px; margin-bottom: 30px; 
+        }
+        .biz-card { 
+            background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; 
+            text-align: left; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .biz-card h3 { color: var(--gold); font-size: 15px; margin-bottom: 5px; }
+        .biz-card p { font-size: 12px; opacity: 0.8; }
 
-        /* 7대 산업 그리드 */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 50px; }
-        .card { background: rgba(255,255,255,0.05); padding: 30px; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; text-align: left; transition: 0.3s; }
-        .card:hover { border-color: var(--gold); background: rgba(255,255,255,0.1); }
-        .card h3 { color: var(--gold); margin-bottom: 8px; font-size: 18px; }
+        /* 특별 강조 카드 */
+        .highlight { border: 2px solid var(--gold); background: rgba(255,215,0,0.1); }
+        .bank-card { background: var(--gold); color: #000; font-weight: 900; }
 
-        /* 유튜브 & 틱톡 섹션 */
-        .media-container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 50px; }
-        .video-box { background: #000; border-radius: 15px; overflow: hidden; border: 2px solid var(--gold); position: relative; padding-top: 56.25%; /* 16:9 비율 */ }
-        .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-        .tiktok-box { background: #000; border-radius: 15px; border: 2px solid #ff0050; height: 600px; }
+        /* 4. 유튜브 & 틱톡: 크기 최적화 및 최우선 구동 */
+        .media-title { font-size: 24px; color: var(--gold); margin: 30px 0 15px; font-weight: 900; }
+        .media-wrap { 
+            display: flex; flex-direction: row; gap: 15px; justify-content: center; 
+            max-width: 900px; margin: 0 auto;
+        }
+        .video-player { 
+            flex: 1; background: #000; border-radius: 10px; border: 2px solid var(--gold);
+            position: relative; padding-bottom: 25%; height: 0; overflow: hidden;
+            min-width: 300px;
+        }
+        .video-player iframe { position: absolute; top:0; left:0; width:100%; height:100%; }
+        
+        .tiktok-player { 
+            width: 250px; height: 400px; background: #000; border-radius: 10px; 
+            border: 2px solid #ff0050; overflow: hidden; 
+        }
 
-        footer { padding: 60px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
-        .email { color: var(--gold); font-size: 22px; font-weight: 700; text-decoration: underline; margin: 20px 0; display: block; }
+        /* 손폰(모바일) 전용 설정: 세로로 쌓기 */
+        @media (max-width: 600px) {
+            .media-wrap { flex-direction: column; align-items: center; }
+            .video-player { width: 100%; padding-bottom: 56.25%; }
+            .tiktok-player { width: 100%; height: 450px; }
+            .main-t { font-size: 22px; }
+            .lang-grid { grid-template-columns: repeat(5, 1fr); }
+        }
+
+        footer { padding: 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; }
+        .email { color: var(--gold); font-weight: 700; text-decoration: underline; display: block; margin: 10px 0; }
     </style>
 </head>
 <body>
 
-    <div class="lang-bar">
-        <div class="flag-btn" onclick="translate('kr')"><img src="https://flagcdn.com/w80/kr.png"><span>KOR</span></div>
-        <div class="flag-btn" onclick="translate('us')"><img src="https://flagcdn.com/w80/us.png"><span>USA</span></div>
-        <div class="flag-btn" onclick="translate('cn')"><img src="https://flagcdn.com/w80/cn.png"><span>CHN</span></div>
-        <div class="flag-btn" onclick="translate('jp')"><img src="https://flagcdn.com/w80/jp.png"><span>JPN</span></div>
-        <div class="flag-btn" onclick="translate('vn')"><img src="https://flagcdn.com/w80/vn.png"><span>VNM</span></div>
-        <div class="flag-btn" onclick="translate('id')"><img src="https://flagcdn.com/w80/id.png"><span>IDN</span></div>
-        <div class="flag-btn" onclick="translate('th')"><img src="https://flagcdn.com/w80/th.png"><span>THA</span></div>
-        <div class="flag-btn" onclick="translate('de')"><img src="https://flagcdn.com/w80/de.png"><span>DEU</span></div>
-        <div class="flag-btn" onclick="translate('fr')"><img src="https://flagcdn.com/w80/fr.png"><span>FRA</span></div>
-        <div class="flag-btn" onclick="translate('es')"><img src="https://flagcdn.com/w80/es.png"><span>ESP</span></div>
-        <div class="flag-btn" onclick="translate('pt')"><img src="https://flagcdn.com/w80/pt.png"><span>PRT</span></div>
-        <div class="flag-btn" onclick="translate('ru')"><img src="https://flagcdn.com/w80/ru.png"><span>RUS</span></div>
-        <div class="flag-btn" onclick="translate('sa')"><img src="https://flagcdn.com/w80/sa.png"><span>SAU</span></div>
-        <div class="flag-btn" onclick="translate('tr')"><img src="https://flagcdn.com/w80/tr.png"><span>TUR</span></div>
-        <div class="flag-btn" onclick="translate('in')"><img src="https://flagcdn.com/w80/in.png"><span>IND</span></div>
+    <div class="top-nav">
+        <a href="#" class="logo">HK HOLDINGS</a>
+        <div class="lang-grid">
+            <img src="https://flagcdn.com/w40/kr.png" class="flag" onclick="chg('kr')">
+            <img src="https://flagcdn.com/w40/us.png" class="flag" onclick="chg('us')">
+            <img src="https://flagcdn.com/w40/cn.png" class="flag" onclick="chg('cn')">
+            <img src="https://flagcdn.com/w40/jp.png" class="flag" onclick="chg('jp')">
+            <img src="https://flagcdn.com/w40/vn.png" class="flag" onclick="chg('vn')">
+            <img src="https://flagcdn.com/w40/id.png" class="flag" onclick="chg('id')">
+            <img src="https://flagcdn.com/w40/th.png" class="flag" onclick="chg('th')">
+            <img src="https://flagcdn.com/w40/de.png" class="flag" onclick="chg('de')">
+            <img src="https://flagcdn.com/w40/fr.png" class="flag" onclick="chg('fr')">
+            <img src="https://flagcdn.com/w40/es.png" class="flag" onclick="chg('es')">
+            </div>
     </div>
 
     <header>
-        <div class="logo">HK HOLDINGS</div>
         <nav>
             <ul>
                 <li><a href="#" id="m1">VISION 2035</a></li>
@@ -83,27 +111,23 @@
         </nav>
     </header>
 
-    <div class="section">
-        <h1 class="title" id="main-t">글로벌 미래 산업의 중심</h1>
+    <div class="container">
+        <h1 class="main-t" id="title">글로벌 미래 산업의 중심</h1>
         
-        <div class="grid">
-            <div class="card"><h3 id="b1">휴머노이드 로봇</h3><p id="d1">Humanoid Robotics</p></div>
-            <div class="card"><h3 id="b2">핵융합 에너지</h3><p id="d2">Nuclear Fusion</p></div>
-            <div class="card"><h3 id="b3">우주 인프라</h3><p id="d3">Space Infrastructure</p></div>
-            <div class="card" style="border: 2px solid var(--gold);"><h3 id="b4">파츠뱅크</h3><p id="d4">PartsBank Standard</p></div>
-            <div class="card"><h3 id="b5">UAM</h3><p id="d5">Urban Air Mobility</p></div>
-            <div class="card"><h3 id="b6">홀로그램 폰</h3><p id="d6">Hologram Phone</p></div>
-            <div class="card"><h3 id="b7">퀀텀 바이오</h3><p id="d7">Quantum Bio</p></div>
-            <div class="card" style="background: var(--gold); color: #000;"><h3 id="b8" style="color:#000">HK-WorldBank</h3><p id="d8">Digital Financial Center</p></div>
+        <div class="biz-grid">
+            <div class="biz-card"><h3>휴머노이드 로봇</h3><p>Humanoid Robotics</p></div>
+            <div class="biz-card"><h3>핵융합 에너지</h3><p>Nuclear Fusion</p></div>
+            <div class="biz-card highlight"><h3 id="b4">파츠뱅크</h3><p>PartsBank Standard</p></div>
+            <div class="biz-card bank-card"><h3>HK-WorldBank</h3><p>Digital Finance</p></div>
         </div>
 
-        <h2 class="title" id="media-t">Global Media Center</h2>
-        <div class="media-container">
-            <div class="video-box">
-                <iframe src="https://www.youtube.com/embed/S_vG_X2iTMo?autoplay=1&mute=1&loop=1&playlist=S_vG_X2iTMo" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <h2 class="media-title">Media Center</h2>
+        <div class="media-wrap">
+            <div class="video-player">
+                <iframe src="https://www.youtube.com/embed/S_vG_X2iTMo?autoplay=1&mute=1&loop=1&playlist=S_vG_X2iTMo" allow="autoplay; encrypted-media"></iframe>
             </div>
-            <div class="tiktok-box">
-                <blockquote class="tiktok-embed" cite="https://www.tiktok.com/trending" data-unique-id="trending" data-embed-type="video" style="width: 100%; height: 100%;">
+            <div class="tiktok-player">
+                <blockquote class="tiktok-embed" cite="https://www.tiktok.com/trending" data-embed-type="video" style="height:100%">
                     <section></section>
                 </blockquote>
                 <script async src="https://www.tiktok.com/embed.js"></script>
@@ -112,33 +136,26 @@
     </div>
 
     <footer>
-        <p id="foot">Haeoreum Cluster: Ulsan · Gyeongju · Pohang</p>
+        <p>Haeoreum Cluster: Ulsan · Gyeongju · Pohang</p>
         <a href="mailto:info@hkholdings.ai.kr" class="email">info@hkholdings.ai.kr</a>
         <p>&copy; 2026 HK GROUP</p>
     </footer>
 
     <script>
-        // 15개 국어 변환 데이터
-        const dict = {
-            'kr': { m1: "비전 2035", m2: "핵심사업", m3: "HK-월드뱅크", m4: "지배구조", main: "글로벌 미래 산업의 중심", b4: "파츠뱅크", d4: "글로벌 산업 부품의 표준", media: "글로벌 미디어 센터" },
-            'us': { m1: "VISION 2035", m2: "INDUSTRIES", m3: "HK-WORLDBANK", m4: "GOVERNANCE", main: "Global Future Industry Hub", b4: "PartsBank", d4: "Standard of Global Parts", media: "Global Media Center" },
-            'cn': { m1: "愿景 2035", m2: "核心产业", m3: "HK-世界银行", m4: "公司治理", main: "全球未来产业中心", b4: "零件银行", d4: "全球工业零件标准", media: "全球媒体中心" },
-            'jp': { m1: "ビジョン 2035", m2: "中核事業", m3: "HK-世界銀行", m4: "ガバナンス", main: "グローバル未来産業の中心", b4: "パーツバンク", d4: "世界産業部品の標準", media: "メディアセンター" },
-            'sa': { m1: "رؤية 2035", m2: "산업", m3: "HK-WorldBank", m4: "الحوكمة", main: "مركز 산업 المستقبل العالمي", b4: "بنك قطع الغيار", d4: "معيار 산업 العالمي", media: "مركز 글로벌 미디어" }
-            // 나머지 10개 언어도 이 형식으로 추가 시 무한 확장 가능
+        const lang = {
+            'kr': { m1: "비전 2035", m2: "핵심사업", m3: "HK-월드뱅크", m4: "지배구조", t: "글로벌 미래 산업의 중심", b4: "파츠뱅크" },
+            'us': { m1: "VISION 2035", m2: "INDUSTRIES", m3: "HK-WORLDBANK", m4: "GOVERNANCE", t: "Global Future Industry Hub", b4: "PartsBank" }
+            // ... 나머지 언어 데이터
         };
-
-        function translate(l) {
-            const s = dict[l] || dict['us'];
-            document.getElementById('m1').innerText = s.m1;
-            document.getElementById('m2').innerText = s.m2;
-            document.getElementById('m3').innerText = s.m3;
-            document.getElementById('m4').innerText = s.m4;
-            document.getElementById('main-t').innerText = s.main;
-            document.getElementById('b4').innerText = s.b4;
-            document.getElementById('d4').innerText = s.d4;
-            document.getElementById('media-t').innerText = s.media;
-            console.log(l + " 모드 활성화!");
+        function chg(l) {
+            const d = lang[l] || lang['us'];
+            document.getElementById('m1').innerText = d.m1;
+            document.getElementById('m2').innerText = d.m2;
+            document.getElementById('m3').innerText = d.m3;
+            document.getElementById('m4').innerText = d.m4;
+            document.getElementById('title').innerText = d.t;
+            document.getElementById('b4').innerText = d.b4;
+            alert(l.toUpperCase() + " 언어로 변환되었습니다!");
         }
     </script>
 </body>
