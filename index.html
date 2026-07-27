@@ -3,95 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HK HOLDINGS | Space & Future Hub</title>
+    <title>HK Holdings</title>
+    <!-- 구글 폰트 적용 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        :root { --bg: #1a002e; --gold: #ffd700; --white: #fff; }
-        body { margin: 0; background: var(--bg); color: var(--white); font-family: 'Noto Sans KR', sans-serif; text-align: center; }
-        
-        /* 국기 선택 (글자 없이 깔끔하게) */
-        .lang-bar { padding: 15px; background: rgba(0,0,0,0.5); border-bottom: 1px solid var(--gold); }
-        #l-sel { background: #000; color: var(--gold); border: 1px solid var(--gold); padding: 8px 15px; border-radius: 5px; font-weight: bold; cursor: pointer; }
-
-        .hero { padding: 40px 20px; }
-        .logo { font-size: 3.2rem; font-weight: 900; color: var(--gold); margin-bottom: 10px; letter-spacing: 2px; }
-        .sub-t { font-size: 1.4rem; margin-bottom: 40px; font-weight: 700; opacity: 0.9; }
-
-        /* 9대 산업 그리드 (3x3 배열로 웅장하게) */
-        .grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
-            gap: 20px; 
-            padding: 0 5%; 
-            max-width: 1100px; 
-            margin: 0 auto 60px; 
+        :root {
+            --bg-color: #121212;
+            --text-color: #ffffff;
+            --grid-color: rgba(255, 255, 255, 0.1);
+            --accent-yellow: #ffd700;
+            --card-hover-bg: rgba(255, 215, 0, 0.15);
         }
-        .card { 
-            background: linear-gradient(145deg, var(--gold), #b8860b); 
-            padding: 35px 15px; 
-            border-radius: 15px; 
-            color: #000; 
-            font-weight: 900; 
-            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-            transition: 0.3s;
-        }
-        .card h3 { margin: 0; font-size: 1.4rem; line-height: 1.2; }
-        .card p { margin: 8px 0 0; font-size: 0.9rem; opacity: 0.8; }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(255,215,0,0.3); }
 
-        footer { padding: 60px 20px; font-size: 0.9rem; opacity: 0.6; border-top: 1px solid rgba(255,215,0,0.1); line-height: 1.8; }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            text-align: center;
+            word-break: keep-all;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .lang-bar {
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid var(--grid-color);
+            text-align: right;
+        }
+
+        .lang-bar select {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--accent-yellow);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hero {
+            padding: 50px 20px 30px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 400;
+            opacity: 0.85;
+            margin-top: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 0 40px;
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px 15px;
+            border-radius: 12px;
+            border: 2px solid var(--accent-yellow);
+            color: var(--accent-yellow);
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 90px;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: var(--card-hover-bg);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.35);
+            color: #ffffff;
+        }
+
+        footer {
+            padding: 30px 20px;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            border-top: 1px solid var(--grid-color);
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(1, 1fr);
+                padding: 0 20px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div class="lang-bar">
-        <select id="l-sel" onchange="tr(this.value)">
-            <option value="kr">🇰🇷 KOR</option>
-            <option value="en">🇺🇸 USA</option>
-            <option value="cn">🇨🇳 CHN</option>
-            <option value="sa">🇸🇦 ARA</option>
-            <option value="jp">🇯🇵 JPN</option>
-            <option value="vn">🇻🇳 VNM</option>
+        <select id="langSelect" onchange="tr(this.value)">
+            <option value="ko">KO</option>
+            <option value="en">EN</option>
+            <option value="zh">ZH</option>
+            <option value="ar">AR</option>
+            <option value="ja">JA</option>
+            <option value="vi">VI</option>
         </select>
     </div>
 
-    <header class="hero">
-        <div class="logo">HK HOLDINGS</div>
-        <div id="st" class="sub-t">글로벌 미래 산업의 중심</div>
-    </header>
+    <div class="hero">
+        <h1 id="title">HK 글로벌 미래 비전</h1>
+        <p id="sub-title">미래를 선도하는 혁신 기술과 산업</p>
+    </div>
 
     <section class="grid">
-        <div class="card"><h3 id="c1">휴머노이드</h3><p>Humanoid Robotics</p></div>
-        <div class="card"><h3 id="c2">인공태양</h3><p>Nuclear Fusion</p></div>
-        <div class="card"><h3 id="c3">퀀텀바이오</h3><p>Quantum Bio</p></div>
-        <div class="card"><h3 id="c4">파츠뱅크</h3><p>PartsBank Standard</p></div>
-        <div class="card"><h3 id="c5">UAM (드론택시)</h3><p>Urban Air Mobility</p></div>
-        <div class="card"><h3 id="c6">홀로그램</h3><p>Hologram Tech</p></div>
-        <div class="card"><h3 id="c7">우주 산업</h3><p>Space Industry</p></div>
-        <div class="card"><h3 id="c8">HK WorldBank</h3><p>Digital Financial Utility</p></div>
-        <div class="card"><h3 id="c9">비전 2035</h3><p>Future Governance</p></div>
+        <div class="card" id="c1">휴머노이드</div>
+        <div class="card" id="c2">인공태양</div>
+        <div class="card" id="c3">퀀텀바이오</div>
+        <div class="card" id="c4">우주산업</div>
+        <div class="card" id="c5">UAM</div>
+        <div class="card" id="c6">안경폰</div>
+        <div class="card" id="c7">파츠뱅크</div>
+        <div class="card" id="c8">방산산업</div>
+        <div class="card" id="c9">HK 월드뱅크</div>
+        <div class="card" id="c10">비전 2050</div>
+        <div class="card" id="c11">글로벌 클러스터</div>
     </section>
 
     <footer>
-        Haeoreum Industrial Cluster: Ulsan · Gyeongju · Pohang<br>
-        <strong>Investor Relations: info@hkholdings.ai.kr</strong><br><br>
-        © 2026 HK GROUP. All Rights Reserved.
+        Hwanseon Industrial Cluster: Ulju-gun, Ulsan<br>
+        <strong>Investor Relations: info@hk-holdings.ai.kr</strong><br>
+        &copy; 2026 HK CORP. All Rights Reserved.
     </footer>
 
     <script>
-        /* 9대 산업 언어 변환 데이터 */
         const db = {
-            'kr': ["글로벌 미래 산업의 중심","휴머노이드","인공태양","퀀텀바이오","파츠뱅크","UAM (드론택시)","홀로그램","우주 산업","HK WorldBank","비전 2035"],
-            'en': ["Global Future Hub","Humanoid","Nuclear Fusion","Quantum Bio","PartsBank","UAM","Hologram","Space Industry","HK WorldBank","Vision 2035"],
-            'cn': ["全球未来产业中心","机器人","核聚变","量子生物","零件银行","无人机","全息图","航天工业","HK WorldBank","2035愿景"],
-            'sa': ["مركز الصناعة العالمية","روبوتات","اندماج نووي","바이오","PartsBank","드론택시","홀로그램","صناعة الفضاء","HK WorldBank","رؤية 2035"],
-            'jp': ["グローバル未来産業の中心","ヒューマノイド","人工太陽","量子バイオ","パーツバンク","UAM","ホログラム","宇宙産業","HK WorldBank","2035"],
-            'vn': ["Trung tâm tương lai","Robot","Mặt trời","Sinh học","PartsBank","UAM","Hologram","Công nghiệp vũ trụ","HK WorldBank","2035"]
+            'ko': ["휴머노이드", "인공태양", "퀀텀바이오", "우주산업", "UAM", "안경폰", "파츠뱅크", "방산산업", "HK 월드뱅크", "비전 2050", "글로벌 클러스터"],
+            'en': ["Humanoid", "Artificial Sun", "Quantum Bio", "Space Industry", "UAM", "Glasses Phone", "PartsBank", "Defense Industry", "HK WorldBank", "Vision 2050", "Global Cluster"],
+            'zh': ["人形机器人", "人造太阳", "量子生物", "航天工业", "UAM", "眼镜手机", "PartsBank", "国防工业", "HK 世界银行", "2050愿景", "全球集群"],
+            'ar': ["الروبوتات البشرية", "الشمس الاصطناعية", "البيولوجيا الكمومية", "صناعة الفضاء", "UAM", "هاتف النظارات", "PartsBank", "صناعة الدفاع", "HK WorldBank", "رؤية 2050", "المجمع العالمي"],
+            'ja': ["ヒューマノイド", "人工太陽", "量子バイオ", "宇宙産業", "UAM", "メガネ型 phone", "パーツバンク", "防衛産業", "HK ワールドバンク", "ビジョン 2050", "グローバルクラスタ"],
+            'vi': ["Robot hình người", "Mặt trời nhân tạo", "Sinh học lượng tử", "Ngành vũ trụ", "UAM", "Điện thoại kính", "PartsBank", "Công nghiệp quốc phòng", "HK WorldBank", "Tầm nhìn 2050", "Cụm toàn cầu"]
         };
+
+        const titles = {
+            'ko': { title: "HK 글로벌 미래 비전", sub: "미래를 선도하는 혁신 기술과 산업" },
+            'en': { title: "HK Global Future Vision", sub: "Innovative Technologies & Industries Leading the Future" },
+            'zh': { title: "HK 全球未来愿景", sub: "引领未来的创新技术与产业" },
+            'ar': { title: "HK الرؤية المستقبلية العالمية", sub: "التقنيات والصناعات المبتكرة التي تقود المستقبل" },
+            'ja': { title: "HK グローバル未来ビジョン", sub: "未来をリードする革新技術と産業" },
+            'vi': { title: "HK Tầm Nhìn Tương Lai Toàn Cầu", sub: "Công nghệ và ngành công nghiệp tiên phong" }
+        };
+
         function tr(v) {
-            const d = db[v] || db['en'];
-            document.getElementById('st').innerText = d[0];
-            for(let i=1; i<=9; i++) {
-                document.getElementById('c'+i).innerText = d[i];
+            const data = db[v] || db['ko'];
+            const t = titles[v] || titles['ko'];
+            
+            document.getElementById('title').innerText = t.title;
+            document.getElementById('sub-title').innerText = t.sub;
+
+            for (let i = 0; i < 11; i++) {
+                const card = document.getElementById('c' + (i + 1));
+                if (card) {
+                    card.innerText = data[i];
+                }
             }
         }
     </script>
