@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK BANK — 단순한 금융을 넘어 다음세대를 이끌 혁신 산업에 투자 합니다</title>
+  <title>HK-BANK | 무점포 인터넷 뱅킹 플랫폼</title>
   <style>
     :root {
-      --bg-navy: #070918;
-      --bg-purple: #15072b;
-      --card: rgba(24, 12, 54, 0.9);
-      --card-hover: rgba(38, 19, 82, 0.96);
-      --border: rgba(192, 132, 252, 0.36);
-      --gold: #ffd43b;
-      --gold-soft: #ffe066;
-      --cyan: #38bdf8;
-      --purple: #c084fc;
-      --green: #4ade80;
-      --text: #f8fafc;
-      --sub: #cbd5e1;
-      --muted: #94a3b8;
+      --bg-deep: #0b0416;
+      --bg-purple: #1b0736;
+      --bg-card: rgba(34, 10, 66, 0.88);
+      --bg-card-hover: rgba(54, 16, 102, 0.95);
+      --gold: #ffd54f;
+      --gold-bright: #fff176;
+      --gold-dim: #c79a1e;
+      --neon-cyan: #38f9d7;
+      --neon-pink: #ff4ecd;
+      --text-main: #fffdf7;
+      --text-sub: #d7c7f5;
+      --border-gold: rgba(255, 213, 79, 0.36);
+      --shadow-gold: 0 0 18px rgba(255, 213, 79, 0.24);
+      --nav-height: 68px;
     }
 
     * {
@@ -28,577 +29,1303 @@
     }
 
     body {
-      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.34), transparent 40%),
-        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.16), transparent 38%),
-        linear-gradient(165deg, var(--bg-navy) 0%, var(--bg-purple) 55%, #090c1f 100%);
-      color: var(--text);
+        radial-gradient(circle at 15% 10%, rgba(138, 43, 226, 0.35), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(255, 78, 205, 0.2), transparent 40%),
+        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-purple) 52%, #120426 100%);
+      color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 48px;
-      line-height: 1.55;
+      padding-bottom: calc(var(--nav-height) + 28px);
+      overflow-x: hidden;
     }
 
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px 16px 36px;
-    }
-
-    .header {
+    /* PIN Lock Gate */
+    #pinGate {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(168, 85, 247, 0.35), transparent 55%),
+        linear-gradient(180deg, #090312 0%, #1d073a 100%);
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(46, 16, 101, 0.9), rgba(15, 23, 42, 0.95));
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      margin-bottom: 18px;
+      justify-content: center;
+      padding: 20px;
     }
 
-    .brand {
-      font-size: 1.5rem;
-      font-weight: 900;
+    .pin-box {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(24, 7, 48, 0.94);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 0 36px rgba(255, 213, 79, 0.22);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 213, 79, 0.14);
+      border: 1px solid rgba(255, 213, 79, 0.45);
       color: var(--gold);
-      text-shadow: 0 0 14px rgba(255, 212, 59, 0.35);
-    }
-
-    .slogan {
-      font-size: 0.96rem;
+      font-size: 12px;
       font-weight: 700;
-      color: var(--gold-soft);
-      margin-top: 4px;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
     }
 
-    .submeta {
-      font-size: 0.78rem;
-      color: var(--purple);
-      margin-top: 2px;
+    .pin-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      text-shadow: 0 0 14px rgba(255, 213, 79, 0.45);
+      margin-bottom: 6px;
     }
 
-    .lang-box {
+    .pin-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .pin-dots {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 240px;
-    }
-
-    .lang-box label {
-      font-size: 0.76rem;
-      color: var(--cyan);
-      font-weight: 700;
-    }
-
-    select, input {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      background: rgba(15, 23, 42, 0.95);
-      color: var(--text);
-      font-size: 0.88rem;
-    }
-
-    select {
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
+      justify-content: center;
+      gap: 12px;
       margin-bottom: 18px;
     }
 
-    .grid-3 {
+    .pin-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: transparent;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .pin-dot.filled {
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      transform: scale(1.12);
+    }
+
+    .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    @media (max-width: 720px) {
-      .grid-3 {
+    .key-btn {
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 213, 79, 0.25);
+      background: rgba(46, 14, 88, 0.72);
+      color: var(--gold-bright);
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .key-btn:hover {
+      background: rgba(78, 24, 145, 0.92);
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 213, 79, 0.25);
+    }
+
+    .key-btn:active {
+      transform: scale(0.96);
+    }
+
+    .gate-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 213, 79, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(255, 213, 79, 0.4);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 213, 79, 0.22);
+    }
+
+    /* Top Header */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(16, 4, 34, 0.86);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 0 12px rgba(255, 213, 79, 0.55);
+      letter-spacing: 0.04em;
+    }
+
+    .logo-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 249, 215, 0.12);
+      border: 1px solid rgba(56, 249, 215, 0.45);
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select.lang-select {
+      background: rgba(38, 11, 74, 0.95);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .hamburger-btn {
+      background: linear-gradient(135deg, rgba(255, 213, 79, 0.22), rgba(255, 78, 205, 0.18));
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-gold);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    .hero-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-gold);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 0 14px rgba(255, 213, 79, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .info-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 213, 79, 0.11);
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      color: var(--gold);
+    }
+
+    .rate-box {
+      background: rgba(15, 4, 31, 0.82);
+      border: 1px solid rgba(255, 213, 79, 0.42);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .rate-label {
+      font-size: 12px;
+      color: var(--neon-cyan);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rate-value {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 0 14px rgba(255, 213, 79, 0.45);
+      margin-bottom: 6px;
+    }
+
+    .rate-note {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 22px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      text-shadow: 0 0 10px rgba(255, 213, 79, 0.28);
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    /* Responsive 2x5 (Desktop) / 5x2 (Mobile) Module Grid -> 10 items */
+    .module-grid-10 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .module-grid-10 {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .card:hover {
-      background: var(--card-hover);
-      border-color: var(--gold);
-    }
-
-    .sec-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .sec-desc {
-      font-size: 0.84rem;
-      color: var(--sub);
-      margin-bottom: 14px;
-    }
-
-    .balance-box {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(9, 13, 33, 0.88);
-      border: 1px solid rgba(255, 212, 59, 0.35);
-      margin-bottom: 14px;
-    }
-
-    .bal-label {
-      font-size: 0.78rem;
-      color: var(--purple);
-      font-weight: 700;
-    }
-
-    .bal-val {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
-    .sim-tile {
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(192, 132, 252, 0.32);
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      min-height: 108px;
     }
 
-    .sim-name {
-      font-size: 0.98rem;
+    .module-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .module-icon {
+      font-size: 20px;
+    }
+
+    .badge-soon {
+      font-size: 10px;
       font-weight: 800;
-      color: var(--gold-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 78, 205, 0.2);
+      border: 1px solid rgba(255, 78, 205, 0.65);
+      color: #ff9ce6;
+      letter-spacing: 0.03em;
     }
 
-    .sim-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .sim-amt {
-      font-size: 0.92rem;
+    .badge-active {
+      font-size: 10px;
       font-weight: 800;
-      color: var(--cyan);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 249, 215, 0.16);
+      border: 1px solid rgba(56, 249, 215, 0.55);
+      color: var(--neon-cyan);
     }
 
-    .btn {
-      padding: 9px 13px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 212, 59, 0.45);
-      background: linear-gradient(135deg, rgba(126, 34, 206, 0.72), rgba(30, 27, 75, 0.95));
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      background: linear-gradient(135deg, #9333ea, #4f46e5);
-      color: #fff;
-    }
-
-    .btn.cyan {
-      border-color: rgba(56, 189, 248, 0.5);
-      color: var(--cyan);
-      background: rgba(15, 23, 42, 0.85);
-    }
-
-    .btn.active {
-      background: var(--gold);
-      color: var(--bg-navy);
-      border-color: var(--gold);
-    }
-
-    .log-box {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(7, 10, 25, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      font-size: 0.8rem;
-      color: var(--green);
-      max-height: 120px;
-      overflow-y: auto;
-    }
-
-    .score-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .score-box {
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(192, 132, 252, 0.3);
-    }
-
-    .score-num {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
-    .rec-box {
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(12, 18, 42, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      font-size: 0.84rem;
-      color: var(--sub);
-    }
-
-    .rec-box strong {
-      color: var(--gold-soft);
-      display: block;
+    .module-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-bright);
       margin-bottom: 4px;
     }
 
-    .action-tabs {
+    .module-desc {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      line-height: 1.38;
+    }
+
+    /* 2x3 Test Money Simulation Grid (6 items) */
+    .sim-controls {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sim-input-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sim-input-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .sim-input-group input {
+      width: 170px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(13, 3, 28, 0.9);
+      color: var(--gold-bright);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .grid-2x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2x3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid-2x3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sim-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .sim-card:hover {
+      border-color: var(--gold-bright);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .sim-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sim-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .sim-amount {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .sim-detail {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    /* Loan & Credit Score Section */
+    .loan-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .loan-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .loan-row input[type="range"] {
+      flex: 1;
+      min-width: 190px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .loan-result-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .loan-result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-stat {
+      background: rgba(14, 4, 30, 0.85);
+      border: 1px solid rgba(255, 213, 79, 0.28);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .mini-stat .k {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .mini-stat .v {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    /* Onion Progressive Disclosure Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 1, 12, 0.72);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      background: linear-gradient(180deg, #1b0638 0%, #0d021c 100%);
+      border-left: 1px solid var(--gold);
+      padding: 20px 18px;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 14px;
     }
 
-    .form-panel {
+    .close-btn {
+      background: rgba(255, 213, 79, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .onion-layer {
+      border: 1px solid rgba(255, 213, 79, 0.34);
+      background: rgba(38, 10, 76, 0.65);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .onion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--gold-bright);
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .onion-content {
+      display: none;
+      padding: 0 14px 14px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+      border-top: 1px dashed rgba(255, 213, 79, 0.24);
+    }
+
+    .onion-layer.expanded .onion-content {
+      display: block;
+      padding-top: 11px;
+    }
+
+    /* Bottom Fixed Navigation Bar */
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--nav-height);
+      z-index: 60;
+      background: rgba(14, 3, 29, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-gold);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(12, 16, 36, 0.9);
-      border: 1px solid rgba(192, 132, 252, 0.3);
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
     }
 
-    .result-banner {
-      margin-top: 10px;
-      padding: 11px 13px;
-      border-radius: 10px;
-      background: rgba(74, 222, 128, 0.12);
-      border: 1px solid rgba(74, 222, 128, 0.4);
-      color: var(--green);
-      font-size: 0.82rem;
+    .nav-item.active,
+    .nav-item:hover {
+      color: var(--gold-bright);
+      text-shadow: 0 0 10px rgba(255, 213, 79, 0.45);
     }
 
-    .footer {
-      margin-top: 24px;
+    .nav-icon {
+      font-size: 17px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + 14px);
+      transform: translateX(-50%);
+      z-index: 120;
+      background: rgba(25, 7, 52, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-gold);
+      display: none;
+      max-width: 92vw;
       text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
+    }
+
+    .toast.show {
+      display: block;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="header">
-      <div>
-        <div class="brand" id="uiBrand">HK BANK</div>
-        <div class="slogan" id="uiSlogan">단순한 금융을 넘어 다음세대를 이끌 혁신 산업에 투자 합니다</div>
-        <div class="submeta">6자리 간편 인증 · 무점포 인터넷 뱅크 · hkwb.world</div>
+  <!-- 6-Digit PIN Gate (No KYC/KYB required for HK-BANK) -->
+  <div id="pinGate">
+    <div class="pin-box">
+      <div class="brand-badge">HK-BANK · 무점포 인터넷 은행</div>
+      <div class="pin-title">6자리 PIN 접속</div>
+      <p class="pin-sub">
+        KYC/KYB 인증 없이 6자리 PIN으로 바로 입장합니다.<br />
+        (테스트 기본 PIN: <strong>123456</strong> 또는 아무 6자리 입력)
+      </p>
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
       </div>
-
-      <div class="lang-box">
-        <label for="langSelect" id="uiLangLabel">언어 선택 (Language)</label>
-        <select id="langSelect" onchange="applyLang(this.value)"></select>
+      <div class="keypad" id="pinKeypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn" data-key="clear">C</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn" data-key="back">←</button>
       </div>
-    </header>
-
-    <!-- [1] 2x3 테스트 돈 시뮬레이션 -->
-    <section class="card" style="margin-bottom:18px;">
-      <div class="sec-title" id="uiSimTitle">테스트 돈 2×3 체험 (송금 · 입금 · 출금 · 예치 · 적금 · 대출)</div>
-      <div class="sec-desc" id="uiSimDesc">가상 테스트 돈으로 직접 눌러보고 잔액과 항목별 변동 내역을 테스트해 보세요. (1회 테스트 단위: 100,000원)</div>
-
-      <div class="balance-box">
-        <div>
-          <div class="bal-label">테스트 보통예금 잔액</div>
-          <div class="bal-val" id="testBalance">5,000,000원</div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn cyan" onclick="resetTestSim()">테스트 돈 초기화 (500만원)</button>
-        </div>
+      <div class="gate-actions">
+        <button type="button" class="btn-ghost" id="quickEnterBtn">바로 입장 (6자리 자동)</button>
+        <button type="button" class="btn-ghost" id="bioEnterBtn">지문/패턴 즉시 인증</button>
       </div>
-
-      <div class="grid-3" id="sixGrid"></div>
-      <div class="log-box" id="simLog">[테스트 준비 완료] 아래 6개 기능 중 하나를 눌러 테스트 돈으로 직접 체험해 보세요.</div>
-    </section>
-
-    <!-- [2] 내 신용점수 (KCB / NICE) & 신용도 맞춤 대출 금융 -->
-    <div class="grid-2">
-      <section class="card">
-        <div class="sec-title">내 신용점수 (KCB · NICE)</div>
-        <div class="sec-desc">KCB 및 NICE 신용점수를 조절하거나 입력해 신용도에 알맞은 대출 금융을 확인하세요.</div>
-
-        <div class="score-row">
-          <div class="score-box">
-            <div class="bal-label">KCB 신용점수</div>
-            <div class="score-num" id="kcbVal">840점</div>
-            <input type="range" min="300" max="1000" value="840" style="width:100%; margin-top:8px;" oninput="updateCredit(this.value, null)" />
-          </div>
-          <div class="score-box">
-            <div class="bal-label">NICE 신용점수</div>
-            <div class="score-num" id="niceVal">855점</div>
-            <input type="range" min="300" max="1000" value="855" style="width:100%; margin-top:8px;" oninput="updateCredit(null, this.value)" />
-          </div>
-        </div>
-
-        <div class="rec-box" id="creditGuide"></div>
-      </section>
-
-      <!-- [3] 계좌 개설 · 카드 발급 · 대출받기 -->
-      <section class="card">
-        <div class="sec-title">계좌 개설 · 카드 발급 · 대출받기</div>
-        <div class="sec-desc">원하는 메뉴를 선택해 모의 신청을 진행해 보세요.</div>
-
-        <div class="action-tabs">
-          <button class="btn active" id="tab-account" onclick="setActionTab('account')">계좌 개설</button>
-          <button class="btn" id="tab-card" onclick="setActionTab('card')">카드 발급</button>
-          <button class="btn" id="tab-loan" onclick="setActionTab('loan')">대출받기</button>
-        </div>
-
-        <div id="actionPanel" class="form-panel"></div>
-      </section>
     </div>
-
-    <footer class="footer">
-      HK BANK · 단순한 금융을 넘어 다음세대를 이끌 혁신 산업에 투자 합니다 · 테스트 돈 시뮬레이션은 모의 체험용입니다.
-    </footer>
   </div>
 
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="logo-mark" id="tBrandTitle">HK-BANK</div>
+      <span class="logo-tag" id="tBranchlessBadge">무점포 인터넷 은행 · KYC/KYB 불필요</span>
+    </div>
+    <div class="top-controls">
+      <select class="lang-select" id="langSelect" aria-label="언어 선택 (22개 언어)"></select>
+      <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="메뉴 열기">
+        ☰ <span id="tMenuBtn">양파 메뉴</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero & 1-Year Maturity Rate Notice -->
+    <section class="hero-panel" id="sec-home">
+      <div>
+        <div class="hero-title" id="tHeroTitle">HK-BANK 스마트 인터넷 뱅킹</div>
+        <p class="hero-desc" id="tHeroDesc">
+          카카오뱅크·토스뱅크 스타일의 무점포 인터넷 뱅킹 서비스입니다. 6자리 PIN 인증으로 빠르게 진입하고, 테스트 돈 시뮬레이션과 신용점수 기반 맞춤 대출 안내를 확인하세요.
+        </p>
+        <div class="pill-row">
+          <span class="info-pill" id="tPillPin">6자리 PIN 인증</span>
+          <span class="info-pill" id="tPillLang">22개 언어 지원</span>
+          <span class="info-pill" id="tPillProfit">순이익 30% UBI · 30% 경영비 · 최대 30% HK 사회재단</span>
+        </div>
+      </div>
+      <div class="rate-box">
+        <div class="rate-label" id="tRateLabel">현재 1년 만기 이자율 고시</div>
+        <div class="rate-value" id="oneYearRateDisplay">연 8.20%</div>
+        <div class="rate-note" id="tRateNote">
+          1년 만기 기준 고시 이율이며, 중도 해지 이율은 별도로 고시하지 않습니다. (벤치마크 1년 6~10% 범위 내 실시간 연동)
+        </div>
+      </div>
+    </section>
+
+    <!-- 10-Module Grid (2x5 Desktop / 5x2 Mobile) -->
+    <div class="section-head">
+      <h2 class="section-title" id="tModGridTitle">핵심 뱅킹 모듈 (2×5 / 5×2 반응형)</h2>
+      <span class="section-sub" id="tModGridSub">준비 중인 기능에는 Coming soon 배지가 표시됩니다.</span>
+    </div>
+    <section class="module-grid-10" id="moduleGrid10"></section>
+
+    <!-- 2x3 Test Money Simulation Grid -->
+    <div class="section-head" id="sec-sim">
+      <h2 class="section-title" id="tSimTitle">2×3 테스트 돈 시뮬레이션</h2>
+      <span class="section-sub" id="tSimSub">테스트 금액을 입력하면 6개 시나리오 결과가 즉시 계산됩니다.</span>
+    </div>
+
+    <div class="sim-controls">
+      <div class="sim-input-group">
+        <label for="simBaseAmount" id="tSimInputLabel">테스트 원금 (원)</label>
+        <input type="number" id="simBaseAmount" value="10000000" min="10000" step="100000" />
+      </div>
+      <div class="pill-row">
+        <button type="button" class="btn-ghost" data-preset="1000000">100만</button>
+        <button type="button" class="btn-ghost" data-preset="10000000">1,000만</button>
+        <button type="button" class="btn-ghost" data-preset="50000000">5,000만</button>
+      </div>
+    </div>
+
+    <section class="grid-2x3" id="simGrid2x3"></section>
+
+    <!-- Credit Score Based Custom Loan Guide -->
+    <div class="section-head" id="sec-loan">
+      <h2 class="section-title" id="tLoanTitle">신용점수 기반 맞춤 대출 안내</h2>
+      <span class="section-sub" id="tLoanSub">신용점수 슬라이더를 조절해 예상 한도와 금리 구간을 확인하세요.</span>
+    </div>
+
+    <section class="loan-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <strong style="color:var(--gold-bright);" id="tScoreLabel">신용점수: <span id="creditScoreVal">820</span>점</strong>
+        <span class="badge-active" id="creditTierBadge">우량 등급</span>
+      </div>
+      <div class="loan-row">
+        <input type="range" id="creditScoreSlider" min="500" max="1000" value="820" step="10" />
+      </div>
+      <div class="loan-result-grid">
+        <div class="mini-stat">
+          <div class="k" id="tLoanLimitK">예상 맞춤 대출 한도</div>
+          <div class="v" id="loanLimitOut">8,000만 원</div>
+        </div>
+        <div class="mini-stat">
+          <div class="k" id="tLoanRateK">예상 적용 금리 (연)</div>
+          <div class="v" id="loanRateOut">연 4.9% ~ 6.4%</div>
+        </div>
+        <div class="mini-stat">
+          <div class="k" id="tLoanRepayK">3,000만 원 1년 상환 예시</div>
+          <div class="v" id="loanRepayOut">월 약 257만 원</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Progressive Disclosure ("양파 까듯이") Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <aside class="drawer-panel" role="dialog" aria-label="양파 까듯이 단계별 메뉴">
+      <div class="drawer-head">
+        <h3 style="color:var(--gold-bright); font-size:17px;" id="tDrawerTitle">양파 까듯이 단계별 안내</h3>
+        <button type="button" class="close-btn" id="closeDrawerBtn">닫기 ✕</button>
+      </div>
+
+      <div class="onion-layer expanded">
+        <button type="button" class="onion-trigger">
+          <span>1단계 · HK-BANK 접속 및 보안 원칙</span>
+          <span>▼</span>
+        </button>
+        <div class="onion-content">
+          무점포 인터넷 뱅킹으로 별도 지점 방문 없이 6자리 PIN(또는 패턴/지문)만으로 진입합니다. HK-BANK는 KYC/KYB 인증을 요구하지 않습니다.
+        </div>
+      </div>
+
+      <div class="onion-layer">
+        <button type="button" class="onion-trigger">
+          <span>2단계 · 1년 만기 금리 및 테스트 시뮬레이션</span>
+          <span>▶</span>
+        </button>
+        <div class="onion-content">
+          1년 만기 이자율을 고시하며, 중도 해지 이율은 안내하지 않습니다. 2×3 테스트 돈 그리드와 Coming soon 배지로 준비 중인 모듈을 구분해 보여줍니다.
+        </div>
+      </div>
+
+      <div class="onion-layer">
+        <button type="button" class="onion-trigger">
+          <span>3단계 · 신용점수 맞춤 대출 & 순이익 배분 구조</span>
+          <span>▶</span>
+        </button>
+        <div class="onion-content">
+          신용점수(500~1,000점)에 따라 예상 한도와 금리를 시뮬레이션합니다. 순이익 배분은 UBI 30%, 회사 경영비 30%, HK 사회재단 최대 30% 원칙을 따릅니다.
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Bottom Fixed Navigation Bar -->
+  <nav class="bottom-nav" aria-label="하단 고정 내비게이션">
+    <button type="button" class="nav-item active" data-target="sec-home">
+      <span class="nav-icon">🏦</span>
+      <span id="tNavHome">홈·금리</span>
+    </button>
+    <button type="button" class="nav-item" data-target="moduleGrid10">
+      <span class="nav-icon">💠</span>
+      <span id="tNavMod">10모듈</span>
+    </button>
+    <button type="button" class="nav-item" data-target="sec-sim">
+      <span class="nav-icon">🧪</span>
+      <span id="tNavSim">테스트돈</span>
+    </button>
+    <button type="button" class="nav-item" data-target="sec-loan">
+      <span class="nav-icon">💳</span>
+      <span id="tNavLoan">맞춤대출</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toastBox"></div>
+
   <script>
-    const LANGS = [
-      { code: "ko", name: "한국어 (한글)", brand: "HK BANK", slogan: "단순한 금융을 넘어 다음세대를 이끌 혁신 산업에 투자 합니다" },
-      { code: "en", name: "English (영어)", brand: "HK BANK", slogan: "Beyond simple banking — investing in next-generation innovation industries" },
-      { code: "zh", name: "中文 (중국어)", brand: "HK BANK", slogan: "超越传统金融，投资引领下一代的创新产业" },
-      { code: "ja", name: "日本語 (일본어)", brand: "HK BANK", slogan: "単なる金融を超え、次世代を牽引する革新産業へ投資します" },
-      { code: "ru", name: "Русский (러시아어)", brand: "HK BANK", slogan: "Больше чем финансы — инвестиции в инновационные отрасли будущего" },
-      { code: "vi", name: "Tiếng Việt (베트남어)", brand: "HK BANK", slogan: "Vượt trên tài chính thông thường — đầu tư vào các ngành đổi mới thế hệ mới" },
-      { code: "th", name: "ไทย (태국어)", brand: "HK BANK", slogan: "ก้าวข้ามการเงินทั่วไป สู่การลงทุนในอุตสาหกรรมนวัตกรรมแห่งอนาคต" },
-      { code: "id", name: "Bahasa Indonesia (인도네시아어)", brand: "HK BANK", slogan: "Melampaui keuangan biasa — berinvestasi pada industri inovasi generasi berikutnya" },
-      { code: "ar-ps", name: "العربية - فلسطين (팔레스타인어)", brand: "HK BANK", slogan: "ما وراء التمويل التقليدي — الاستثمار في صناعات الابتكار للجيل القادم" },
-      { code: "de", name: "Deutsch (독일어)", brand: "HK BANK", slogan: "Mehr als Finanzwesen — Investitionen in Innovationsbranchen der nächsten Generation" },
-      { code: "it", name: "Italiano (이탈리아어)", brand: "HK BANK", slogan: "Oltre la finanza tradizionale — investimenti nei settori innovativi di nuova generazione" },
-      { code: "fr", name: "Français (프랑스어)", brand: "HK BANK", slogan: "Au-delà de la finance classique — investir dans les industries d'innovation de demain" },
-      { code: "en-ng", name: "Nigeria · 나이지리아 (English)", brand: "HK BANK", slogan: "Beyond ordinary finance — investing in next-gen innovation industries" },
-      { code: "fr-cm", name: "Cameroon · 카메룬 (Français / English)", brand: "HK BANK", slogan: "Au-delà de la finance — investir dans l'innovation de prochaine génération" },
-      { code: "en-za", name: "South Africa · 남아공 (English)", brand: "HK BANK", slogan: "Beyond banking — investing in next-generation innovation industries" },
-      { code: "hi", name: "हिन्दी (힌디어)", brand: "HK BANK", slogan: "सामान्य वित्त से आगे — अगली पीढ़ी के नवोन्मेषी उद्योगों में निवेश" },
-      { code: "es", name: "Español (스페인어)", brand: "HK BANK", slogan: "Más allá de las finanzas — invertir en industrias innovadoras de próxima generación" },
-      { code: "pt-br", name: "Português · 브라질어", brand: "HK BANK", slogan: "Além das finanças — investindo nas indústrias de inovação da próxima geração" },
-      { code: "uk", name: "Українська (우크라이나어)", brand: "HK BANK", slogan: "Більше ніж фінанси — інвестиції в інноваційні галузі наступного покоління" },
-      { code: "ur-pk", name: "اردو · 파키스탄어 (Urdu)", brand: "HK BANK", slogan: "عام مالیات سے آگے — اگلی نسل کی اختراعی صنعتوں میں سرمایہ کاری" },
-      { code: "bn", name: "বাংলা · 뱅갈어", brand: "HK BANK", slogan: "সাধারণ অর্থায়নের বাইরে — পরবর্তী প্রজন্মের উদ্ভাবনী শিল্পে বিনিয়োগ" },
-      { code: "bn-bd", name: "বাংলা · 방글라데시어 (Bangla)", brand: "HK BANK", slogan: "সাধারণ অর্থায়নের বাইরে — পরবর্তী প্রজন্মের উদ্ভাবনী শিল্পে বিনিয়োগ" },
-      { code: "uz", name: "Oʻzbekcha · 우즈베키스탄어", brand: "HK BANK", slogan: "Oddiy moliyadan ustun — kelajak innovatsion sanoatlariga sarmoya" }
+    // 22 Languages Dictionary
+    const LANGUAGES = [
+      { code: "ko", label: "한국어 (KO)" },
+      { code: "en", label: "English (EN)" },
+      { code: "ja", label: "日本語 (JA)" },
+      { code: "zh", label: "中文 (ZH)" },
+      { code: "es", label: "Español (ES)" },
+      { code: "fr", label: "Français (FR)" },
+      { code: "de", label: "Deutsch (DE)" },
+      { code: "it", label: "Italiano (IT)" },
+      { code: "pt", label: "Português (PT)" },
+      { code: "ru", label: "Русский (RU)" },
+      { code: "ar", label: "العربية (AR)" },
+      { code: "hi", label: "हिन्दी (HI)" },
+      { code: "vi", label: "Tiếng Việt (VI)" },
+      { code: "th", label: "ไทย (TH)" },
+      { code: "id", label: "Bahasa Indonesia (ID)" },
+      { code: "ms", label: "Bahasa Melayu (MS)" },
+      { code: "tl", label: "Tagalog (TL)" },
+      { code: "tr", label: "Türkçe (TR)" },
+      { code: "nl", label: "Nederlands (NL)" },
+      { code: "pl", label: "Polski (PL)" },
+      { code: "sv", label: "Svenska (SV)" },
+      { code: "uk", label: "Українська (UK)" }
     ];
 
-    let state = {
-      balance: 5000000,
-      sent: 0,
-      deposited: 0,
-      withdrawn: 0,
-      timeDeposit: 0,
-      installment: 0,
-      loaned: 0,
-      kcb: 840,
-      nice: 855,
-      actionTab: "account"
+    const I18N = {
+      ko: {
+        branchlessBadge: "무점포 인터넷 은행 · KYC/KYB 불필요",
+        menuBtn: "양파 메뉴",
+        heroTitle: "HK-BANK 스마트 인터넷 뱅킹",
+        heroDesc: "카카오뱅크·토스뱅크 스타일의 무점포 인터넷 뱅킹 서비스입니다. 6자리 PIN 인증으로 빠르게 진입하고, 테스트 돈 시뮬레이션과 신용점수 기반 맞춤 대출 안내를 확인하세요.",
+        pillPin: "6자리 PIN 인증",
+        pillLang: "22개 언어 지원",
+        pillProfit: "순이익 30% UBI · 30% 경영비 · 최대 30% HK 사회재단",
+        rateLabel: "현재 1년 만기 이자율 고시",
+        rateNote: "1년 만기 기준 고시 이율이며, 중도 해지 이율은 별도로 고시하지 않습니다.",
+        modGridTitle: "핵심 뱅킹 모듈 (2×5 / 5×2 반응형)",
+        modGridSub: "준비 중인 기능에는 Coming soon 배지가 표시됩니다.",
+        simTitle: "2×3 테스트 돈 시뮬레이션",
+        simSub: "테스트 금액을 입력하면 6개 시나리오 결과가 즉시 계산됩니다.",
+        simInputLabel: "테스트 원금 (원)",
+        loanTitle: "신용점수 기반 맞춤 대출 안내",
+        loanSub: "신용점수 슬라이더를 조절해 예상 한도와 금리 구간을 확인하세요.",
+        loanLimitK: "예상 맞춤 대출 한도",
+        loanRateK: "예상 적용 금리 (연)",
+        loanRepayK: "3,000만 원 1년 상환 예시",
+        drawerTitle: "양파 까듯이 단계별 안내",
+        navHome: "홈·금리",
+        navMod: "10모듈",
+        navSim: "테스트돈",
+        navLoan: "맞춤대출"
+      },
+      en: {
+        branchlessBadge: "Branchless Internet Bank · No KYC/KYB Required",
+        menuBtn: "Onion Menu",
+        heroTitle: "HK-BANK Smart Internet Banking",
+        heroDesc: "A branchless digital bank experience with instant 6-digit PIN access, 2x3 test money simulations, and credit-score-based loan guidance.",
+        pillPin: "6-Digit PIN Access",
+        pillLang: "22 Languages",
+        pillProfit: "Net Profit: 30% UBI · 30% Ops · Up to 30% HK Foundation",
+        rateLabel: "Current 1-Year Maturity Interest Rate",
+        rateNote: "Displayed as the 1-year maturity benchmark rate; early withdrawal rates are not listed.",
+        modGridTitle: "Core Banking Modules (2×5 / 5×2 Grid)",
+        modGridSub: "Upcoming modules display a Coming soon badge.",
+        simTitle: "2×3 Test Money Simulation",
+        simSub: "Enter a test principal to calculate all 6 simulation scenarios immediately.",
+        simInputLabel: "Test Principal",
+        loanTitle: "Credit-Score-Based Custom Loan Guide",
+        loanSub: "Adjust your credit score slider to preview estimated limits and rates.",
+        loanLimitK: "Estimated Loan Limit",
+        loanRateK: "Estimated Annual Rate",
+        loanRepayK: "1-Yr Repayment Sample (30M)",
+        drawerTitle: "Step-by-Step Onion Guide",
+        navHome: "Home·Rate",
+        navMod: "10 Modules",
+        navSim: "Test Money",
+        navLoan: "Loans"
+      },
+      ja: {
+        branchlessBadge: "店舗なしネット銀行 · KYC/KYB不要",
+        menuBtn: "オニオンメニュー",
+        heroTitle: "HK-BANK スマートネットバンキング",
+        heroDesc: "6桁PINですぐに利用できる店舗なしネット銀行です。テスト資金シミュレーションと信用スコア連動ローン案内をご確認ください。",
+        pillPin: "6桁PIN認証",
+        pillLang: "22言語対応",
+        pillProfit: "純利益 30% UBI · 30% 運営費 · 最大30% HK社会財団",
+        rateLabel: "現在の1年満期金利のお知らせ",
+        rateNote: "1年満期基準の金利を表示しており、中途解約金利は表示していません。",
+        modGridTitle: "主要バンキングモジュール (2×5 / 5×2)",
+        modGridSub: "準備中の機能には Coming soon バッジが表示されます。",
+        simTitle: "2×3 テスト資金シミュレーション",
+        simSub: "テスト元本を入力すると6つのシナリオが即座に計算されます。",
+        simInputLabel: "テスト元本",
+        loanTitle: "信用スコア連動ローン案内",
+        loanSub: "信用スコアを動かして想定限度額と金利帯を確認してください。",
+        loanLimitK: "想定ローン限度額",
+        loanRateK: "想定年利",
+        loanRepayK: "3,000万 1年返済例",
+        drawerTitle: "段階別オニオンガイド",
+        navHome: "ホーム·金利",
+        navMod: "10モジュール",
+        navSim: "テスト資金",
+        navLoan: "ローン案内"
+      },
+      zh: {
+        branchlessBadge: "无网点互联网银行 · 无需KYC/KYB",
+        menuBtn: "洋葱菜单",
+        heroTitle: "HK-BANK 智能互联网银行",
+        heroDesc: "通过6位PIN快速进入的无网点数字银行服务，提供测试资金模拟与基于信用分数的定制贷款指南。",
+        pillPin: "6位PIN登录",
+        pillLang: "支持22种语言",
+        pillProfit: "净利润 30% UBI · 30% 运营 · 最高30% HK基金会",
+        rateLabel: "当前1年期到期利率公告",
+        rateNote: "仅公示1年期到期基准利率，不显示提前支取利率。",
+        modGridTitle: "核心银行模块 (2×5 / 5×2)",
+        modGridSub: "开发中功能带有 Coming soon 徽章。",
+        simTitle: "2×3 测试资金模拟",
+        simSub: "输入测试本金即可立即计算6种模拟结果。",
+        simInputLabel: "测试本金",
+        loanTitle: "信用分数定制贷款指南",
+        loanSub: "拖动信用分数滑块查看预估额度与利率区间。",
+        loanLimitK: "预估贷款额度",
+        loanRateK: "预估年利率",
+        loanRepayK: "3,000万 1年还款示例",
+        drawerTitle: "洋葱式分层引导",
+        navHome: "首页·利率",
+        navMod: "10模块",
+        navSim: "测试资金",
+        navLoan: "定制贷款"
+      }
     };
 
-    const STEP = 100000;
+    const MODULES_10 = [
+      { id: "pin-wallet", icon: "🔐", name: "6자리 PIN 지갑", desc: "빠른 무점포 계좌 진입 및 잔액 확인", soon: false },
+      { id: "transfer", icon: "💸", name: "즉시 이체", desc: "실시간 계좌 송금 및 이체 내역 조회", soon: false },
+      { id: "deposit-1y", icon: "📈", name: "1년 만기 예금", desc: "1년 만기 기준 고시 이율 안내", soon: false },
+      { id: "credit-loan", icon: "🏦", name: "신용점수 대출", desc: "점수별 한도·금리 맞춤 시뮬레이션", soon: false },
+      { id: "test-sim", icon: "🧪", name: "테스트 돈 2×3", desc: "6가지 시나리오 테스트 계산기", soon: false },
+      { id: "ubi-pool", icon: "🌱", name: "UBI & 재단 배분", desc: "순이익 30% UBI·30% 경영·최대30% 재단", soon: false },
+      { id: "auto-card", icon: "💳", name: "HK 가상카드", desc: "모바일 결제 카드 발급 서비스", soon: true },
+      { id: "family-box", icon: "👨 👩 👧", name: "가족 모임통장", desc: "가족 공유 계좌 및 공동 관리", soon: true },
+      { id: "voice-pay", icon: "🎙️", name: "음성 간편송금", desc: "음성 명령 기반 송금 모듈", soon: true },
+      { id: "ai-advisor", icon: "✨", name: "AI 재무 코치", desc: "맞춤 상환·저축 플랜 어드바이저", soon: true }
+    ];
 
-    function fmt(n) {
-      return Number(n).toLocaleString("ko-KR") + "원";
+    const SIM_SCENARIOS_6 = [
+      { title: "시나리오 1 · 1년 만기 기본", rate: 0.082, months: 12, note: "1년 만기 고시 기준" },
+      { title: "시나리오 2 · 1년 만기 우대", rate: 0.096, months: 12, note: "우대 조건 적용 시" },
+      { title: "시나리오 3 · 6개월 단기 테스트", rate: 0.055, months: 6, note: "단기 유동성 테스트" },
+      { title: "시나리오 4 · 2년 중기 테스트", rate: 0.115, months: 24, note: "중기 적립 시뮬레이션" },
+      { title: "시나리오 5 · 3년 장기 테스트", rate: 0.140, months: 36, note: "장기 누적 시뮬레이션" },
+      { title: "시나리오 6 · UBI 30% 연계", rate: 0.082, months: 12, note: "이자 30% UBI 환원 시뮬레이션" }
+    ];
+
+    // Toast Helper
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
     }
 
-    function initLangs() {
-      const sel = document.getElementById("langSelect");
-      sel.innerHTML = LANGS.map((l, idx) =>
-        `<option value="${l.code}">${String(idx + 1).padStart(2, "0")}. ${l.name}</option>`
-      ).join("");
-    }
+    // PIN Logic
+    let enteredPin = "";
+    const pinDots = document.querySelectorAll("#pinDots .pin-dot");
 
-    function applyLang(code) {
-      const found = LANGS.find(l => l.code === code) || LANGS[0];
-      document.getElementById("uiBrand").textContent = found.brand;
-      document.getElementById("uiSlogan").textContent = found.slogan;
-    }
-
-    function runSimAction(type) {
-      let msg = "";
-      if (type === "send") {
-        if (state.balance < STEP) { msg = "테스트 보통예금 잔액이 부족합니다. [입금] 또는 [대출] 테스트를 먼저 눌러보세요."; }
-        else { state.balance -= STEP; state.sent += STEP; msg = `[송금 테스트] ${fmt(STEP)} 테스트 송금 완료 (잔액 ${fmt(state.balance)})`; }
-      } else if (type === "deposit") {
-        state.balance += STEP; state.deposited += STEP;
-        msg = `[입금 테스트] ${fmt(STEP)} 테스트 입금 완료 (잔액 ${fmt(state.balance)})`;
-      } else if (type === "withdraw") {
-        if (state.balance < STEP) { msg = "출금할 테스트 잔액이 부족합니다."; }
-        else { state.balance -= STEP; state.withdrawn += STEP; msg = `[출금 테스트] ${fmt(STEP)} 테스트 출금 완료 (잔액 ${fmt(state.balance)})`; }
-      } else if (type === "time") {
-        if (state.balance < STEP) { msg = "예치할 테스트 잔액이 부족합니다."; }
-        else { state.balance -= STEP; state.timeDeposit += STEP; msg = `[예치 테스트] ${fmt(STEP)} 테스트 예치 완료 (누적 예치 ${fmt(state.timeDeposit)})`; }
-      } else if (type === "installment") {
-        if (state.balance < STEP) { msg = "적금할 테스트 잔액이 부족합니다."; }
-        else { state.balance -= STEP; state.installment += STEP; msg = `[적금 테스트] ${fmt(STEP)} 테스트 적금 납입 완료 (누적 적금 ${fmt(state.installment)})`; }
-      } else if (type === "loan") {
-        state.balance += STEP * 5; state.loaned += STEP * 5;
-        msg = `[대출 테스트] ${fmt(STEP * 5)} 테스트 대출 실행 완료 (잔액 ${fmt(state.balance)})`;
-      }
-      renderSim();
-      const log = document.getElementById("simLog");
-      log.innerHTML = `<div>${msg}</div>` + log.innerHTML;
-    }
-
-    function resetTestSim() {
-      state.balance = 5000000;
-      state.sent = 0;
-      state.deposited = 0;
-      state.withdrawn = 0;
-      state.timeDeposit = 0;
-      state.installment = 0;
-      state.loaned = 0;
-      renderSim();
-      document.getElementById("simLog").innerHTML = "<div>[초기화 완료] 테스트 보통예금 5,000,000원으로 재설정되었습니다.</div>";
-    }
-
-    function renderSim() {
-      document.getElementById("testBalance").textContent = fmt(state.balance);
-      const tiles = [
-        { key: "send", title: "송금", sub: "테스트 돈 10만원 이체", val: "누적 " + fmt(state.sent), btn: "테스트 송금" },
-        { key: "deposit", title: "입금", sub: "테스트 돈 10만원 입금", val: "누적 " + fmt(state.deposited), btn: "테스트 입금" },
-        { key: "withdraw", title: "출금", sub: "테스트 돈 10만원 출금", val: "누적 " + fmt(state.withdrawn), btn: "테스트 출금" },
-        { key: "time", title: "예치", sub: "테스트 돈 10만원 예치", val: "예치중 " + fmt(state.timeDeposit), btn: "테스트 예치" },
-        { key: "installment", title: "적금", sub: "테스트 돈 10만원 적립", val: "적립중 " + fmt(state.installment), btn: "테스트 적금" },
-        { key: "loan", title: "대출", sub: "테스트 돈 50만원 한도 실행", val: "실행액 " + fmt(state.loaned), btn: "테스트 대출" }
-      ];
-
-      document.getElementById("sixGrid").innerHTML = tiles.map(t => `
-        <div class="sim-tile">
-          <div>
-            <div class="sim-name">${t.title}</div>
-            <div class="sim-sub">${t.sub}</div>
-          </div>
-          <div class="sim-amt">${t.val}</div>
-          <button class="btn" onclick="runSimAction('${t.key}')">${t.btn}</button>
-        </div>
-      `).join("");
-    }
-
-    function updateCredit(kcb, nice) {
-      if (kcb !== null) state.kcb = Number(kcb);
-      if (nice !== null) state.nice = Number(nice);
-      document.getElementById("kcbVal").textContent = state.kcb + "점";
-      document.getElementById("niceVal").textContent = state.nice + "점";
-
-      const avg = Math.round((state.kcb + state.nice) / 2);
-      let tier = "";
-      let channels = "";
-      let tip = "";
-
-      if (avg >= 820) {
-        tier = "우량 신용 구간 (평균 " + avg + "점)";
-        channels = "1금융권 및 인터넷전문은행(HK BANK · 카카오뱅크·토스뱅크 등) 신용대출·마이너스통장 우선 검토 구간";
-        tip = "연봉·4대보험·재직 증빙이 뒷받침되면 상대적으로 유리한 금리와 한도 조건을 비교하기 좋습니다.";
-      } else if (avg >= 680) {
-        tier = "중·보통 신용 구간 (평균 " + avg + "점)";
-        channels = "인터넷전문은행·정책서민금융(새희망홀씨·사잇돌 등)·저축은행·캐피탈 상품 비교 구간";
-        tip = "기존 대출 잔액·DSR과 차량 소유 여부, 소득 형태에 따라 상품별 한도와 금리가 달라집니다.";
-      } else {
-        tier = "신용 관리·보증 연계 구간 (평균 " + avg + "점)";
-        channels = "정책서민금융·보증부 대출 및 소액 비상금·신용회복 연계 상품 우선 확인 구간";
-        tip = "고금리 다중채무를 피하고 상환 여력·보증 요건을 먼저 점검하는 것이 중요합니다.";
-      }
-
-      document.getElementById("creditGuide").innerHTML = `
-        <strong>${tier}</strong>
-        <div><strong>추천 접근 권역:</strong> ${channels}</div>
-        <div style="margin-top:6px; color:var(--muted);">${tip}</div>
-      `;
-    }
-
-    function setActionTab(tab) {
-      state.actionTab = tab;
-      ["account", "card", "loan"].forEach(k => {
-        document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+    function renderPinDots() {
+      pinDots.forEach((dot, idx) => {
+        dot.classList.toggle("filled", idx < enteredPin.length);
       });
-      renderActionPanel();
     }
 
-    function renderActionPanel() {
-      const panel = document.getElementById("actionPanel");
-      if (state.actionTab === "account") {
-        panel.innerHTML = `
-          <div class="sim-name">무점포 6자리 간편 계좌 개설</div>
-          <input id="accName" type="text" placeholder="예금주 성명 (예: 이재완)" />
-          <input id="accPin" type="password" maxlength="6" placeholder="6자리 간편 비밀번호 입력" />
-          <button class="btn" onclick="submitAction('account')">계좌 개설 신청</button>
-          <div id="actionResult"></div>
-        `;
-      } else if (state.actionTab === "card") {
-        panel.innerHTML = `
-          <div class="sim-name">HK BANK 체크·혁신산업 리워드 카드 발급</div>
-          <input id="cardHolder" type="text" placeholder="카드 수령 성명" />
-          <input id="cardAddr" type="text" placeholder="수령 주소 (예: 울산 북구)" />
-          <button class="btn" onclick="submitAction('card')">카드 발급 신청</button>
-          <div id="actionResult"></div>
-        `;
-      } else {
-        panel.innerHTML = `
-          <div class="sim-name">신용도 기반 대출 한도 조회 및 신청</div>
-          <input id="loanAmt" type="number" placeholder="희망 대출 금액 (원, 예: 10000000)" />
-          <input id="loanIncome" type="text" placeholder="연봉 및 4대보험·차량 여부 메모 (예: 4500만원, 4대보험 가입)" />
-          <button class="btn" onclick="submitAction('loan')">맞춤 대출 신청</button>
-          <div id="actionResult"></div>
-        `;
+    function unlockBank() {
+      document.getElementById("pinGate").style.display = "none";
+      showToast("HK-BANK 6자리 PIN 인증이 완료되었습니다.");
+    }
+
+    document.getElementById("pinKeypad").addEventListener("click", (e) => {
+      const btn = e.target.closest(".key-btn");
+      if (!btn) return;
+      const k = btn.dataset.key;
+      if (k === "clear") {
+        enteredPin = "";
+      } else if (k === "back") {
+        enteredPin = enteredPin.slice(0, -1);
+      } else if (enteredPin.length < 6) {
+        enteredPin += k;
       }
-    }
-
-    function submitAction(type) {
-      const out = document.getElementById("actionResult");
-      if (type === "account") {
-        const name = (document.getElementById("accName").value || "고객").trim();
-        out.innerHTML = `<div class="result-banner">${name}님 명의로 HK BANK 무점포 계좌 개설 테스트가 접수되었습니다. (6자리 인증 설정 완료)</div>`;
-      } else if (type === "card") {
-        const holder = (document.getElementById("cardHolder").value || "고객").trim();
-        out.innerHTML = `<div class="result-banner">${holder}님 HK BANK 카드 발급 테스트가 접수되었습니다.</div>`;
-      } else {
-        const amt = Number(document.getElementById("loanAmt").value || 0);
-        const avg = Math.round((state.kcb + state.nice) / 2);
-        out.innerHTML = `<div class="result-banner">평균 신용점수 ${avg}점 기준 ${amt ? fmt(amt) : "희망 금액"} 맞춤 대출 심사 안내가 생성되었습니다.</div>`;
+      renderPinDots();
+      if (enteredPin.length === 6) {
+        setTimeout(unlockBank, 140);
       }
+    });
+
+    document.getElementById("quickEnterBtn").addEventListener("click", () => {
+      enteredPin = "123456";
+      renderPinDots();
+      setTimeout(unlockBank, 140);
+    });
+
+    document.getElementById("bioEnterBtn").addEventListener("click", unlockBank);
+
+    // Populate 22 Languages & Translation
+    const langSelect = document.getElementById("langSelect");
+    LANGUAGES.forEach((item) => {
+      const opt = document.createElement("option");
+      opt.value = item.code;
+      opt.textContent = item.label;
+      langSelect.appendChild(opt);
+    });
+
+    function applyLanguage(code) {
+      const dict = I18N[code] || I18N.en;
+      const map = {
+        tBranchlessBadge: dict.branchlessBadge,
+        tMenuBtn: dict.menuBtn,
+        tHeroTitle: dict.heroTitle,
+        tHeroDesc: dict.heroDesc,
+        tPillPin: dict.pillPin,
+        tPillLang: dict.pillLang,
+        tPillProfit: dict.pillProfit,
+        tRateLabel: dict.rateLabel,
+        tRateNote: dict.rateNote,
+        tModGridTitle: dict.modGridTitle,
+        tModGridSub: dict.modGridSub,
+        tSimTitle: dict.simTitle,
+        tSimSub: dict.simSub,
+        tSimInputLabel: dict.simInputLabel,
+        tLoanTitle: dict.loanTitle,
+        tLoanSub: dict.loanSub,
+        tLoanLimitK: dict.loanLimitK,
+        tLoanRateK: dict.loanRateK,
+        tLoanRepayK: dict.loanRepayK,
+        tDrawerTitle: dict.drawerTitle,
+        tNavHome: dict.navHome,
+        tNavMod: dict.navMod,
+        tNavSim: dict.navSim,
+        tNavLoan: dict.navLoan
+      };
+      Object.entries(map).forEach(([id, text]) => {
+        const el = document.getElementById(id);
+        if (el && text) el.textContent = text;
+      });
+      const chosen = LANGUAGES.find((l) => l.code === code);
+      showToast(`언어가 ${chosen ? chosen.label : code.toUpperCase()}로 변경되었습니다.`);
     }
 
-    initLangs();
-    renderSim();
-    updateCredit(state.kcb, state.nice);
-    renderActionPanel();
+    langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+
+    // Render 10 Modules
+    const moduleGrid10 = document.getElementById("moduleGrid10");
+    MODULES_10.forEach((m) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "module-card";
+      card.innerHTML = `
+        <div class="module-top">
+          <span class="module-icon">${m.icon}</span>
+          <span class="${m.soon ? "badge-soon" : "badge-active"}">${m.soon ? "Coming soon" : "LIVE"}</span>
+        </div>
+        <div>
+          <div class="module-name">${m.name}</div>
+          <div class="module-desc">${m.desc}</div>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        if (m.soon) {
+          showToast(`[${m.name}] 기능은 현재 준비 중(Coming soon)입니다.`);
+        } else {
+          showToast(`[${m.name}] 모듈이 실행되었습니다.`);
+        }
+      });
+      moduleGrid10.appendChild(card);
+    });
+
+    // Render 2x3 Test Money Simulation
+    const simGrid2x3 = document.getElementById("simGrid2x3");
+    const simBaseInput = document.getElementById("simBaseAmount");
+
+    function formatKRW(num) {
+      return Math.round(num).toLocaleString("ko-KR") + "원";
+    }
+
+    function renderSimulations() {
+      const principal = Math.max(0, Number(simBaseInput.value) || 0);
+      simGrid2x3.innerHTML = "";
+      SIM_SCENARIOS_6.forEach((sc) => {
+        const years = sc.months / 12;
+        const interest = principal * sc.rate * years;
+        const total = principal + interest;
+        const card = document.createElement("div");
+        card.className = "sim-card";
+        card.innerHTML = `
+          <div class="sim-card-head">
+            <span class="sim-title">${sc.title}</span>
+            <span class="badge-active">${(sc.rate * 100).toFixed(1)}%</span>
+          </div>
+          <div class="sim-amount">${formatKRW(total)}</div>
+          <div class="sim-detail">
+            예상 이자: <strong>${formatKRW(interest)}</strong> (${sc.months}개월)<br />
+            ${sc.note}
+          </div>
+        `;
+        simGrid2x3.appendChild(card);
+      });
+    }
+
+    simBaseInput.addEventListener("input", renderSimulations);
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        simBaseInput.value = btn.dataset.preset;
+        renderSimulations();
+      });
+    });
+
+    // Credit Score Based Custom Loan Logic
+    const scoreSlider = document.getElementById("creditScoreSlider");
+    const scoreVal = document.getElementById("creditScoreVal");
+    const tierBadge = document.getElementById("creditTierBadge");
+    const limitOut = document.getElementById("loanLimitOut");
+    const rateOut = document.getElementById("loanRateOut");
+    const repayOut = document.getElementById("loanRepayOut");
+
+    function updateLoanGuide() {
+      const score = Number(scoreSlider.value);
+      scoreVal.textContent = score;
+
+      let tier = "일반 등급";
+      let limitMan = 3000;
+      let minRate = 7.8;
+      let maxRate = 10.5;
+
+      if (score >= 900) {
+        tier = "최우수 1등급";
+        limitMan = 12000;
+        minRate = 3.9;
+        maxRate = 4.8;
+      } else if (score >= 800) {
+        tier = "우량 등급";
+        limitMan = 8000;
+        minRate = 4.9;
+        maxRate = 6.4;
+      } else if (score >= 700) {
+        tier = "표준 등급";
+        limitMan = 5000;
+        minRate = 6.5;
+        maxRate = 8.4;
+      } else if (score >= 600) {
+        tier = "조정 등급";
+        limitMan = 3000;
+        minRate = 8.5;
+        maxRate = 11.2;
+      } else {
+        tier = "포용 지원 등급";
+        limitMan = 1500;
+        minRate = 10.5;
+        maxRate = 13.5;
+      }
+
+      tierBadge.textContent = tier;
+      limitOut.textContent = limitMan.toLocaleString("ko-KR") + "만 원";
+      rateOut.textContent = `연 ${minRate.toFixed(1)}% ~ ${maxRate.toFixed(1)}%`;
+
+      const samplePrincipal = 30000000;
+      const monthlyRate = (minRate / 100) / 12;
+      const n = 12;
+      const monthlyPayment =
+        (samplePrincipal * monthlyRate * Math.pow(1 + monthlyRate, n)) /
+        (Math.pow(1 + monthlyRate, n) - 1);
+      repayOut.textContent = `월 약 ${Math.round(monthlyPayment / 10000).toLocaleString("ko-KR")}만 원`;
+    }
+
+    scoreSlider.addEventListener("input", updateLoanGuide);
+
+    // Onion Drawer Toggle
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    document.getElementById("openDrawerBtn").addEventListener("click", () => {
+      drawerBackdrop.classList.add("open");
+    });
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      drawerBackdrop.classList.remove("open");
+    });
+    drawerBackdrop.addEventListener("click", (e) => {
+      if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open");
+    });
+
+    document.querySelectorAll(".onion-trigger").forEach((trig) => {
+      trig.addEventListener("click", () => {
+        const layer = trig.parentElement;
+        layer.classList.toggle("expanded");
+        const arrow = trig.querySelector("span:last-child");
+        arrow.textContent = layer.classList.contains("expanded") ? "▼" : "▶";
+      });
+    });
+
+    // Bottom Nav Scroll & Active State
+    document.querySelectorAll(".nav-item").forEach((navBtn) => {
+      navBtn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+        navBtn.classList.add("active");
+        const targetEl = document.getElementById(navBtn.dataset.target);
+        if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Initial Render
+    renderSimulations();
+    updateLoanGuide();
   </script>
 </body>
 </html>
