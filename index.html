@@ -31,7 +31,7 @@
       padding-bottom: 76px;
     }
 
-    /* ==================== 입장 잠금 화면 (6자리 숫자 / 패턴) ==================== */
+    /* ==================== 1. 입장 잠금 화면 (6자리 숫자 / 패턴) ==================== */
     #lockScreen {
       position: fixed;
       inset: 0;
@@ -45,13 +45,21 @@
 
     .lock-box {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       background: rgba(18, 12, 36, 0.94);
       border: 1px solid var(--border-gold);
       border-radius: 22px;
       padding: 24px 20px;
       box-shadow: 0 0 36px var(--neon-purple), inset 0 0 18px rgba(255, 215, 0, 0.08);
       text-align: center;
+    }
+
+    .lock-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .lock-badge {
@@ -61,7 +69,18 @@
       border: 1px solid var(--border-gold);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+    }
+
+    .lang-select {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: rgba(12, 8, 26, 0.95);
+      color: var(--gold-soft);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 155px;
     }
 
     .lock-title {
@@ -254,6 +273,13 @@
       color: var(--text-sub);
     }
 
+    .top-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .lock-now-btn {
       padding: 6px 12px;
       border-radius: 8px;
@@ -355,7 +381,6 @@
       color: var(--text-sub);
     }
 
-    /* 2x5 / 5x2 핵심 뱅킹 모듈 */
     .module-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -421,7 +446,6 @@
       line-height: 1.4;
     }
 
-    /* 2x3 테스트 돈 시뮬레이션 */
     .sim-controls {
       display: flex;
       flex-wrap: wrap;
@@ -493,7 +517,6 @@
       color: var(--text-sub);
     }
 
-    /* 하단 고정 바 */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -534,9 +557,13 @@
   <!-- ==================== 1. 입장 잠금 화면 ==================== -->
   <div id="lockScreen">
     <div class="lock-box">
-      <div class="lock-badge">HK-BANK 무점포 인터넷 뱅킹 · KYC/KYB 불필요</div>
-      <div class="lock-title">보안 인증 후 입장</div>
-      <div class="lock-desc">6자리 숫자 비밀번호 또는 패턴을 눌러야<br />HK-BANK 화면이 열립니다.</div>
+      <div class="lock-top-row">
+        <div class="lock-badge" id="lockBadge">HK-BANK · KYC/KYB 불필요</div>
+        <select id="langSelectLock" class="lang-select" onchange="changeLanguage(this.value)"></select>
+      </div>
+
+      <div class="lock-title" id="lockTitle">보안 인증 후 입장</div>
+      <div class="lock-desc" id="lockDesc">6자리 숫자 비밀번호 또는 패턴을 눌러야<br />HK-BANK 화면이 열립니다.</div>
 
       <div class="auth-tabs">
         <button type="button" id="tabPin" class="auth-tab active" onclick="setMode('pin')">6자리 숫자</button>
@@ -559,11 +586,11 @@
           <button type="button" class="key-btn" onclick="addPin('7')">7</button>
           <button type="button" class="key-btn" onclick="addPin('8')">8</button>
           <button type="button" class="key-btn" onclick="addPin('9')">9</button>
-          <button type="button" class="key-btn sub" onclick="clearPin()">지움</button>
+          <button type="button" class="key-btn sub" id="btnClear" onclick="clearPin()">지움</button>
           <button type="button" class="key-btn" onclick="addPin('0')">0</button>
           <button type="button" class="key-btn sub" onclick="delPin()">←</button>
         </div>
-        <div class="lock-hint">테스트 기본 비번: 123456</div>
+        <div class="lock-hint" id="pinHint">테스트 기본 비번: 123456</div>
       </div>
 
       <!-- 패턴 잠금 -->
@@ -581,10 +608,10 @@
           <button type="button" class="pat-node" onclick="tapNode(9, this)">9</button>
         </div>
         <div class="pat-actions">
-          <button type="button" class="btn-ghost" onclick="resetPat()">초기화</button>
-          <button type="button" class="btn-gold" onclick="checkPat()">패턴 확인</button>
+          <button type="button" class="btn-ghost" id="btnResetPat" onclick="resetPat()">초기화</button>
+          <button type="button" class="btn-gold" id="btnCheckPat" onclick="checkPat()">패턴 확인</button>
         </div>
-        <div class="lock-hint">테스트 기본 패턴: 1 → 2 → 5 → 8</div>
+        <div class="lock-hint" id="patHint">테스트 기본 패턴: 1 → 2 → 5 → 8</div>
       </div>
 
       <div id="lockMsg" class="lock-msg"></div>
@@ -594,116 +621,282 @@
   <!-- ==================== 2. 메인 뱅킹 화면 ==================== -->
   <div id="mainApp">
     <div class="top-bar">
-      <div>HK-BANK 무점포 인터넷 뱅킹 · 6자리 인증 접속 중</div>
-      <button type="button" class="lock-now-btn" onclick="lockScreenNow()">🔒 다시 잠그기</button>
+      <div id="topStatusText">HK-BANK 무점포 인터넷 뱅킹 · 6자리 인증 접속 중</div>
+      <div class="top-right-tools">
+        <select id="langSelectMain" class="lang-select" onchange="changeLanguage(this.value)"></select>
+        <button type="button" class="lock-now-btn" id="btnLockNow" onclick="lockScreenNow()">🔒 다시 잠그기</button>
+      </div>
     </div>
 
     <section class="hero-card">
       <div>
-        <div class="hero-title">HK-BANK 스마트 인터넷 뱅킹</div>
-        <p class="hero-sub">
+        <div class="hero-title" id="heroTitle">HK-BANK 스마트 인터넷 뱅킹</div>
+        <p class="hero-sub" id="heroSub">
           무점포 인터넷 뱅킹 서비스입니다. 6자리 PIN 또는 패턴 인증으로 빠르게 진입하고,
           테스트 돈 시뮬레이션과 핵심 뱅킹 모듈을 확인하세요.
         </p>
         <div class="pill-row">
-          <span class="pill">6자리 PIN · 패턴 인증</span>
-          <span class="pill">KYC / KYB 불필요</span>
-          <span class="pill">순이익 30% UBI · 30% 경영비 · 최대 30% HK 사회재단</span>
+          <span class="pill" id="pill1">6자리 PIN · 패턴 인증</span>
+          <span class="pill" id="pill2">KYC / KYB 불필요</span>
+          <span class="pill" id="pill3">순이익 30% UBI · 30% 경영비 · 최대 30% HK 사회재단</span>
         </div>
       </div>
       <div class="rate-box">
-        <div class="rate-label">현재 1년 만기 고시 이자율</div>
+        <div class="rate-label" id="rateLabel">현재 1년 만기 고시 이자율</div>
         <div class="rate-value">연 8.20%</div>
-        <div class="rate-note">1년 만기 기준 고시 이율 (벤치마크 1년 6~10% 범위 내 변동)</div>
+        <div class="rate-note" id="rateNote">1년 만기 기준 고시 이율 (벤치마크 1년 6~10% 범위 내 변동)</div>
       </div>
     </section>
 
     <div class="section-head">
-      <div class="section-title">핵심 뱅킹 모듈 (2×5 / 5×2 반응형)</div>
-      <div class="section-note">준비 중인 기능에는 Coming soon 배지가 표시됩니다</div>
+      <div class="section-title" id="modSectionTitle">핵심 뱅킹 모듈 (2×5 / 5×2 반응형)</div>
+      <div class="section-note" id="modSectionNote">준비 중인 기능에는 Coming soon 배지가 표시됩니다</div>
     </div>
 
     <section class="module-grid">
       <div class="mod-card" onclick="openModuleMsg('6자리 PIN 지갑')">
         <div class="mod-top"><span class="mod-icon">🔐</span><span class="badge-live">LIVE</span></div>
-        <div class="mod-name">6자리 PIN 지갑</div>
-        <div class="mod-desc">빠른 무점포 계좌 진입 및 잔액 확인</div>
+        <div class="mod-name" id="mod1Name">6자리 PIN 지갑</div>
+        <div class="mod-desc" id="mod1Desc">빠른 무점포 계좌 진입 및 잔액 확인</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('즉시 이체')">
         <div class="mod-top"><span class="mod-icon">⚡</span><span class="badge-live">LIVE</span></div>
-        <div class="mod-name">즉시 이체</div>
-        <div class="mod-desc">실시간 계좌 송금 및 이체 내역 조회</div>
+        <div class="mod-name" id="mod2Name">즉시 이체</div>
+        <div class="mod-desc" id="mod2Desc">실시간 계좌 송금 및 이체 내역 조회</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('1년 만기 예금')">
         <div class="mod-top"><span class="mod-icon">🏦</span><span class="badge-live">LIVE</span></div>
-        <div class="mod-name">1년 만기 예금</div>
-        <div class="mod-desc">1년 만기 기준 고시 이율 안내</div>
+        <div class="mod-name" id="mod3Name">1년 만기 예금</div>
+        <div class="mod-desc" id="mod3Desc">1년 만기 기준 고시 이율 안내</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('신용점수 대출')">
         <div class="mod-top"><span class="mod-icon">📊</span><span class="badge-live">LIVE</span></div>
-        <div class="mod-name">신용점수 대출</div>
-        <div class="mod-desc">점수별 한도·금리 맞춤 시뮬레이션</div>
+        <div class="mod-name" id="mod4Name">신용점수 대출</div>
+        <div class="mod-desc" id="mod4Desc">점수별 한도·금리 맞춤 시뮬레이션</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('테스트 돈 2×3')">
         <div class="mod-top"><span class="mod-icon">🧪</span><span class="badge-live">LIVE</span></div>
-        <div class="mod-name">테스트 돈 2×3</div>
-        <div class="mod-desc">6가지 시나리오 테스트 계산기</div>
+        <div class="mod-name" id="mod5Name">테스트 돈 2×3</div>
+        <div class="mod-desc" id="mod5Desc">6가지 시나리오 테스트 계산기</div>
       </div>
 
       <div class="mod-card" onclick="openModuleMsg('UBI & 재단 배분')">
         <div class="mod-top"><span class="mod-icon">🌱</span><span class="badge-live">LIVE</span></div>
-        <div class="mod-name">UBI &amp; 재단 배분</div>
-        <div class="mod-desc">순이익 30% UBI · 30% 경영비 · 최대 30% 재단</div>
+        <div class="mod-name" id="mod6Name">UBI &amp; 재단 배분</div>
+        <div class="mod-desc" id="mod6Desc">순이익 30% UBI · 30% 경영비 · 최대 30% 재단</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('HK 가상카드')">
         <div class="mod-top"><span class="mod-icon">💳</span><span class="badge-soon">Coming soon</span></div>
-        <div class="mod-name">HK 가상카드</div>
-        <div class="mod-desc">모바일 결제 카드 발급 서비스</div>
+        <div class="mod-name" id="mod7Name">HK 가상카드</div>
+        <div class="mod-desc" id="mod7Desc">모바일 결제 카드 발급 서비스</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('가족 모임통장')">
         <div class="mod-top"><span class="mod-icon">👨 👩 👧 👦</span><span class="badge-soon">Coming soon</span></div>
-        <div class="mod-name">가족 모임통장</div>
-        <div class="mod-desc">가족 공유 계좌 및 공동 관리</div>
+        <div class="mod-name" id="mod8Name">가족 모임통장</div>
+        <div class="mod-desc" id="mod8Desc">가족 공유 계좌 및 공동 관리</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('음성 간편송금')">
         <div class="mod-top"><span class="mod-icon">🎙️</span><span class="badge-soon">Coming soon</span></div>
-        <div class="mod-name">음성 간편송금</div>
-        <div class="mod-desc">음성 명령 기반 송금 모듈</div>
+        <div class="mod-name" id="mod9Name">음성 간편송금</div>
+        <div class="mod-desc" id="mod9Desc">음성 명령 기반 송금 모듈</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('AI 재무 코치')">
         <div class="mod-top"><span class="mod-icon">✨</span><span class="badge-soon">Coming soon</span></div>
-        <div class="mod-name">AI 재무 코치</div>
-        <div class="mod-desc">맞춤 자산·저축 플랜 어드바이저</div>
+        <div class="mod-name" id="mod10Name">AI 재무 코치</div>
+        <div class="mod-desc" id="mod10Desc">맞춤 자산·저축 플랜 어드바이저</div>
       </div>
     </section>
 
     <div class="section-head">
-      <div class="section-title">2×3 테스트 돈 시뮬레이션</div>
-      <div class="section-note">테스트 금액을 입력하면 6개 시나리오 결과가 즉시 계산됩니다</div>
+      <div class="section-title" id="simSectionTitle">2×3 테스트 돈 시뮬레이션</div>
+      <div class="section-note" id="simSectionNote">테스트 금액을 입력하면 6개 시나리오 결과가 즉시 계산됩니다</div>
     </div>
 
     <div class="sim-controls">
       <input id="simPrincipal" class="sim-input" type="number" value="10000000" min="0" step="100000" oninput="renderSim()" />
-      <button type="button" class="preset-btn" onclick="setPrincipal(1000000)">100만</button>
-      <button type="button" class="preset-btn" onclick="setPrincipal(10000000)">1,000만</button>
-      <button type="button" class="preset-btn" onclick="setPrincipal(50000000)">5,000만</button>
+      <button type="button" class="preset-btn" id="preset1m" onclick="setPrincipal(1000000)">100만</button>
+      <button type="button" class="preset-btn" id="preset10m" onclick="setPrincipal(10000000)">1,000만</button>
+      <button type="button" class="preset-btn" id="preset50m" onclick="setPrincipal(50000000)">5,000만</button>
     </div>
 
     <section class="sim-grid" id="simGrid"></section>
   </div>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" onclick="scrollTopSmooth(this)">홈 · 금고</button>
-    <button type="button" class="nav-btn" onclick="scrollToSim(this)">테스트돈</button>
-    <button type="button" class="nav-btn" onclick="lockScreenNow()">보안잠금</button>
+    <button type="button" class="nav-btn active" id="navHome" onclick="scrollTopSmooth(this)">홈 · 금고</button>
+    <button type="button" class="nav-btn" id="navSim" onclick="scrollToSim(this)">테스트돈</button>
+    <button type="button" class="nav-btn" id="navLock" onclick="lockScreenNow()">보안잠금</button>
   </nav>
 
   <script>
+    const LANGUAGES = [
+      { code: "ko", label: "한국어 (KO)" },
+      { code: "en", label: "English (EN)" },
+      { code: "ja", label: "日本語 (JA)" },
+      { code: "zh", label: "中文 (ZH)" },
+      { code: "es", label: "Español (ES)" },
+      { code: "fr", label: "Français (FR)" },
+      { code: "de", label: "Deutsch (DE)" },
+      { code: "vi", label: "Tiếng Việt (VI)" },
+      { code: "th", label: "ไทย (TH)" },
+      { code: "id", label: "Bahasa Indonesia (ID)" },
+      { code: "ms", label: "Bahasa Melayu (MS)" },
+      { code: "ru", label: "Русский (RU)" },
+      { code: "ar", label: "العربية (AR)" },
+      { code: "hi", label: "हिन्दी (HI)" },
+      { code: "pt", label: "Português (PT)" },
+      { code: "it", label: "Italiano (IT)" },
+      { code: "tr", label: "Türkçe (TR)" },
+      { code: "mn", label: "Монгол (MN)" },
+      { code: "tl", label: "Tagalog (TL)" },
+      { code: "bn", label: "বাংলা (BN)" },
+      { code: "ur", label: "اردو (UR)" },
+      { code: "uz", label: "Oʻzbek (UZ)" }
+    ];
+
+    const I18N = {
+      ko: {
+        lockBadge: "HK-BANK · KYC/KYB 불필요",
+        lockTitle: "보안 인증 후 입장",
+        lockDesc: "6자리 숫자 비밀번호 또는 패턴을 눌러야<br />HK-BANK 화면이 열립니다.",
+        tabPin: "6자리 숫자",
+        tabPat: "패턴 잠금",
+        clear: "지움",
+        pinHint: "테스트 기본 비번: 123456",
+        patDefault: "점을 4개 이상 순서대로 누르세요",
+        patOrder: "선택 순서: ",
+        resetPat: "초기화",
+        checkPat: "패턴 확인",
+        patHint: "테스트 기본 패턴: 1 → 2 → 5 → 8",
+        wrongPin: "비밀번호가 맞지 않습니다. (기본: 123456)",
+        needPatDots: "점을 4개 이상 연결해 주세요.",
+        wrongPat: "패턴이 맞지 않습니다. (기본: 1→2→5→8)",
+        topStatus: "HK-BANK 무점포 인터넷 뱅킹 · 6자리 인증 접속 중",
+        lockNow: "🔒 다시 잠그기",
+        heroTitle: "HK-BANK 스마트 인터넷 뱅킹",
+        heroSub: "무점포 인터넷 뱅킹 서비스입니다. 6자리 PIN 또는 패턴 인증으로 빠르게 진입하고, 테스트 돈 시뮬레이션과 핵심 뱅킹 모듈을 확인하세요.",
+        pill1: "6자리 PIN · 패턴 인증",
+        pill2: "KYC / KYB 불필요",
+        pill3: "순이익 30% UBI · 30% 경영비 · 최대 30% HK 사회재단",
+        rateLabel: "현재 1년 만기 고시 이자율",
+        rateNote: "1년 만기 기준 고시 이율 (벤치마크 1년 6~10% 범위 내 변동)",
+        modTitle: "핵심 뱅킹 모듈 (2×5 / 5×2 반응형)",
+        modNote: "준비 중인 기능에는 Coming soon 배지가 표시됩니다",
+        simTitle: "2×3 테스트 돈 시뮬레이션",
+        simNote: "테스트 금액을 입력하면 6개 시나리오 결과가 즉시 계산됩니다",
+        preset1m: "100만",
+        preset10m: "1,000만",
+        preset50m: "5,000만",
+        navHome: "홈 · 금고",
+        navSim: "테스트돈",
+        navLock: "보안잠금",
+        selectedPrefix: "[",
+        selectedSuffix: "] 모듈이 선택되었습니다."
+      },
+      en: {
+        lockBadge: "HK-BANK · No KYC/KYB",
+        lockTitle: "Security Verification",
+        lockDesc: "Enter your 6-digit PIN or pattern to open<br />the HK-BANK dashboard.",
+        tabPin: "6-Digit PIN",
+        tabPat: "Pattern Lock",
+        clear: "Clear",
+        pinHint: "Test default PIN: 123456",
+        patDefault: "Tap 4 or more dots in order",
+        patOrder: "Selected order: ",
+        resetPat: "Reset",
+        checkPat: "Verify Pattern",
+        patHint: "Test default pattern: 1 → 2 → 5 → 8",
+        wrongPin: "Incorrect PIN. (Default: 123456)",
+        needPatDots: "Please connect at least 4 dots.",
+        wrongPat: "Incorrect pattern. (Default: 1→2→5→8)",
+        topStatus: "HK-BANK Branchless Internet Banking · Authenticated",
+        lockNow: "🔒 Lock Now",
+        heroTitle: "HK-BANK Smart Internet Banking",
+        heroSub: "Branchless internet banking with quick 6-digit PIN or pattern entry, test money simulation, and core banking modules.",
+        pill1: "6-Digit PIN · Pattern Auth",
+        pill2: "No KYC / KYB Required",
+        pill3: "Net Profit: 30% UBI · 30% Ops · Up to 30% HK Foundation",
+        rateLabel: "Current 1-Year Maturity Rate",
+        rateNote: "Based on 1-year maturity benchmark (6–10% dynamic range)",
+        modTitle: "Core Banking Modules (2×5 / 5×2 Responsive)",
+        modNote: "Upcoming features display a Coming soon badge",
+        simTitle: "2×3 Test Money Simulation",
+        simNote: "Enter a test amount to calculate 6 scenarios immediately",
+        preset1m: "1M",
+        preset10m: "10M",
+        preset50m: "50M",
+        navHome: "Home · Vault",
+        navSim: "Test Money",
+        navLock: "Lock",
+        selectedPrefix: "Module [",
+        selectedSuffix: "] selected."
+      }
+    };
+
     const CORRECT_PIN = localStorage.getItem("hk_pin") || "123456";
     const CORRECT_PAT = localStorage.getItem("hk_pat") || "1-2-5-8";
 
+    let currentLang = localStorage.getItem("hk_lang") || "ko";
     let pinInput = "";
     let patInput = [];
+
+    function t(key) {
+      const pack = I18N[currentLang] || I18N.en;
+      return pack[key] !== undefined ? pack[key] : I18N.en[key];
+    }
+
+    function initLangSelectors() {
+      const htmlOpts = LANGUAGES.map(l => `<option value="${l.code}">${l.label}</option>`).join("");
+      const lockSel = document.getElementById("langSelectLock");
+      const mainSel = document.getElementById("langSelectMain");
+      lockSel.innerHTML = htmlOpts;
+      mainSel.innerHTML = htmlOpts;
+      lockSel.value = currentLang;
+      mainSel.value = currentLang;
+    }
+
+    function changeLanguage(code) {
+      currentLang = code;
+      localStorage.setItem("hk_lang", code);
+      document.getElementById("langSelectLock").value = code;
+      document.getElementById("langSelectMain").value = code;
+      applyTexts();
+      renderSim();
+    }
+
+    function applyTexts() {
+      document.getElementById("lockBadge").textContent = t("lockBadge");
+      document.getElementById("lockTitle").textContent = t("lockTitle");
+      document.getElementById("lockDesc").innerHTML = t("lockDesc");
+      document.getElementById("tabPin").textContent = t("tabPin");
+      document.getElementById("tabPat").textContent = t("tabPat");
+      document.getElementById("btnClear").textContent = t("clear");
+      document.getElementById("pinHint").textContent = t("pinHint");
+      document.getElementById("patStatus").textContent = patInput.length ? t("patOrder") + patInput.join(" → ") : t("patDefault");
+      document.getElementById("btnResetPat").textContent = t("resetPat");
+      document.getElementById("btnCheckPat").textContent = t("checkPat");
+      document.getElementById("patHint").textContent = t("patHint");
+
+      document.getElementById("topStatusText").textContent = t("topStatus");
+      document.getElementById("btnLockNow").textContent = t("lockNow");
+      document.getElementById("heroTitle").textContent = t("heroTitle");
+      document.getElementById("heroSub").textContent = t("heroSub");
+      document.getElementById("pill1").textContent = t("pill1");
+      document.getElementById("pill2").textContent = t("pill2");
+      document.getElementById("pill3").textContent = t("pill3");
+      document.getElementById("rateLabel").textContent = t("rateLabel");
+      document.getElementById("rateNote").textContent = t("rateNote");
+      document.getElementById("modSectionTitle").textContent = t("modTitle");
+      document.getElementById("modSectionNote").textContent = t("modNote");
+      document.getElementById("simSectionTitle").textContent = t("simTitle");
+      document.getElementById("simSectionNote").textContent = t("simNote");
+      document.getElementById("preset1m").textContent = t("preset1m");
+      document.getElementById("preset10m").textContent = t("preset10m");
+      document.getElementById("preset50m").textContent = t("preset50m");
+      document.getElementById("navHome").textContent = t("navHome");
+      document.getElementById("navSim").textContent = t("navSim");
+      document.getElementById("navLock").textContent = t("navLock");
+    }
 
     function setMode(mode) {
       document.getElementById("lockMsg").textContent = "";
@@ -729,7 +922,7 @@
         if (pinInput === CORRECT_PIN) {
           openMainApp();
         } else {
-          document.getElementById("lockMsg").textContent = "비밀번호가 맞지 않습니다. (기본: 123456)";
+          document.getElementById("lockMsg").textContent = t("wrongPin");
           setTimeout(() => {
             pinInput = "";
             updatePinDots();
@@ -753,25 +946,25 @@
       if (patInput.includes(n)) return;
       patInput.push(n);
       el.classList.add("selected");
-      document.getElementById("patStatus").textContent = "선택 순서: " + patInput.join(" → ");
+      document.getElementById("patStatus").textContent = t("patOrder") + patInput.join(" → ");
     }
 
     function resetPat() {
       patInput = [];
       document.querySelectorAll(".pat-node").forEach(b => b.classList.remove("selected"));
-      document.getElementById("patStatus").textContent = "점을 4개 이상 순서대로 누르세요";
+      document.getElementById("patStatus").textContent = t("patDefault");
       document.getElementById("lockMsg").textContent = "";
     }
 
     function checkPat() {
       if (patInput.length < 4) {
-        document.getElementById("lockMsg").textContent = "점을 4개 이상 연결해 주세요.";
+        document.getElementById("lockMsg").textContent = t("needPatDots");
         return;
       }
       if (patInput.join("-") === CORRECT_PAT) {
         openMainApp();
       } else {
-        document.getElementById("lockMsg").textContent = "패턴이 맞지 않습니다. (기본: 1→2→5→8)";
+        document.getElementById("lockMsg").textContent = t("wrongPat");
         resetPat();
       }
     }
@@ -826,7 +1019,7 @@
     }
 
     function openModuleMsg(name) {
-      alert("[" + name + "] 모듈이 선택되었습니다.");
+      alert(t("selectedPrefix") + name + t("selectedSuffix"));
     }
 
     function scrollTopSmooth(btn) {
@@ -843,8 +1036,10 @@
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
     }
+
+    initLangSelectors();
+    applyTexts();
   </script>
 </body>
 </html>
-
 
