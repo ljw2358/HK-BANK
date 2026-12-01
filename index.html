@@ -216,17 +216,17 @@
       gap: 10px;
     }
 
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
     @media (max-width: 520px) {
       .form-row,
       .form-row-3 {
         grid-template-columns: 1fr;
       }
-    }
-
-    .form-row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
     }
 
     .field-label {
@@ -338,6 +338,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
     }
 
     .btn:hover {
@@ -591,8 +592,8 @@
           </div>
 
           <div>
-            <label for="memoInput" id="memoLabel" class="field-label">거래 메모</label>
-            <input id="memoInput" type="text" placeholder="예: 생활비 송금 또는 거래 메모" class="input-box" />
+            <label for="memoInput" id="memoLabel" class="field-label">송금 메모</label>
+            <input id="memoInput" type="text" placeholder="예: 받는 분께 남길 메모" class="input-box" />
           </div>
 
           <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px;">
@@ -704,11 +705,12 @@
       <div class="card">
         <div class="card-title"><span>HKWB 웹3 디지털 뱅크</span></div>
         <p class="item-sub" style="margin-bottom: 12px;">
-          파이코인(Pi) 및 디지털 자산 중심의 웹3 디지털 뱅크입니다. 미인증 방문자도 둘러보기가 가능하며, 전체 기능 실행 시 KYC/KYB 인증이 적용됩니다.
+          파이코인(Pi) 및 디지털 자산 중심의 웹3 디지털 뱅크입니다. 하단 '웹3 뱅크' 선택 시 HKWB 웹3 디지털 뱅크(hkwb.world)로 바로 이동할 수 있습니다.
         </p>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="https://hkwb.world" class="btn">HKWB 웹3 디지털 뱅크 바로가기 (hkwb.world)</a>
           <button type="button" class="btn btn-secondary" onclick="openDetailModal('둘러보기 모드', '인증 없이 HKWB 웹3 디지털 뱅크 주요 화면과 구조를 살펴볼 수 있습니다.')">둘러보기</button>
-          <button type="button" class="btn" onclick="openDetailModal('KYC / KYB 인증', 'KYC 또는 KYB 인증 완료 시 웹3 디지털 뱅크 전체 기능을 실행할 수 있습니다.')">KYC / KYB 인증</button>
+          <button type="button" class="btn btn-secondary" onclick="openDetailModal('KYC / KYB 인증', 'KYC 또는 KYB 인증 완료 시 웹3 디지털 뱅크 전체 기능을 실행할 수 있습니다.')">KYC / KYB 인증</button>
         </div>
       </div>
 
@@ -741,12 +743,12 @@
           </div>
           <div class="item-amount">바로가기</div>
         </div>
-        <div class="item-row" onclick="switchTabById('tab-web3')">
+        <div class="item-row" onclick="goToWeb3DigitalBank()">
           <div>
             <div class="item-name">HKWB 웹3 디지털 뱅크</div>
-            <div class="item-sub">둘러보기 · KYC/KYB · 순수익 배분</div>
+            <div class="item-sub">hkwb.world 바로 이동</div>
           </div>
-          <div class="item-amount">바로가기</div>
+          <div class="item-amount">바로 이동</div>
         </div>
         <div class="item-row" onclick="openDetailModal('공식 정보', '도메인: hkwb.world\n이메일: support@hkwb.world\n추천인 코드: ljw2358')">
           <div>
@@ -768,7 +770,7 @@
       <button type="button" class="nav-btn" data-tab="tab-rates" onclick="switchTab('tab-rates', this)">
         <span>이율</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="tab-web3" onclick="switchTab('tab-web3', this)">
+      <button type="button" class="nav-btn" data-tab="tab-web3" onclick="goToWeb3DigitalBank()">
         <span>웹3 뱅크</span>
       </button>
       <button type="button" class="nav-btn" data-tab="tab-all" onclick="switchTab('tab-all', this)">
@@ -818,6 +820,8 @@
   </div>
 
   <script>
+    const WEB3_DIGITAL_BANK_URL = 'https://hkwb.world';
+
     const state = {
       checking: 3850000,
       deposit: 2000000,
@@ -906,6 +910,11 @@
     function switchTabById(tabId) {
       const btn = document.querySelector('.nav-btn[data-tab="' + tabId + '"]');
       switchTab(tabId, btn);
+    }
+
+    // 웹3 뱅크 클릭 시 HKWB 웹3 디지털 뱅크로 바로 이동
+    function goToWeb3DigitalBank() {
+      window.location.href = WEB3_DIGITAL_BANK_URL;
     }
 
     function selectOperation(op, btnEl) {
