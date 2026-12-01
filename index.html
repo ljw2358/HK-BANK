@@ -3,241 +3,602 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK BANK - 6대 핵심 금융 서비스</title>
+  <title>HK BANK — 단순한 금융을 넘어 다음세대를 이끌 혁신 산업에 투자 합니다</title>
   <style>
     :root {
-      --bg-deep: #0b0718;
-      --bg-purple: #1e0b46;
-      --card-bg: rgba(25, 12, 56, 0.88);
-      --accent-gold: #ffd43b;
-      --accent-neon: #7cf7ff;
-      --text-main: #f8f7ff;
-      --text-sub: #c4b8e8;
-      --border-glow: rgba(255, 212, 59, 0.35);
+      --bg-navy: #070918;
+      --bg-purple: #15072b;
+      --card: rgba(24, 12, 54, 0.9);
+      --card-hover: rgba(38, 19, 82, 0.96);
+      --border: rgba(192, 132, 252, 0.36);
+      --gold: #ffd43b;
+      --gold-soft: #ffe066;
+      --cyan: #38bdf8;
+      --purple: #c084fc;
+      --green: #4ade80;
+      --text: #f8fafc;
+      --sub: #cbd5e1;
+      --muted: #94a3b8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
     }
 
     body {
+      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.34), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.16), transparent 38%),
+        linear-gradient(165deg, var(--bg-navy) 0%, var(--bg-purple) 55%, #090c1f 100%);
+      color: var(--text);
       min-height: 100vh;
-      background: radial-gradient(circle at top, var(--bg-purple) 0%, var(--bg-deep) 75%);
-      color: var(--text-main);
-      padding: 28px 18px 48px;
+      padding-bottom: 48px;
+      line-height: 1.55;
     }
 
-    .container {
-      max-width: 920px;
+    .wrap {
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 18px 16px 36px;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 28px;
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(46, 16, 101, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(124, 247, 255, 0.12);
-      border: 1px solid rgba(124, 247, 255, 0.4);
-      color: var(--accent-neon);
-      font-size: 12px;
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 0 14px rgba(255, 212, 59, 0.35);
+    }
+
+    .slogan {
+      font-size: 0.96rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      color: var(--gold-soft);
+      margin-top: 4px;
     }
 
-    h1 {
-      font-size: 28px;
-      color: var(--accent-gold);
-      margin-bottom: 8px;
+    .submeta {
+      font-size: 0.78rem;
+      color: var(--purple);
+      margin-top: 2px;
     }
 
-    .subtitle {
-      color: var(--text-sub);
-      font-size: 14px;
+    .lang-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 240px;
     }
 
-    .grid-6 {
+    .lang-box label {
+      font-size: 0.76rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    select, input {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    select {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
-    .service-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-glow);
-      border-radius: 16px;
-      padding: 20px;
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
     }
 
-    .service-card:hover,
-    .service-card.active {
-      transform: translateY(-3px);
-      border-color: var(--accent-gold);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    @media (max-width: 720px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
-    .service-num {
-      font-size: 12px;
-      color: var(--accent-neon);
-      font-weight: 700;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--gold);
+    }
+
+    .sec-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
       margin-bottom: 6px;
     }
 
-    .service-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--accent-gold);
-      margin-bottom: 8px;
-    }
-
-    .service-desc {
-      font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.5;
-    }
-
-    .workspace {
-      background: var(--card-bg);
-      border: 1px solid var(--border-glow);
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    .workspace-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .workspace-head h2 {
-      font-size: 20px;
-      color: var(--accent-neon);
-    }
-
-    .form-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+    .sec-desc {
+      font-size: 0.84rem;
+      color: var(--sub);
       margin-bottom: 14px;
     }
 
-    input, select {
-      flex: 1 1 200px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(11, 7, 24, 0.8);
-      color: var(--text-main);
-      font-size: 14px;
+    .balance-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(9, 13, 33, 0.88);
+      border: 1px solid rgba(255, 212, 59, 0.35);
+      margin-bottom: 14px;
     }
 
-    button {
-      padding: 11px 20px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #ffd43b, #ff922b);
-      color: #14092b;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
+    .bal-label {
+      font-size: 0.78rem;
+      color: var(--purple);
+      font-weight: 700;
     }
 
-    .result-box {
+    .bal-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .sim-tile {
       padding: 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sim-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+    }
+
+    .sim-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .sim-amt {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .btn {
+      padding: 9px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 212, 59, 0.45);
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.72), rgba(30, 27, 75, 0.95));
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #9333ea, #4f46e5);
+      color: #fff;
+    }
+
+    .btn.cyan {
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--cyan);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .btn.active {
+      background: var(--gold);
+      color: var(--bg-navy);
+      border-color: var(--gold);
+    }
+
+    .log-box {
+      margin-top: 12px;
+      padding: 12px;
       border-radius: 12px;
-      background: rgba(124, 247, 255, 0.08);
-      border: 1px solid rgba(124, 247, 255, 0.28);
-      color: var(--text-main);
-      font-size: 14px;
-      line-height: 1.5;
+      background: rgba(7, 10, 25, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.8rem;
+      color: var(--green);
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .score-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+    }
+
+    .score-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .rec-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(12, 18, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 0.84rem;
+      color: var(--sub);
+    }
+
+    .rec-box strong {
+      color: var(--gold-soft);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .action-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .form-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(12, 16, 36, 0.9);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+    }
+
+    .result-banner {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      color: var(--green);
+      font-size: 0.82rem;
+    }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">HK BANK · 6대 핵심 서비스</div>
-      <h1>HK BANK</h1>
-      <p class="subtitle">송금 · 입금 · 출금 · 예금 · 적금 · 대출 6가지 핵심 금융 메뉴</p>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <div class="brand" id="uiBrand">HK BANK</div>
+        <div class="slogan" id="uiSlogan">단순한 금융을 넘어 다음세대를 이끌 혁신 산업에 투자 합니다</div>
+        <div class="submeta">6자리 간편 인증 · 무점포 인터넷 뱅크 · hkwb.world</div>
+      </div>
+
+      <div class="lang-box">
+        <label for="langSelect" id="uiLangLabel">언어 선택 (Language)</label>
+        <select id="langSelect" onchange="applyLang(this.value)"></select>
+      </div>
     </header>
 
-    <section class="grid-6" id="menuGrid"></section>
+    <!-- [1] 2x3 테스트 돈 시뮬레이션 -->
+    <section class="card" style="margin-bottom:18px;">
+      <div class="sec-title" id="uiSimTitle">테스트 돈 2×3 체험 (송금 · 입금 · 출금 · 예치 · 적금 · 대출)</div>
+      <div class="sec-desc" id="uiSimDesc">가상 테스트 돈으로 직접 눌러보고 잔액과 항목별 변동 내역을 테스트해 보세요. (1회 테스트 단위: 100,000원)</div>
 
-    <section class="workspace">
-      <div class="workspace-head">
-        <h2 id="activeTitle">송금</h2>
-        <span id="activeCode" style="color: var(--accent-gold); font-weight: 700;">01 / 06</span>
+      <div class="balance-box">
+        <div>
+          <div class="bal-label">테스트 보통예금 잔액</div>
+          <div class="bal-val" id="testBalance">5,000,000원</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn cyan" onclick="resetTestSim()">테스트 돈 초기화 (500만원)</button>
+        </div>
       </div>
-      <div class="form-row">
-        <input type="text" id="targetInput" placeholder="받는 분 계좌번호 또는 지갑 주소 입력" />
-        <input type="number" id="amountInput" placeholder="금액 입력" min="0" />
-        <button type="button" id="runBtn">실행하기</button>
-      </div>
-      <div class="result-box" id="resultBox">HK BANK 송금 메뉴가 선택되었습니다. 대상과 금액을 입력한 뒤 실행하기를 누르세요.</div>
+
+      <div class="grid-3" id="sixGrid"></div>
+      <div class="log-box" id="simLog">[테스트 준비 완료] 아래 6개 기능 중 하나를 눌러 테스트 돈으로 직접 체험해 보세요.</div>
     </section>
+
+    <!-- [2] 내 신용점수 (KCB / NICE) & 신용도 맞춤 대출 금융 -->
+    <div class="grid-2">
+      <section class="card">
+        <div class="sec-title">내 신용점수 (KCB · NICE)</div>
+        <div class="sec-desc">KCB 및 NICE 신용점수를 조절하거나 입력해 신용도에 알맞은 대출 금융을 확인하세요.</div>
+
+        <div class="score-row">
+          <div class="score-box">
+            <div class="bal-label">KCB 신용점수</div>
+            <div class="score-num" id="kcbVal">840점</div>
+            <input type="range" min="300" max="1000" value="840" style="width:100%; margin-top:8px;" oninput="updateCredit(this.value, null)" />
+          </div>
+          <div class="score-box">
+            <div class="bal-label">NICE 신용점수</div>
+            <div class="score-num" id="niceVal">855점</div>
+            <input type="range" min="300" max="1000" value="855" style="width:100%; margin-top:8px;" oninput="updateCredit(null, this.value)" />
+          </div>
+        </div>
+
+        <div class="rec-box" id="creditGuide"></div>
+      </section>
+
+      <!-- [3] 계좌 개설 · 카드 발급 · 대출받기 -->
+      <section class="card">
+        <div class="sec-title">계좌 개설 · 카드 발급 · 대출받기</div>
+        <div class="sec-desc">원하는 메뉴를 선택해 모의 신청을 진행해 보세요.</div>
+
+        <div class="action-tabs">
+          <button class="btn active" id="tab-account" onclick="setActionTab('account')">계좌 개설</button>
+          <button class="btn" id="tab-card" onclick="setActionTab('card')">카드 발급</button>
+          <button class="btn" id="tab-loan" onclick="setActionTab('loan')">대출받기</button>
+        </div>
+
+        <div id="actionPanel" class="form-panel"></div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      HK BANK · 단순한 금융을 넘어 다음세대를 이끌 혁신 산업에 투자 합니다 · 테스트 돈 시뮬레이션은 모의 체험용입니다.
+    </footer>
   </div>
 
   <script>
-    const CORE_SERVICES = [
-      { id: "transfer", code: "01 / 06", name: "송금", placeholder: "받는 분 계좌번호 또는 지갑 주소", desc: "HK BANK 즉시 이체 및 송금 내역을 처리합니다." },
-      { id: "deposit_in", code: "02 / 06", name: "입금", placeholder: "입금 계좌 또는 입금자 메모", desc: "HK BANK 자금 입금 및 입금 내역을 확인합니다." },
-      { id: "withdraw", code: "03 / 06", name: "출금", placeholder: "출금 계좌 또는 출금 메모", desc: "HK BANK 보유 잔액 출금 및 출금 한도를 확인합니다." },
-      { id: "time_deposit", code: "04 / 06", name: "예금", placeholder: "예금 상품명 또는 가입 기간(개월)", desc: "HK BANK 거치식 예금 가입 및 만기 조건을 관리합니다." },
-      { id: "installment", code: "05 / 06", name: "적금", placeholder: "적금 상품명 또는 월 납입일", desc: "HK BANK 정기·자유 적금 개설 및 납입 현황을 관리합니다." },
-      { id: "loan", code: "06 / 06", name: "대출", placeholder: "대출 상품명 또는 상환 기간(개월)", desc: "HK BANK 대출 한도 조회, 신청 및 상환 내역을 관리합니다." }
+    const LANGS = [
+      { code: "ko", name: "한국어 (한글)", brand: "HK BANK", slogan: "단순한 금융을 넘어 다음세대를 이끌 혁신 산업에 투자 합니다" },
+      { code: "en", name: "English (영어)", brand: "HK BANK", slogan: "Beyond simple banking — investing in next-generation innovation industries" },
+      { code: "zh", name: "中文 (중국어)", brand: "HK BANK", slogan: "超越传统金融，投资引领下一代的创新产业" },
+      { code: "ja", name: "日本語 (일본어)", brand: "HK BANK", slogan: "単なる金融を超え、次世代を牽引する革新産業へ投資します" },
+      { code: "ru", name: "Русский (러시아어)", brand: "HK BANK", slogan: "Больше чем финансы — инвестиции в инновационные отрасли будущего" },
+      { code: "vi", name: "Tiếng Việt (베트남어)", brand: "HK BANK", slogan: "Vượt trên tài chính thông thường — đầu tư vào các ngành đổi mới thế hệ mới" },
+      { code: "th", name: "ไทย (태국어)", brand: "HK BANK", slogan: "ก้าวข้ามการเงินทั่วไป สู่การลงทุนในอุตสาหกรรมนวัตกรรมแห่งอนาคต" },
+      { code: "id", name: "Bahasa Indonesia (인도네시아어)", brand: "HK BANK", slogan: "Melampaui keuangan biasa — berinvestasi pada industri inovasi generasi berikutnya" },
+      { code: "ar-ps", name: "العربية - فلسطين (팔레스타인어)", brand: "HK BANK", slogan: "ما وراء التمويل التقليدي — الاستثمار في صناعات الابتكار للجيل القادم" },
+      { code: "de", name: "Deutsch (독일어)", brand: "HK BANK", slogan: "Mehr als Finanzwesen — Investitionen in Innovationsbranchen der nächsten Generation" },
+      { code: "it", name: "Italiano (이탈리아어)", brand: "HK BANK", slogan: "Oltre la finanza tradizionale — investimenti nei settori innovativi di nuova generazione" },
+      { code: "fr", name: "Français (프랑스어)", brand: "HK BANK", slogan: "Au-delà de la finance classique — investir dans les industries d'innovation de demain" },
+      { code: "en-ng", name: "Nigeria · 나이지리아 (English)", brand: "HK BANK", slogan: "Beyond ordinary finance — investing in next-gen innovation industries" },
+      { code: "fr-cm", name: "Cameroon · 카메룬 (Français / English)", brand: "HK BANK", slogan: "Au-delà de la finance — investir dans l'innovation de prochaine génération" },
+      { code: "en-za", name: "South Africa · 남아공 (English)", brand: "HK BANK", slogan: "Beyond banking — investing in next-generation innovation industries" },
+      { code: "hi", name: "हिन्दी (힌디어)", brand: "HK BANK", slogan: "सामान्य वित्त से आगे — अगली पीढ़ी के नवोन्मेषी उद्योगों में निवेश" },
+      { code: "es", name: "Español (스페인어)", brand: "HK BANK", slogan: "Más allá de las finanzas — invertir en industrias innovadoras de próxima generación" },
+      { code: "pt-br", name: "Português · 브라질어", brand: "HK BANK", slogan: "Além das finanças — investindo nas indústrias de inovação da próxima geração" },
+      { code: "uk", name: "Українська (우크라이나어)", brand: "HK BANK", slogan: "Більше ніж фінанси — інвестиції в інноваційні галузі наступного покоління" },
+      { code: "ur-pk", name: "اردو · 파키스탄어 (Urdu)", brand: "HK BANK", slogan: "عام مالیات سے آگے — اگلی نسل کی اختراعی صنعتوں میں سرمایہ کاری" },
+      { code: "bn", name: "বাংলা · 뱅갈어", brand: "HK BANK", slogan: "সাধারণ অর্থায়নের বাইরে — পরবর্তী প্রজন্মের উদ্ভাবনী শিল্পে বিনিয়োগ" },
+      { code: "bn-bd", name: "বাংলা · 방글라데시어 (Bangla)", brand: "HK BANK", slogan: "সাধারণ অর্থায়নের বাইরে — পরবর্তী প্রজন্মের উদ্ভাবনী শিল্পে বিনিয়োগ" },
+      { code: "uz", name: "Oʻzbekcha · 우즈베키스탄어", brand: "HK BANK", slogan: "Oddiy moliyadan ustun — kelajak innovatsion sanoatlariga sarmoya" }
     ];
 
-    let currentService = CORE_SERVICES[0];
-    const menuGrid = document.getElementById("menuGrid");
-    const activeTitle = document.getElementById("activeTitle");
-    const activeCode = document.getElementById("activeCode");
-    const targetInput = document.getElementById("targetInput");
-    const amountInput = document.getElementById("amountInput");
-    const resultBox = document.getElementById("resultBox");
-    const runBtn = document.getElementById("runBtn");
+    let state = {
+      balance: 5000000,
+      sent: 0,
+      deposited: 0,
+      withdrawn: 0,
+      timeDeposit: 0,
+      installment: 0,
+      loaned: 0,
+      kcb: 840,
+      nice: 855,
+      actionTab: "account"
+    };
 
-    function renderCards() {
-      menuGrid.innerHTML = "";
-      CORE_SERVICES.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "service-card" + (item.id === currentService.id ? " active" : "");
-        card.innerHTML = `
-          <div class="service-num">${item.code}</div>
-          <div class="service-title">${item.name}</div>
-          <div class="service-desc">${item.desc}</div>
-        `;
-        card.addEventListener("click", () => {
-          currentService = item;
-          activeTitle.textContent = item.name;
-          activeCode.textContent = item.code;
-          targetInput.placeholder = item.placeholder;
-          resultBox.textContent = `HK BANK ${item.name} 메뉴가 선택되었습니다. ${item.desc}`;
-          renderCards();
-        });
-        menuGrid.appendChild(card);
-      });
+    const STEP = 100000;
+
+    function fmt(n) {
+      return Number(n).toLocaleString("ko-KR") + "원";
     }
 
-    runBtn.addEventListener("click", () => {
-      const target = targetInput.value.trim() || "기본 대상";
-      const amount = Number(amountInput.value || 0).toLocaleString("ko-KR");
-      resultBox.textContent = `[HK BANK · ${currentService.name}] 처리 요청 완료 — 대상: ${target}, 금액: ${amount}`;
-    });
+    function initLangs() {
+      const sel = document.getElementById("langSelect");
+      sel.innerHTML = LANGS.map((l, idx) =>
+        `<option value="${l.code}">${String(idx + 1).padStart(2, "0")}. ${l.name}</option>`
+      ).join("");
+    }
 
-    renderCards();
+    function applyLang(code) {
+      const found = LANGS.find(l => l.code === code) || LANGS[0];
+      document.getElementById("uiBrand").textContent = found.brand;
+      document.getElementById("uiSlogan").textContent = found.slogan;
+    }
+
+    function runSimAction(type) {
+      let msg = "";
+      if (type === "send") {
+        if (state.balance < STEP) { msg = "테스트 보통예금 잔액이 부족합니다. [입금] 또는 [대출] 테스트를 먼저 눌러보세요."; }
+        else { state.balance -= STEP; state.sent += STEP; msg = `[송금 테스트] ${fmt(STEP)} 테스트 송금 완료 (잔액 ${fmt(state.balance)})`; }
+      } else if (type === "deposit") {
+        state.balance += STEP; state.deposited += STEP;
+        msg = `[입금 테스트] ${fmt(STEP)} 테스트 입금 완료 (잔액 ${fmt(state.balance)})`;
+      } else if (type === "withdraw") {
+        if (state.balance < STEP) { msg = "출금할 테스트 잔액이 부족합니다."; }
+        else { state.balance -= STEP; state.withdrawn += STEP; msg = `[출금 테스트] ${fmt(STEP)} 테스트 출금 완료 (잔액 ${fmt(state.balance)})`; }
+      } else if (type === "time") {
+        if (state.balance < STEP) { msg = "예치할 테스트 잔액이 부족합니다."; }
+        else { state.balance -= STEP; state.timeDeposit += STEP; msg = `[예치 테스트] ${fmt(STEP)} 테스트 예치 완료 (누적 예치 ${fmt(state.timeDeposit)})`; }
+      } else if (type === "installment") {
+        if (state.balance < STEP) { msg = "적금할 테스트 잔액이 부족합니다."; }
+        else { state.balance -= STEP; state.installment += STEP; msg = `[적금 테스트] ${fmt(STEP)} 테스트 적금 납입 완료 (누적 적금 ${fmt(state.installment)})`; }
+      } else if (type === "loan") {
+        state.balance += STEP * 5; state.loaned += STEP * 5;
+        msg = `[대출 테스트] ${fmt(STEP * 5)} 테스트 대출 실행 완료 (잔액 ${fmt(state.balance)})`;
+      }
+      renderSim();
+      const log = document.getElementById("simLog");
+      log.innerHTML = `<div>${msg}</div>` + log.innerHTML;
+    }
+
+    function resetTestSim() {
+      state.balance = 5000000;
+      state.sent = 0;
+      state.deposited = 0;
+      state.withdrawn = 0;
+      state.timeDeposit = 0;
+      state.installment = 0;
+      state.loaned = 0;
+      renderSim();
+      document.getElementById("simLog").innerHTML = "<div>[초기화 완료] 테스트 보통예금 5,000,000원으로 재설정되었습니다.</div>";
+    }
+
+    function renderSim() {
+      document.getElementById("testBalance").textContent = fmt(state.balance);
+      const tiles = [
+        { key: "send", title: "송금", sub: "테스트 돈 10만원 이체", val: "누적 " + fmt(state.sent), btn: "테스트 송금" },
+        { key: "deposit", title: "입금", sub: "테스트 돈 10만원 입금", val: "누적 " + fmt(state.deposited), btn: "테스트 입금" },
+        { key: "withdraw", title: "출금", sub: "테스트 돈 10만원 출금", val: "누적 " + fmt(state.withdrawn), btn: "테스트 출금" },
+        { key: "time", title: "예치", sub: "테스트 돈 10만원 예치", val: "예치중 " + fmt(state.timeDeposit), btn: "테스트 예치" },
+        { key: "installment", title: "적금", sub: "테스트 돈 10만원 적립", val: "적립중 " + fmt(state.installment), btn: "테스트 적금" },
+        { key: "loan", title: "대출", sub: "테스트 돈 50만원 한도 실행", val: "실행액 " + fmt(state.loaned), btn: "테스트 대출" }
+      ];
+
+      document.getElementById("sixGrid").innerHTML = tiles.map(t => `
+        <div class="sim-tile">
+          <div>
+            <div class="sim-name">${t.title}</div>
+            <div class="sim-sub">${t.sub}</div>
+          </div>
+          <div class="sim-amt">${t.val}</div>
+          <button class="btn" onclick="runSimAction('${t.key}')">${t.btn}</button>
+        </div>
+      `).join("");
+    }
+
+    function updateCredit(kcb, nice) {
+      if (kcb !== null) state.kcb = Number(kcb);
+      if (nice !== null) state.nice = Number(nice);
+      document.getElementById("kcbVal").textContent = state.kcb + "점";
+      document.getElementById("niceVal").textContent = state.nice + "점";
+
+      const avg = Math.round((state.kcb + state.nice) / 2);
+      let tier = "";
+      let channels = "";
+      let tip = "";
+
+      if (avg >= 820) {
+        tier = "우량 신용 구간 (평균 " + avg + "점)";
+        channels = "1금융권 및 인터넷전문은행(HK BANK · 카카오뱅크·토스뱅크 등) 신용대출·마이너스통장 우선 검토 구간";
+        tip = "연봉·4대보험·재직 증빙이 뒷받침되면 상대적으로 유리한 금리와 한도 조건을 비교하기 좋습니다.";
+      } else if (avg >= 680) {
+        tier = "중·보통 신용 구간 (평균 " + avg + "점)";
+        channels = "인터넷전문은행·정책서민금융(새희망홀씨·사잇돌 등)·저축은행·캐피탈 상품 비교 구간";
+        tip = "기존 대출 잔액·DSR과 차량 소유 여부, 소득 형태에 따라 상품별 한도와 금리가 달라집니다.";
+      } else {
+        tier = "신용 관리·보증 연계 구간 (평균 " + avg + "점)";
+        channels = "정책서민금융·보증부 대출 및 소액 비상금·신용회복 연계 상품 우선 확인 구간";
+        tip = "고금리 다중채무를 피하고 상환 여력·보증 요건을 먼저 점검하는 것이 중요합니다.";
+      }
+
+      document.getElementById("creditGuide").innerHTML = `
+        <strong>${tier}</strong>
+        <div><strong>추천 접근 권역:</strong> ${channels}</div>
+        <div style="margin-top:6px; color:var(--muted);">${tip}</div>
+      `;
+    }
+
+    function setActionTab(tab) {
+      state.actionTab = tab;
+      ["account", "card", "loan"].forEach(k => {
+        document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+      });
+      renderActionPanel();
+    }
+
+    function renderActionPanel() {
+      const panel = document.getElementById("actionPanel");
+      if (state.actionTab === "account") {
+        panel.innerHTML = `
+          <div class="sim-name">무점포 6자리 간편 계좌 개설</div>
+          <input id="accName" type="text" placeholder="예금주 성명 (예: 이재완)" />
+          <input id="accPin" type="password" maxlength="6" placeholder="6자리 간편 비밀번호 입력" />
+          <button class="btn" onclick="submitAction('account')">계좌 개설 신청</button>
+          <div id="actionResult"></div>
+        `;
+      } else if (state.actionTab === "card") {
+        panel.innerHTML = `
+          <div class="sim-name">HK BANK 체크·혁신산업 리워드 카드 발급</div>
+          <input id="cardHolder" type="text" placeholder="카드 수령 성명" />
+          <input id="cardAddr" type="text" placeholder="수령 주소 (예: 울산 북구)" />
+          <button class="btn" onclick="submitAction('card')">카드 발급 신청</button>
+          <div id="actionResult"></div>
+        `;
+      } else {
+        panel.innerHTML = `
+          <div class="sim-name">신용도 기반 대출 한도 조회 및 신청</div>
+          <input id="loanAmt" type="number" placeholder="희망 대출 금액 (원, 예: 10000000)" />
+          <input id="loanIncome" type="text" placeholder="연봉 및 4대보험·차량 여부 메모 (예: 4500만원, 4대보험 가입)" />
+          <button class="btn" onclick="submitAction('loan')">맞춤 대출 신청</button>
+          <div id="actionResult"></div>
+        `;
+      }
+    }
+
+    function submitAction(type) {
+      const out = document.getElementById("actionResult");
+      if (type === "account") {
+        const name = (document.getElementById("accName").value || "고객").trim();
+        out.innerHTML = `<div class="result-banner">${name}님 명의로 HK BANK 무점포 계좌 개설 테스트가 접수되었습니다. (6자리 인증 설정 완료)</div>`;
+      } else if (type === "card") {
+        const holder = (document.getElementById("cardHolder").value || "고객").trim();
+        out.innerHTML = `<div class="result-banner">${holder}님 HK BANK 카드 발급 테스트가 접수되었습니다.</div>`;
+      } else {
+        const amt = Number(document.getElementById("loanAmt").value || 0);
+        const avg = Math.round((state.kcb + state.nice) / 2);
+        out.innerHTML = `<div class="result-banner">평균 신용점수 ${avg}점 기준 ${amt ? fmt(amt) : "희망 금액"} 맞춤 대출 심사 안내가 생성되었습니다.</div>`;
+      }
+    }
+
+    initLangs();
+    renderSim();
+    updateCredit(state.kcb, state.nice);
+    renderActionPanel();
   </script>
 </body>
 </html>
