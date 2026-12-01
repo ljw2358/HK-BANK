@@ -8,7 +8,7 @@
     :root {
       --bg-dark: #090612;
       --bg-purple: #180d2e;
-      --card-bg: rgba(24, 16, 46, 0.88);
+      --card-bg: rgba(24, 16, 46, 0.9);
       --gold: #ffd700;
       --gold-soft: #ffe875;
       --text-main: #f5f2ff;
@@ -28,7 +28,7 @@
       min-height: 100vh;
       background: radial-gradient(circle at 20% 0%, #2d145c 0%, var(--bg-purple) 38%, var(--bg-dark) 100%);
       color: var(--text-main);
-      padding-bottom: 78px;
+      padding-bottom: 76px;
     }
 
     /* ==================== 1. 입장 잠금 화면 ==================== */
@@ -46,7 +46,7 @@
     .lock-box {
       width: 100%;
       max-width: 420px;
-      background: rgba(18, 12, 36, 0.95);
+      background: rgba(18, 12, 36, 0.96);
       border: 1px solid var(--border-gold);
       border-radius: 22px;
       padding: 24px 20px;
@@ -221,13 +221,13 @@
     }
 
     .btn-gold {
-      padding: 9px 16px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: none;
       background: var(--gold);
       color: #140b24;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
     }
 
@@ -254,12 +254,12 @@
       color: #8f84b8;
     }
 
-    /* ==================== 메인 뱅킹 화면 ==================== */
+    /* ==================== 2. 메인 화면 ==================== */
     #mainApp {
       display: none;
-      max-width: 1280px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 18px 16px 28px;
+      padding: 16px 14px 28px;
     }
 
     .top-bar {
@@ -267,7 +267,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
       font-size: 12px;
       color: var(--text-sub);
@@ -276,27 +276,12 @@
     .top-right-tools {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
-    .nav-pill-btn {
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border-gold);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--gold-soft);
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .nav-pill-btn:hover {
-      background: rgba(255, 215, 0, 0.18);
-    }
-
     .lock-now-btn {
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
       border: 1px solid var(--border-gold);
       background: rgba(255, 215, 0, 0.12);
@@ -308,39 +293,38 @@
 
     .hero-card {
       display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 16px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 14px;
       background: var(--card-bg);
       border: 1px solid var(--border-gold);
       border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 22px;
-      box-shadow: 0 0 24px rgba(120, 50, 220, 0.2);
+      padding: 18px;
+      margin-bottom: 18px;
     }
 
     .hero-title {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--gold-soft);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .hero-sub {
       font-size: 13px;
       color: var(--text-sub);
-      line-height: 1.5;
-      margin-bottom: 14px;
+      line-height: 1.45;
+      margin-bottom: 12px;
     }
 
     .pill-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .pill {
-      font-size: 12px;
-      padding: 5px 11px;
+      font-size: 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 215, 0, 0.1);
       border: 1px solid rgba(255, 215, 0, 0.3);
@@ -348,10 +332,10 @@
     }
 
     .rate-box {
-      background: rgba(12, 8, 26, 0.85);
+      background: rgba(12, 8, 26, 0.88);
       border: 1px solid rgba(255, 215, 0, 0.28);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -364,16 +348,16 @@
     }
 
     .rate-value {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--gold);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .rate-note {
       font-size: 11px;
       color: #9e94c4;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .section-head {
@@ -381,13 +365,12 @@
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      margin-top: 22px;
+      gap: 6px;
+      margin: 18px 0 10px;
     }
 
     .section-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--gold-soft);
     }
@@ -397,20 +380,97 @@
       color: var(--text-sub);
     }
 
+    /* 신용 정보 & 맞춤 대출 은행 추천 */
+    .credit-loan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .score-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .score-input {
+      width: 110px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-gold);
+      background: rgba(12, 8, 26, 0.95);
+      color: var(--gold-soft);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .score-main {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .score-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .loan-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .loan-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(12, 8, 26, 0.86);
+      border: 1px solid rgba(255, 215, 0, 0.24);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .loan-bank {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .loan-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    /* 핵심 뱅킹 모듈 2x5 */
     .module-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .mod-card {
       background: var(--card-bg);
       border: 1px solid rgba(255, 215, 0, 0.24);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
       cursor: pointer;
-      transition: 0.18s;
+      transition: 0.15s;
     }
 
     .mod-card:hover {
@@ -422,17 +482,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .mod-icon {
-      font-size: 18px;
+      margin-bottom: 8px;
     }
 
     .badge-live {
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(46, 213, 115, 0.18);
       color: #55efc4;
@@ -442,7 +498,7 @@
     .badge-soon {
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(162, 155, 254, 0.18);
       color: #c7c2ff;
@@ -450,40 +506,41 @@
     }
 
     .mod-name {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .mod-desc {
       font-size: 11px;
       color: var(--text-sub);
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
+    /* 2x3 테스트 돈 시뮬레이션 */
     .sim-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .sim-input {
-      padding: 8px 12px;
-      border-radius: 10px;
+      padding: 7px 11px;
+      border-radius: 9px;
       border: 1px solid var(--border-gold);
-      background: rgba(12, 8, 26, 0.9);
+      background: rgba(12, 8, 26, 0.92);
       color: var(--gold-soft);
       font-size: 14px;
       font-weight: 700;
-      width: 170px;
+      width: 155px;
     }
 
     .preset-btn {
-      padding: 7px 12px;
-      border-radius: 9px;
+      padding: 7px 11px;
+      border-radius: 8px;
       border: 1px solid rgba(255, 215, 0, 0.3);
       background: rgba(255, 255, 255, 0.05);
       color: var(--gold-soft);
@@ -494,14 +551,14 @@
     .sim-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
     .sim-card {
       background: var(--card-bg);
       border: 1px solid rgba(255, 215, 0, 0.24);
       border-radius: 14px;
-      padding: 15px;
+      padding: 13px;
     }
 
     .sim-head {
@@ -510,141 +567,37 @@
       align-items: center;
       font-size: 12px;
       color: var(--text-sub);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .sim-rate {
       color: var(--gold);
       font-weight: 700;
       background: rgba(255, 215, 0, 0.12);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
     .sim-total {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--gold-soft);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .sim-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-sub);
     }
 
-    .info-panel {
-      background: var(--card-bg);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .comp-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .comp-box {
-      background: rgba(12, 8, 26, 0.82);
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .comp-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--gold-soft);
-      margin-bottom: 6px;
-    }
-
-    .comp-desc {
-      font-size: 12px;
-      color: var(--text-sub);
-      line-height: 1.5;
-    }
-
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .hub-item {
-      background: rgba(12, 8, 26, 0.85);
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: var(--text-main);
-    }
-
-    .hub-item strong {
-      color: var(--gold-soft);
-    }
-
-    .doc-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .doc-tab {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-gold);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--gold-soft);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .doc-tab.active {
-      background: var(--gold);
-      color: #140b24;
-    }
-
-    .doc-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      max-height: 520px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .doc-card {
-      background: rgba(12, 8, 26, 0.86);
-      border: 1px solid rgba(255, 215, 0, 0.2);
-      border-radius: 12px;
-      padding: 13px 15px;
-    }
-
-    .doc-q {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-soft);
-      margin-bottom: 5px;
-    }
-
-    .doc-a {
-      font-size: 12px;
-      color: var(--text-sub);
-      line-height: 1.55;
-    }
-
+    /* 하단 고정 바: 홈 / 이율 / 웹삼 뱅크 / 전체 */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 58px;
-      background: rgba(12, 8, 26, 0.96);
+      height: 56px;
+      background: rgba(12, 8, 26, 0.97);
       border-top: 1px solid var(--border-gold);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -659,7 +612,6 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      padding: 8px 4px;
       height: 100%;
     }
 
@@ -668,10 +620,10 @@
       background: rgba(255, 215, 0, 0.08);
     }
 
-    @media (max-width: 960px) {
-      .hero-card { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .hero-card, .credit-loan-grid { grid-template-columns: 1fr; }
       .module-grid { grid-template-columns: repeat(2, 1fr); }
-      .sim-grid, .comp-grid, .hub-grid { grid-template-columns: 1fr; }
+      .sim-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -739,15 +691,11 @@
     </div>
   </div>
 
-  <!-- ==================== 2. 메인 뱅킹 화면 ==================== -->
+  <!-- ==================== 2. 메인 화면 ==================== -->
   <div id="mainApp">
     <div class="top-bar">
       <div id="topStatusText">HK-BANK 무점포 인터넷 뱅킹 · 6자리 인증 접속 중</div>
       <div class="top-right-tools">
-        <button type="button" class="nav-pill-btn" onclick="goHome()">홈</button>
-        <button type="button" class="nav-pill-btn" onclick="goRates()">이율</button>
-        <button type="button" class="nav-pill-btn" onclick="goWeb3Bank()">웹쓰리 뱅크</button>
-        <button type="button" class="nav-pill-btn" onclick="toggleFullScreen()">전체 화면</button>
         <select id="langSelectMain" class="lang-select" onchange="changeLanguage(this.value)"></select>
         <button type="button" class="lock-now-btn" id="btnLockNow" onclick="lockScreenNow()">🔒 잠금</button>
       </div>
@@ -757,8 +705,7 @@
       <div>
         <div class="hero-title" id="heroTitle">HK-BANK 스마트 인터넷 뱅킹</div>
         <p class="hero-sub" id="heroSub">
-          무점포 인터넷 뱅킹 서비스입니다. 6자리 PIN 또는 패턴 인증으로 빠르게 진입하고,
-          테스트 돈 시뮬레이션과 핵심 뱅킹 모듈을 확인하세요.
+          무점포 인터넷 뱅킹입니다. 신용 정보와 맞는 대출 은행을 바로 확인하고, 테스트 돈 시뮬레이션과 핵심 모듈을 사용하세요.
         </p>
         <div class="pill-row">
           <span class="pill" id="pill1">6자리 PIN · 패턴 인증</span>
@@ -773,6 +720,32 @@
       </div>
     </section>
 
+    <!-- 신용 정보 & 맞는 대출 은행 추천 -->
+    <div class="section-head">
+      <div class="section-title" id="creditLoanTitle">신용 정보 &amp; 맞는 대출 은행 추천</div>
+      <div class="section-note" id="creditLoanNote">점수를 조절하면 조건에 맞는 대출 은행 안내가 바뀝니다</div>
+    </div>
+
+    <section class="credit-loan-grid">
+      <div class="panel-box">
+        <div style="font-size: 13px; color: var(--text-sub);" id="creditScoreLabel">내 신용점수 (300~1000점)</div>
+        <div class="score-controls">
+          <input id="creditScoreInput" class="score-input" type="number" min="300" max="1000" value="840" oninput="renderCreditAndLoans()" />
+          <button type="button" class="preset-btn" onclick="setCreditScore(920)">920점</button>
+          <button type="button" class="preset-btn" onclick="setCreditScore(780)">780점</button>
+          <button type="button" class="preset-btn" onclick="setCreditScore(640)">640점</button>
+        </div>
+        <div class="score-main" id="creditScoreDisplay">840점</div>
+        <div class="score-sub" id="creditGradeDesc">우량 신용 등급 · 1금융권·인터넷전문은행 우대 한도 유리</div>
+      </div>
+
+      <div class="panel-box">
+        <div style="font-size: 13px; font-weight: 700; color: var(--gold-soft); margin-bottom: 10px;" id="loanRecHeading">맞춤형 대출 은행 추천</div>
+        <div class="loan-cards" id="loanRecList"></div>
+      </div>
+    </section>
+
+    <!-- 핵심 뱅킹 모듈 2x5 -->
     <div class="section-head">
       <div class="section-title" id="modSectionTitle">핵심 뱅킹 모듈 (2×5 / 5×2 반응형)</div>
       <div class="section-note" id="modSectionNote">준비 중인 기능에는 Coming soon 배지가 표시됩니다</div>
@@ -780,58 +753,59 @@
 
     <section class="module-grid">
       <div class="mod-card" onclick="openModuleMsg('6자리 PIN 지갑')">
-        <div class="mod-top"><span class="mod-icon">🔐</span><span class="badge-live">LIVE</span></div>
+        <div class="mod-top"><span>🔐</span><span class="badge-live">LIVE</span></div>
         <div class="mod-name" id="mod1Name">6자리 PIN 지갑</div>
         <div class="mod-desc" id="mod1Desc">빠른 무점포 계좌 진입 및 잔액 확인</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('즉시 이체')">
-        <div class="mod-top"><span class="mod-icon">⚡</span><span class="badge-live">LIVE</span></div>
+        <div class="mod-top"><span>⚡</span><span class="badge-live">LIVE</span></div>
         <div class="mod-name" id="mod2Name">즉시 이체</div>
         <div class="mod-desc" id="mod2Desc">실시간 계좌 송금 및 이체 내역 조회</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('1년 만기 예금')">
-        <div class="mod-top"><span class="mod-icon">🏦</span><span class="badge-live">LIVE</span></div>
+        <div class="mod-top"><span>🏦</span><span class="badge-live">LIVE</span></div>
         <div class="mod-name" id="mod3Name">1년 만기 예금</div>
         <div class="mod-desc" id="mod3Desc">1년 만기 기준 고시 이율 안내</div>
       </div>
-      <div class="mod-card" onclick="openModuleMsg('신용점수 대출')">
-        <div class="mod-top"><span class="mod-icon">📊</span><span class="badge-live">LIVE</span></div>
-        <div class="mod-name" id="mod4Name">신용점수 대출</div>
-        <div class="mod-desc" id="mod4Desc">점수별 한도·금리 맞춤 시뮬레이션</div>
+      <div class="mod-card" onclick="scrollToCreditLoan()">
+        <div class="mod-top"><span>📊</span><span class="badge-live">LIVE</span></div>
+        <div class="mod-name" id="mod4Name">신용·대출 추천</div>
+        <div class="mod-desc" id="mod4Desc">신용 정보 확인 및 맞춤 대출 은행 안내</div>
       </div>
-      <div class="mod-card" onclick="openModuleMsg('테스트 돈 2×3')">
-        <div class="mod-top"><span class="mod-icon">🧪</span><span class="badge-live">LIVE</span></div>
+      <div class="mod-card" onclick="goRates()">
+        <div class="mod-top"><span>🧪</span><span class="badge-live">LIVE</span></div>
         <div class="mod-name" id="mod5Name">테스트 돈 2×3</div>
         <div class="mod-desc" id="mod5Desc">6가지 시나리오 테스트 계산기</div>
       </div>
 
       <div class="mod-card" onclick="openModuleMsg('UBI & 재단 배분')">
-        <div class="mod-top"><span class="mod-icon">🌱</span><span class="badge-live">LIVE</span></div>
+        <div class="mod-top"><span>🌱</span><span class="badge-live">LIVE</span></div>
         <div class="mod-name" id="mod6Name">UBI &amp; 재단 배분</div>
         <div class="mod-desc" id="mod6Desc">순이익 30% UBI · 30% 경영비 · 최대 30% 재단</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('HK 가상카드')">
-        <div class="mod-top"><span class="mod-icon">💳</span><span class="badge-soon">Coming soon</span></div>
+        <div class="mod-top"><span>💳</span><span class="badge-soon">Coming soon</span></div>
         <div class="mod-name" id="mod7Name">HK 가상카드</div>
         <div class="mod-desc" id="mod7Desc">모바일 결제 카드 발급 서비스</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('가족 모임통장')">
-        <div class="mod-top"><span class="mod-icon">👨 👩 👧 👦</span><span class="badge-soon">Coming soon</span></div>
+        <div class="mod-top"><span>👨 👩 👧 👦</span><span class="badge-soon">Coming soon</span></div>
         <div class="mod-name" id="mod8Name">가족 모임통장</div>
         <div class="mod-desc" id="mod8Desc">가족 공유 계좌 및 공동 관리</div>
       </div>
       <div class="mod-card" onclick="goWeb3Bank()">
-        <div class="mod-top"><span class="mod-icon">🌐</span><span class="badge-live">LIVE</span></div>
-        <div class="mod-name" id="mod9Name">웹쓰리 뱅크</div>
+        <div class="mod-top"><span>🌐</span><span class="badge-live">LIVE</span></div>
+        <div class="mod-name" id="mod9Name">웹삼 뱅크</div>
         <div class="mod-desc" id="mod9Desc">HKWB 디지털 뱅크 이동 및 연계</div>
       </div>
       <div class="mod-card" onclick="openModuleMsg('AI 재무 코치')">
-        <div class="mod-top"><span class="mod-icon">✨</span><span class="badge-soon">Coming soon</span></div>
+        <div class="mod-top"><span>✨</span><span class="badge-soon">Coming soon</span></div>
         <div class="mod-name" id="mod10Name">AI 재무 코치</div>
         <div class="mod-desc" id="mod10Desc">맞춤 자산·저축 플랜 어드바이저</div>
       </div>
     </section>
 
+    <!-- 2x3 테스트 돈 시뮬레이션 -->
     <div class="section-head">
       <div class="section-title" id="simSectionTitle">2×3 테스트 돈 시뮬레이션</div>
       <div class="section-note" id="simSectionNote">테스트 금액을 입력하면 6개 시나리오 결과가 즉시 계산됩니다</div>
@@ -845,63 +819,14 @@
     </div>
 
     <section class="sim-grid" id="simGrid"></section>
-
-    <div class="section-head">
-      <div class="section-title" id="compSectionTitle">컴플라이언스 · 21개국 디지털 자산법 · FATF 트래블 룰</div>
-      <div class="section-note" id="compSectionNote">해킹 방어 및 실시간 제재 리스트 연동 체계</div>
-    </div>
-
-    <section class="info-panel comp-grid">
-      <div class="comp-box">
-        <div class="comp-title" id="comp1Title">21개국 디지털 자산법 &amp; 해킹 방어</div>
-        <div class="comp-desc" id="comp1Desc">주요 21개국 관할 규제 정합성 검토, 다중 서명·이상 거래 탐지·무점포 보안 게이트를 통한 해킹 방어 컴플라이언스를 적용합니다.</div>
-      </div>
-      <div class="comp-box">
-        <div class="comp-title" id="comp2Title">FATF 트래블 룰 &amp; 실시간 제재 리스트</div>
-        <div class="comp-desc" id="comp2Desc">발신·수신자 정보 검증(FATF Travel Rule) 및 글로벌 실시간 제재 리스트 자동 대조로 고위험 거래를 사전에 차단합니다.</div>
-      </div>
-      <div class="comp-box">
-        <div class="comp-title" id="comp3Title">순이익 배분 &amp; 인도적 구호 파트너</div>
-        <div class="comp-desc" id="comp3Desc">순이익 30% UBI, 30% 회사 경영비, 최대 30% HK 사회재단 원칙과 국경없는의사회·세이브더칠드런·유엔난민기구 구호 연계를 지원합니다.</div>
-      </div>
-    </section>
-
-    <div class="section-head">
-      <div class="section-title" id="hubSectionTitle">9대 HK 글로벌 에코시스템 허브</div>
-      <div class="section-note" id="hubSectionNote">해오름 특별시(울산·경주·포항) 및 글로벌 전략 산업 클러스터</div>
-    </div>
-
-    <section class="info-panel hub-grid">
-      <div class="hub-item"><strong>1. 로봇</strong> · HK-ROBOT</div>
-      <div class="hub-item"><strong>2. 스마트 글래스(안경폰)</strong> · HK-NEXUS</div>
-      <div class="hub-item"><strong>3. 도심항공교통(UAM)</strong> · HK-UAM</div>
-      <div class="hub-item"><strong>4. 인공태양</strong> · HK-FUSION</div>
-      <div class="hub-item"><strong>5. 퀀텀바이오</strong> · HK-QUANTUMBIO</div>
-      <div class="hub-item"><strong>6. 우주모빌리티</strong> · HK-SPACE</div>
-      <div class="hub-item"><strong>7. 부품뱅크</strong> · HK-PARTSBANK</div>
-      <div class="hub-item"><strong>8. 국방기술</strong> · HK-DEFENCE HUB</div>
-      <div class="hub-item"><strong>9. T165 초특급 랜드마크 허브</strong> · 165층 사옥 &amp; 구호 우선권</div>
-    </section>
-
-    <div class="section-head">
-      <div class="section-title" id="docSectionTitle">백서 서술형 50선 · 자주 묻는 질문 20선</div>
-      <div class="section-note" id="docSectionNote">탭을 눌러 백서 50개 항목과 FAQ 20개 항목을 확인하세요</div>
-    </div>
-
-    <section class="info-panel">
-      <div class="doc-controls">
-        <button type="button" class="doc-tab active" id="tabWp50" onclick="switchDocTab('wp', this)">백서 50선 (1~50)</button>
-        <button type="button" class="doc-tab" id="tabFaq20" onclick="switchDocTab('faq', this)">FAQ 20선 (1~20)</button>
-      </div>
-      <div class="doc-list" id="docList"></div>
-    </section>
   </div>
 
+  <!-- 하단 고정 바: 홈 / 이율 / 웹삼 뱅크 / 전체 -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" id="navHome" onclick="goHome(this)">홈</button>
     <button type="button" class="nav-btn" id="navRates" onclick="goRates(this)">이율</button>
-    <button type="button" class="nav-btn" id="navWeb3" onclick="goWeb3Bank(this)">웹쓰리 뱅크</button>
-    <button type="button" class="nav-btn" id="navFull" onclick="toggleFullScreen(this)">전체 화면</button>
+    <button type="button" class="nav-btn" id="navWeb3" onclick="goWeb3Bank(this)">웹삼 뱅크</button>
+    <button type="button" class="nav-btn" id="navFull" onclick="toggleFullScreen(this)">전체</button>
   </nav>
 
   <script>
@@ -952,7 +877,7 @@
         topStatus: "HK-BANK 무점포 인터넷 뱅킹 · 6자리 인증 접속 중",
         lockNow: "🔒 잠금",
         heroTitle: "HK-BANK 스마트 인터넷 뱅킹",
-        heroSub: "무점포 인터넷 뱅킹 서비스입니다. 6자리 PIN 또는 패턴 인증으로 빠르게 진입하고, 테스트 돈 시뮬레이션과 핵심 뱅킹 모듈을 확인하세요.",
+        heroSub: "무점포 인터넷 뱅킹입니다. 신용 정보와 맞는 대출 은행을 바로 확인하고, 테스트 돈 시뮬레이션과 핵심 모듈을 사용하세요.",
         pill1: "6자리 PIN · 패턴 인증",
         pill2: "KYC / KYB 불필요",
         pill3: "순이익 30% UBI · 30% 경영비 · 최대 30% HK 사회재단",
@@ -967,8 +892,8 @@
         preset50m: "5,000만",
         navHome: "홈",
         navRates: "이율",
-        navWeb3: "웹쓰리 뱅크",
-        navFull: "전체 화면",
+        navWeb3: "웹삼 뱅크",
+        navFull: "전체",
         selectedPrefix: "[",
         selectedSuffix: "] 모듈이 선택되었습니다."
       },
@@ -991,7 +916,7 @@
         topStatus: "HK-BANK Branchless Internet Banking · Authenticated",
         lockNow: "🔒 Lock",
         heroTitle: "HK-BANK Smart Internet Banking",
-        heroSub: "Branchless internet banking with quick 6-digit PIN or pattern entry, test money simulation, and core banking modules.",
+        heroSub: "Branchless internet banking with credit score check, matched loan banks, and test money simulation.",
         pill1: "6-Digit PIN · Pattern Auth",
         pill2: "No KYC / KYB Required",
         pill3: "Net Profit: 30% UBI · 30% Ops · Up to 30% HK Foundation",
@@ -1007,7 +932,7 @@
         navHome: "Home",
         navRates: "Rates",
         navWeb3: "Web3 Bank",
-        navFull: "Full Screen",
+        navFull: "All",
         selectedPrefix: "Module [",
         selectedSuffix: "] selected."
       },
@@ -1030,7 +955,7 @@
         topStatus: "HK-BANK 店舗レスインターネットバンキング · 認証済み",
         lockNow: "🔒 ロック",
         heroTitle: "HK-BANK スマートインターネットバンキング",
-        heroSub: "6桁PINまたはパターンで素早くアクセスし、テスト資金シミュレーションと主要モジュールを確認できます。",
+        heroSub: "信用情報と条件に合う融資先、テスト資金シミュレーションをシンプルに確認できます。",
         pill1: "6桁PIN · パターン認証",
         pill2: "KYC / KYB不要",
         pill3: "純利益 30% UBI · 30% 運営費 · 最大30% HK社会財団",
@@ -1046,7 +971,7 @@
         navHome: "ホーム",
         navRates: "金利",
         navWeb3: "Web3バンク",
-        navFull: "全画面",
+        navFull: "全体",
         selectedPrefix: "[",
         selectedSuffix: "] モジュールが選択されました。"
       },
@@ -1069,7 +994,7 @@
         topStatus: "HK-BANK 无网点互联网银行 · 已验证",
         lockNow: "🔒 锁定",
         heroTitle: "HK-BANK 智能互联网银行",
-        heroSub: "无网点互联网银行服务，支持6位PIN或图案快速登录，并提供测试资金模拟与核心模块。",
+        heroSub: "无网点互联网银行，支持信用信息查询、匹配贷款银行推荐与测试资金模拟。",
         pill1: "6位PIN · 图案验证",
         pill2: "无需 KYC / KYB",
         pill3: "净利润 30% UBI · 30% 运营 · 最高30% HK基金会",
@@ -1085,7 +1010,7 @@
         navHome: "首页",
         navRates: "利率",
         navWeb3: "Web3银行",
-        navFull: "全屏",
+        navFull: "全部",
         selectedPrefix: "已选择模块 [",
         selectedSuffix: "]。"
       }
@@ -1122,55 +1047,12 @@
       };
     });
 
-    const WHITEPAPER_50 = Array.from({ length: 50 }, (_, idx) => {
-      const n = idx + 1;
-      const topics = [
-        "HK-BANK 무점포 인터넷 뱅킹 아키텍처와 6자리 PIN·패턴 보안 게이트 설계",
-        "KYC/KYB 비의무 진입 구조와 21개국 디지털 자산 규제 정합성 체계",
-        "FATF 트래블 룰 검증 프로토콜 및 실시간 제재 리스트 자동 스크리닝",
-        "순이익 30% UBI, 30% 회사 경영비, 최대 30% HK 사회재단 배분 거버넌스",
-        "국경없는의사회·세이브더칠드런·유엔난민기구 인도적 구호 협력 및 T165 우선 입주 정책",
-        "해오름 특별시(울산·경주·포항) 기반 9대 HK 글로벌 에코시스템 연계 전략",
-        "HK-NEXUS 스마트 글래스(안경폰) 30g 이하·36시간 배터리·다초점/변색 렌즈 비전",
-        "AGI/ASI(삐니) 시간 단위 금리 고시 및 1년 만기 기준 이자율 운영 원칙",
-        "2×3 테스트 돈 시뮬레이션 엔진과 실시간 금융 연산 투명성",
-        "무중단 클라우드·다중 서명·이상 거래 차단을 통한 해킹 방어 체계"
-      ];
-      const topic = topics[(n - 1) % topics.length];
-      return {
-        q: `백서 ${n}. ${topic}`,
-        a: `항목 ${n} 서술형 요약: HK-BANK는 무점포 디지털 금융 환경에서 사용자 접근성과 보안성을 동시에 확보하기 위해 ${topic}을(를) 표준 운영 기준으로 삼고, 외부 감사 및 규제 요건 변화에 맞춰 단계적으로 고도화합니다.`
-      };
-    });
-
-    const FAQ_20 = Array.from({ length: 20 }, (_, idx) => {
-      const n = idx + 1;
-      const faqs = [
-        ["HK-BANK는 오프라인 지점이 있나요?", "무점포 인터넷 뱅킹으로 운영되며 모바일·웹 환경에서 6자리 PIN 또는 패턴 인증으로 바로 이용하실 수 있습니다."],
-        ["기본 테스트 비밀번호와 패턴은 무엇인가요?", "테스트 기본 비밀번호는 123456이며, 패턴 잠금 기본 순서는 1 → 2 → 5 → 8입니다."],
-        ["언어 설정은 몇 개국어를 지원하나요?", "한국어와 영어를 포함한 22개 언어를 드롭다운에서 즉시 전환할 수 있습니다."],
-        ["하단 고정 바에는 어떤 메뉴가 있나요?", "홈, 이율, 웹쓰리 뱅크, 전체 화면 버튼이 고정 바에 배치되어 있습니다."],
-        ["웹쓰리 뱅크를 누르면 어디로 이동하나요?", "HKWB 디지털 뱅크(https://ljw2358.github.io/HKWB/)로 연결됩니다."],
-        ["1년 만기 이자율은 어떻게 안내되나요?", "현재 1년 만기 기준 고시 이율(연 8.20%, 6~10% 벤치마크 범위)을 중심으로 안내합니다."],
-        ["2×3 테스트 돈 시뮬레이션은 어떻게 쓰나요?", "금액을 입력하거나 100만·1,000만·5,000만 버튼을 누르면 6가지 시나리오가 즉시 계산됩니다."],
-        ["순이익 배분 비율은 어떻게 되나요?", "순이익 30% UBI, 30% 회사 경영비, 최대 30% HK 사회재단 배분 원칙을 따릅니다."],
-        ["컴플라이언스는 어떤 기준을 따르나요?", "21개국 디지털 자산법, 해킹 방어 컴플라이언스, FATF 트래블 룰, 실시간 제재 리스트를 반영합니다."],
-        ["9대 에코시스템 허브에는 무엇이 포함되나요?", "로봇, 스마트 글래스(HK-NEXUS), UAM, 인공태양, 퀀텀바이오, 우주모빌리티, 부품뱅크, 국방기술, T165 랜드마크 허브를 포함합니다."]
-      ];
-      const [qBase, aBase] = faqs[(n - 1) % faqs.length];
-      return {
-        q: `FAQ ${n}. ${qBase}`,
-        a: `${aBase} (상세 운영 매뉴얼 및 정책 업데이트는 공식 공지를 통해 안내됩니다.)`
-      };
-    });
-
     const CORRECT_PIN = localStorage.getItem("hk_pin") || "123456";
     const CORRECT_PAT = localStorage.getItem("hk_pat") || "1-2-5-8";
 
     let currentLang = localStorage.getItem("hk_lang") || "ko";
     let pinInput = "";
     let patInput = [];
-    let currentDocTab = "wp";
 
     function t(key) {
       const pack = BASE_I18N[currentLang] || BASE_I18N.en;
@@ -1305,8 +1187,8 @@
     function openMainApp() {
       document.getElementById("lockScreen").style.display = "none";
       document.getElementById("mainApp").style.display = "block";
+      renderCreditAndLoans();
       renderSim();
-      renderDocs();
     }
 
     function lockScreenNow() {
@@ -1316,6 +1198,54 @@
       document.getElementById("lockMsg").textContent = "";
       document.getElementById("mainApp").style.display = "none";
       document.getElementById("lockScreen").style.display = "flex";
+    }
+
+    function setCreditScore(score) {
+      document.getElementById("creditScoreInput").value = score;
+      renderCreditAndLoans();
+    }
+
+    function renderCreditAndLoans() {
+      const raw = Number(document.getElementById("creditScoreInput").value) || 750;
+      const score = Math.max(300, Math.min(1000, raw));
+      document.getElementById("creditScoreDisplay").textContent = score + "점";
+
+      let gradeText = "";
+      let banks = [];
+
+      if (score >= 850) {
+        gradeText = "최상위 신용 구간 · 주요 은행 저금리·고한도 대출 적합";
+        banks = [
+          { bank: "HK-BANK 우량 신용대출", info: "예상 연 4.3~5.1% · 한도 최대 1.2억 원" },
+          { bank: "1금융권 다이렉트 직장인·사업자론", info: "예상 연 4.5~5.4% · 중도상환 해약금 우대" },
+          { bank: "인터넷전문은행 비상금·마이너스 한도", info: "예상 연 4.8~6.0% · 비대면 즉시 심사" }
+        ];
+      } else if (score >= 700) {
+        gradeText = "표준 우량 구간 · 인터넷전문은행·시중은행 중금리 상품 적합";
+        banks = [
+          { bank: "HK-BANK 스마트 중금리 대출", info: "예상 연 5.8~7.6% · 한도 최대 6,000만 원" },
+          { bank: "인터넷전문은행 중신용 플러스론", info: "예상 연 6.2~8.4% · 모바일 간편 신청" },
+          { bank: "새마을금고·신협 조합원 맞춤 대출", info: "예상 연 5.5~7.9% · 지역·조합 조건 연계" }
+        ];
+      } else {
+        gradeText = "신용 관리·보완 구간 · 서민금융·정책연계 상품 중심 안내";
+        banks = [
+          { bank: "서민금융진흥원 정책서민금융 연계", info: "햇살론·새희망홀씨 등 정책 조건 확인" },
+          { bank: "저축은행 사잇돌·중금리 단계별 상품", info: "소액 분할 상환·신용점수 개선 병행" },
+          { bank: "HK-BANK 신용점수 개선 플랜", info: "소액 자동이체·연체 예방으로 점수 상승 유도" }
+        ];
+      }
+
+      document.getElementById("creditGradeDesc").textContent = gradeText;
+      document.getElementById("loanRecList").innerHTML = banks.map(b => `
+        <div class="loan-card">
+          <div>
+            <div class="loan-bank">${b.bank}</div>
+            <div class="loan-meta">${b.info}</div>
+          </div>
+          <button type="button" class="btn-gold" onclick="alert('${b.bank} 조건을 확인합니다.')">확인</button>
+        </div>
+      `).join("");
     }
 
     function setPrincipal(val) {
@@ -1352,26 +1282,13 @@
       }).join("");
     }
 
-    function switchDocTab(tab, btn) {
-      currentDocTab = tab;
-      document.querySelectorAll(".doc-tab").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderDocs();
-    }
-
-    function renderDocs() {
-      const items = currentDocTab === "wp" ? WHITEPAPER_50 : FAQ_20;
-      const listEl = document.getElementById("docList");
-      listEl.innerHTML = items.map(item => `
-        <div class="doc-card">
-          <div class="doc-q">${item.q}</div>
-          <div class="doc-a">${item.a}</div>
-        </div>
-      `).join("");
-    }
-
     function openModuleMsg(name) {
       alert(t("selectedPrefix") + name + t("selectedSuffix"));
+    }
+
+    function scrollToCreditLoan() {
+      const el = document.getElementById("creditLoanTitle");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
     }
 
     function setActiveNav(btn) {
