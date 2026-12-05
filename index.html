@@ -2,1048 +2,1096 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#070b14" />
-  <title>HKWB · HK-NEXUS 통합 플랫폼</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKWB · HK BANK · HK-NEXUS 통합 웹3 뱅킹 허브</title>
   <style>
     :root {
-      --bg-main: #070b14;
-      --bg-card: #0e1626;
-      --bg-card-2: #142036;
-      --bg-elevated: #192844;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-accent: rgba(56, 189, 248, 0.45);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-cyan: #38bdf8;
-      --accent-indigo: #818cf8;
-      --accent-emerald: #34d399;
-      --accent-amber: #fbbf24;
-      --accent-rose: #fb7185;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --bottom-nav-h: 68px;
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --transition-fast: 0.18s ease;
+      --bg-deep: #0b0618;
+      --bg-navy: #120d2b;
+      --bg-purple: #26124d;
+      --card-bg: rgba(25, 14, 52, 0.92);
+      --card-border: rgba(246, 196, 83, 0.35);
+      --gold: #f6c453;
+      --gold-soft: #ffe08a;
+      --text-main: #f7f4ff;
+      --text-sub: #c4b8e6;
+      --accent-green: #2ee59d;
+      --accent-red: #ff6b81;
+      --shadow-gold: 0 0 24px rgba(246, 196, 83, 0.18);
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg-main);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+
+    body {
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #37176e 0%, var(--bg-navy) 45%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 84px;
       line-height: 1.5;
-      min-height: 100dvh;
-      overflow-x: hidden;
     }
 
-    .app-shell {
-      min-height: 100dvh;
-      padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 24px);
-      background:
-        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(129, 140, 248, 0.14), transparent 45%),
-        var(--bg-main);
-    }
-
-    .top-header {
+    /* 상단 헤더 */
+    .top-bar {
       position: sticky;
       top: 0;
       z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 12px 16px;
-      background: rgba(7, 11, 20, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(11, 6, 24, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
     }
 
-    .brand-block {
+    .brand-group {
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 0;
     }
 
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: #04101d;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
-      flex-shrink: 0;
+    .icon-btn {
+      background: rgba(246, 196, 83, 0.12);
+      border: 1px solid var(--card-border);
+      color: var(--gold-soft);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: rgba(246, 196, 83, 0.24);
     }
 
     .brand-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.4px;
     }
 
     .brand-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 11px;
+      color: var(--text-sub);
     }
 
-    .lang-picker-wrap {
-      position: relative;
-      display: inline-flex;
+    .lang-box {
+      display: flex;
       align-items: center;
-      flex-shrink: 0;
+      gap: 6px;
     }
 
     .lang-select {
-      appearance: none;
-      background: var(--bg-card-2);
-      color: var(--text-primary);
-      border: 1px solid var(--border-accent);
-      border-radius: 999px;
-      padding: 6px 28px 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      background: #1b0f3a;
+      color: var(--gold-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      max-width: 138px;
+    }
+
+    /* 햄버거 서랍 메뉴 */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 60;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 300px;
+      max-width: 85vw;
+      height: 100vh;
+      background: #140b2c;
+      border-right: 1px solid var(--card-border);
+      z-index: 70;
+      padding: 20px 16px;
+      overflow-y: auto;
+      transition: left 0.25s ease;
+    }
+
+    .drawer.open {
+      left: 0;
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-section {
+      margin-bottom: 18px;
+    }
+
+    .drawer-label {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .drawer-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(246, 196, 83, 0.2);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
       cursor: pointer;
-      outline: none;
     }
 
-    .lang-chevron {
-      position: absolute;
-      right: 10px;
-      pointer-events: none;
-      font-size: 0.68rem;
-      color: var(--accent-cyan);
+    .drawer-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
     }
 
-    .main-container {
-      max-width: 980px;
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 1080px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    .tab-panel {
+    .view-panel {
       display: none;
-      animation: fadeInTab 0.22s ease;
     }
 
-    .tab-panel.active {
+    .view-panel.active {
       display: block;
     }
 
-    @keyframes fadeInTab {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
       padding: 18px;
-      box-shadow: var(--shadow-card);
       margin-bottom: 16px;
+      box-shadow: var(--shadow-gold);
     }
 
     .card-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .card-title {
-      margin: 0;
-      font-size: 1.05rem;
+      font-size: 17px;
       font-weight: 700;
+      color: var(--gold);
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .badge {
+      font-size: 11px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(246, 196, 83, 0.16);
+      color: var(--gold-soft);
+      border: 1px solid rgba(246, 196, 83, 0.4);
     }
 
-    .pill.emerald {
-      background: rgba(52, 211, 153, 0.14);
-      color: var(--accent-emerald);
-      border-color: rgba(52, 211, 153, 0.28);
+    .badge.green {
+      background: rgba(46, 229, 157, 0.15);
+      color: var(--accent-green);
+      border-color: rgba(46, 229, 157, 0.4);
     }
 
-    .pill.amber {
-      background: rgba(251, 191, 36, 0.14);
-      color: var(--accent-amber);
-      border-color: rgba(251, 191, 36, 0.28);
-    }
-
-    .pill.rose {
-      background: rgba(251, 113, 133, 0.14);
-      color: var(--accent-rose);
-      border-color: rgba(251, 113, 133, 0.28);
-    }
-
-    .grid-2 {
+    /* 요약 그리드 */
+    .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
+      margin-bottom: 16px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-    }
-
-    .metric-box {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+    .stat-box {
+      background: rgba(15, 8, 34, 0.85);
+      border: 1px solid rgba(246, 196, 83, 0.25);
+      border-radius: 12px;
       padding: 14px;
     }
 
-    .metric-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      display: block;
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-sub);
     }
 
-    .metric-value {
-      font-size: 1.25rem;
+    .stat-value {
+      font-size: 20px;
       font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .metric-sub {
-      font-size: 0.75rem;
-      color: var(--accent-emerald);
+      color: var(--gold-soft);
       margin-top: 4px;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition-fast);
-      color: var(--text-primary);
-      background: var(--bg-elevated);
+    .stat-note {
+      font-size: 11px;
+      color: var(--accent-green);
+      margin-top: 2px;
     }
 
-    .btn:hover:not(:disabled) {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-      color: #06101f;
-    }
-
-    .btn-emerald {
-      background: linear-gradient(135deg, var(--accent-emerald), #10b981);
-      color: #04150f;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border-color: var(--border-accent);
-      color: var(--accent-cyan);
-    }
-
-    .section-note {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin: 0 0 12px;
-    }
-
-    .photo-thumb {
-      width: 100%;
-      max-height: 190px;
-      object-fit: cover;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      cursor: zoom-in;
-      display: block;
-    }
-
-    .face-pose-bar {
+    /* 5x2 (PC) / 2x5 (모바일) 액션 그리드 */
+    .action-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin: 12px 0;
-    }
-
-    .face-pose-step {
-      padding: 8px 6px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card-2);
-      border: 1px solid var(--border-subtle);
-      text-align: center;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .face-pose-step.active {
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.14);
-      font-weight: 700;
-    }
-
-    .face-pose-step.done {
-      border-color: var(--accent-emerald);
-      color: var(--accent-emerald);
-      background: rgba(52, 211, 153, 0.14);
-      font-weight: 700;
-    }
-
-    .node-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .action-btn {
+      background: linear-gradient(145deg, rgba(55, 23, 110, 0.75), rgba(20, 11, 44, 0.95));
+      border: 1px solid rgba(246, 196, 83, 0.32);
+      border-radius: 12px;
+      padding: 14px 10px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .action-btn.selected {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 14px rgba(46, 229, 157, 0.25);
+    }
+
+    .action-icon {
+      font-size: 20px;
+    }
+
+    /* 폼 및 입력 요소 */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background: #100826;
+      border: 1px solid rgba(246, 196, 83, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(90deg, #e5ad36, #ffd66b);
+      color: #160b2e;
+      font-weight: 800;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .secondary-btn {
+      background: rgba(246, 196, 83, 0.14);
+      color: var(--gold-soft);
+      font-weight: 700;
+      border: 1px solid rgba(246, 196, 83, 0.4);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* 테이블 */
+    .table-wrap {
+      overflow-x: auto;
       margin-top: 10px;
     }
 
-    .node-tile {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(246, 196, 83, 0.18);
       text-align: left;
-      cursor: pointer;
-      transition: var(--transition-fast);
-      color: var(--text-primary);
     }
 
-    .node-tile:hover {
-      border-color: var(--accent-cyan);
-      transform: translateY(-1px);
+    th {
+      color: var(--gold);
+      background: rgba(246, 196, 83, 0.08);
     }
 
-    .node-tile.active-node {
-      border-color: var(--accent-emerald);
-      background: rgba(52, 211, 153, 0.12);
-    }
-
+    /* 거래 내역 및 로그 */
     .log-box {
-      background: #050911;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+      background: #0d071e;
+      border: 1px solid rgba(246, 196, 83, 0.22);
+      border-radius: 12px;
       padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--accent-emerald);
-      max-height: 170px;
+      max-height: 240px;
       overflow-y: auto;
-      white-space: pre-line;
+      font-size: 12px;
+      margin-top: 12px;
     }
 
-    .lightbox-modal {
+    .log-item {
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+    }
+
+    /* 하단 고정 4탭 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(12, 6, 26, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--card-border);
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-tab.active {
+      color: var(--gold);
+      background: rgba(246, 196, 83, 0.12);
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      z-index: 90;
-      background: rgba(2, 6, 14, 0.92);
-      display: none;
-      flex-direction: column;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 80;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .lightbox-modal.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .lightbox-modal img {
-      max-width: 100%;
-      max-height: 78dvh;
-      border-radius: var(--radius-md);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    .modal-card {
+      background: #180d36;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
     }
 
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      height: calc(var(--bottom-nav-h) + var(--safe-bottom));
-      padding-bottom: var(--safe-bottom);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: rgba(9, 14, 26, 0.94);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 10px;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 0.74rem;
-      font-weight: 600;
+    }
+
+    .close-x {
+      background: none;
+      border: none;
+      color: var(--gold-soft);
+      font-size: 18px;
       cursor: pointer;
-      transition: var(--transition-fast);
     }
 
-    .nav-btn .nav-icon {
-      font-size: 1.15rem;
-      line-height: 1;
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #23124a;
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
     }
 
-    .nav-btn.active {
-      color: var(--accent-cyan);
-      background: linear-gradient(to top, rgba(56, 189, 248, 0.12), transparent);
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .coming-box {
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .coming-box h3 {
+      color: var(--gold);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .coming-box p {
+      color: var(--text-sub);
+      font-size: 13px;
+      margin-bottom: 14px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell" id="appShell">
-    <header class="top-header">
-      <div class="brand-block">
-        <div class="brand-badge">HK</div>
-        <div>
-          <div class="brand-title" id="uiBrandTitle">HKWB · HK-NEXUS</div>
-          <div class="brand-sub" id="uiBrandSub">Web3 디지털 · 인터넷 은행 &amp; 안경폰</div>
-        </div>
+  <!-- 상단 헤더 -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <button type="button" class="icon-btn" onclick="toggleDrawer(true)" aria-label="메뉴">☰</button>
+      <div>
+        <div class="brand-title" data-i18n="brandTitle">HKWB · HK BANK</div>
+        <div class="brand-sub" data-i18n="brandSub">hkwb.world · 추천인 ljw2358 · AI 삐니</div>
       </div>
-
-      <div class="lang-picker-wrap">
-        <select id="langSelect" class="lang-select" aria-label="언어 선택" onchange="applyLanguage(this.value)">
-          <option value="ko" selected>한국어 (KO)</option>
-          <option value="en">English (EN)</option>
-          <option value="zh">中文 (ZH)</option>
-          <option value="ja">日本語 (JA)</option>
-          <option value="vi">Tiếng Việt (VI)</option>
-        </select>
-        <span class="lang-chevron">▼</span>
-      </div>
-    </header>
-
-    <main class="main-container">
-      <!-- [1] 홈 -->
-      <section id="tab-home" class="tab-panel active">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title" id="homeGreeting">환영합니다, 이재완(혜공) 총재님</h2>
-            <span class="pill emerald" id="homeSystemStatus">● 시스템 정상 가동</span>
-          </div>
-          <p class="section-note" id="homeDesc">
-            하단 고정 요소 정리 및 상단 언어 선택 배치 완료. 패턴·지문·6자리 PIN 인증(실패 10회 제한), 정면·좌우·상하·미소(각 3초) 얼굴 인식, 사진 터치 전체 화면 보기, 신분증 스캔, 파이코인 연동, 부산 10대 분산 연동망을 통합 제공합니다.
-          </p>
-          <div class="grid-3">
-            <div class="metric-box">
-              <span class="metric-label">통합 자산 현황</span>
-              <div class="metric-value">₩ 1,284,500,000</div>
-              <div class="metric-sub">HKWB Web3 + 인터넷 은행</div>
-            </div>
-            <div class="metric-box">
-              <span class="metric-label">파이코인 (Pi) 연동</span>
-              <div class="metric-value" id="homePiValue">18,420.50 π</div>
-              <div class="metric-sub" id="homePiSub">지갑 상태: 대기/동기화 준비</div>
-            </div>
-            <div class="metric-box">
-              <span class="metric-label">부산 10대 분산 노드</span>
-              <div class="metric-value" id="homeNodeCount">10 / 10 온라인</div>
-              <div class="metric-sub">노드 클릭 시 다음 절차 자동 실행</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">시스템 대표 이미지 (터치 시 전체 화면 보기)</h3>
-            <span class="pill">탭하여 확대</span>
-          </div>
-          <img
-            class="photo-thumb"
-            src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80"
-            alt="HKWB 분산 노드 및 안경폰 허브"
-            onclick="openPhotoLightbox(this.src, 'HKWB 분산 노드 및 HK-NEXUS 시스템 뷰')"
-          />
-        </div>
-      </section>
-
-      <!-- [2] 이율 -->
-      <section id="tab-rates" class="tab-panel">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">HKWB 금리 · 이율 계산기</h2>
-            <span class="pill amber">최대 연 8.4%</span>
-          </div>
-          <div class="grid-3" style="margin-bottom:14px;">
-            <div class="metric-box">
-              <span class="metric-label">HKWB 인터넷 정기예금</span>
-              <div class="metric-value">4.65%</div>
-              <div class="metric-sub">12개월 기준</div>
-            </div>
-            <div class="metric-box">
-              <span class="metric-label">HKWB Web3 스테이킹</span>
-              <div class="metric-value">8.40%</div>
-              <div class="metric-sub">부산 분산 노드 검증</div>
-            </div>
-            <div class="metric-box">
-              <span class="metric-label">파이코인 유동성 예치</span>
-              <div class="metric-value">5.20%</div>
-              <div class="metric-sub">메인넷 연동 계정</div>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="metric-box">
-              <label class="metric-label" for="ratePrincipal">예치 원금 (원)</label>
-              <input id="ratePrincipal" type="number" value="100000000" step="1000000" style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-main);color:var(--text-primary);" />
-            </div>
-            <div class="metric-box">
-              <label class="metric-label" for="ratePercent">적용 연이율 (%)</label>
-              <input id="ratePercent" type="number" value="8.4" step="0.1" style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-main);color:var(--text-primary);" />
-            </div>
-          </div>
-          <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-            <button type="button" class="btn btn-primary" onclick="calcRate()">1년 예상 이자 계산</button>
-            <span id="rateOutput" class="pill emerald">예상 세전 이자: ₩ 8,400,000</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- [3] 은행 -->
-      <section id="tab-bank" class="tab-panel">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">본인 인증 (패턴 · 지문 · 6자리 PIN 중 택 1)</h2>
-            <span class="pill" id="failCounterBadge">실패: 0 / 10회</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-            <button type="button" class="btn btn-primary" id="btnAuthPattern" onclick="setAuthTab('pattern')">패턴 인증</button>
-            <button type="button" class="btn btn-outline" id="btnAuthFingerprint" onclick="setAuthTab('fingerprint')">지문 인증</button>
-            <button type="button" class="btn btn-outline" id="btnAuthPin" onclick="setAuthTab('pin')">6자리 PIN</button>
-          </div>
-
-          <div id="boxPattern" class="metric-box">
-            <span class="metric-label">정답 패턴: <strong>1 → 2 → 5 → 8 → 9</strong> (각 번호 버튼을 순서대로 누른 뒤 '패턴 확인' 클릭)</span>
-            <div id="patternPad" style="display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center;margin:12px 0;"></div>
-            <div id="patternSeqPreview" style="text-align:center;font-size:0.84rem;color:var(--accent-cyan);margin-bottom:10px;font-weight:700;">
-              선택 순서: 없음
-            </div>
-            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" onclick="checkPattern()">패턴 확인</button>
-              <button type="button" class="btn btn-outline" onclick="fillDemoPattern()">정답 패턴 자동 입력</button>
-              <button type="button" class="btn" onclick="clearPattern()">초기화</button>
-            </div>
-          </div>
-
-          <div id="boxFingerprint" class="metric-box" style="display:none;text-align:center;">
-            <span class="metric-label">지문 센서를 1초 이상 길게 누르세요</span>
-            <button type="button" class="btn btn-emerald" style="margin:10px auto;border-radius:999px;padding:14px 22px;"
-              onmousedown="beginFp()" onmouseup="endFp()" onmouseleave="endFp()"
-              ontouchstart="event.preventDefault();beginFp()" ontouchend="endFp()">
-              👆 지문 센서 터치 유지
-            </button>
-            <div id="fpStatus" class="metric-sub">대기 중</div>
-          </div>
-
-          <div id="boxPin" class="metric-box" style="display:none;">
-            <label class="metric-label" for="pinCodeInput">6자리 PIN 입력 (테스트 기본값: 235812)</label>
-            <div style="display:flex;gap:8px;margin-top:6px;">
-              <input id="pinCodeInput" type="password" inputmode="numeric" maxlength="6" placeholder="6자리 숫자" style="flex:1;padding:9px 12px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-main);color:var(--text-primary);letter-spacing:0.25em;" />
-              <button type="button" class="btn btn-primary" onclick="checkPin()">PIN 확인</button>
-            </div>
-          </div>
-
-          <div id="authResultMsg" style="margin-top:10px;font-size:0.85rem;color:var(--text-secondary);">패턴 번호를 누르거나 '정답 패턴 자동 입력'을 눌러 확인해 보세요.</div>
-        </div>
-
-        <!-- 3-2. 얼굴 인식 (정면 · 좌우 · 상하 · 미소 각 3초) -->
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">얼굴 인식 (정면 · 좌우 · 상하 · 미소 각 3초)</h2>
-            <span class="pill" id="faceOverallBadge">대기 중</span>
-          </div>
-          <div class="face-pose-bar">
-            <div class="face-pose-step" id="pose-front">정면 (3초)</div>
-            <div class="face-pose-step" id="pose-lr">좌우 (3초)</div>
-            <div class="face-pose-step" id="pose-ud">상하 (3초)</div>
-            <div class="face-pose-step" id="pose-smile">미소 (3초)</div>
-            <div class="face-pose-step" id="pose-done">완료</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
-            <button type="button" class="btn btn-emerald" id="btnStartFace" onclick="runFaceRecognition3s()">3초×4단계 얼굴 인식 시작</button>
-            <span id="faceTimerText" class="metric-sub">진행 대기</span>
-          </div>
-          <img
-            id="faceCapturePreview"
-            class="photo-thumb"
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80"
-            alt="얼굴 인식 캡처 사진"
-            onclick="openPhotoLightbox(this.src, '얼굴 인식 캡처 사진 (전체 화면 보기)')"
-          />
-        </div>
-
-        <!-- 3-3. 신분증 스캔 -->
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">신분증 스캔 (운전면허증 → 없을 시 주민등록증)</h2>
-            <span class="pill" id="idScanBadge">미스캔</span>
-          </div>
-          <div id="idWelcomeBanner" class="metric-box" style="margin-bottom:12px;">
-            <div style="font-weight:700;color:var(--accent-cyan);" id="idWelcomeText">신분증을 스캔하시면 성함 기반 환영 인사가 표시됩니다.</div>
-            <div class="metric-sub" id="idDocTypeText">우선 순위: 운전면허증 확인 → 미보유 시 주민등록증 자동 전환</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-            <label class="btn btn-primary" style="cursor:pointer;">
-              📷 신분증 사진 선택/촬영
-              <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleIdFile(event)" />
-            </label>
-            <button type="button" class="btn btn-outline" onclick="simulateIdScan('driver')">운전면허증 스캔 시뮬레이션</button>
-            <button type="button" class="btn btn-outline" onclick="simulateIdScan('resident')">운전면허증 없음 → 주민등록증 스캔</button>
-          </div>
-          <img
-            id="idCardPreview"
-            class="photo-thumb"
-            src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80"
-            alt="신분증 스캔 미리보기"
-            onclick="openPhotoLightbox(this.src, '신분증 스캔 이미지 (전체 화면 보기)')"
-          />
-        </div>
-
-        <!-- 3-4. 파이코인 연동 -->
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">파이코인 (Pi) 메인넷 연동</h2>
-            <span class="pill amber" id="piLinkBadge">미연동</span>
-          </div>
-          <div class="grid-2" style="margin-bottom:10px;">
-            <input id="piWalletAddr" type="text" placeholder="Pi 지갑 주소 입력 (예: GHKWB...2358)" style="padding:10px 12px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-main);color:var(--text-primary);" />
-            <button type="button" class="btn btn-emerald" onclick="connectPiWallet()">파이코인 지갑 연동</button>
-          </div>
-          <div id="piLinkStatus" class="section-note">파이코인 지갑을 연동하면 HKWB 자산과 잔액이 동기화됩니다.</div>
-        </div>
-      </section>
-
-      <!-- [4] 안경폰 & 부산 10대 분산 연동망 -->
-      <section id="tab-nexus" class="tab-panel">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">HK-NEXUS 안경폰 &amp; 부산 10대 분산 연동망</h2>
-            <span class="pill emerald">노드 클릭 시 다음 절차 자동 실행</span>
-          </div>
-          <p class="section-note">
-            부산 10대 분산 노드 중 하나를 누르면 해당 노드 연결과 동시에 <strong>다음 절차(신분증/파이코인/동기화)</strong>가 자동으로 이어서 실행됩니다.
-          </p>
-          <div id="busanNodeGrid" class="node-grid"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">자동 실행 로그</h3>
-            <button type="button" class="btn" onclick="clearLog()">로그 지우기</button>
-          </div>
-          <div id="autoFlowLog" class="log-box">[SYSTEM] HKWB · HK-NEXUS 준비 완료. 부산 10대 노드를 선택해 보세요.</div>
-        </div>
-      </section>
-    </main>
-
-    <!-- 전체 화면 사진 뷰어 -->
-    <div id="photoLightbox" class="lightbox-modal" onclick="closePhotoLightbox()">
-      <img id="lightboxImg" src="" alt="전체 화면 이미지" onclick="event.stopPropagation()" />
-      <div id="lightboxCaption" style="margin-top:12px;color:var(--text-secondary);font-size:0.9rem;"></div>
-      <button type="button" class="btn btn-primary" style="margin-top:12px;" onclick="closePhotoLightbox()">닫기</button>
     </div>
+    <div class="lang-box">
+      <button type="button" class="icon-btn" onclick="openModal('exclamationModal')" title="사진 텍스트 생성">!</button>
+      <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)" aria-label="언어 선택"></select>
+    </div>
+  </header>
 
-    <!-- 하단 고정 4탭 내비게이션 -->
-    <nav class="bottom-nav" aria-label="메인 메뉴">
-      <button type="button" class="nav-btn active" id="nav-home" onclick="switchTab('home')">
-        <span class="nav-icon">🏠</span>
-        <span>홈</span>
-      </button>
-      <button type="button" class="nav-btn" id="nav-rates" onclick="switchTab('rates')">
-        <span class="nav-icon">📊</span>
-        <span>이율</span>
-      </button>
-      <button type="button" class="nav-btn" id="nav-bank" onclick="switchTab('bank')">
-        <span class="nav-icon">🏦</span>
-        <span>은행</span>
-      </button>
-      <button type="button" class="nav-btn" id="nav-nexus" onclick="switchTab('nexus')">
-        <span class="nav-icon">🕶️</span>
-        <span>안경폰</span>
-      </button>
-    </nav>
+  <!-- 햄버거 서랍 -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside id="sideDrawer" class="drawer">
+    <div class="drawer-title">
+      <span>HKWB 내비게이터</span>
+      <button type="button" class="close-x" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <div class="drawer-section">
+      <div class="drawer-label">바로가기</div>
+      <button type="button" class="drawer-btn" onclick="switchTab('home'); toggleDrawer(false);">🏠 홈 (송금·입금·출금·예치·대출)</button>
+      <button type="button" class="drawer-btn" onclick="switchTab('rates'); toggleDrawer(false);">📈 예치 이율 & 수익 배분</button>
+      <button type="button" class="drawer-btn" onclick="switchTab('bank'); toggleDrawer(false);">🏦 HK BANK (COMING SOON)</button>
+      <button type="button" class="drawer-btn" onclick="switchTab('glasses'); toggleDrawer(false);">👓 HK-NEXUS 안경폰 (COMING SOON)</button>
+    </div>
+    <div class="drawer-section">
+      <div class="drawer-label">백서 · 정책 · 고객센터</div>
+      <button type="button" class="drawer-btn" onclick="openModal('whitepaperModal'); toggleDrawer(false);">📘 6섹션 백서 요약</button>
+      <button type="button" class="drawer-btn" onclick="openModal('policyModal'); toggleDrawer(false);">⚖️ 이용약관 · 개인정보 · AML/KYC/KYB</button>
+      <button type="button" class="drawer-btn" onclick="openModal('pinnyModal'); toggleDrawer(false);">🤖 AI 고객센터 삐니 (support@hkwb.world)</button>
+    </div>
+  </aside>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="container">
+    <!-- 1. 홈 탭 -->
+    <section id="view-home" class="view-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" data-i18n="homeTitle">HKWB 통합 자산 & 뱅킹 대시보드</div>
+            <div class="brand-sub" data-i18n="homeDesc">웹3 파이 연동 및 송금 · 입금 · 출금 · 예치 · 대출 시뮬레이터</div>
+          </div>
+          <span class="badge green" id="walletStatusBadge">지갑 미연결</span>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">사용 가능 잔액 (PI)</div>
+            <div class="stat-value" id="balancePi">1,250.00 PI</div>
+            <div class="stat-note" id="balanceKrw">추천코드: ljw2358</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">총 예치 금액 (PI)</div>
+            <div class="stat-value" id="depositPi">500.00 PI</div>
+            <div class="stat-note">중도 해지 이율 2% · 만기 4~23%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">현재 대출 잔액 (PI)</div>
+            <div class="stat-value" id="loanPi">0.00 PI</div>
+            <div class="stat-note">담보/신용 한도 연동 가능</div>
+          </div>
+        </div>
+
+        <!-- 핵심 5기능 그리드 (PC 5x2 / 모바일 2x5) -->
+        <div class="action-grid" id="coreActionGrid">
+          <button type="button" class="action-btn selected" data-action="transfer" onclick="selectAction('transfer')">
+            <span class="action-icon">💸</span>
+            <span>송금</span>
+          </button>
+          <button type="button" class="action-btn" data-action="depositIn" onclick="selectAction('depositIn')">
+            <span class="action-icon">📥</span>
+            <span>입금</span>
+          </button>
+          <button type="button" class="action-btn" data-action="withdraw" onclick="selectAction('withdraw')">
+            <span class="action-icon">📤</span>
+            <span>출금</span>
+          </button>
+          <button type="button" class="action-btn" data-action="depositLock" onclick="selectAction('depositLock')">
+            <span class="action-icon">🔒</span>
+            <span>예치</span>
+          </button>
+          <button type="button" class="action-btn" data-action="loan" onclick="selectAction('loan')">
+            <span class="action-icon">💳</span>
+            <span>대출</span>
+          </button>
+          <button type="button" class="action-btn" data-action="connectWallet" onclick="connectPiWallet()">
+            <span class="action-icon">🔗</span>
+            <span>파이 지갑 연결</span>
+          </button>
+          <button type="button" class="action-btn" data-action="ratesView" onclick="switchTab('rates')">
+            <span class="action-icon">📊</span>
+            <span>이율표 보기</span>
+          </button>
+          <button type="button" class="action-btn" data-action="whitepaperBtn" onclick="openModal('whitepaperModal')">
+            <span class="action-icon">📑</span>
+            <span>6섹션 백서</span>
+          </button>
+          <button type="button" class="action-btn" data-action="pinnyBtn" onclick="openModal('pinnyModal')">
+            <span class="action-icon">✨</span>
+            <span>AI 삐니 상담</span>
+          </button>
+          <button type="button" class="action-btn" data-action="resetDataBtn" onclick="resetDemoState()">
+            <span class="action-icon">🔄</span>
+            <span>초기화</span>
+          </button>
+        </div>
+
+        <!-- 선택된 기능 실행 폼 -->
+        <div id="actionWorkspace" class="card" style="margin-top: 16px; background: rgba(14, 7, 32, 0.9);">
+          <div class="card-header">
+            <div class="card-title" id="workspaceTitle">송금 실행</div>
+            <span class="badge" id="workspaceTag">송금</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label id="targetLabel" for="targetInput">받는 지갑/계좌 또는 메모</label>
+              <input id="targetInput" type="text" placeholder="예: @hkwb_member 또는 메인넷 주소" />
+            </div>
+            <div class="field">
+              <label id="amountLabel" for="amountInput">금액 (PI)</label>
+              <input id="amountInput" type="number" min="1" step="0.01" placeholder="예: 100" />
+            </div>
+            <div class="field" id="termField" style="display: none;">
+              <label for="termSelect">예치 기간 선택</label>
+              <select id="termSelect">
+                <option value="6m">6개월 (연 4% ~ 7%)</option>
+                <option value="1y">1년 (연 6% ~ 10%)</option>
+                <option value="2y">2년 (연 8% ~ 14%)</option>
+                <option value="3y">3년 (연 10% ~ 18%)</option>
+                <option value="5y">5년 (연 15% ~ 23%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="primary-btn" id="executeActionBtn" onclick="executeAction()">실행하기</button>
+            <button type="button" class="secondary-btn" onclick="openModal('policyModal')">AML/KYC/KYB 안내</button>
+          </div>
+
+          <div class="log-box" id="txLogBox">
+            <div class="log-item">
+              <span>[시스템] HKWB 뱅킹 허브가 준비되었습니다. (추천인: ljw2358)</span>
+              <span>방금 전</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 이율 탭 -->
+    <section id="view-rates" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">기간별 예치 이율 및 중도 해지 조건</div>
+          <span class="badge">중도 해지 이율 2%</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>예치 기간</th>
+                <th>적용 이율 범위</th>
+                <th>중도 해지 이율</th>
+                <th>비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>6개월</td>
+                <td>4% ~ 7%</td>
+                <td>2%</td>
+                <td>단기 거치형</td>
+              </tr>
+              <tr>
+                <td>1년</td>
+                <td>6% ~ 10%</td>
+                <td>2%</td>
+                <td>연간 기본형</td>
+              </tr>
+              <tr>
+                <td>2년</td>
+                <td>8% ~ 14%</td>
+                <td>2%</td>
+                <td>중기 우대형</td>
+              </tr>
+              <tr>
+                <td>3년</td>
+                <td>10% ~ 18%</td>
+                <td>2%</td>
+                <td>장기 성장형</td>
+              </tr>
+              <tr>
+                <td>5년</td>
+                <td>15% ~ 23%</td>
+                <td>2%</td>
+                <td>최장기 고수익형</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">플랫폼 순수익 배분 구조</div>
+          <span class="badge">글로벌 UBI & 재단</span>
+        </div>
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">글로벌 UBI (보편적 기본소득)</div>
+            <div class="stat-value">30%</div>
+            <div class="stat-note">230여 개국 사용자 순환 배분</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">회사 운영비</div>
+            <div class="stat-value">30%</div>
+            <div class="stat-note">인프라 · 보안 · 글로벌 운영</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">HK 사회재단</div>
+            <div class="stat-value">최대 30%</div>
+            <div class="stat-note">인수·투자 등 핵심 자본 필요 시 활용</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 은행 탭 (COMING SOON) -->
+    <section id="view-bank" class="view-panel">
+      <div class="card coming-box">
+        <span class="badge">HK-BANK · ljw2358.github.io/HK-BANK</span>
+        <h3 style="margin-top: 12px;">은행 서비스 COMING SOON</h3>
+        <p>
+          무점포 인터넷 뱅킹 HK-BANK(송금, 입금, 출금, 예치, 적금, 대출 및 신용 조회 연계)는
+          정식 오픈 준비 중입니다. 현재 홈 탭에서 핵심 시뮬레이션을 먼저 확인하실 수 있습니다.
+        </p>
+        <button type="button" class="primary-btn" onclick="switchTab('home')">홈 뱅킹으로 돌아가기</button>
+      </div>
+    </section>
+
+    <!-- 4. 안경폰 탭 (COMING SOON) -->
+    <section id="view-glasses" class="view-panel">
+      <div class="card coming-box">
+        <span class="badge">HK-NEXUS · ljw2358.github.io/HK-NEXUS</span>
+        <h3 style="margin-top: 12px;">HK-NEXUS 안경폰 COMING SOON</h3>
+        <p>
+          30g 미만 경량 설계, 태양광 충전, 36시간 배터리, 다초점 변색 렌즈, 3인칭 사진·동영상 촬영,
+          테라급 메모리 및 단독 통신 기능을 갖춘 HK-NEXUS 안경폰 프로젝트는 준비 중입니다.
+        </p>
+        <button type="button" class="primary-btn" onclick="switchTab('home')">홈으로 돌아가기</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 고정 4탭 -->
+  <nav class="bottom-nav" aria-label="하단 내비게이션">
+    <button type="button" class="nav-tab active" data-tab="home" onclick="switchTab('home')">
+      <span>🏠</span>
+      <span>홈</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="rates" onclick="switchTab('rates')">
+      <span>📈</span>
+      <span>이율</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="bank" onclick="switchTab('bank')">
+      <span>🏦</span>
+      <span>은행</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="glasses" onclick="switchTab('glasses')">
+      <span>👓</span>
+      <span>안경폰</span>
+    </button>
+  </nav>
+
+  <!-- 6섹션 백서 모달 -->
+  <div id="whitepaperModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'whitepaperModal')">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>HKWB 6섹션 백서 요약</span>
+        <button type="button" class="close-x" onclick="closeModal('whitepaperModal')">✕</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 10px;">
+        1. 비전과 글로벌 포용 금융 · 2. 웹3 파이 생태계 연동 구조 · 3. 기간별 예치(4~23%) 및 중도 해지(2%) 설계 ·
+        4. 수익 배분(UBI 30%, 운영비 30%, HK 사회재단 최대 30%) · 5. AML/KYC/KYB 컴플라이언스 ·
+        6. HK-BANK 및 HK-NEXUS 로드맵
+      </p>
+      <button type="button" class="primary-btn" onclick="closeModal('whitepaperModal')">확인</button>
+    </div>
   </div>
 
+  <!-- 정책 모달 -->
+  <div id="policyModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'policyModal')">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>이용약관 · 개인정보처리방침 · AML/KYC/KYB</span>
+        <button type="button" class="close-x" onclick="closeModal('policyModal')">✕</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 10px;">
+        HKWB(hkwb.world)는 국제 자금세탁방지(AML), 고객확인(KYC), 기업확인(KYB) 기준을 준수하며,
+        문의는 공식 이메일(support@hkwb.world) 및 AI 삐니를 통해 안내합니다.
+      </p>
+      <button type="button" class="primary-btn" onclick="closeModal('policyModal')">닫기</button>
+    </div>
+  </div>
+
+  <!-- AI 삐니 모달 -->
+  <div id="pinnyModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'pinnyModal')">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>AI 고객센터 삐니</span>
+        <button type="button" class="close-x" onclick="closeModal('pinnyModal')">✕</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 10px;">
+        안녕하세요! HKWB 고객지원 AI 삐니입니다. 송금, 입금, 출금, 예치 이율(4~23%, 중도 해지 2%),
+        대출 및 추천코드(ljw2358) 문의를 도와드립니다. 공식 메일: support@hkwb.world
+      </p>
+      <div class="field">
+        <label for="pinnyQuestion">질문 입력</label>
+        <input id="pinnyQuestion" type="text" placeholder="예: 5년 예치 이율이 어떻게 되나요?" />
+      </div>
+      <div class="btn-row">
+        <button type="button" class="primary-btn" onclick="askPinny()">삐니에게 묻기</button>
+      </div>
+      <div id="pinnyAnswer" class="log-box" style="margin-top: 10px;">
+        <div class="log-item"><span>궁금한 내용을 입력하시면 바로 안내해 드립니다.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 느낌표 사진 텍스트 생성 모달 -->
+  <div id="exclamationModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'exclamationModal')">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>! 사진 → 선택 언어 텍스트 생성</span>
+        <button type="button" class="close-x" onclick="closeModal('exclamationModal')">✕</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 10px;">
+        이미지를 선택하면 현재 선택된 언어로 요약 안내 문구를 생성합니다.
+      </p>
+      <div class="field">
+        <label for="photoFileInput">사진 파일 선택</label>
+        <input id="photoFileInput" type="file" accept="image/*" onchange="generatePhotoText(this)" />
+      </div>
+      <div id="photoTextResult" class="log-box" style="margin-top: 10px;">
+        <div class="log-item"><span>선택된 사진이 아직 없습니다.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
   <script>
-    const CORRECT_PATTERN = "1-2-5-8-9";
-
-    const STATE = {
-      failCount: 0,
-      maxFail: 10,
-      locked: false,
-      authVerified: false,
-      patternSeq: [],
-      fpTimer: null,
-      idScanned: false,
-      scannedName: "이재완(혜공)",
-      piConnected: false,
-      selectedNode: null
-    };
-
-    const BUSAN_NODES = [
-      "부산-01 해운대 코어", "부산-02 센텀 AI 허브", "부산-03 서면 금융 노드",
-      "부산-04 남포 항만 게이트", "부산-05 광안 릴레이", "부산-06 동래 검증 노드",
-      "부산-07 사상 물류 노드", "부산-08 기장 에너지 노드", "부산-09 영도 해양 노드",
-      "부산-10 북항 클러스터"
+    const LANGUAGES = [
+      ["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh-CN", "简体中文"], ["zh-TW", "繁體中文"],
+      ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["it", "Italiano"], ["pt", "Português"],
+      ["ru", "Русский"], ["ar", "العربية"], ["hi", "हिन्दी"], ["th", "ไทย"], ["vi", "Tiếng Việt"],
+      ["id", "Bahasa Indonesia"], ["ms", "Bahasa Melayu"], ["tr", "Türkçe"], ["nl", "Nederlands"], ["pl", "Polski"],
+      ["sv", "Svenska"], ["no", "Norsk"], ["da", "Dansk"], ["fi", "Suomi"], ["el", "Ελληνικά"],
+      ["he", "עברית"], ["uk", "Українська"], ["cs", "Čeština"], ["ro", "Română"], ["hu", "Magyar"],
+      ["fa", "فارسی"], ["ur", "اردو"], ["bn", "বাংলা"], ["ta", "தமிழ்"], ["te", "తెలుగు"],
+      ["mr", "मराठी"], ["gu", "ગુજરાતી"], ["kn", "ಕನ್ನಡ"], ["ml", "മലയാളം"], ["pa", "ਪੰਜਾਬੀ"],
+      ["sw", "Kiswahili"], ["am", "አማርኛ"], ["zu", "isiZulu"], ["af", "Afrikaans"], ["tl", "Filipino"],
+      ["my", "မြန်မာ"], ["km", "ខ្មែរ"], ["lo", "ລາວ"], ["ne", "नेपाली"], ["si", "සිංහල"],
+      ["ka", "ქართული"], ["hy", "Հայերեն"], ["az", "Azərbaycan"], ["kk", "Қазақ"], ["uz", "Oʻzbek"],
+      ["bg", "Български"], ["hr", "Hrvatski"], ["sr", "Српски"], ["sk", "Slovenčina"], ["sl", "Slovenščina"]
     ];
 
-    const I18N = {
-      ko: {
-        brandSub: "Web3 디지털 · 인터넷 은행 & 안경폰",
-        greeting: "환영합니다, 이재완(혜공) 총재님"
-      },
-      en: {
-        brandSub: "Web3 Digital · Internet Bank & Smart Glasses",
-        greeting: "Welcome, Chairman Lee Jaewan (Hyegong)"
-      },
-      zh: {
-        brandSub: "Web3数字 · 互联网银行 & 智能眼镜",
-        greeting: "欢迎您，李在完（慧公）总裁"
-      },
-      ja: {
-        brandSub: "Web3デジタル · ネット銀行 & スマートグラス",
-        greeting: "ようこそ、李在完（ヘゴン）総裁"
-      },
-      vi: {
-        brandSub: "Ngân hàng số Web3 & Kính thông minh",
-        greeting: "Chào mừng Chủ tịch Lee Jaewan (Hyegong)"
-      }
+    const state = {
+      lang: localStorage.getItem("hkwb_lang") || "ko",
+      walletConnected: false,
+      balancePi: 1250,
+      depositPi: 500,
+      loanPi: 0,
+      currentAction: "transfer"
     };
 
-    function appendLog(msg) {
-      const box = document.getElementById("autoFlowLog");
-      const now = new Date().toLocaleTimeString("ko-KR", { hour12: false });
-      box.textContent += `\n[${now}] ${msg}`;
-      box.scrollTop = box.scrollHeight;
+    function initLanguages() {
+      const select = document.getElementById("langSelect");
+      select.innerHTML = LANGUAGES.map(([code, label]) =>
+        `<option value="${code}" ${code === state.lang ? "selected" : ""}>${label}</option>`
+      ).join("");
     }
 
-    function clearLog() {
-      document.getElementById("autoFlowLog").textContent = "[SYSTEM] 로그가 초기화되었습니다.";
+    function changeLanguage(langCode) {
+      state.lang = langCode;
+      localStorage.setItem("hkwb_lang", langCode);
+      const found = LANGUAGES.find(([c]) => c === langCode);
+      showToast(`언어 설정: ${found ? found[1] : langCode}`);
     }
 
-    function applyLanguage(lang) {
-      document.documentElement.lang = lang;
-      const dict = I18N[lang] || I18N.ko;
-      document.getElementById("uiBrandSub").textContent = dict.brandSub;
-      document.getElementById("homeGreeting").textContent = dict.greeting;
-      appendLog(`언어 설정 변경: ${lang.toUpperCase()}`);
+    function toggleDrawer(open) {
+      document.getElementById("sideDrawer").classList.toggle("open", open);
+      document.getElementById("drawerBackdrop").classList.toggle("open", open);
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll(".tab-panel").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
-      const target = document.getElementById("tab-" + tabName);
-      const navBtn = document.getElementById("nav-" + tabName);
-      if (target) target.classList.add("active");
-      if (navBtn) navBtn.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.querySelectorAll(".view-panel").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-tab").forEach(el => el.classList.remove("active"));
+
+      const panel = document.getElementById(`view-${tabName}`);
+      if (panel) panel.classList.add("active");
+
+      const tabBtn = document.querySelector(`.nav-tab[data-tab="${tabName}"]`);
+      if (tabBtn) tabBtn.classList.add("active");
     }
 
-    function openPhotoLightbox(src, caption) {
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("lightboxCaption").textContent = caption || "";
-      document.getElementById("photoLightbox").classList.add("open");
-    }
-
-    function closePhotoLightbox() {
-      document.getElementById("photoLightbox").classList.remove("open");
-    }
-
-    function calcRate() {
-      const p = Number(document.getElementById("ratePrincipal").value || 0);
-      const r = Number(document.getElementById("ratePercent").value || 0);
-      const interest = Math.round(p * (r / 100));
-      document.getElementById("rateOutput").textContent = `예상 세전 이자: ₩ ${interest.toLocaleString("ko-KR")}`;
-    }
-
-    function setAuthTab(mode) {
-      document.getElementById("boxPattern").style.display = mode === "pattern" ? "block" : "none";
-      document.getElementById("boxFingerprint").style.display = mode === "fingerprint" ? "block" : "none";
-      document.getElementById("boxPin").style.display = mode === "pin" ? "block" : "none";
-
-      ["pattern", "fingerprint", "pin"].forEach(m => {
-        const btn = document.getElementById("btnAuth" + m.charAt(0).toUpperCase() + m.slice(1));
-        btn.className = m === mode ? "btn btn-primary" : "btn btn-outline";
+    function selectAction(action) {
+      state.currentAction = action;
+      document.querySelectorAll("#coreActionGrid .action-btn").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.action === action);
       });
+
+      const titles = {
+        transfer: ["송금 실행", "송금", "받는 지갑/계좌 또는 메모", "송금하기"],
+        depositIn: ["입금 실행", "입금", "입금 출처 또는 메모", "입금하기"],
+        withdraw: ["출금 실행", "출금", "출금 받을 주소/계좌", "출금하기"],
+        depositLock: ["예치 실행", "예치", "예치 메모 (선택)", "예치하기"],
+        loan: ["대출 신청/실행", "대출", "대출 목적 또는 담보 메모", "대출 실행"]
+      };
+
+      const cfg = titles[action] || titles.transfer;
+      document.getElementById("workspaceTitle").textContent = cfg[0];
+      document.getElementById("workspaceTag").textContent = cfg[1];
+      document.getElementById("targetLabel").textContent = cfg[2];
+      document.getElementById("executeActionBtn").textContent = cfg[3];
+      document.getElementById("termField").style.display = action === "depositLock" ? "flex" : "none";
     }
 
-    function recordFail(reason) {
-      STATE.failCount += 1;
-      const badge = document.getElementById("failCounterBadge");
-      badge.textContent = `실패: ${STATE.failCount} / ${STATE.maxFail}회`;
-      badge.className = "pill rose";
-      if (STATE.failCount >= STATE.maxFail) {
-        STATE.locked = true;
-        document.getElementById("authResultMsg").innerHTML =
-          `<span style="color:var(--accent-rose);font-weight:700;">인증 실패 10회 도달! 보안 잠금이 활성화되었습니다.</span>`;
-        appendLog("경고: 인증 실패 10회 제한 도달로 잠금 처리됨.");
-      } else {
-        document.getElementById("authResultMsg").textContent =
-          `${reason} (남은 시도: ${STATE.maxFail - STATE.failCount}회)`;
-        appendLog(`인증 실패 (${STATE.failCount}/${STATE.maxFail}): ${reason}`);
+    function executeAction() {
+      const amount = parseFloat(document.getElementById("amountInput").value);
+      const target = document.getElementById("targetInput").value.trim() || "기본 대상";
+
+      if (isNaN(amount) || amount <= 0) {
+        showToast("올바른 금액(PI)을 입력해 주세요.");
+        return;
       }
-    }
 
-    function onAuthSuccess(methodLabel) {
-      if (STATE.locked) return;
-      STATE.authVerified = true;
-      STATE.failCount = 0;
-      const badge = document.getElementById("failCounterBadge");
-      badge.textContent = "인증 완료";
-      badge.className = "pill emerald";
-      document.getElementById("authResultMsg").innerHTML =
-        `<span style="color:var(--accent-emerald);font-weight:700;">${methodLabel} 본인 인증 성공!</span>`;
-      appendLog(`${methodLabel} 인증 성공.`);
-    }
+      const action = state.currentAction;
+      let summary = "";
 
-    function updatePatternVisuals() {
-      const seq = STATE.patternSeq;
-      document.getElementById("patternSeqPreview").textContent =
-        seq.length ? `선택 순서: ${seq.join(" → ")}` : "선택 순서: 없음";
-
-      document.querySelectorAll("#patternPad button").forEach(btn => {
-        const n = Number(btn.dataset.node);
-        const orderIdx = seq.indexOf(n);
-        if (orderIdx !== -1) {
-          btn.className = "btn btn-primary";
-          btn.innerHTML = `<span style="font-size:0.95rem;">${n}</span><span style="font-size:0.68rem;">(#${orderIdx + 1})</span>`;
-        } else {
-          btn.className = "btn";
-          btn.textContent = String(n);
+      if (action === "transfer") {
+        if (amount > state.balancePi) {
+          showToast("잔액이 부족합니다.");
+          return;
         }
-      });
-    }
-
-    function initPatternPad() {
-      const pad = document.getElementById("patternPad");
-      pad.innerHTML = "";
-      for (let i = 1; i <= 9; i++) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = String(i);
-        b.dataset.node = String(i);
-        b.className = "btn";
-        b.style.height = "58px";
-        b.style.flexDirection = "column";
-        b.style.gap = "1px";
-        b.onclick = () => {
-          if (STATE.locked) return;
-          if (!STATE.patternSeq.includes(i)) {
-            STATE.patternSeq.push(i);
-            updatePatternVisuals();
-          }
-        };
-        pad.appendChild(b);
-      }
-      updatePatternVisuals();
-    }
-
-    function fillDemoPattern() {
-      if (STATE.locked) return;
-      STATE.patternSeq = [1, 2, 5, 8, 9];
-      updatePatternVisuals();
-      document.getElementById("authResultMsg").textContent = "정답 패턴(1 → 2 → 5 → 8 → 9)이 입력되었습니다. '패턴 확인'을 누르세요.";
-    }
-
-    function clearPattern() {
-      STATE.patternSeq = [];
-      updatePatternVisuals();
-      if (!STATE.locked) {
-        document.getElementById("authResultMsg").textContent = "패턴이 초기화되었습니다.";
-      }
-    }
-
-    function checkPattern() {
-      if (STATE.locked) return;
-      const seqStr = STATE.patternSeq.join("-");
-      if (seqStr === CORRECT_PATTERN) {
-        onAuthSuccess("패턴");
-      } else {
-        recordFail(`패턴 불일치 (입력: ${STATE.patternSeq.join("→") || "없음"}, 정답: 1→2→5→8→9)`);
-      }
-      STATE.patternSeq = [];
-      updatePatternVisuals();
-    }
-
-    function beginFp() {
-      if (STATE.locked) return;
-      document.getElementById("fpStatus").textContent = "지문 인식 중... (1초 유지)";
-      STATE.fpTimer = setTimeout(() => {
-        document.getElementById("fpStatus").textContent = "지문 인식 완료!";
-        onAuthSuccess("지문");
-      }, 1000);
-    }
-
-    function endFp() {
-      if (STATE.fpTimer) {
-        clearTimeout(STATE.fpTimer);
-        STATE.fpTimer = null;
-        if (!STATE.authVerified && !STATE.locked) {
-          document.getElementById("fpStatus").textContent = "센서에서 손이 떨어졌습니다. 다시 길게 누르세요.";
+        state.balancePi -= amount;
+        summary = `송금 ${amount.toFixed(2)} PI → ${target}`;
+      } else if (action === "depositIn") {
+        state.balancePi += amount;
+        summary = `입금 +${amount.toFixed(2)} PI (${target})`;
+      } else if (action === "withdraw") {
+        if (amount > state.balancePi) {
+          showToast("출금 가능 잔액이 부족합니다.");
+          return;
         }
-      }
-    }
-
-    function checkPin() {
-      if (STATE.locked) return;
-      const val = document.getElementById("pinCodeInput").value.trim();
-      if (val === "235812") {
-        onAuthSuccess("6자리 PIN");
-      } else {
-        recordFail("6자리 PIN 불일치");
-      }
-      document.getElementById("pinCodeInput").value = "";
-    }
-
-    async function runFaceRecognition3s() {
-      const steps = [
-        { id: "pose-front", label: "정면 응시 인식 (3초)", sec: 3 },
-        { id: "pose-lr", label: "좌우 회전 인식 (3초)", sec: 3 },
-        { id: "pose-ud", label: "상하 기울기 인식 (3초)", sec: 3 },
-        { id: "pose-smile", label: "미소 표정 인식 (3초)", sec: 3 }
-      ];
-      document.querySelectorAll(".face-pose-step").forEach(el => el.classList.remove("active", "done"));
-      document.getElementById("faceOverallBadge").textContent = "인식 진행 중";
-      document.getElementById("faceOverallBadge").className = "pill amber";
-
-      for (const st of steps) {
-        const el = document.getElementById(st.id);
-        el.classList.add("active");
-        for (let r = st.sec; r >= 1; r--) {
-          document.getElementById("faceTimerText").textContent = `${st.label} · ${r}초 남음`;
-          appendLog(`${st.label} - ${r}초`);
-          await new Promise(res => setTimeout(res, 1000));
+        state.balancePi -= amount;
+        summary = `출금 -${amount.toFixed(2)} PI → ${target}`;
+      } else if (action === "depositLock") {
+        if (amount > state.balancePi) {
+          showToast("예치할 잔액이 부족합니다.");
+          return;
         }
-        el.classList.remove("active");
-        el.classList.add("done");
+        const termText = document.getElementById("termSelect").selectedOptions[0].text;
+        state.balancePi -= amount;
+        state.depositPi += amount;
+        summary = `예치 ${amount.toFixed(2)} PI (${termText})`;
+      } else if (action === "loan") {
+        state.loanPi += amount;
+        state.balancePi += amount;
+        summary = `대출 실행 +${amount.toFixed(2)} PI (${target})`;
       }
 
-      document.getElementById("pose-done").classList.add("done");
-      document.getElementById("faceTimerText").textContent = "정면·좌우·상하·미소(각 3초) 얼굴 인식 완료!";
-      document.getElementById("faceOverallBadge").textContent = "인식 완료";
-      document.getElementById("faceOverallBadge").className = "pill emerald";
-      appendLog("얼굴 인식 4단계(정면·좌우·상하·미소 각 3초) 완료.");
-    }
-
-    function handleIdFile(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      document.getElementById("idCardPreview").src = url;
-      simulateIdScan("driver");
-    }
-
-    function simulateIdScan(type) {
-      STATE.idScanned = true;
-      const isDriver = type === "driver";
-      const docLabel = isDriver ? "운전면허증" : "주민등록증 (운전면허증 미보유 전환)";
-      document.getElementById("idScanBadge").textContent = "스캔 완료";
-      document.getElementById("idScanBadge").className = "pill emerald";
-      document.getElementById("idWelcomeText").textContent =
-        `반갑습니다, ${STATE.scannedName}님! 신분증 확인이 완료되었습니다.`;
-      document.getElementById("idDocTypeText").textContent = `인식 신분증: ${docLabel}`;
-      appendLog(`신분증 스캔 완료 (${docLabel}) -> ${STATE.scannedName}님 환영 인사 출력.`);
+      updateBalances();
+      appendLog(summary);
+      document.getElementById("amountInput").value = "";
+      showToast(`${summary} 완료`);
     }
 
     function connectPiWallet() {
-      const raw = document.getElementById("piWalletAddr").value.trim();
-      const addr = raw || "GPIHKWB2358MAINNETNODE001";
-      STATE.piConnected = true;
-      document.getElementById("piLinkBadge").textContent = "메인넷 연동됨";
-      document.getElementById("piLinkBadge").className = "pill emerald";
-      document.getElementById("piLinkStatus").textContent = `연동 완료 지갑: ${addr} (잔액 18,420.50 π 동기화)`;
-      document.getElementById("homePiSub").textContent = `연동 지갑: ${addr.slice(0, 12)}...`;
-      appendLog(`파이코인 지갑 연동 완료: ${addr}`);
+      state.walletConnected = true;
+      const badge = document.getElementById("walletStatusBadge");
+      badge.textContent = "파이 지갑 연결됨 (ljw2358)";
+      badge.className = "badge green";
+      appendLog("파이 지갑 연결 완료 (추천인: ljw2358)");
+      showToast("파이 지갑이 연결되었습니다.");
     }
 
-    function renderBusanNodes() {
-      const grid = document.getElementById("busanNodeGrid");
-      grid.innerHTML = "";
-      BUSAN_NODES.forEach((name, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "node-tile";
-        btn.innerHTML = `
-          <div style="font-weight:700;font-size:0.86rem;">${name}</div>
-          <div style="font-size:0.74rem;color:var(--accent-emerald);margin-top:4px;">● 연결 가능 · 클릭 시 자동 실행</div>
-        `;
-        btn.onclick = () => executeNodeAutoSequence(idx, name, btn);
-        grid.appendChild(btn);
-      });
+    function resetDemoState() {
+      state.balancePi = 1250;
+      state.depositPi = 500;
+      state.loanPi = 0;
+      state.walletConnected = false;
+      const badge = document.getElementById("walletStatusBadge");
+      badge.textContent = "지갑 미연결";
+      badge.className = "badge";
+      updateBalances();
+      appendLog("데모 자산 상태가 초기화되었습니다.");
+      showToast("초기화되었습니다.");
     }
 
-    function executeNodeAutoSequence(idx, name, btnEl) {
-      document.querySelectorAll(".node-tile").forEach(el => el.classList.remove("active-node"));
-      btnEl.classList.add("active-node");
-      STATE.selectedNode = name;
-      appendLog(`[${name}] 연결됨 -> 다음 절차 자동 실행 시작`);
-
-      setTimeout(() => {
-        if (!STATE.idScanned) {
-          simulateIdScan("driver");
-        }
-        appendLog(`[${name}] 2단계: 신분증(${STATE.scannedName}님) 및 보안 정책 검증 완료`);
-      }, 350);
-
-      setTimeout(() => {
-        if (!STATE.piConnected) {
-          connectPiWallet();
-        }
-        appendLog(`[${name}] 3단계: 파이코인 잔액 & HKWB 원장 동기화 완료`);
-      }, 750);
+    function updateBalances() {
+      document.getElementById("balancePi").textContent = `${state.balancePi.toFixed(2)} PI`;
+      document.getElementById("depositPi").textContent = `${state.depositPi.toFixed(2)} PI`;
+      document.getElementById("loanPi").textContent = `${state.loanPi.toFixed(2)} PI`;
     }
 
-    initPatternPad();
-    renderBusanNodes();
+    function appendLog(text) {
+      const box = document.getElementById("txLogBox");
+      const now = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const row = document.createElement("div");
+      row.className = "log-item";
+      row.innerHTML = `<span>${text}</span><span>${now}</span>`;
+      box.prepend(row);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(event, id) {
+      if (event.target.id === id) closeModal(id);
+    }
+
+    function askPinny() {
+      const q = document.getElementById("pinnyQuestion").value.trim();
+      const ans = document.getElementById("pinnyAnswer");
+      if (!q) {
+        showToast("질문을 입력해 주세요.");
+        return;
+      }
+      const reply = `삐니 안내 [${state.lang}]: "${q}" 관련하여 HKWB 예치 이율은 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%이며 중도 해지 시 2%가 적용됩니다. (문의: support@hkwb.world)`;
+      ans.innerHTML = `<div class="log-item"><span>${reply}</span></div>`;
+    }
+
+    function generatePhotoText(input) {
+      const file = input.files && input.files[0];
+      const target = document.getElementById("photoTextResult");
+      if (!file) return;
+      target.innerHTML = `<div class="log-item"><span>[${state.lang}] 업로드 이미지 "${file.name}"(${Math.round(file.size / 1024)} KB) 기준 안내 텍스트가 생성되었습니다.</span></div>`;
+      showToast("사진 텍스트가 생성되었습니다.");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    initLanguages();
+    selectAction("transfer");
+    updateBalances();
   </script>
 </body>
 </html>
+
