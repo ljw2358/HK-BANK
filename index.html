@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK BANK | 디지털 뱅킹 &amp; 기본소득 허브</title>
+  <title>HK BANK | Web2 디지털 뱅킹 &amp; 기본소득 허브</title>
   <style>
     :root {
       --bg-soft: rgba(45, 29, 86, 0.78);
@@ -33,6 +33,51 @@
       line-height: 1.55;
       min-height: 100vh;
       padding-bottom: 94px;
+    }
+
+    /* 앱 진입 시 6자리 패턴 잠금 화면 */
+    #patternLockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: linear-gradient(145deg, #090614 0%, #1b0f38 50%, #2b1036 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #patternLockScreen.unlocked {
+      display: none;
+    }
+
+    .pattern-board {
+      display: grid;
+      grid-template-columns: repeat(3, 68px);
+      gap: 24px;
+      margin: 24px 0;
+    }
+
+    .pattern-node {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid #a855f7;
+      background: rgba(36, 20, 71, 0.85);
+      color: #f5f0ff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .pattern-node.selected {
+      background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+      border-color: #fbcfe8;
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.75);
+      transform: scale(1.06);
     }
 
     header {
@@ -322,45 +367,6 @@
       align-self: flex-start;
     }
 
-    #patternOverlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 8, 24, 0.96);
-      z-index: 1000;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      padding: 16px;
-    }
-
-    #patternOverlay.open {
-      display: flex;
-    }
-
-    .pattern-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 60px);
-      gap: 24px;
-      margin: 24px 0;
-    }
-
-    .pattern-dot {
-      width: 60px;
-      height: 60px;
-      border: 2px solid #a855f7;
-      border-radius: 50%;
-      cursor: pointer;
-      background: transparent;
-      transition: background 0.2s, box-shadow 0.2s;
-    }
-
-    .pattern-dot.active {
-      background: #ec4899;
-      box-shadow: 0 0 15px #ec4899;
-    }
-
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -428,25 +434,28 @@
 </head>
 <body>
 
-  <!-- 6자리 패턴 잠금 화면 (필요할 때 버튼으로 열거나 설정 가능) -->
-  <div id="patternOverlay" role="dialog" aria-modal="true" aria-labelledby="patternTitle">
-    <h2 id="patternTitle">HK BANK 패턴 잠금</h2>
-    <p class="muted mt-8">6개 점을 차례로 눌러 패턴을 입력하세요.</p>
-    <div class="pattern-grid" id="patternGrid">
-      <button type="button" class="pattern-dot" data-id="1" aria-label="1번 점"></button>
-      <button type="button" class="pattern-dot" data-id="2" aria-label="2번 점"></button>
-      <button type="button" class="pattern-dot" data-id="3" aria-label="3번 점"></button>
-      <button type="button" class="pattern-dot" data-id="4" aria-label="4번 점"></button>
-      <button type="button" class="pattern-dot" data-id="5" aria-label="5번 점"></button>
-      <button type="button" class="pattern-dot" data-id="6" aria-label="6번 점"></button>
-      <button type="button" class="pattern-dot" data-id="7" aria-label="7번 점"></button>
-      <button type="button" class="pattern-dot" data-id="8" aria-label="8번 점"></button>
-      <button type="button" class="pattern-dot" data-id="9" aria-label="9번 점"></button>
+  <!-- 앱 실행 시 6자리 패턴 잠금 화면 -->
+  <div id="patternLockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <h2 id="lockTitle" style="font-size:1.3rem;">HK BANK 출입 패턴 (6자리)</h2>
+    <p class="muted mt-8" id="lockSubtitle">앱을 열기 위해 6개 점을 순서대로 선택하세요.</p>
+
+    <div class="pattern-board" id="patternBoard">
+      <button type="button" class="pattern-node" data-node="1">1</button>
+      <button type="button" class="pattern-node" data-node="2">2</button>
+      <button type="button" class="pattern-node" data-node="3">3</button>
+      <button type="button" class="pattern-node" data-node="4">4</button>
+      <button type="button" class="pattern-node" data-node="5">5</button>
+      <button type="button" class="pattern-node" data-node="6">6</button>
+      <button type="button" class="pattern-node" data-node="7">7</button>
+      <button type="button" class="pattern-node" data-node="8">8</button>
+      <button type="button" class="pattern-node" data-node="9">9</button>
     </div>
-    <div id="patternStatus" style="font-weight:700; color:#f9a8d4;">패턴을 입력하세요 (0/6)</div>
+
+    <div id="patternMessage" style="font-weight:700; color:#f9a8d4;">선택 진행: 0 / 6</div>
+
     <div class="row-flex mt-12">
-      <button type="button" class="btn-primary" id="resetPatternBtn">패턴 초기화</button>
-      <button type="button" id="closePatternBtn">닫기</button>
+      <button type="button" id="clearPatternBtn">다시 선택</button>
+      <button type="button" id="resetSavedPatternBtn">패턴 초기화</button>
     </div>
   </div>
 
@@ -458,7 +467,7 @@
 
     <div class="header-actions">
       <select id="languageSelect" aria-label="언어 선택"></select>
-      <button type="button" id="openPatternBtn">패턴 잠금</button>
+      <button type="button" id="reLockBtn">패턴 잠금</button>
       <button type="button" class="btn-primary" id="openVerifyBtn">회원 정보 설정</button>
       <button type="button" id="openPolicyBtn">약관·정책</button>
     </div>
@@ -468,10 +477,10 @@
     <!-- 탭 1: 홈 -->
     <section id="view-home" class="view-section active">
       <div class="hero">
-        <h1 id="uiHeroTitle">HK BANK 디지털 뱅킹 &amp; 기본소득 허브</h1>
+        <h1 id="uiHeroTitle">HK BANK Web2 디지털 뱅킹 &amp; 기본소득 허브</h1>
         <p id="uiHeroDesc">
           기존 디지털 금융 앱보다 유리한 보상 이율과 기본소득(UBI), KCB·NICE 신용평가 보완, 녹색 장려금,
-          잔돈 기부를 통한 빈민·난민 지원까지 담은 디지털 뱅크입니다.
+          잔돈 기부를 통한 빈민·난민 지원까지 담은 Web2 디지털 뱅크입니다.
         </p>
         <div class="row-flex mt-12">
           <span id="greetingStatus" style="font-size:0.88rem; font-weight:600; color:#fde68a;">방문 고객님, 환영합니다.</span>
@@ -521,10 +530,10 @@
         </div>
       </div>
 
-      <!-- 포용 금융 서비스 (추가 인증 없이 바로 이용) -->
+      <!-- KCB·NICE 신용보완, 녹색 장려금, 잔돈 기부, UBI -->
       <div class="card" style="margin-bottom:16px;">
-        <h2>신용평가 보완 · 녹색 장려금 · 잔돈 기부 · 기본소득(UBI)</h2>
-        <p class="muted mt-8">항목을 누르면 별도 추가 인증 절차 없이 바로 안내 및 이용 창으로 연결됩니다.</p>
+        <h2>KCB·NICE 신용보완 · 녹색 장려금 · 잔돈 기부 · 기본소득(UBI)</h2>
+        <p class="muted mt-8">항목을 누르면 별도 추가 인증 절차 없이 바로 이용 안내가 열립니다.</p>
         <div class="grid-2 mt-12" id="serviceGrid"></div>
       </div>
 
@@ -712,18 +721,73 @@
   </div>
 
   <script>
-    // 1. 230개국 이상 언어 선택 목록 및 실제 화면 반영
+    // 1. 앱 진입 시 6자리 패턴 잠금
+    const lockScreen = document.getElementById("patternLockScreen");
+    const patternNodes = document.querySelectorAll(".pattern-node");
+    const patternMessage = document.getElementById("patternMessage");
+    let pickedSequence = [];
+    let storedPattern = localStorage.getItem("hkbank_6_pattern") || "";
+
+    function refreshLockPrompt() {
+      pickedSequence = [];
+      patternNodes.forEach((n) => n.classList.remove("selected"));
+      document.getElementById("lockSubtitle").textContent = storedPattern
+        ? "저장된 6자리 패턴을 순서대로 선택하세요."
+        : "최초 6자리 출입 패턴을 순서대로 선택해 저장하세요.";
+      patternMessage.textContent = "선택 진행: 0 / 6";
+    }
+
+    refreshLockPrompt();
+
+    patternNodes.forEach((node) => {
+      node.addEventListener("click", () => {
+        const val = node.dataset.node;
+        if (pickedSequence.includes(val)) return;
+        pickedSequence.push(val);
+        node.classList.add("selected");
+        patternMessage.textContent = `선택 진행: ${pickedSequence.length} / 6`;
+
+        if (pickedSequence.length === 6) {
+          const code = pickedSequence.join("-");
+          if (!storedPattern) {
+            storedPattern = code;
+            localStorage.setItem("hkbank_6_pattern", code);
+            patternMessage.textContent = "6자리 패턴이 저장되었습니다.";
+            setTimeout(() => lockScreen.classList.add("unlocked"), 250);
+          } else if (code === storedPattern) {
+            patternMessage.textContent = "패턴이 확인되었습니다.";
+            setTimeout(() => lockScreen.classList.add("unlocked"), 250);
+          } else {
+            patternMessage.textContent = "패턴이 다릅니다. 다시 선택해 주세요.";
+            setTimeout(refreshLockPrompt, 550);
+          }
+        }
+      });
+    });
+
+    document.getElementById("clearPatternBtn").addEventListener("click", refreshLockPrompt);
+    document.getElementById("resetSavedPatternBtn").addEventListener("click", () => {
+      localStorage.removeItem("hkbank_6_pattern");
+      storedPattern = "";
+      refreshLockPrompt();
+    });
+    document.getElementById("reLockBtn").addEventListener("click", () => {
+      refreshLockPrompt();
+      lockScreen.classList.remove("unlocked");
+    });
+
+    // 2. 230개국 이상 언어 선택 목록 및 실제 화면 반영
     const baseLangs = [
-      { code: "ko", label: "한국어 (KO)", refText: "추천인 ID: ljw2358", patternBtn: "패턴 잠금", authBtn: "회원 정보 설정", policyBtn: "약관·정책", hero: "HK BANK 디지털 뱅킹 & 기본소득 허브", desc: "기존 디지털 금융 앱보다 유리한 보상 이율과 기본소득(UBI), KCB·NICE 신용평가 보완, 녹색 장려금, 잔돈 기부를 통한 빈민·난민 지원까지 담은 디지털 뱅크입니다.", txTitle: "기본 금융 거래 (송금 · 출금 · 예금 · 입금)", tabs: ["홈", "이율", "은행", "안경폰"] },
-      { code: "en", label: "English (EN)", refText: "Referral ID: ljw2358", patternBtn: "Pattern Lock", authBtn: "Profile Settings", policyBtn: "Terms & Policy", hero: "HK BANK Digital Banking & UBI Hub", desc: "A digital bank offering competitive rates, UBI, KCB/NICE credit support, green incentives, and spare-change aid for underserved communities.", txTitle: "Core Banking (Transfer · Withdraw · Deposit · Inflow)", tabs: ["Home", "Rates", "Bank", "Glasses"] },
-      { code: "zh", label: "中文 (ZH)", refText: "推荐人 ID: ljw2358", patternBtn: "图案锁", authBtn: "会员设置", policyBtn: "条款与政策", hero: "HK BANK 数字银行与基本收入平台", desc: "面向全球230多个国家和地区的数字金融、绿色奖励、零钱捐赠与基本收入服务平台。", txTitle: "基础金融服务（转账 · 取款 · 存款 · 入金）", tabs: ["首页", "利率", "银行", "眼镜手机"] },
-      { code: "ja", label: "日本語 (JA)", refText: "紹介ID: ljw2358", patternBtn: "パターンロック", authBtn: "会員設定", policyBtn: "規約・ポリシー", hero: "HK BANK デジタルバンキング＆ベーシックインカム", desc: "230以上の国と地域に向けて高水準の預金金利、グリーン特典、お釣り寄付、ベーシックインカムを提供するデジタル銀行です。", txTitle: "基本金融取引（送金・出金・預金・入金）", tabs: ["ホーム", "金利", "銀行", "メガネフォン"] },
-      { code: "es", label: "Español (ES)", refText: "ID de referido: ljw2358", patternBtn: "Patrón", authBtn: "Configuración", policyBtn: "Términos y Política", hero: "HK BANK Banca Digital e Ingreso Básico", desc: "Banca digital con mejores tasas, bonos verdes, donación de cambio y apoyo de ingreso básico para más de 230 países.", txTitle: "Operaciones Básicas (Transferir · Retirar · Depositar)", tabs: ["Inicio", "Tasas", "Banco", "Gafas"] },
-      { code: "fr", label: "Français (FR)", refText: "ID parrain : ljw2358", patternBtn: "Verrouillage", authBtn: "Paramètres", policyBtn: "Conditions", hero: "HK BANK Banque Numérique & Revenu de Base", desc: "Services bancaires numériques, bonus verts, don de monnaie et revenu de base pour plus de 230 pays.", txTitle: "Services Bancaires (Virement · Retrait · Dépôt)", tabs: ["Accueil", "Taux", "Banque", "Lunettes"] },
-      { code: "de", label: "Deutsch (DE)", refText: "Empfehlungs-ID: ljw2358", patternBtn: "Mustersperre", authBtn: "Einstellungen", policyBtn: "Richtlinien", hero: "HK BANK Digitales Banking & Grundeinkommen", desc: "Digitales Banking mit attraktiven Zinsen, grünen Boni, Kleingeldspenden und Grundeinkommen für über 230 Länder.", txTitle: "Basis-Banking (Überweisen · Abheben · Einzahlen)", tabs: ["Start", "Zinsen", "Bank", "Brille"] },
-      { code: "ar", label: "العربية (AR)", refText: "معرف الإحالة: ljw2358", patternBtn: "قفل النمط", authBtn: "إعدادات الحساب", policyBtn: "السياسات", hero: "HK BANK للخدمات المصرفية الرقمية والدخل الأساسي", desc: "منصة مصرفية رقمية ومكافآت خضراء وتبرع بالفكة ودخل أساسي لأكثر من 230 دولة.", txTitle: "الخدمات المصرفية الأساسية", tabs: ["الرئيسية", "الفائدة", "البنك", "النظارة"] },
-      { code: "hi", label: "हिन्दी (HI)", refText: "रेफरल ID: ljw2358", patternBtn: "पैटर्न लॉक", authBtn: "प्रोफ़ाइल सेटिंग", policyBtn: "नियम व नीति", hero: "HK BANK डिजिटल बैंकिंग और बेसिक इनकम", desc: "230 से अधिक देशों के लिए डिजिटल बैंकिंग, ग्रीन बोनस और बेसिक इनकम सहायता।", txTitle: "बुनियादी बैंकिंग सेवाएं", tabs: ["होम", "दरें", "बैंक", "ग्लास फोन"] },
-      { code: "vi", label: "Tiếng Việt (VI)", refText: "Mã giới thiệu: ljw2358", patternBtn: "Khóa mẫu", authBtn: "Cài đặt", policyBtn: "Điều khoản", hero: "HK BANK Ngân Hàng Số & Thu Nhập Cơ Bản", desc: "Ngân hàng số hỗ trợ lãi suất hấp dẫn, thưởng xanh, quyên góp tiền lẻ và thu nhập cơ bản cho hơn 230 quốc gia.", txTitle: "Giao Dịch Cơ Bản", tabs: ["Trang chủ", "Lãi suất", "Ngân hàng", "Kính"] }
+      { code: "ko", label: "한국어 (KO)", refText: "추천인 ID: ljw2358", lockBtn: "패턴 잠금", authBtn: "회원 정보 설정", policyBtn: "약관·정책", hero: "HK BANK Web2 디지털 뱅킹 & 기본소득 허브", desc: "기존 디지털 금융 앱보다 유리한 보상 이율과 기본소득(UBI), KCB·NICE 신용평가 보완, 녹색 장려금, 잔돈 기부를 통한 빈민·난민 지원까지 담은 Web2 디지털 뱅크입니다.", txTitle: "기본 금융 거래 (송금 · 출금 · 예금 · 입금)", tabs: ["홈", "이율", "은행", "안경폰"] },
+      { code: "en", label: "English (EN)", refText: "Referral ID: ljw2358", lockBtn: "Pattern Lock", authBtn: "Profile Settings", policyBtn: "Terms & Policy", hero: "HK BANK Web2 Digital Banking & UBI Hub", desc: "A Web2 digital bank offering competitive rates, UBI, KCB/NICE credit support, green incentives, and spare-change aid for underserved communities.", txTitle: "Core Banking (Transfer · Withdraw · Deposit · Inflow)", tabs: ["Home", "Rates", "Bank", "Glasses"] },
+      { code: "zh", label: "中文 (ZH)", refText: "推荐人 ID: ljw2358", lockBtn: "图案锁", authBtn: "会员设置", policyBtn: "条款与政策", hero: "HK BANK 数字银行与基本收入平台", desc: "面向全球230多个国家和地区的数字金融、绿色奖励、零钱捐赠与基本收入服务平台。", txTitle: "基础金融服务（转账 · 取款 · 存款 · 入金）", tabs: ["首页", "利率", "银行", "眼镜手机"] },
+      { code: "ja", label: "日本語 (JA)", refText: "紹介ID: ljw2358", lockBtn: "パターンロック", authBtn: "会員設定", policyBtn: "規約・ポリシー", hero: "HK BANK デジタルバンキング＆ベーシックインカム", desc: "230以上の国と地域に向けて高水準の預金金利、グリーン特典、お釣り寄付、ベーシックインカムを提供するデジタル銀行です。", txTitle: "基本金融取引（送金・出金・預金・入金）", tabs: ["ホーム", "金利", "銀行", "メガネフォン"] },
+      { code: "es", label: "Español (ES)", refText: "ID de referido: ljw2358", lockBtn: "Patrón", authBtn: "Configuración", policyBtn: "Términos y Política", hero: "HK BANK Banca Digital e Ingreso Básico", desc: "Banca digital con mejores tasas, bonos verdes, donación de cambio y apoyo de ingreso básico para más de 230 países.", txTitle: "Operaciones Básicas (Transferir · Retirar · Depositar)", tabs: ["Inicio", "Tasas", "Banco", "Gafas"] },
+      { code: "fr", label: "Français (FR)", refText: "ID parrain : ljw2358", lockBtn: "Verrouillage", authBtn: "Paramètres", policyBtn: "Conditions", hero: "HK BANK Banque Numérique & Revenu de Base", desc: "Services bancaires numériques, bonus verts, don de monnaie et revenu de base pour plus de 230 pays.", txTitle: "Services Bancaires (Virement · Retrait · Dépôt)", tabs: ["Accueil", "Taux", "Banque", "Lunettes"] },
+      { code: "de", label: "Deutsch (DE)", refText: "Empfehlungs-ID: ljw2358", lockBtn: "Mustersperre", authBtn: "Einstellungen", policyBtn: "Richtlinien", hero: "HK BANK Digitales Banking & Grundeinkommen", desc: "Digitales Banking mit attraktiven Zinsen, grünen Boni, Kleingeldspenden und Grundeinkommen für über 230 Länder.", txTitle: "Basis-Banking (Überweisen · Abheben · Einzahlen)", tabs: ["Start", "Zinsen", "Bank", "Brille"] },
+      { code: "ar", label: "العربية (AR)", refText: "معرف الإحالة: ljw2358", lockBtn: "قفل النمط", authBtn: "إعدادات الحساب", policyBtn: "السياسات", hero: "HK BANK للخدمات المصرفية الرقمية والدخل الأساسي", desc: "منصة مصرفية رقمية ومكافآت خضراء وتبرع بالفكة ودخل أساسي لأكثر من 230 دولة.", txTitle: "الخدمات المصرفية الأساسية", tabs: ["الرئيسية", "الفائدة", "البنك", "النظارة"] },
+      { code: "hi", label: "हिन्दी (HI)", refText: "रेफरल ID: ljw2358", lockBtn: "पैटर्न लॉक", authBtn: "प्रोफ़ाइल सेटिंग", policyBtn: "नियम व नीति", hero: "HK BANK डिजिटल बैंकिंग और बेसिक इनकम", desc: "230 से अधिक देशों के लिए डिजिटल बैंकिंग, ग्रीन बोनस और बेसिक इनकम सहायता।", txTitle: "बुनियादी बैंकिंग सेवाएं", tabs: ["होम", "दरें", "बैंक", "ग्लास फोन"] },
+      { code: "vi", label: "Tiếng Việt (VI)", refText: "Mã giới thiệu: ljw2358", lockBtn: "Khóa mẫu", authBtn: "Cài đặt", policyBtn: "Điều khoản", hero: "HK BANK Ngân Hàng Số & Thu Nhập Cơ Bản", desc: "Ngân hàng số hỗ trợ lãi suất hấp dẫn, thưởng xanh, quyên góp tiền lẻ và thu nhập cơ bản cho hơn 230 quốc gia.", txTitle: "Giao Dịch Cơ Bản", tabs: ["Trang chủ", "Lãi suất", "Ngân hàng", "Kính"] }
     ];
 
     const extraRegions = [
@@ -759,11 +823,11 @@
         code: `lang_${idx + 1}`,
         label: name,
         refText: "추천인 ID: ljw2358",
-        patternBtn: "패턴 잠금",
+        lockBtn: "패턴 잠금",
         authBtn: "회원 정보 설정",
         policyBtn: "약관·정책",
         hero: `HK BANK · ${name}`,
-        desc: `${name} 지역 및 언어권 사용자를 위한 HK BANK 디지털 뱅킹 및 기본소득(UBI) 화면입니다.`,
+        desc: `${name} 지역 및 언어권 사용자를 위한 HK BANK Web2 디지털 뱅킹 및 기본소득(UBI) 화면입니다.`,
         txTitle: `기본 금융 거래 (${name})`,
         tabs: ["홈", "이율", "은행", "안경폰"]
       });
@@ -780,7 +844,7 @@
     function applyLanguage(code) {
       const selected = allLanguages.find((l) => l.code === code) || allLanguages[0];
       document.getElementById("uiRefBadge").textContent = selected.refText;
-      document.getElementById("openPatternBtn").textContent = selected.patternBtn;
+      document.getElementById("reLockBtn").textContent = selected.lockBtn;
       document.getElementById("openVerifyBtn").textContent = selected.authBtn;
       document.getElementById("openPolicyBtn").textContent = selected.policyBtn;
       document.getElementById("uiHeroTitle").textContent = selected.hero;
@@ -793,7 +857,7 @@
     }
     langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
 
-    // 2. 성함 기억 및 인사
+    // 3. 성함 기억 및 인사
     let savedName = localStorage.getItem("hkbank_user_name") || "";
     function updateGreeting() {
       const el = document.getElementById("greetingStatus");
@@ -825,58 +889,6 @@
       alert(`${val}님 어서오세요!`);
     });
 
-    // 3. 6자리 패턴 잠금
-    const patternOverlay = document.getElementById("patternOverlay");
-    const patternDots = document.querySelectorAll(".pattern-dot");
-    const patternStatus = document.getElementById("patternStatus");
-    let currentPattern = [];
-    let savedPattern = localStorage.getItem("hkbank_pattern_6") || null;
-
-    function clearPatternSelection() {
-      currentPattern = [];
-      patternDots.forEach((d) => d.classList.remove("active"));
-      patternStatus.textContent = savedPattern ? "등록된 6자리 패턴을 입력하세요 (0/6)" : "새 6자리 패턴을 설정하세요 (0/6)";
-    }
-
-    document.getElementById("openPatternBtn").addEventListener("click", () => {
-      clearPatternSelection();
-      patternOverlay.classList.add("open");
-    });
-    document.getElementById("closePatternBtn").addEventListener("click", () => {
-      patternOverlay.classList.remove("open");
-    });
-    document.getElementById("resetPatternBtn").addEventListener("click", () => {
-      localStorage.removeItem("hkbank_pattern_6");
-      savedPattern = null;
-      clearPatternSelection();
-    });
-
-    patternDots.forEach((dot) => {
-      dot.addEventListener("click", () => {
-        const id = dot.dataset.id;
-        if (currentPattern.includes(id)) return;
-        currentPattern.push(id);
-        dot.classList.add("active");
-        patternStatus.textContent = `패턴 입력 중 (${currentPattern.length}/6)`;
-
-        if (currentPattern.length === 6) {
-          const seq = currentPattern.join("-");
-          if (!savedPattern) {
-            savedPattern = seq;
-            localStorage.setItem("hkbank_pattern_6", seq);
-            alert("6자리 패턴이 저장되었습니다.");
-            patternOverlay.classList.remove("open");
-          } else if (seq === savedPattern) {
-            patternStatus.textContent = "패턴이 일치합니다.";
-            setTimeout(() => patternOverlay.classList.remove("open"), 300);
-          } else {
-            patternStatus.textContent = "패턴이 일치하지 않습니다. 다시 시도해 주세요.";
-            setTimeout(clearPatternSelection, 600);
-          }
-        }
-      });
-    });
-
     // 4. 기본 거래
     function handleTx(type, inputId) {
       const amt = Number(document.getElementById(inputId).value);
@@ -887,7 +899,7 @@
       alert(`${amt.toLocaleString("ko-KR")}원 ${type} 요청이 접수되었습니다.`);
     }
 
-    // 5. 포용 금융 서비스 (추가 인증 없이 바로 이용)
+    // 5. KCB·NICE 신용보완, 녹색 장려금, 잔돈 기부, UBI (추가 인증 없이 바로 이용)
     const services = [
       { name: "KCB 신용평가 보완", desc: "신용평가를 두텁게 보완해 금융 접근성을 높입니다." },
       { name: "NICE 신용평가 보완", desc: "신용평가 보완 기준을 함께 적용합니다." },
@@ -919,7 +931,7 @@
 
     // 6. 백서 50선 & FAQ 20선 (아코디언 토글 정상 동작)
     const whitepaperTopics = [
-      "HK BANK 디지털 뱅킹 설립 취지",
+      "HK BANK Web2 디지털 뱅킹 설립 취지",
       "기존 디지털 앱보다 유리한 보상 이율 구조",
       "UBI(기본소득) 30% 연계 모델",
       "구호금·원조 30% 연계 모델",
@@ -940,8 +952,8 @@
       "잔돈 기부를 통한 빈민 지역 지원",
       "난민 및 취약계층 구호 연계 방향",
       "기본소득(UBI) 지급·연계 구조",
-      "6자리 패턴 잠금 및 회원 정보 설정",
-      "신분증 성함 기억 및 재방문 인사 기능",
+      "출입 6자리 패턴 잠금 및 회원 정보 설정",
+      "성함 기억 및 재방문 인사 기능",
       "230여 개국·언어권 다국어 지원",
       "HK BANK 서비스 고도화 로드맵",
       "HK-NEXUS 스마트 글라스 폰 연계 비전",
@@ -983,8 +995,8 @@
       ["KCB와 NICE는 어떻게 활용되나요?", "신용평가를 두텁게 보완해 소외계층의 금융 접근성을 높이는 방향으로 활용됩니다."],
       ["녹색 장려금은 어떻게 받나요?", "친환경 상품 및 녹색 활동 참여 시 혜택이 쌓이도록 설계됩니다."],
       ["잔돈 기부는 어떻게 쓰이나요?", "잔돈 기부 기구를 통해 빈민 지역과 어려운 이웃을 돕는 데 연계됩니다."],
+      ["출입할 때 패턴은 어떻게 입력하나요?", "앱 실행 시 6개 점을 순서대로 선택해 6자리 패턴을 설정하거나 입력합니다."],
       ["메뉴를 누를 때마다 번거로운 인증을 해야 하나요?", "아니요. 서비스 메뉴는 추가 인증 절차 없이 바로 열리도록 구성했습니다."],
-      ["성함 등록 후 어떤 인사를 하나요?", "등록된 성함을 기억해 방문 시 성함으로 인사해 드립니다."],
       ["몇 개국 언어를 지원하나요?", "한국어와 영어를 포함해 230여 개국·언어권 선택지를 제공합니다."],
       ["하단 메뉴의 '은행'과 '안경폰'은 무엇인가요?", "HK BANK와 HK-NEXUS 안내 탭이며 현재 COMING SOON으로 표시됩니다."],
       ["백서 50선과 FAQ 20선은 어떻게 열거나 닫나요?", "각 항목 제목을 클릭하면 펼쳐지고 다시 클릭하면 접힙니다."],
