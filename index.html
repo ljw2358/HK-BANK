@@ -3,2285 +3,1167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · HK-BANK 포용 금융 플랫폼</title>
+  <title>HK-BANK | 국제 인터넷 은행 (215개국+)</title>
   <style>
     :root {
-      --bg: #070b14;
-      --card: #111827;
-      --card-2: #172033;
-      --text: #f3f6fc;
-      --muted: #9aa7be;
-      --accent: #38bdf8;
-      --accent-2: #34d399;
-      --warn: #fbbf24;
+      --bg-dark: #060b16;
+      --bg-card: #101a2e;
+      --bg-card-2: #16233d;
+      --text-main: #f4f7fc;
+      --text-sub: #9fb0cc;
+      --accent: #18b68c;
+      --accent-2: #3b82f6;
+      --warn: #f59e0b;
       --border: rgba(255, 255, 255, 0.1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Thai", "Noto Sans CJK SC", "Noto Sans CJK JP", sans-serif;
-      background: radial-gradient(circle at top, #13213c 0%, var(--bg) 55%);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: linear-gradient(180deg, #060b16 0%, #0b1426 100%);
+      color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 92px;
-      line-height: 1.5;
+      padding-bottom: 84px;
     }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 11, 20, 0.88);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--accent);
-    }
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .header-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .badge {
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #bae6fd;
-    }
-    .lang-select {
-      width: auto;
-      min-width: 175px;
-      margin-bottom: 0;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      border-radius: 10px;
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      background: rgba(52, 211, 153, 0.12);
-      color: #d1fae5;
-      font-weight: 700;
-    }
-    main {
+
+    .app-shell {
       max-width: 980px;
       margin: 0 auto;
-      padding: 18px 16px;
+      padding: 16px;
     }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+
+    /* 상단 헤더 */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(16, 26, 46, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-btn {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input, button {
+      font-family: inherit;
+    }
+
+    .lang-select {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      max-width: 260px;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #04130e;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-blue {
+      background: var(--accent-2);
+      color: #ffffff;
+    }
+
+    /* 섹션 및 카드 */
+    .section {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
     .card {
-      background: var(--card);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
-      margin-bottom: 16px;
-    }
-    .card h2 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-    }
-    .card p.desc {
-      font-size: 0.88rem;
-      color: var(--muted);
       margin-bottom: 14px;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-    }
-    .stat-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .stat-label { font-size: 0.78rem; color: var(--muted); }
-    .stat-val { font-size: 1.18rem; font-weight: 800; margin-top: 4px; color: var(--accent-2); }
-    .node-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-    .node-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-    }
-    .node-num { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
-    .node-name { font-size: 0.95rem; font-weight: 700; margin-top: 2px; }
-    .node-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
-    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0b111e;
-      color: var(--text);
-      font-size: 0.92rem;
-      margin-bottom: 12px;
-    }
-    button.primary {
-      background: linear-gradient(135deg, #0284c7, #10b981);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
+
+    .card-title {
+      font-size: 16px;
       font-weight: 700;
-      cursor: pointer;
-      font-size: 0.9rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    button.secondary {
-      background: var(--card-2);
-      color: var(--text);
+
+    .muted {
+      color: var(--text-sub);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .big-stat {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 6px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(24, 182, 140, 0.16);
+      color: #5eead4;
+    }
+
+    .badge-warn {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    /* 슬라이더 & 폼 */
+    .slider-row {
+      margin: 12px 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .input-field {
+      flex: 1 1 160px;
+      background: var(--bg-card-2);
+      color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 14px;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .region-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .region-btn {
+      background: var(--bg-card-2);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.85rem;
     }
+
+    .region-btn.active {
+      background: var(--accent);
+      color: #04130e;
+      border-color: var(--accent);
+    }
+
+    .country-preview {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #060b14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-height: 120px;
+      overflow-y: auto;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .bank-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .bank-tile {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .bank-tile:hover, .bank-tile.selected {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .bank-tile strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .bank-tile span {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .node-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .node-chip {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: #dbeafe;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      margin-top: 8px;
+      font-size: 13px;
     }
+
     th, td {
-      padding: 10px 8px;
       border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
       text-align: left;
     }
-    th { color: var(--muted); font-weight: 600; }
-    .coming-box {
-      text-align: center;
-      padding: 36px 18px;
-      background: var(--card-2);
-      border-radius: 14px;
-      border: 1px dashed rgba(251, 191, 36, 0.45);
+
+    th {
+      color: var(--text-sub);
+      font-weight: 600;
     }
-    .coming-tag {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(251, 191, 36, 0.16);
-      color: var(--warn);
-      font-weight: 800;
-      font-size: 0.8rem;
-      margin-bottom: 10px;
-    }
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.72);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      width: 100%;
-      max-width: 480px;
-      background: var(--card);
+
+    .log-box {
+      background: #060b14;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      max-height: 170px;
+      overflow-y: auto;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.6;
     }
-    .pose-progress {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin: 12px 0;
-    }
-    .notice {
-      font-size: 0.82rem;
-      color: #fde68a;
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 10px;
-    }
+
+    /* 하단 4탭 네비게이션 */
     .bottom-nav {
       position: fixed;
-      bottom: 0;
       left: 0;
       right: 0;
-      z-index: 30;
-      background: rgba(7, 11, 20, 0.94);
-      backdrop-filter: blur(12px);
+      bottom: 0;
+      background: rgba(9, 16, 31, 0.96);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
+      padding: 8px 10px;
+      z-index: 25;
+      backdrop-filter: blur(12px);
     }
-    .nav-btn {
-      background: none;
+
+    .nav-item {
+      background: transparent;
       border: none;
-      color: var(--muted);
-      padding: 10px 6px 12px;
+      color: var(--text-sub);
+      padding: 6px 4px;
+      border-radius: 10px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 0.82rem;
+      font-size: 12px;
       font-weight: 700;
     }
-    .nav-btn.active { color: var(--accent); }
-    .nav-sub { font-size: 0.65rem; color: var(--warn); }
-    footer {
-      max-width: 980px;
-      margin: 8px auto 24px;
-      padding: 0 16px;
-      font-size: 0.78rem;
-      color: var(--muted);
+
+    .nav-item.active {
+      color: #ffffff;
+      background: rgba(24, 182, 140, 0.16);
+    }
+
+    .nav-sub {
+      font-size: 10px;
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.78);
+      z-index: 40;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .drawer-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <div class="brand-title">HKWB · HK-BANK</div>
-      <div class="brand-sub" id="brandSubText">추천인: ljw2358 · 고객지원: support@hkwb.world</div>
-    </div>
-    <div class="header-meta">
-      <span class="badge" id="greetingBadge">환영합니다 (본인확인 대기)</span>
-      <select id="langSelect" class="lang-select" aria-label="언어 선택" onchange="applyLanguage(this.value)">
-        <option value="ko" selected>한글 (한국어)</option>
-        <option value="en">영어 (English)</option>
-        <option value="zh">중국어 (中文)</option>
-        <option value="ja">일본어 (日本語)</option>
-        <option value="ru">러시아어 (Русский)</option>
-        <option value="vi">베트남어 (Tiếng Việt)</option>
-        <option value="th">태국어 (ไทย)</option>
-        <option value="id">인도네시아어 (Bahasa Indonesia)</option>
-        <option value="ps">팔레스타인어 (العربية - فلسطين)</option>
-        <option value="de">독일어 (Deutsch)</option>
-        <option value="it">이태리어 (Italiano)</option>
-        <option value="fr">프랑스어 (Français)</option>
-        <option value="ng">나이지리아 (Nigeria - English/Yoruba)</option>
-        <option value="cm">카메룬 (Cameroun - Français/English)</option>
-        <option value="za">남아공 (South Africa - isiZulu/English)</option>
-        <option value="hi">힌디어 (हिन्दी)</option>
-        <option value="es">스페인어 (Español)</option>
-        <option value="pt-br">브라질어 (Português - Brasil)</option>
-        <option value="uk">우크라이나어 (Українська)</option>
-        <option value="ur">파키스탄어 (اردو)</option>
-        <option value="bn-wb">뱅갈어 (বাংলা - পশ্চিমবঙ্গ)</option>
-        <option value="bn-bd">방글라데시어 (বাংলা - বাংলাদেশ)</option>
-        <option value="uz">우즈베키스탄어 (Oʻzbekcha)</option>
-      </select>
-    </div>
-  </header>
-
-  <main>
-    <!-- 1. 홈 탭 -->
-    <section id="tab-home" class="tab-panel active">
-      <div class="card">
-        <h2 id="heroTitle">고객의 성공을 지원하는 포용적 디지털 뱅킹</h2>
-        <p class="desc" id="heroDesc">
-          돈을 쓰기만 하는 구조가 아니라 경제 활동과 기본소득(UBI), 투명한 공익 환원을 결합해 누구나 참여할 수 있는 금융 기반을 지향합니다.
-        </p>
-        <div class="grid-3">
-          <div class="stat-box">
-            <div class="stat-label" id="statRatioLabel">유동성 풀 : 예치 배분 비율</div>
-            <div class="stat-val">7 : 3</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label" id="statSplitLabel">순이익 공익·경영·재단 배분</div>
-            <div class="stat-val">30 / 30 / 30%</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label" id="statCharityLabel">예비금 및 추가 기부 철학</div>
-            <div class="stat-val" id="statCharityVal">10% 예비 · 최대 70%</div>
-          </div>
-        </div>
-        <div class="notice" id="policyNotice">
-          순이익 운영 기준: UBI 30%, 회사 경영 30%, HK 사회재단 30%, 예비금 10% 구조와 함께 후원·기부 철학(최대 70% 수준 환원 구상)을 한눈에 확인할 수 있도록 구성했습니다.
+  <div class="app-shell">
+    <!-- 상단 헤더 -->
+    <header class="topbar">
+      <div class="brand-left">
+        <button class="menu-btn" id="openDrawerBtn" aria-label="메뉴">☰</button>
+        <div>
+          <div class="brand-title">HK-BANK</div>
+          <div class="brand-sub">HKWB 국제 인터넷 은행 · 추천인: <strong>ljw2358</strong> · <span id="greetingBanner">방문자님 어서오세요</span></div>
         </div>
       </div>
 
-      <div class="card">
-        <h2 id="meshTitle">10대 분산 연동망</h2>
-        <p class="desc" id="meshDesc">
-          항목을 누르면 6자세 얼굴인식(각 3초: 정면·오른쪽·왼쪽·위·아래·웃음)과 신분증(운전면허증·주민등록증) 전면 확인 절차로 이어지며, 입력한 이름으로 인사합니다.
-        </p>
-        <div class="grid-2" id="meshGrid"></div>
+      <div class="topbar-right">
+        <select class="lang-select" id="langSelect" aria-label="국가 및 언어 선택"></select>
+        <button class="btn btn-secondary" id="openAddLangBtn">+ 국가/언어 추가</button>
+        <button class="btn btn-blue" id="openKycBtn">본인·6자세 인증</button>
+      </div>
+    </header>
+
+    <!-- 탭 1: 홈 -->
+    <main class="section active" id="tab-home">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>순이익 배분 구조 (기본소득 10~30% · 회사 유보금 70~90%)</span>
+            <span class="badge">실탄·나눔 균형</span>
+          </div>
+          <p class="muted">사업 확장과 비상 유동성을 위해 회사 유보금(70~90%)을 우선 확보하고, 웹3 기본소득(10~30%)을 함께 배분합니다.</p>
+          <div class="slider-row">
+            <label for="ubiSlider" class="muted">
+              웹3 기본소득 비율: <strong id="ubiPctLabel">20%</strong> |
+              회사 유보금 비율: <strong id="reservePctLabel">80%</strong>
+            </label>
+            <input type="range" id="ubiSlider" min="10" max="30" step="1" value="20" />
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <div class="muted">기본소득 배분(월 환산 예시 1,000만원 기준)</div>
+              <div class="big-stat" id="ubiAmountView">200만원</div>
+            </div>
+            <div>
+              <div class="muted">회사 유보금·운영비 배분</div>
+              <div class="big-stat" id="reserveAmountView">800만원</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>10대 분산 연동망 & 신원 확인</span>
+            <span class="badge">HKWB 연동</span>
+          </div>
+          <p class="muted">지갑연결부터 PI수량까지 10대 모듈을 연결하며, 6자세 얼굴인식(정면·우·좌·상·하·웃음 각 3초) 및 신분증 등록 시 실명 인사를 지원합니다.</p>
+          <div class="node-list" id="networkNodesList"></div>
+          <div class="form-row">
+            <button class="btn" id="startFaceFlowBtn">6자세 얼굴·신분증 인사 시작</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title"><span>녹색지출 리워드</span><span class="badge">친환경</span></div>
+          <p class="muted">대중교통·친환경 결제 시 추가 보상을 적립합니다.</p>
+          <div class="big-stat" id="greenRewardView">+12,400 P</div>
+          <button class="btn btn-secondary" id="simulateGreenBtn">녹색지출 10,000원 체험</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>잔돈 상생 협력 기구</span><span class="badge">상생 적립</span></div>
+          <p class="muted">결제·계좌·현금 잔돈을 동의 기반으로 모아 큰 힘으로 키웁니다.</p>
+          <div class="big-stat" id="changePoolView">48,900원</div>
+          <button class="btn btn-secondary" id="simulateChangeBtn">잔돈 700원 적립 체험</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>KCB · NICE 신용 연계</span><span class="badge">심사·한도</span></div>
+          <p class="muted">실제 자금이 필요한 이용자에게 합리적 한도와 심사를 연결합니다.</p>
+          <div class="big-stat" id="creditScoreView">KCB 845 · NICE 852</div>
+          <button class="btn btn-secondary" id="checkCreditBtn">신용·한도 조회</button>
+        </div>
       </div>
 
       <div class="card">
-        <h2 id="charityTitle">기부 · 후원 및 사회 환원 철학</h2>
-        <p class="desc" id="charityDesc">
-          소액 잔돈 기부·녹색 적금 아이디어와 함께 공익 환원 원칙을 시뮬레이션할 수 있습니다.
-        </p>
-        <label for="profitInput" id="profitLabel">예상 순이익 입력 (원)</label>
-        <input type="number" id="profitInput" value="10000000" min="0" step="100000" />
-        <button class="primary" id="calcProfitBtn" onclick="calcProfit()">배분 금액 계산</button>
-        <div class="grid-3" style="margin-top: 14px;" id="profitResult"></div>
+        <div class="card-title">
+          <span>글로벌 지원 국가·언어 (200개국+ 확장)</span>
+          <span class="badge" id="langCountBadge">215개국+ 탑재</span>
+        </div>
+        <p class="muted">후진국·아프리카·취약지역을 포함한 215개 국가·언어 목록을 검색하고 권역별로 바로 골라볼 수 있습니다.</p>
+        <div class="form-row">
+          <input type="text" class="input-field" id="countrySearchInput" placeholder="국가명 또는 언어 검색 (예: 케냐, 스와힐리어, 아이티, 네팔)" />
+        </div>
+        <div class="region-bar" id="regionFilterBar">
+          <button class="region-btn active" data-region="ALL">전체</button>
+          <button class="region-btn" data-region="AFRICA">아프리카·취약국</button>
+          <button class="region-btn" data-region="ASIA">아시아·중동</button>
+          <button class="region-btn" data-region="AMERICAS">중남미·카리브</button>
+          <button class="region-btn" data-region="OCEANIA">오세아니아·도서</button>
+          <button class="region-btn" data-region="EUROPE">유럽·기타</button>
+        </div>
+        <div class="country-preview" id="countryFilteredList"></div>
       </div>
-    </section>
+    </main>
 
-    <!-- 2. 이율 탭 -->
-    <section id="tab-rates" class="tab-panel">
+    <!-- 탭 2: 이율 -->
+    <section class="section" id="tab-rates">
       <div class="card">
-        <h2 id="ratesTitle">ASI 삐니 가변 예치 이율 안내</h2>
-        <p class="desc" id="ratesDesc">
-          이율은 가변적이며 ASI 고객센터 삐니 기준에 따라 변동 고시될 수 있습니다. 중도 해지 이율은 연 2%가 적용됩니다.
-        </p>
+        <div class="card-title">
+          <span>ASI 고객센터 '삐니' 가변 예금 이율표</span>
+          <span class="badge badge-warn">가변 이율 · 중도해지 2%</span>
+        </div>
+        <p class="muted">이율은 가변적이며 ASI 고객센터 '삐니'가 시장 상황에 맞춰 수정 고시합니다. 중도 해지 시 이자 기준은 <strong>2%</strong>입니다.</p>
         <table>
           <thead>
             <tr>
-              <th id="thTerm">예치 기간</th>
-              <th id="thRange">가변 이율 범위</th>
-              <th id="thEarly">중도 해지 이율</th>
+              <th>예치 기간</th>
+              <th>가변 이율 범위</th>
+              <th>중도 해지 이자</th>
             </tr>
           </thead>
-          <tbody id="rateTableBody"></tbody>
+          <tbody>
+            <tr><td>6개월</td><td>4% ~ 7%</td><td>2%</td></tr>
+            <tr><td>1년</td><td>6% ~ 10%</td><td>2%</td></tr>
+            <tr><td>2년</td><td>8% ~ 14%</td><td>2%</td></tr>
+            <tr><td>3년</td><td>10% ~ 18%</td><td>2%</td></tr>
+            <tr><td>5년</td><td>15% ~ 23%</td><td>2%</td></tr>
+          </tbody>
         </table>
       </div>
 
       <div class="card">
-        <h2 id="simTitle">예치 이자 시뮬레이터</h2>
-        <p class="desc" id="simDesc">예치 금액과 기간, 적용 이율(%)을 선택해 만기 예상 이자를 계산해 보세요.</p>
-        <label for="depositAmt" id="amtLabel">예치 원금 (원)</label>
-        <input type="number" id="depositAmt" value="5000000" min="10000" step="10000" />
-
-        <label for="depositTerm" id="termLabel">예치 기간 및 가변 이율 구간</label>
-        <select id="depositTerm" onchange="syncSuggestedRate()">
-          <option value="0.5" data-min="4" data-max="7" id="opt6m">6개월 (가변 4% ~ 7%)</option>
-          <option value="1" data-min="6" data-max="10" selected id="opt1y">1년 (가변 6% ~ 10%)</option>
-          <option value="2" data-min="8" data-max="14" id="opt2y">2년 (가변 8% ~ 14%)</option>
-          <option value="3" data-min="10" data-max="18" id="opt3y">3년 (가변 10% ~ 18%)</option>
-          <option value="5" data-min="15" data-max="23" id="opt5y">5년 (가변 15% ~ 23%)</option>
-        </select>
-
-        <label for="customRate" id="rateInputLabel">적용 연이율 (%)</label>
-        <input type="number" id="customRate" value="8" min="0" max="50" step="0.5" />
-
-        <button class="primary" id="calcInterestBtn" onclick="calcInterest()">예상 이자 계산</button>
-        <div class="stat-box" style="margin-top: 14px;" id="interestOutput">
-          <div class="stat-label" id="interestResultLabel">계산 결과</div>
-          <div class="stat-val" id="interestSummary">1년 · 연 8% 기준 예상 이자 400,000원</div>
+        <div class="card-title"><span>예상 이자 계산기</span></div>
+        <div class="form-row">
+          <input type="number" class="input-field" id="calcPrincipal" value="10000000" min="100000" step="100000" placeholder="예치 금액(원)" />
+          <select class="input-field" id="calcTerm">
+            <option value="0.5|4|7">6개월 (4~7%)</option>
+            <option value="1|6|10" selected>1년 (6~10%)</option>
+            <option value="2|8|14">2년 (8~14%)</option>
+            <option value="3|10|18">3년 (10~18%)</option>
+            <option value="5|15|23">5년 (15~23%)</option>
+          </select>
+          <button class="btn" id="calcRateBtn">이자 계산하기</button>
         </div>
+        <div class="log-box" id="rateCalcResult">예치 금액과 기간을 선택하고 '이자 계산하기'를 눌러보세요.</div>
       </div>
     </section>
 
-    <!-- 3. 은행 탭 -->
-    <section id="tab-bank" class="tab-panel">
+    <!-- 탭 3: 은행 (HK-BANK 코어 뱅킹) -->
+    <section class="section" id="tab-bank">
       <div class="card">
-        <div class="coming-box">
-          <div class="coming-tag">COMING SOON</div>
-          <h2 id="bankComingTitle">HK-BANK 인터넷 은행 서비스 준비 중</h2>
-          <p class="desc" id="bankComingDesc">
-            금융 소외 계층도 경제 활동에 참여할 수 있는 포용적 뱅킹 기능을 순차적으로 오픈할 예정입니다. 문의: support@hkwb.world
-          </p>
+        <div class="card-title">
+          <span>HK-BANK 기본 뱅킹 메뉴</span>
+          <span class="badge">송금·입금·출금·예금·적금·대출</span>
         </div>
+        <div class="bank-menu-grid" id="bankMenuGrid">
+          <div class="bank-tile selected" data-menu="송금"><strong>송금</strong><span>국내·해외·지갑</span></div>
+          <div class="bank-tile" data-menu="입금"><strong>입금</strong><span>계좌·외화 충전</span></div>
+          <div class="bank-tile" data-menu="출금"><strong>출금</strong><span>출금·6자리 확인</span></div>
+          <div class="bank-tile" data-menu="예금"><strong>예금</strong><span>가변 금리 거치</span></div>
+          <div class="bank-tile" data-menu="적금"><strong>적금</strong><span>목표 적립 관리</span></div>
+          <div class="bank-tile" data-menu="대출"><strong>대출</strong><span>KCB·NICE 한도</span></div>
+        </div>
+
+        <div class="form-row" style="margin-top:16px;">
+          <input type="text" class="input-field" id="bankTargetInput" placeholder="수취인 / 계좌 / 상품 메모" />
+          <input type="number" class="input-field" id="bankAmountInput" value="500000" min="1000" step="1000" placeholder="금액(원)" />
+          <input type="password" class="input-field" id="bankPinInput" maxlength="6" placeholder="6자리 액션 확인 코드" />
+          <button class="btn" id="executeBankActionBtn">실행하기</button>
+        </div>
+
+        <div class="log-box" id="bankActivityLog">HK-BANK 거래 내역이 이곳에 표시됩니다.</div>
       </div>
     </section>
 
-    <!-- 4. 안경폰 탭 -->
-    <section id="tab-glasses" class="tab-panel">
+    <!-- 탭 4: 안경폰 (HK-NEXUS COMING SOON) -->
+    <section class="section" id="tab-glasses">
       <div class="card">
-        <div class="coming-box">
-          <div class="coming-tag">COMING SOON</div>
-          <h2 id="glassesComingTitle">HK-NEXUS 안경폰 플랫폼 준비 중</h2>
-          <p class="desc" id="glassesComingDesc">
-            독립형 스마트 글라스 폰 생태계(경량 설계, 배터리·충전, 렌즈 및 통신 연동 구상)는 준비 완료 후 순차 공개됩니다.
-          </p>
+        <div class="card-title">
+          <span>HK-NEXUS 안경폰</span>
+          <span class="badge badge-warn">COMING SOON</span>
+        </div>
+        <p class="muted">
+          독립형 스마트 글라스 폰 <strong>HK-NEXUS</strong>는 30g 이하 경량 설계, 36시간 배터리 목표, 태양광 충전, 다초점·변색 렌즈, 테라급 메모리, 건강·피로 모니터링, 1인칭·3인칭 촬영, 스마트폰 없는 단독 문자·메신저 기능, 기존 통신사 대리점 A/S 연계를 목표로 준비 중입니다.
+        </p>
+        <div class="form-row">
+          <button class="btn btn-secondary" id="glassesNotifyBtn">출시 알림 등록하기</button>
         </div>
       </div>
     </section>
-  </main>
-
-  <footer id="footerText">
-    HKWB · HK-BANK · 추천인 ljw2358 · 문의: support@hkwb.world (실제 금융·신분증 서비스 연동 시 별도 보안 및 법적 검토가 필요합니다.)
-  </footer>
+  </div>
 
   <!-- 하단 4탭 -->
   <nav class="bottom-nav" aria-label="하단 메뉴">
-    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-      <span id="navHome">홈</span>
-      <span class="nav-sub">&nbsp;</span>
-    </button>
-    <button class="nav-btn" data-tab="rates" onclick="switchTab('rates')">
-      <span id="navRates">이율</span>
-      <span class="nav-sub">&nbsp;</span>
-    </button>
-    <button class="nav-btn" data-tab="bank" onclick="switchTab('bank')">
-      <span id="navBank">은행</span>
-      <span class="nav-sub">COMING SOON</span>
-    </button>
-    <button class="nav-btn" data-tab="glasses" onclick="switchTab('glasses')">
-      <span id="navGlasses">안경폰</span>
-      <span class="nav-sub">COMING SOON</span>
-    </button>
+    <button class="nav-item active" data-tab="tab-home"><span>홈</span></button>
+    <button class="nav-item" data-tab="tab-rates"><span>이율</span></button>
+    <button class="nav-item" data-tab="tab-bank"><span>은행</span></button>
+    <button class="nav-item" data-tab="tab-glasses"><span>안경폰</span><span class="nav-sub">COMING SOON</span></button>
   </nav>
 
-  <!-- 6자세 얼굴인식 + 신분증 확인 모달 -->
-  <div class="modal-backdrop" id="verifyModal">
-    <div class="modal-box">
-      <h2 id="modalTitle">10대 분산 연동망 본인확인</h2>
-      <p class="desc" id="modalSubtitle">선택한 연동 모듈 진행을 위해 6자세 얼굴인식과 신분증 전면 확인을 진행합니다.</p>
-
-      <div id="stepFace">
-        <div class="pose-progress" id="poseStatus">6자세 얼굴인식 대기 중</div>
-        <p class="desc" id="poseGuide">정면 3초 → 오른쪽 3초 → 왼쪽 3초 → 위 3초 → 아래 3초 → 웃음 3초 순서로 진행합니다.</p>
-        <button class="primary" id="startFaceBtn" onclick="runSixPoseScan()">6자세 얼굴인식 시작</button>
-        <button class="secondary" id="closeFaceBtn" onclick="closeModal()">닫기</button>
+  <!-- 햄버거 드로어 모달 -->
+  <div class="modal-backdrop" id="drawerModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>HKWB · HK-BANK 메뉴</h3>
+        <button class="close-btn" data-close="drawerModal">닫기</button>
       </div>
+      <button class="drawer-link" data-jump="tab-home">홈 · 기본소득(10~30%) & 회사 유보금(70~90%)</button>
+      <button class="drawer-link" data-jump="tab-rates">이율 · ASI 고객센터 '삐니' 가변 이율표</button>
+      <button class="drawer-link" data-jump="tab-bank">은행 · 송금·입금·출금·예금·적금·대출</button>
+      <button class="drawer-link" data-jump="tab-glasses">안경폰 · HK-NEXUS (COMING SOON)</button>
+      <button class="drawer-link" id="drawerKycBtn">6자세 얼굴인식 및 신분증 실명 등록</button>
+      <p class="muted" style="margin-top:10px;">추천인 ID: <strong>ljw2358</strong> · 문의: <strong>support@hkwb.world</strong></p>
+    </div>
+  </div>
 
-      <div id="stepId" style="display: none;">
-        <label for="idType" id="idTypeLabel">신분증 종류 (전면 확인)</label>
-        <select id="idType">
-          <option value="운전면허증" id="idOptLicense">운전면허증 (전면)</option>
-          <option value="주민등록증" id="idOptResident">주민등록증 (전면)</option>
+  <!-- 국가/언어 추가 모달 -->
+  <div class="modal-backdrop" id="addLangModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>새 국가·언어 추가 (200개국+ 확장)</h3>
+        <button class="close-btn" data-close="addLangModal">닫기</button>
+      </div>
+      <p class="muted">원하는 국가와 언어를 직접 추가해 전체 목록과 드롭다운에 즉시 반영할 수 있습니다.</p>
+      <div class="form-row">
+        <input type="text" class="input-field" id="newLangNameInput" placeholder="예: 잔지바르 · 스와힐리어" />
+        <select class="input-field" id="newLangRegionSelect">
+          <option value="AFRICA">아프리카·취약국</option>
+          <option value="ASIA">아시아·중동</option>
+          <option value="AMERICAS">중남미·카리브</option>
+          <option value="OCEANIA">오세아니아·도서</option>
+          <option value="EUROPE">유럽·기타</option>
         </select>
-
-        <label for="customerName" id="nameLabel">성함 (인사말에 반영됩니다)</label>
-        <input type="text" id="customerName" placeholder="예: 이재완" />
-
-        <label for="idFrontFile" id="idFileLabel">신분증 전면 이미지 선택 (선택 사항)</label>
-        <input type="file" id="idFrontFile" accept="image/*" />
-
-        <button class="primary" id="completeVerifyBtn" onclick="completeVerification()">확인 완료 및 입장</button>
-        <button class="secondary" id="cancelIdBtn" onclick="closeModal()">취소</button>
+        <button class="btn" id="saveNewLangBtn">추가</button>
       </div>
     </div>
   </div>
 
-  <script>
-    const I18N = {
-      ko: {
-        dir: "ltr",
-        brandSub: "추천인: ljw2358 · 고객지원: support@hkwb.world",
-        greetingPending: "환영합니다 (본인확인 대기)",
-        greetingWelcome: "{name} 어서오세요 ({node} · {idType} 확인됨)",
-        heroTitle: "고객의 성공을 지원하는 포용적 디지털 뱅킹",
-        heroDesc: "돈을 쓰기만 하는 구조가 아니라 경제 활동과 기본소득(UBI), 투명한 공익 환원을 결합해 누구나 참여할 수 있는 금융 기반을 지향합니다.",
-        statRatioLabel: "유동성 풀 : 예치 배분 비율",
-        statSplitLabel: "순이익 공익·경영·재단 배분",
-        statCharityLabel: "예비금 및 추가 기부 철학",
-        statCharityVal: "10% 예비 · 최대 70%",
-        policyNotice: "순이익 운영 기준: UBI 30%, 회사 경영 30%, HK 사회재단 30%, 예비금 10% 구조와 함께 후원·기부 철학(최대 70% 수준 환원 구상)을 한눈에 확인할 수 있도록 구성했습니다.",
-        meshTitle: "10대 분산 연동망",
-        meshDesc: "항목을 누르면 6자세 얼굴인식(각 3초: 정면·오른쪽·왼쪽·위·아래·웃음)과 신분증(운전면허증·주민등록증) 전면 확인 절차로 이어지며, 입력한 이름으로 인사합니다.",
-        charityTitle: "기부 · 후원 및 사회 환원 철학",
-        charityDesc: "소액 잔돈 기부·녹색 적금 아이디어와 함께 공익 환원 원칙을 시뮬레이션할 수 있습니다.",
-        profitLabel: "예상 순이익 입력 (원)",
-        calcProfitBtn: "배분 금액 계산",
-        ratesTitle: "ASI 삐니 가변 예치 이율 안내",
-        ratesDesc: "이율은 가변적이며 ASI 고객센터 삐니 기준에 따라 변동 고시될 수 있습니다. 중도 해지 이율은 연 2%가 적용됩니다.",
-        thTerm: "예치 기간",
-        thRange: "가변 이율 범위",
-        thEarly: "중도 해지 이율",
-        simTitle: "예치 이자 시뮬레이터",
-        simDesc: "예치 금액과 기간, 적용 이율(%)을 선택해 만기 예상 이자를 계산해 보세요.",
-        amtLabel: "예치 원금 (원)",
-        termLabel: "예치 기간 및 가변 이율 구간",
-        rateInputLabel: "적용 연이율 (%)",
-        calcInterestBtn: "예상 이자 계산",
-        interestResultLabel: "계산 결과",
-        bankComingTitle: "HK-BANK 인터넷 은행 서비스 준비 중",
-        bankComingDesc: "금융 소외 계층도 경제 활동에 참여할 수 있는 포용적 뱅킹 기능을 순차적으로 오픈할 예정입니다. 문의: support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS 안경폰 플랫폼 준비 중",
-        glassesComingDesc: "독립형 스마트 글라스 폰 생태계(경량 설계, 배터리·충전, 렌즈 및 통신 연동 구상)는 준비 완료 후 순차 공개됩니다.",
-        footerText: "HKWB · HK-BANK · 추천인 ljw2358 · 문의: support@hkwb.world (실제 금융·신분증 서비스 연동 시 별도 보안 및 법적 검토가 필요합니다.)",
-        navHome: "홈",
-        navRates: "이율",
-        navBank: "은행",
-        navGlasses: "안경폰",
-        poseIdle: "6자세 얼굴인식 대기 중",
-        poseGuide: "정면 3초 → 오른쪽 3초 → 왼쪽 3초 → 위 3초 → 아래 3초 → 웃음 3초 순서로 진행합니다.",
-        startFaceBtn: "6자세 얼굴인식 시작",
-        closeBtn: "닫기",
-        cancelBtn: "취소",
-        idTypeLabel: "신분증 종류 (전면 확인)",
-        idOptLicense: "운전면허증 (전면)",
-        idOptResident: "주민등록증 (전면)",
-        nameLabel: "성함 (인사말에 반영됩니다)",
-        namePlaceholder: "예: 이재완",
-        idFileLabel: "신분증 전면 이미지 선택 (선택 사항)",
-        completeVerifyBtn: "확인 완료 및 입장",
-        poses: [
-          "1/6 정면 응시 (3초)",
-          "2/6 오른쪽 얼굴 (3초)",
-          "3/6 왼쪽 얼굴 (3초)",
-          "4/6 머리 위로 (3초)",
-          "5/6 머리 아래로 (3초)",
-          "6/6 웃음 표정 (3초)"
-        ],
-        nodes: [
-          ["지갑연결", "외부 및 내장 지갑 연결"],
-          ["송금", "국내외 실시간 자금 전송"],
-          ["결재", "온·오프라인 간편 결제"],
-          ["예치", "기간별 가변 이율 예치"],
-          ["보상", "활동 및 참여 리워드"],
-          ["기본소득", "UBI 분배 및 조회"],
-          ["스왑", "자산 간 즉시 교환"],
-          ["DEX스왑", "탈중앙 유동성 교환"],
-          ["LP스테이킹", "유동성 공급 및 스테이킹"],
-          ["PI수량", "PI 보유 및 배분 현황"]
-        ],
-        terms: ["6개월", "1년", "2년", "3년", "5년"],
-        unitCurrency: "원"
-      },
-      en: {
-        dir: "ltr",
-        brandSub: "Referral: ljw2358 · Support: support@hkwb.world",
-        greetingPending: "Welcome (ID verification pending)",
-        greetingWelcome: "Welcome, {name}! ({node} · {idType} verified)",
-        heroTitle: "Inclusive Digital Banking Supporting Customer Success",
-        heroDesc: "Beyond spending alone, we connect economic activity, Universal Basic Income (UBI), and transparent public good returns.",
-        statRatioLabel: "Liquidity Pool : Deposit Ratio",
-        statSplitLabel: "Net Profit Public / Ops / Foundation",
-        statCharityLabel: "Reserve & Giving Philosophy",
-        statCharityVal: "10% Reserve · Up to 70%",
-        policyNotice: "Net profit framework: 30% UBI, 30% Operations, 30% HK Social Foundation, 10% Reserve, paired with up to 70% charitable/giving vision.",
-        meshTitle: "10 Distributed Mesh Modules",
-        meshDesc: "Tap any module to run 6-pose face scan (3s each: front, right, left, up, down, smile) and front ID check, then greet by name.",
-        charityTitle: "Giving, Sponsorship & Social Return Philosophy",
-        charityDesc: "Simulate public return alongside spare-change giving and green savings concepts.",
-        profitLabel: "Estimated Net Profit (KRW)",
-        calcProfitBtn: "Calculate Allocation",
-        ratesTitle: "ASI Pinny Variable Deposit Rates",
-        ratesDesc: "Rates are variable and updated per ASI Support Pinny guidelines. Early withdrawal rate: 2%.",
-        thTerm: "Term",
-        thRange: "Variable Rate Range",
-        thEarly: "Early Termination Rate",
-        simTitle: "Deposit Interest Simulator",
-        simDesc: "Enter deposit amount, term, and annual rate (%) to estimate maturity interest.",
-        amtLabel: "Principal Amount (KRW)",
-        termLabel: "Deposit Term & Variable Range",
-        rateInputLabel: "Annual Interest Rate (%)",
-        calcInterestBtn: "Calculate Interest",
-        interestResultLabel: "Calculation Result",
-        bankComingTitle: "HK-BANK Internet Banking Coming Soon",
-        bankComingDesc: "Inclusive banking features empowering underserved communities will open in phases. Contact: support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS Smart Glasses Phone Coming Soon",
-        glassesComingDesc: "Standalone smart glasses phone ecosystem will launch once ready.",
-        footerText: "HKWB · HK-BANK · Referral ljw2358 · Contact: support@hkwb.world",
-        navHome: "Home",
-        navRates: "Rates",
-        navBank: "Bank",
-        navGlasses: "Glasses",
-        poseIdle: "Waiting for 6-pose face scan",
-        poseGuide: "Sequence: Front 3s → Right 3s → Left 3s → Up 3s → Down 3s → Smile 3s.",
-        startFaceBtn: "Start 6-Pose Face Scan",
-        closeBtn: "Close",
-        cancelBtn: "Cancel",
-        idTypeLabel: "ID Type (Front Check)",
-        idOptLicense: "Driver's License (Front)",
-        idOptResident: "National ID Card (Front)",
-        nameLabel: "Name (Used in greeting)",
-        namePlaceholder: "e.g. Jaewan Lee",
-        idFileLabel: "Select Front ID Image (Optional)",
-        completeVerifyBtn: "Complete & Enter",
-        poses: [
-          "1/6 Front (3s)",
-          "2/6 Right (3s)",
-          "3/6 Left (3s)",
-          "4/6 Up (3s)",
-          "5/6 Down (3s)",
-          "6/6 Smile (3s)"
-        ],
-        nodes: [
-          ["Wallet Connect", "Connect external & built-in wallets"],
-          ["Transfer", "Domestic & global transfers"],
-          ["Payment", "Online & offline payments"],
-          ["Deposit", "Term variable-rate deposits"],
-          ["Reward", "Activity & participation rewards"],
-          ["Basic Income", "UBI distribution & balance"],
-          ["Swap", "Instant asset swap"],
-          ["DEX Swap", "Decentralized liquidity swap"],
-          ["LP Staking", "Liquidity & staking"],
-          ["PI Balance", "PI holdings & allocation"]
-        ],
-        terms: ["6 Months", "1 Year", "2 Years", "3 Years", "5 Years"],
-        unitCurrency: "KRW"
-      },
-      zh: {
-        dir: "ltr",
-        brandSub: "推荐人: ljw2358 · 客服: support@hkwb.world",
-        greetingPending: "欢迎光临（待身份核验）",
-        greetingWelcome: "欢迎您，{name}！（{node} · {idType}已核验）",
-        heroTitle: "助力客户成功的普惠数字银行",
-        heroDesc: "将经济活动、基本收入（UBI）与透明公益回馈相结合，打造人人可参与的金融基础。",
-        statRatioLabel: "流动性池 : 存款分配比例",
-        statSplitLabel: "净利润公益·运营·基金会分配",
-        statCharityLabel: "准备金与捐赠理念",
-        statCharityVal: "10% 准备 · 最高 70%",
-        policyNotice: "净利润分配：UBI 30%、公司运营 30%、HK 社会基金会 30%、准备金 10%，并结合最高 70% 回馈公益理念。",
-        meshTitle: "十大分布式联动网络",
-        meshDesc: "点击模块后进行六姿态人脸识别（各3秒：正脸、右、左、上、下、微笑）及身份证件正面核验，并以姓名问候。",
-        charityTitle: "捐赠、赞助与社会责任理念",
-        charityDesc: "结合零钱捐赠与绿色储蓄理念模拟公益回馈。",
-        profitLabel: "预计净利润（韩元）",
-        calcProfitBtn: "计算分配金额",
-        ratesTitle: "ASI 彬妮 浮动存款利率说明",
-        ratesDesc: "利率为浮动利率，将根据 ASI 客服彬妮标准调整公布；提前解约利率为 2%。",
-        thTerm: "存期",
-        thRange: "浮动利率区间",
-        thEarly: "提前解约利率",
-        simTitle: "存款利息模拟器",
-        simDesc: "输入本金、存期与年利率（%），估算到期利息。",
-        amtLabel: "存款本金（韩元）",
-        termLabel: "存期与浮动利率区间",
-        rateInputLabel: "适用年利率（%）",
-        calcInterestBtn: "计算利息",
-        interestResultLabel: "计算结果",
-        bankComingTitle: "HK-BANK 互联网银行即将上线",
-        bankComingDesc: "普惠金融服务将分阶段开放。联系邮箱：support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS 眼镜手机平台即将上线",
-        glassesComingDesc: "独立智能眼镜手机生态将在准备就绪后陆续发布。",
-        footerText: "HKWB · HK-BANK · 推荐人 ljw2358 · 邮箱：support@hkwb.world",
-        navHome: "首页",
-        navRates: "利率",
-        navBank: "银行",
-        navGlasses: "眼镜手机",
-        poseIdle: "等待六姿态人脸识别",
-        poseGuide: "顺序：正脸3秒 → 右侧3秒 → 左侧3秒 → 向上3秒 → 向下3秒 → 微笑3秒。",
-        startFaceBtn: "开始六姿态人脸识别",
-        closeBtn: "关闭",
-        cancelBtn: "取消",
-        idTypeLabel: "证件类型（正面核验）",
-        idOptLicense: "驾驶证（正面）",
-        idOptResident: "身份证（正面）",
-        nameLabel: "姓名（用于问候语）",
-        namePlaceholder: "例如：李在完",
-        idFileLabel: "选择证件正面图片（可选）",
-        completeVerifyBtn: "确认完成并进入",
-        poses: ["1/6 正脸（3秒）", "2/6 右侧（3秒）", "3/6 左侧（3秒）", "4/6 向上（3秒）", "5/6 向下（3秒）", "6/6 微笑（3秒）"],
-        nodes: [
-          ["钱包连接", "连接外部与内置钱包"],
-          ["转账", "境内外实时资金转账"],
-          ["支付", "线上线下便捷支付"],
-          ["存款", "分期限浮动利率存款"],
-          ["奖励", "活动与参与激励"],
-          ["基本收入", "UBI 分配与查询"],
-          ["兑换", "资产即时互换"],
-          ["DEX兑换", "去中心化流动性兑换"],
-          ["LP质押", "流动性提供与质押"],
-          ["PI数量", "PI 持仓与分配状态"]
-        ],
-        terms: ["6个月", "1年", "2年", "3年", "5年"],
-        unitCurrency: "韩元"
-      },
-      ja: {
-        dir: "ltr",
-        brandSub: "紹介ID: ljw2358 · サポート: support@hkwb.world",
-        greetingPending: "ようこそ（本人確認待ち）",
-        greetingWelcome: "{name}様、ようこそ（{node} · {idType}確認済）",
-        heroTitle: "顧客の成功を支援する包摂的デジタルバンキング",
-        heroDesc: "経済活動とベーシックインカム（UBI）、透明な社会還元を結び、誰もが参加できる金融基盤を目指します。",
-        statRatioLabel: "流動性プール : 預金配分比率",
-        statSplitLabel: "純利益 公益・運営・財団配分",
-        statCharityLabel: "準備金および寄付理念",
-        statCharityVal: "10% 準備 · 最大 70%",
-        policyNotice: "純利益基準：UBI 30%、運営 30%、HK社会財団 30%、準備金 10% と最大70%の社会還元ビジョンを表示します。",
-        meshTitle: "10大分散連動網",
-        meshDesc: "項目を押すと6ポーズ顔認証（各3秒：正面・右・左・上・下・笑顔）と身分証表面確認へ進み、お名前でお迎えします。",
-        charityTitle: "寄付・支援および社会還元理念",
-        charityDesc: "おつり寄付やグリーン積立のアイデアとともに社会還元をシミュレーションできます。",
-        profitLabel: "予想純利益（ウォン）",
-        calcProfitBtn: "配分額を計算",
-        ratesTitle: "ASI ピーニー 変動預金金利案内",
-        ratesDesc: "金利は変動制で、ASIカスタマーセンター ピーニー基準により改定されます。中途解約金利は年2%です。",
-        thTerm: "預入期間",
-        thRange: "変動金利レンジ",
-        thEarly: "中途解約金利",
-        simTitle: "預金利息シミュレーター",
-        simDesc: "元本・期間・年利（%）を指定して満期予想利息を計算します。",
-        amtLabel: "預入元本（ウォン）",
-        termLabel: "預入期間と変動金利帯",
-        rateInputLabel: "適用年利（%）",
-        calcInterestBtn: "予想利息を計算",
-        interestResultLabel: "計算結果",
-        bankComingTitle: "HK-BANK インターネット銀行 準備中",
-        bankComingDesc: "包摂的バンキング機能を順次公開予定です。お問い合わせ: support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS グラスフォン プラットフォーム 準備中",
-        glassesComingDesc: "独立型スマートグラスフォン生態系は準備完了後に順次公開します。",
-        footerText: "HKWB · HK-BANK · 紹介ID ljw2358 · お問い合わせ: support@hkwb.world",
-        navHome: "ホーム",
-        navRates: "金利",
-        navBank: "銀行",
-        navGlasses: "グラスフォン",
-        poseIdle: "6ポーズ顔認証 待機中",
-        poseGuide: "手順：正面3秒 → 右3秒 → 左3秒 → 上3秒 → 下3秒 → 笑顔3秒。",
-        startFaceBtn: "6ポーズ顔認証を開始",
-        closeBtn: "閉じる",
-        cancelBtn: "キャンセル",
-        idTypeLabel: "身分証の種類（表面確認）",
-        idOptLicense: "運転免許証（表面）",
-        idOptResident: "住民登録証（表面）",
-        nameLabel: "お名前（挨拶に表示されます）",
-        namePlaceholder: "例: 李在完",
-        idFileLabel: "身分証表面画像を選択（任意）",
-        completeVerifyBtn: "確認完了して進む",
-        poses: ["1/6 正面（3秒）", "2/6 右（3秒）", "3/6 左（3秒）", "4/6 上（3秒）", "5/6 下（3秒）", "6/6 笑顔（3秒）"],
-        nodes: [
-          ["ウォレット連携", "外部・内蔵ウォレット連携"],
-          ["送金", "国内外リアルタイム送金"],
-          ["決済", "オンライン・オフライン決済"],
-          ["預金", "期間別変動金利預金"],
-          ["報酬", "活動・参加リワード"],
-          ["基本所得", "UBI 配分・照会"],
-          ["スワップ", "資産即時交換"],
-          ["DEXスワップ", "分散型流動性スワップ"],
-          ["LPステーキング", "流動性供給・ステーキング"],
-          ["PI数量", "PI 保有・配分状況"]
-        ],
-        terms: ["6ヶ月", "1年", "2年", "3年", "5年"],
-        unitCurrency: "ウォン"
-      },
-      ru: {
-        dir: "ltr",
-        brandSub: "Реферал: ljw2358 · Поддержка: support@hkwb.world",
-        greetingPending: "Добро пожаловать (ожидание проверки)",
-        greetingWelcome: "Добро пожаловать, {name}! ({node} · {idType})",
-        heroTitle: "Инклюзивный цифровой банкинг для успеха клиентов",
-        heroDesc: "Сочетаем экономическую активность, базовый доход (UBI) и прозрачную социальную поддержку.",
-        statRatioLabel: "Пул ликвидности : Депозиты",
-        statSplitLabel: "Чистая прибыль: Общество / Бизнес / Фонд",
-        statCharityLabel: "Резерв и философия пожертвований",
-        statCharityVal: "10% Резерв · До 70%",
-        policyNotice: "Распределение прибыли: 30% UBI, 30% управление, 30% фонд HK, 10% резерв и до 70% на благотворительность.",
-        meshTitle: "10 распределённых модулей сети",
-        meshDesc: "Нажмите модуль для проверки лица в 6 позах (по 3 сек) и лицевой стороны документа с приветствием по имени.",
-        charityTitle: "Философия пожертвований и социальной помощи",
-        charityDesc: "Моделирование возврата средств, округления платежей и зелёных накоплений.",
-        profitLabel: "Ожидаемая чистая прибыль (KRW)",
-        calcProfitBtn: "Рассчитать распределение",
-        ratesTitle: "Плавающие депозитные ставки ASI Pinny",
-        ratesDesc: "Ставки плавающие и обновляются по правилам ASI Pinny. Досрочное расторжение: 2%.",
-        thTerm: "Срок",
-        thRange: "Диапазон ставки",
-        thEarly: "Досрочный выход",
-        simTitle: "Калькулятор процентов по вкладу",
-        simDesc: "Введите сумму, срок и годовую ставку (%) для расчёта дохода.",
-        amtLabel: "Сумма вклада (KRW)",
-        termLabel: "Срок и диапазон ставки",
-        rateInputLabel: "Годовая ставка (%)",
-        calcInterestBtn: "Рассчитать проценты",
-        interestResultLabel: "Результат расчёта",
-        bankComingTitle: "Интернет-банк HK-BANK — скоро",
-        bankComingDesc: "Инклюзивные банковские функции будут запускаться поэтапно. Контакт: support@hkwb.world",
-        glassesComingTitle: "Платформа HK-NEXUS Glasses Phone — скоро",
-        glassesComingDesc: "Экосистема автономных смарт-очков будет представлена по готовности.",
-        footerText: "HKWB · HK-BANK · Реферал ljw2358 · support@hkwb.world",
-        navHome: "Главная",
-        navRates: "Ставки",
-        navBank: "Банк",
-        navGlasses: "Очки-фон",
-        poseIdle: "Ожидание сканирования в 6 позах",
-        poseGuide: "Порядок: прямо 3с → вправо 3с → влево 3с → вверх 3с → вниз 3с → улыбка 3с.",
-        startFaceBtn: "Начать распознавание (6 поз)",
-        closeBtn: "Закрыть",
-        cancelBtn: "Отмена",
-        idTypeLabel: "Тип документа (лицевая сторона)",
-        idOptLicense: "Водительское удостоверение",
-        idOptResident: "Удостоверение личности",
-        nameLabel: "Имя (для приветствия)",
-        namePlaceholder: "Например: Джэван Ли",
-        idFileLabel: "Фото лицевой стороны документа (необязательно)",
-        completeVerifyBtn: "Подтвердить и войти",
-        poses: ["1/6 Прямо (3с)", "2/6 Вправо (3с)", "3/6 Влево (3с)", "4/6 Вверх (3с)", "5/6 Вниз (3с)", "6/6 Улыбка (3с)"],
-        nodes: [
-          ["Кошелёк", "Подключение кошелька"],
-          ["Перевод", "Переводы средств"],
-          ["Платёж", "Онлайн и офлайн оплата"],
-          ["Депозит", "Срочные депозиты"],
-          ["Награды", "Бонусы за участие"],
-          ["Базовый доход", "Выплаты UBI"],
-          ["Своп", "Мгновенный обмен"],
-          ["DEX Своп", "Децентрализованный обмен"],
-          ["LP Стейкинг", "Стейкинг ликвидности"],
-          ["Баланс PI", "Показатели PI"]
-        ],
-        terms: ["6 мес.", "1 год", "2 года", "3 года", "5 лет"],
-        unitCurrency: "KRW"
-      },
-      vi: {
-        dir: "ltr",
-        brandSub: "Giới thiệu: ljw2358 · Hỗ trợ: support@hkwb.world",
-        greetingPending: "Xin chào (Chờ xác minh danh tính)",
-        greetingWelcome: "Xin chào {name}! ({node} · Đã xác minh {idType})",
-        heroTitle: "Ngân Hàng Số Toàn Diện Hỗ Trợ Thành Công Khách Hàng",
-        heroDesc: "Kết hợp hoạt động kinh tế, thu nhập cơ bản (UBI) và đóng góp xã hội minh bạch cho mọi người.",
-        statRatioLabel: "Tỷ lệ Pool Thanh Khoản : Tiền Gửi",
-        statSplitLabel: "Lợi Nhuận Ròng: Cộng Đồng / Vận Hành / Quỹ",
-        statCharityLabel: "Dự Phòng & Triết Lý Thiện Nguyện",
-        statCharityVal: "10% Dự phòng · Tối đa 70%",
-        policyNotice: "Phân bổ lợi nhuận ròng: 30% UBI, 30% vận hành, 30% Quỹ Xã Hội HK, 10% dự phòng và định hướng đóng góp tối đa 70%.",
-        meshTitle: "10 Mô-đun Liên Kết Phân Tán",
-        meshDesc: "Chọn mô-đun để thực hiện nhận diện khuôn mặt 6 tư thế (mỗi tư thế 3 giây) và kiểm tra mặt trước giấy tờ tùy thân.",
-        charityTitle: "Triết Lý Thiện Nguyện & Đóng Góp Xã Hội",
-        charityDesc: "Mô phỏng phân bổ công ích cùng ý tưởng quyên góp tiền lẻ và tiết kiệm xanh.",
-        profitLabel: "Lợi nhuận ròng dự kiến (KRW)",
-        calcProfitBtn: "Tính phân bổ",
-        ratesTitle: "Lãi Suất Tiền Gửi Biến Động ASI Pinny",
-        ratesDesc: "Lãi suất biến động theo chuẩn ASI Pinny. Tất toán trước hạn: 2%/năm.",
-        thTerm: "Kỳ hạn",
-        thRange: "Biên độ lãi suất",
-        thEarly: "Tất toán trước hạn",
-        simTitle: "Mô Phỏng Lãi Tiền Gửi",
-        simDesc: "Nhập tiền gốc, kỳ hạn và lãi suất năm (%) để ước tính tiền lãi.",
-        amtLabel: "Tiền gốc (KRW)",
-        termLabel: "Kỳ hạn & biên độ lãi suất",
-        rateInputLabel: "Lãi suất năm (%)",
-        calcInterestBtn: "Tính tiền lãi",
-        interestResultLabel: "Kết quả tính toán",
-        bankComingTitle: "Ngân Hàng Số HK-BANK Sắp Ra Mắt",
-        bankComingDesc: "Các tính năng ngân hàng toàn diện sẽ mở theo từng giai đoạn. Liên hệ: support@hkwb.world",
-        glassesComingTitle: "Nền Tảng Kính Điện Thoại HK-NEXUS Sắp Ra Mắt",
-        glassesComingDesc: "Hệ sinh thái kính thông minh độc lập sẽ được công bố khi hoàn tất.",
-        footerText: "HKWB · HK-BANK · Giới thiệu ljw2358 · support@hkwb.world",
-        navHome: "Trang chủ",
-        navRates: "Lãi suất",
-        navBank: "Ngân hàng",
-        navGlasses: "Kính điện thoại",
-        poseIdle: "Đang chờ quét khuôn mặt 6 tư thế",
-        poseGuide: "Thứ tự: Chính diện 3s → Phải 3s → Trái 3s → Lên 3s → Xuống 3s → Mỉm cười 3s.",
-        startFaceBtn: "Bắt đầu quét 6 tư thế",
-        closeBtn: "Đóng",
-        cancelBtn: "Hủy",
-        idTypeLabel: "Loại giấy tờ (Mặt trước)",
-        idOptLicense: "Bằng lái xe (Mặt trước)",
-        idOptResident: "Căn cước / CMND (Mặt trước)",
-        nameLabel: "Họ tên (Hiển thị lời chào)",
-        namePlaceholder: "Ví dụ: Lee Jaewan",
-        idFileLabel: "Chọn ảnh mặt trước giấy tờ (Tùy chọn)",
-        completeVerifyBtn: "Hoàn tất & Vào",
-        poses: ["1/6 Chính diện (3s)", "2/6 Phải (3s)", "3/6 Trái (3s)", "4/6 Lên (3s)", "5/6 Xuống (3s)", "6/6 Cười (3s)"],
-        nodes: [
-          ["Kết nối ví", "Kết nối ví nội bộ & ngoài"],
-          ["Chuyển tiền", "Chuyển tiền tức thời"],
-          ["Thanh toán", "Thanh toán trực tuyến & tại quầy"],
-          ["Tiền gửi", "Gửi tiết kiệm lãi suất linh hoạt"],
-          ["Phần thưởng", "Thưởng tham gia & hoạt động"],
-          ["Thu nhập cơ bản", "Phân bổ & tra cứu UBI"],
-          ["Hoán đổi", "Hoán đổi tài sản nhanh"],
-          ["DEX Swap", "Hoán đổi thanh khoản phi tập trung"],
-          ["LP Staking", "Cung cấp thanh khoản & staking"],
-          ["Số lượng PI", "Số dư & phân bổ PI"]
-        ],
-        terms: ["6 tháng", "1 năm", "2 năm", "3 năm", "5 năm"],
-        unitCurrency: "KRW"
-      },
-      th: {
-        dir: "ltr",
-        brandSub: "ผู้แนะนำ: ljw2358 · ติดต่อ: support@hkwb.world",
-        greetingPending: "ยินดีต้อนรับ (รอยืนยันตัวตน)",
-        greetingWelcome: "ยินดีต้อนรับคุณ {name} ({node} · ตรวจ {idType} แล้ว)",
-        heroTitle: "ธนาคารดิจิทัลเพื่อความสำเร็จของลูกค้าอย่างทั่วถึง",
-        heroDesc: "เชื่อมโยงกิจกรรมทางเศรษฐกิจ รายได้พื้นฐาน (UBI) และการคืนประโยชน์สู่สังคมอย่างโปร่งใส",
-        statRatioLabel: "สัดส่วนสภาพคล่อง : เงินฝาก",
-        statSplitLabel: "กำไรสุทธิ: สังคม / ดำเนินงาน / มูลนิธิ",
-        statCharityLabel: "เงินสำรองและแนวคิดการบริจาค",
-        statCharityVal: "สำรอง 10% · สูงสุด 70%",
-        policyNotice: "การจัดสรรกำไรสุทธิ: UBI 30%, ดำเนินงาน 30%, มูลนิธิสังคม HK 30%, สำรอง 10% พร้อมแนวคิดบริจาคสูงสุด 70%",
-        meshTitle: "10 โมดูลเครือข่ายกระจายศูนย์",
-        meshDesc: "แตะโมดูลเพื่อสแกนใบหน้า 6 ท่า (ท่าละ 3 วินาที) และตรวจสอบด้านหน้าบัตรประจำตัว พร้อมทักทายตามชื่อ",
-        charityTitle: "แนวคิดการบริจาค สนับสนุน และการคืนสู่สังคม",
-        charityDesc: "จำลองการคืนประโยชน์สู่สังคมร่วมกับแนวคิดบริจาคเศษสตางค์และการออมสีเขียว",
-        profitLabel: "กำไรสุทธิโดยประมาณ (วอน)",
-        calcProfitBtn: "คำนวณการจัดสรร",
-        ratesTitle: "อัตราดอกเบี้ยเงินฝากแบบแปรผัน ASI Pinny",
-        ratesDesc: "อัตราดอกเบี้ยเป็นแบบแปรผันตามเกณฑ์ ASI Pinny กรณีปิดบัญชีก่อนกำหนด 2% ต่อปี",
-        thTerm: "ระยะเวลา",
-        thRange: "ช่วงอัตราดอกเบี้ย",
-        thEarly: "ดอกเบี้ยถอนก่อนกำหนด",
-        simTitle: "เครื่องคำนวณดอกเบี้ยเงินฝาก",
-        simDesc: "กรอกเงินต้น ระยะเวลา และอัตราดอกเบี้ยต่อปี (%) เพื่อคำนวณดอกเบี้ย",
-        amtLabel: "เงินต้น (วอน)",
-        termLabel: "ระยะเวลาและช่วงอัตราดอกเบี้ย",
-        rateInputLabel: "อัตราดอกเบี้ยต่อปี (%)",
-        calcInterestBtn: "คำนวณดอกเบี้ย",
-        interestResultLabel: "ผลการคำนวณ",
-        bankComingTitle: "ธนาคารออนไลน์ HK-BANK เร็วๆ นี้",
-        bankComingDesc: "บริการธนาคารเพื่อทุกคนจะทยอยเปิดใช้งาน ติดต่อ: support@hkwb.world",
-        glassesComingTitle: "แพลตฟอร์มแว่นตาโทรศัพท์ HK-NEXUS เร็วๆ นี้",
-        glassesComingDesc: "ระบบนิเวศสมาร์ทกลาสแบบอิสระจะเปิดเผยเมื่อพร้อม",
-        footerText: "HKWB · HK-BANK · ผู้แนะนำ ljw2358 · support@hkwb.world",
-        navHome: "หน้าหลัก",
-        navRates: "ดอกเบี้ย",
-        navBank: "ธนาคาร",
-        navGlasses: "แว่นตาโฟน",
-        poseIdle: "รอสแกนใบหน้า 6 ท่า",
-        poseGuide: "ลำดับ: ตรง 3วิ → ขวา 3วิ → ซ้าย 3วิ → ขึ้น 3วิ → ลง 3วิ → ยิ้ม 3วิ",
-        startFaceBtn: "เริ่มสแกนใบหน้า 6 ท่า",
-        closeBtn: "ปิด",
-        cancelBtn: "ยกเลิก",
-        idTypeLabel: "ประเภทบัตร (ด้านหน้า)",
-        idOptLicense: "ใบขับขี่ (ด้านหน้า)",
-        idOptResident: "บัตรประชาชน (ด้านหน้า)",
-        nameLabel: "ชื่อ (ใช้สำหรับคำทักทาย)",
-        namePlaceholder: "เช่น แจวาน ลี",
-        idFileLabel: "เลือกรูปด้านหน้าบัตร (ไม่บังคับ)",
-        completeVerifyBtn: "ยืนยันและเข้าใช้งาน",
-        poses: ["1/6 ตรง (3วิ)", "2/6 ขวา (3วิ)", "3/6 ซ้าย (3วิ)", "4/6 ขึ้น (3วิ)", "5/6 ลง (3วิ)", "6/6 ยิ้ม (3วิ)"],
-        nodes: [
-          ["เชื่อมต่อกระเป๋า", "เชื่อมกระเป๋าเงิน"],
-          ["โอนเงิน", "โอนเงินทันที"],
-          ["ชำระเงิน", "ชำระเงินออนไลน์และหน้าร้าน"],
-          ["เงินฝาก", "เงินฝากดอกเบี้ยแปรผัน"],
-          ["รางวัล", "รางวัลการมีส่วนร่วม"],
-          ["รายได้พื้นฐาน", "การจัดสรร UBI"],
-          ["สวอป", "แลกเปลี่ยนสินทรัพย์ทันที"],
-          ["DEX สวอป", "แลกเปลี่ยนสภาพคล่อง"],
-          ["LP สเตกิ้ง", "วางสินทรัพย์สภาพคล่อง"],
-          ["จำนวน PI", "ยอดและสัดส่วน PI"]
-        ],
-        terms: ["6 เดือน", "1 ปี", "2 ปี", "3 ปี", "5 ปี"],
-        unitCurrency: "วอน"
-      },
-      id: {
-        dir: "ltr",
-        brandSub: "Referral: ljw2358 · Dukungan: support@hkwb.world",
-        greetingPending: "Selamat datang (Menunggu verifikasi)",
-        greetingWelcome: "Selamat datang, {name}! ({node} · {idType} terverifikasi)",
-        heroTitle: "Perbankan Digital Inklusif untuk Kesuksesan Nasabah",
-        heroDesc: "Menghubungkan aktivitas ekonomi, Pendapatan Dasar Universal (UBI), dan pengembalian sosial yang transparan.",
-        statRatioLabel: "Rasio Pool Likuiditas : Deposito",
-        statSplitLabel: "Laba Bersih: Sosial / Operasional / Yayasan",
-        statCharityLabel: "Cadangan & Filosofi Donasi",
-        statCharityVal: "10% Cadangan · Hingga 70%",
-        policyNotice: "Alokasi laba bersih: 30% UBI, 30% operasional, 30% Yayasan Sosial HK, 10% cadangan, serta visi donasi hingga 70%.",
-        meshTitle: "10 Modul Jaringan Terdistribusi",
-        meshDesc: "Ketuk modul untuk pemindaian wajah 6 pose (3 detik tiap pose) dan cek bagian depan ID, lalu sapa sesuai nama.",
-        charityTitle: "Filosofi Donasi, Dukungan & Dampak Sosial",
-        charityDesc: "Simulasikan pengembalian publik bersama ide donasi receh dan tabungan hijau.",
-        profitLabel: "Perkiraan Laba Bersih (KRW)",
-        calcProfitBtn: "Hitung Alokasi",
-        ratesTitle: "Suku Bunga Deposito Fluktuatif ASI Pinny",
-        ratesDesc: "Suku bunga bersifat fluktuatif sesuai panduan ASI Pinny. Pencairan awal: 2% per tahun.",
-        thTerm: "Tenor",
-        thRange: "Rentang Bunga",
-        thEarly: "Pencairan Awal",
-        simTitle: "Simulator Bunga Deposito",
-        simDesc: "Masukkan pokok, tenor, dan bunga tahunan (%) untuk memperkirakan bunga.",
-        amtLabel: "Pokok Deposito (KRW)",
-        termLabel: "Tenor & Rentang Bunga",
-        rateInputLabel: "Bunga Tahunan (%)",
-        calcInterestBtn: "Hitung Bunga",
-        interestResultLabel: "Hasil Perhitungan",
-        bankComingTitle: "Layanan Bank Digital HK-BANK Segera Hadir",
-        bankComingDesc: "Fitur perbankan inklusif akan dibuka bertahap. Kontak: support@hkwb.world",
-        glassesComingTitle: "Platform Kacamata Ponsel HK-NEXUS Segera Hadir",
-        glassesComingDesc: "Ekosistem kacamata pintar mandiri akan diluncurkan setelah siap.",
-        footerText: "HKWB · HK-BANK · Referral ljw2358 · support@hkwb.world",
-        navHome: "Beranda",
-        navRates: "Bunga",
-        navBank: "Bank",
-        navGlasses: "Kacamata",
-        poseIdle: "Menunggu pemindaian wajah 6 pose",
-        poseGuide: "Urutan: Depan 3d → Kanan 3d → Kiri 3d → Atas 3d → Bawah 3d → Senyum 3d.",
-        startFaceBtn: "Mulai Wajah 6 Pose",
-        closeBtn: "Tutup",
-        cancelBtn: "Batal",
-        idTypeLabel: "Jenis Identitas (Bagian Depan)",
-        idOptLicense: "SIM (Bagian Depan)",
-        idOptResident: "KTP / Identitas Resmi (Depan)",
-        nameLabel: "Nama (Untuk sapaan)",
-        namePlaceholder: "Contoh: Jaewan Lee",
-        idFileLabel: "Pilih Foto Depan Identitas (Opsional)",
-        completeVerifyBtn: "Selesai & Masuk",
-        poses: ["1/6 Depan (3d)", "2/6 Kanan (3d)", "3/6 Kiri (3d)", "4/6 Atas (3d)", "5/6 Bawah (3d)", "6/6 Senyum (3d)"],
-        nodes: [
-          ["Hubungkan Dompet", "Sambungkan dompet"],
-          ["Transfer", "Transfer dana instan"],
-          ["Pembayaran", "Pembayaran online & offline"],
-          ["Deposito", "Deposito bunga fleksibel"],
-          ["Hadiah", "Reward partisipasi"],
-          ["Pendapatan Dasar", "Distribusi UBI"],
-          ["Swap", "Tukar aset instan"],
-          ["DEX Swap", "Tukar likuiditas terdesentralisasi"],
-          ["LP Staking", "Staking likuiditas"],
-          ["Jumlah PI", "Saldo & alokasi PI"]
-        ],
-        terms: ["6 Bulan", "1 Tahun", "2 Tahun", "3 Tahun", "5 Tahun"],
-        unitCurrency: "KRW"
-      },
-      ps: {
-        dir: "rtl",
-        brandSub: "الإحالة: ljw2358 · الدعم: support@hkwb.world",
-        greetingPending: "أهلاً بكم (بانتظار التحقق من الهوية)",
-        greetingWelcome: "أهلاً بك يا {name}! ({node} · تم التحقق من {idType})",
-        heroTitle: "مصرفية رقمية شاملة لدعم نجاح العملاء",
-        heroDesc: "نربط النشاط الاقتصادي والدخل الأساسي الشامل (UBI) والعطاء الاجتماعي الشفاف للجميع.",
-        statRatioLabel: "نسبة مجمع السيولة : الودائع",
-        statSplitLabel: "صافي الربح: مجتمع / تشغيل / مؤسسة",
-        statCharityLabel: "الاحتياطي وفلسفة التبرع",
-        statCharityVal: "10% احتياطي · حتى 70%",
-        policyNotice: "توزيع صافي الربح: 30% UBI، 30% تشغيل، 30% مؤسسة HK الاجتماعية، 10% احتياطي، مع رؤية عطاء تصل إلى 70%.",
-        meshTitle: "10 وحدات الشبكة الموزعة",
-        meshDesc: "اضغط على أي وحدة لبدء التعرف على الوجه بـ6 وضعيات (3 ثوانٍ لكل وضعية) وتحقق وجه الهوية مع الترحيب بالاسم.",
-        charityTitle: "فلسفة التبرع والدعم والمسؤولية المجتمعية",
-        charityDesc: "محاكاة العطاء المجتمعي مع أفكار التبرع بالفكة والادخار الأخضر.",
-        profitLabel: "صافي الربح المتوقع (وون)",
-        calcProfitBtn: "احسب التوزيع",
-        ratesTitle: "أسعار فائدة الودائع المتغيرة ASI Pinny",
-        ratesDesc: "الأسعار متغيرة وتُحدّث وفق معايير ASI Pinny. فائدة الكسر المبكر: 2%.",
-        thTerm: "المدة",
-        thRange: "نطاق الفائدة المتغيرة",
-        thEarly: "فائدة الكسر المبكر",
-        simTitle: "محاكي فوائد الودائع",
-        simDesc: "أدخل المبلغ والمدة والفائدة السنوية (%) لحساب الفائدة المتوقعة.",
-        amtLabel: "أصل الوديعة (وون)",
-        termLabel: "المدة ونطاق الفائدة",
-        rateInputLabel: "الفائدة السنوية (%)",
-        calcInterestBtn: "احسب الفائدة",
-        interestResultLabel: "نتيجة الحساب",
-        bankComingTitle: "مصرف HK-BANK الإلكتروني قريباً",
-        bankComingDesc: "سيتم إطلاق الخدمات المصرفية الشاملة تدريجياً. البريد: support@hkwb.world",
-        glassesComingTitle: "منصة نظارات الهاتف HK-NEXUS قريباً",
-        glassesComingDesc: "سيتم طرح منظومة النظارات الذكية المستقلة عند الجاهزية.",
-        footerText: "HKWB · HK-BANK · الإحالة ljw2358 · support@hkwb.world",
-        navHome: "الرئيسية",
-        navRates: "الفوائد",
-        navBank: "المصرف",
-        navGlasses: "النظارات",
-        poseIdle: "بانتظار فحص الوجه بـ6 وضعيات",
-        poseGuide: "الترتيب: أمامي 3ث ← يمين 3ث ← يسار 3ث ← أعلى 3ث ← أسفل 3ث ← ابتسامة 3ث.",
-        startFaceBtn: "بدء فحص الوجه (6 وضعيات)",
-        closeBtn: "إغلاق",
-        cancelBtn: "إلغاء",
-        idTypeLabel: "نوع الهوية (الوجه الأمامي)",
-        idOptLicense: "رخصة القيادة (أمامي)",
-        idOptResident: "بطاقة الهوية (أمامي)",
-        nameLabel: "الاسم (للترحيب)",
-        namePlaceholder: "مثال: جايوان لي",
-        idFileLabel: "اختر صورة الوجه الأمامي للهوية (اختياري)",
-        completeVerifyBtn: "تأكيد ودخول",
-        poses: ["1/6 أمامي (3ث)", "2/6 يمين (3ث)", "3/6 يسار (3ث)", "4/6 أعلى (3ث)", "5/6 أسفل (3ث)", "6/6 ابتسامة (3ث)"],
-        nodes: [
-          ["ربط المحفظة", "ربط المحافظ"],
-          ["تحويل", "تحويل فوري"],
-          ["دفع", "دفع إلكتروني ومباشر"],
-          ["وديعة", "ودائع بفائدة متغيرة"],
-          ["مكافآت", "مكافآت المشاركة"],
-          ["دخل أساسي", "توزيع UBI"],
-          ["مبادلة", "مبادلة فورية للأصول"],
-          ["مبادلة DEX", "مبادلة سيولة لامركزية"],
-          ["تخزين LP", "تخزين السيولة"],
-          ["رصيد PI", "رصيد وتوزيع PI"]
-        ],
-        terms: ["6 أشهر", "سنة واحدة", "سنتان", "3 سنوات", "5 سنوات"],
-        unitCurrency: "وون"
-      },
-      de: {
-        dir: "ltr",
-        brandSub: "Empfehlung: ljw2358 · Support: support@hkwb.world",
-        greetingPending: "Willkommen (Identitätsprüfung offen)",
-        greetingWelcome: "Willkommen, {name}! ({node} · {idType} geprüft)",
-        heroTitle: "Inklusives Digital-Banking für Kundenerfolg",
-        heroDesc: "Verbindet Wirtschaftsaktivität, Grundeinkommen (UBI) und transparente Gemeinwohlförderung.",
-        statRatioLabel: "Liquiditätspool : Einlagen-Verhältnis",
-        statSplitLabel: "Reingewinn: Gemeinwohl / Betrieb / Stiftung",
-        statCharityLabel: "Reserve & Spendenphilosophie",
-        statCharityVal: "10% Reserve · Bis zu 70%",
-        policyNotice: "Reingewinnverteilung: 30% UBI, 30% Betrieb, 30% HK Sozialstiftung, 10% Reserve sowie bis zu 70% Fördergedanke.",
-        meshTitle: "10 Verteilte Netzwerkmodule",
-        meshDesc: "Modul wählen für 6-Posen-Gesichtsprüfung (je 3 Sek.) und Ausweis-Vorderseite mit namentlicher Begrüßung.",
-        charityTitle: "Spenden-, Förder- & Gemeinwohlphilosophie",
-        charityDesc: "Simulation gemeinwohlorientierter Rückflüsse mit Kleingeldspenden und grünem Sparen.",
-        profitLabel: "Erwarteter Reingewinn (KRW)",
-        calcProfitBtn: "Verteilung berechnen",
-        ratesTitle: "Variable Einlagenzinsen ASI Pinny",
-        ratesDesc: "Zinsen sind variabel nach ASI-Pinny-Vorgaben. Vorzeitige Kündigung: 2%.",
-        thTerm: "Laufzeit",
-        thRange: "Variabler Zinsbereich",
-        thEarly: "Vorzeitiger Zins",
-        simTitle: "Einlagenzins-Rechner",
-        simDesc: "Betrag, Laufzeit und Jahreszins (%) eingeben, um Zinsen zu berechnen.",
-        amtLabel: "Einlagebetrag (KRW)",
-        termLabel: "Laufzeit & variabler Zinsbereich",
-        rateInputLabel: "Jahreszins (%)",
-        calcInterestBtn: "Zinsen berechnen",
-        interestResultLabel: "Berechnungsergebnis",
-        bankComingTitle: "HK-BANK Internet-Banking demnächst verfügbar",
-        bankComingDesc: "Inklusive Bankfunktionen starten schrittweise. Kontakt: support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS Brillen-Telefon-Plattform demnächst",
-        glassesComingDesc: "Eigenständiges Smart-Glasses-Ökosystem folgt nach Fertigstellung.",
-        footerText: "HKWB · HK-BANK · Empfehlung ljw2358 · support@hkwb.world",
-        navHome: "Start",
-        navRates: "Zinsen",
-        navBank: "Bank",
-        navGlasses: "Brillen-Phone",
-        poseIdle: "Warte auf 6-Posen-Gesichtsscan",
-        poseGuide: "Ablauf: Vorne 3s → Rechts 3s → Links 3s → Oben 3s → Unten 3s → Lächeln 3s.",
-        startFaceBtn: "6-Posen-Scan starten",
-        closeBtn: "Schließen",
-        cancelBtn: "Abbrechen",
-        idTypeLabel: "Ausweisart (Vorderseite)",
-        idOptLicense: "Führerschein (Vorderseite)",
-        idOptResident: "Personalausweis (Vorderseite)",
-        nameLabel: "Name (Für Begrüßung)",
-        namePlaceholder: "z. B. Jaewan Lee",
-        idFileLabel: "Vorderseite des Ausweises wählen (optional)",
-        completeVerifyBtn: "Bestätigen & Starten",
-        poses: ["1/6 Vorne (3s)", "2/6 Rechts (3s)", "3/6 Links (3s)", "4/6 Oben (3s)", "5/6 Unten (3s)", "6/6 Lächeln (3s)"],
-        nodes: [
-          ["Wallet verbinden", "Wallets verbinden"],
-          ["Überweisung", "Sofortüberweisung"],
-          ["Zahlung", "Online- & Ladenbezahlung"],
-          ["Einlage", "Laufzeiteinlagen"],
-          ["Prämien", "Teilnahme-Rewards"],
-          ["Grundeinkommen", "UBI-Verteilung"],
-          ["Swap", "Soforttausch"],
-          ["DEX-Swap", "Dezentraler Swap"],
-          ["LP-Staking", "Liquiditäts-Staking"],
-          ["PI-Bestand", "PI-Guthaben"]
-        ],
-        terms: ["6 Monate", "1 Jahr", "2 Jahre", "3 Jahre", "5 Jahre"],
-        unitCurrency: "KRW"
-      },
-      it: {
-        dir: "ltr",
-        brandSub: "Referral: ljw2358 · Supporto: support@hkwb.world",
-        greetingPending: "Benvenuti (In attesa di verifica)",
-        greetingWelcome: "Benvenuto/a, {name}! ({node} · {idType} verificato)",
-        heroTitle: "Digital Banking Inclusivo per il Successo dei Clienti",
-        heroDesc: "Uniamo attività economica, reddito di base (UBI) e restituzione sociale trasparente.",
-        statRatioLabel: "Rapporto Pool Liquidità : Depositi",
-        statSplitLabel: "Utile Netto: Sociale / Gestione / Fondazione",
-        statCharityLabel: "Riserva e Filosofia di Donazione",
-        statCharityVal: "10% Riserva · Fino al 70%",
-        policyNotice: "Riparto utile netto: 30% UBI, 30% gestione, 30% Fondazione Sociale HK, 10% riserva e fino al 70% a scopo solidale.",
-        meshTitle: "10 Moduli di Rete Distribuita",
-        meshDesc: "Tocca un modulo per scansione volto in 6 pose (3s ciascuna) e fronte documento con saluto nominativo.",
-        charityTitle: "Filosofia di Donazione, Sostegno e Impatto Sociale",
-        charityDesc: "Simula il ritorno sociale insieme a micro-donazioni e risparmio verde.",
-        profitLabel: "Utile Netto Stimato (KRW)",
-        calcProfitBtn: "Calcola riparto",
-        ratesTitle: "Tassi di Deposito Variabili ASI Pinny",
-        ratesDesc: "I tassi sono variabili secondo ASI Pinny. Estinzione anticipata: 2% annuo.",
-        thTerm: "Durata",
-        thRange: "Intervallo Tasso Variabile",
-        thEarly: "Tasso Estinzione Anticipata",
-        simTitle: "Simulatore Interessi di Deposito",
-        simDesc: "Inserisci capitale, durata e tasso annuo (%) per stimare gli interessi.",
-        amtLabel: "Capitale Iniziale (KRW)",
-        termLabel: "Durata e Intervallo Tasso",
-        rateInputLabel: "Tasso Annuo (%)",
-        calcInterestBtn: "Calcola Interessi",
-        interestResultLabel: "Risultato Calcolo",
-        bankComingTitle: "HK-BANK Internet Banking in Arrivo",
-        bankComingDesc: "Le funzioni bancarie inclusive saranno attivate a fasi. Contatto: support@hkwb.world",
-        glassesComingTitle: "Piattaforma HK-NEXUS Glasses Phone in Arrivo",
-        glassesComingDesc: "L'ecosistema smart glasses autonomo arriverà al completamento.",
-        footerText: "HKWB · HK-BANK · Referral ljw2358 · support@hkwb.world",
-        navHome: "Home",
-        navRates: "Tassi",
-        navBank: "Banca",
-        navGlasses: "Glasses Phone",
-        poseIdle: "In attesa di scansione volto a 6 pose",
-        poseGuide: "Sequenza: Fronte 3s → Destra 3s → Sinistra 3s → Su 3s → Giù 3s → Sorriso 3s.",
-        startFaceBtn: "Avvia Scansione 6 Pose",
-        closeBtn: "Chiudi",
-        cancelBtn: "Annulla",
-        idTypeLabel: "Tipo Documento (Fronte)",
-        idOptLicense: "Patente di Guida (Fronte)",
-        idOptResident: "Carta d'Identità (Fronte)",
-        nameLabel: "Nome (Per il saluto)",
-        namePlaceholder: "Es. Jaewan Lee",
-        idFileLabel: "Seleziona fronte documento (Opzionale)",
-        completeVerifyBtn: "Conferma ed Entra",
-        poses: ["1/6 Fronte (3s)", "2/6 Destra (3s)", "3/6 Sinistra (3s)", "4/6 Su (3s)", "5/6 Giù (3s)", "6/6 Sorriso (3s)"],
-        nodes: [
-          ["Collega Wallet", "Collega portafoglio"],
-          ["Bonifico", "Trasferimento fondi"],
-          ["Pagamento", "Pagamenti digitali e fisici"],
-          ["Deposito", "Depositi a tasso variabile"],
-          ["Premi", "Ricompense attività"],
-          ["Reddito Base", "Distribuzione UBI"],
-          ["Swap", "Scambio immediato"],
-          ["DEX Swap", "Scambio liquidità DEX"],
-          ["LP Staking", "Staking liquidità"],
-          ["Quantità PI", "Saldo e riparto PI"]
-        ],
-        terms: ["6 Mesi", "1 Anno", "2 Anni", "3 Anni", "5 Anni"],
-        unitCurrency: "KRW"
-      },
-      fr: {
-        dir: "ltr",
-        brandSub: "Parrain : ljw2358 · Support : support@hkwb.world",
-        greetingPending: "Bienvenue (Vérification en attente)",
-        greetingWelcome: "Bienvenue, {name} ! ({node} · {idType} vérifié)",
-        heroTitle: "Banque Digitale Inclusive au Service du Client",
-        heroDesc: "Associer activité économique, revenu de base (UBI) et redistribution sociale transparente.",
-        statRatioLabel: "Ratio Pool de Liquidité : Dépôts",
-        statSplitLabel: "Bénéfice Net : Social / Gestion / Fondation",
-        statCharityLabel: "Réserve & Philosophie de Don",
-        statCharityVal: "10% Réserve · Jusqu'à 70%",
-        policyNotice: "Répartition du bénéfice net : 30% UBI, 30% gestion, 30% Fondation Sociale HK, 10% réserve et jusqu'à 70% d'impact solidaire.",
-        meshTitle: "10 Modules de Réseau Distribué",
-        meshDesc: "Touchez un module pour la reconnaissance faciale en 6 poses (3s chacune) et le recto de pièce d'identité avec accueil nominatif.",
-        charityTitle: "Philosophie de Don, Soutien & Impact Social",
-        charityDesc: "Simulez la redistribution solidaire avec l'arrondi solidaire et l'épargne verte.",
-        profitLabel: "Bénéfice Net Estimé (KRW)",
-        calcProfitBtn: "Calculer la répartition",
-        ratesTitle: "Taux de Dépôt Variables ASI Pinny",
-        ratesDesc: "Les taux sont variables selon ASI Pinny. Retrait anticipé : 2%/an.",
-        thTerm: "Durée",
-        thRange: "Plage de Taux Variable",
-        thEarly: "Taux Anticipé",
-        simTitle: "Simulateur d'Intérêts de Dépôt",
-        simDesc: "Saisissez le capital, la durée et le taux annuel (%) pour estimer les intérêts.",
-        amtLabel: "Capital Déposé (KRW)",
-        termLabel: "Durée & Plage de Taux",
-        rateInputLabel: "Taux Annuel (%)",
-        calcInterestBtn: "Calculer les Intérêts",
-        interestResultLabel: "Résultat du Calcul",
-        bankComingTitle: "Banque en Ligne HK-BANK Bientôt Disponible",
-        bankComingDesc: "Les services bancaires inclusifs ouvriront progressivement. Contact : support@hkwb.world",
-        glassesComingTitle: "Plateforme Lunettes-Téléphone HK-NEXUS Bientôt",
-        glassesComingDesc: "L'écosystème lunettes connectées autonomes sera déployé prochainement.",
-        footerText: "HKWB · HK-BANK · Parrain ljw2358 · support@hkwb.world",
-        navHome: "Accueil",
-        navRates: "Taux",
-        navBank: "Banque",
-        navGlasses: "Lunettes-Tél",
-        poseIdle: "En attente du scan facial 6 poses",
-        poseGuide: "Ordre : Face 3s → Droite 3s → Gauche 3s → Haut 3s → Bas 3s → Sourire 3s.",
-        startFaceBtn: "Lancer le Scan 6 Poses",
-        closeBtn: "Fermer",
-        cancelBtn: "Annuler",
-        idTypeLabel: "Type de Pièce (Recto)",
-        idOptLicense: "Permis de Conduire (Recto)",
-        idOptResident: "Carte d'Identité (Recto)",
-        nameLabel: "Nom (Pour l'accueil)",
-        namePlaceholder: "Ex. Jaewan Lee",
-        idFileLabel: "Choisir le recto de la pièce (Optionnel)",
-        completeVerifyBtn: "Valider et Entrer",
-        poses: ["1/6 Face (3s)", "2/6 Droite (3s)", "3/6 Gauche (3s)", "4/6 Haut (3s)", "5/6 Bas (3s)", "6/6 Sourire (3s)"],
-        nodes: [
-          ["Connexion Wallet", "Connecter portefeuille"],
-          ["Virement", "Transfert instantané"],
-          ["Paiement", "Paiement en ligne et sur place"],
-          ["Dépôt", "Dépôts à taux variable"],
-          ["Récompenses", "Récompenses d'activité"],
-          ["Revenu de Base", "Distribution UBI"],
-          ["Swap", "Échange instantané"],
-          ["DEX Swap", "Échange décentralisé"],
-          ["LP Staking", "Staking de liquidité"],
-          ["Solde PI", "Avoirs et répartition PI"]
-        ],
-        terms: ["6 Mois", "1 An", "2 Ans", "3 Ans", "5 Ans"],
-        unitCurrency: "KRW"
-      },
-      ng: {
-        dir: "ltr",
-        brandSub: "Referral: ljw2358 · Support: support@hkwb.world",
-        greetingPending: "Káàbọ̀ / Welcome (Pending ID check)",
-        greetingWelcome: "Káàbọ̀, {name}! ({node} · {idType} verified)",
-        heroTitle: "Inclusive Digital Banking for Customer Success (Nigeria)",
-        heroDesc: "Connecting economic activity, Universal Basic Income (UBI), and transparent community support.",
-        statRatioLabel: "Liquidity Pool : Deposit Ratio",
-        statSplitLabel: "Net Profit: Community / Ops / Foundation",
-        statCharityLabel: "Reserve & Giving Philosophy",
-        statCharityVal: "10% Reserve · Up to 70%",
-        policyNotice: "Net profit split: 30% UBI, 30% operations, 30% HK Social Foundation, 10% reserve, plus up to 70% social return vision.",
-        meshTitle: "10 Distributed Mesh Modules",
-        meshDesc: "Tap a module for 6-pose face scan (3s each) and front ID check with personalized name greeting.",
-        charityTitle: "Giving, Sponsorship & Social Impact Philosophy",
-        charityDesc: "Simulate community impact alongside spare-change giving and green savings.",
-        profitLabel: "Estimated Net Profit (KRW)",
-        calcProfitBtn: "Calculate Allocation",
-        ratesTitle: "ASI Pinny Variable Deposit Rates",
-        ratesDesc: "Rates are variable per ASI Pinny guidelines. Early termination: 2%.",
-        thTerm: "Term",
-        thRange: "Variable Rate Range",
-        thEarly: "Early Termination Rate",
-        simTitle: "Deposit Interest Simulator",
-        simDesc: "Enter amount, term, and annual rate (%) to calculate interest.",
-        amtLabel: "Principal Amount (KRW)",
-        termLabel: "Term & Variable Rate Range",
-        rateInputLabel: "Annual Rate (%)",
-        calcInterestBtn: "Calculate Interest",
-        interestResultLabel: "Calculation Result",
-        bankComingTitle: "HK-BANK Digital Bank Coming Soon",
-        bankComingDesc: "Inclusive banking features launching in stages. Contact: support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS Glasses Phone Coming Soon",
-        glassesComingDesc: "Standalone smart glasses phone platform coming soon.",
-        footerText: "HKWB · HK-BANK · Referral ljw2358 · support@hkwb.world",
-        navHome: "Home",
-        navRates: "Rates",
-        navBank: "Bank",
-        navGlasses: "Glasses",
-        poseIdle: "Waiting for 6-pose face scan",
-        poseGuide: "Order: Front 3s → Right 3s → Left 3s → Up 3s → Down 3s → Smile 3s.",
-        startFaceBtn: "Start 6-Pose Face Scan",
-        closeBtn: "Close",
-        cancelBtn: "Cancel",
-        idTypeLabel: "ID Type (Front Check)",
-        idOptLicense: "Driver's License (Front)",
-        idOptResident: "National ID (Front)",
-        nameLabel: "Name (For greeting)",
-        namePlaceholder: "e.g. Jaewan Lee",
-        idFileLabel: "Select ID Front Image (Optional)",
-        completeVerifyBtn: "Confirm & Enter",
-        poses: ["1/6 Front (3s)", "2/6 Right (3s)", "3/6 Left (3s)", "4/6 Up (3s)", "5/6 Down (3s)", "6/6 Smile (3s)"],
-        nodes: [
-          ["Wallet Connect", "Connect wallet"],
-          ["Transfer", "Instant transfer"],
-          ["Payment", "Online & offline pay"],
-          ["Deposit", "Variable deposits"],
-          ["Reward", "Participation rewards"],
-          ["Basic Income", "UBI distribution"],
-          ["Swap", "Instant swap"],
-          ["DEX Swap", "DEX liquidity swap"],
-          ["LP Staking", "LP staking"],
-          ["PI Balance", "PI holdings"]
-        ],
-        terms: ["6 Months", "1 Year", "2 Years", "3 Years", "5 Years"],
-        unitCurrency: "KRW"
-      },
-      cm: {
-        dir: "ltr",
-        brandSub: "Parrain / Referral: ljw2358 · support@hkwb.world",
-        greetingPending: "Bienvenue / Welcome (Vérification en attente)",
-        greetingWelcome: "Bienvenue, {name} ! ({node} · {idType})",
-        heroTitle: "Banque Numérique Inclusive (Cameroun / Cameroon)",
-        heroDesc: "Activité économique, revenu de base (UBI) et impact social transparent.",
-        statRatioLabel: "Ratio Pool Liquidité : Dépôts",
-        statSplitLabel: "Bénéfice Net : Social / Gestion / Fondation",
-        statCharityLabel: "Réserve & Philosophie de Don",
-        statCharityVal: "10% Réserve · Jusqu'à 70%",
-        policyNotice: "Bénéfice net : 30% UBI, 30% gestion, 30% Fondation Sociale HK, 10% réserve et jusqu'à 70% de soutien solidaire.",
-        meshTitle: "10 Modules de Réseau Distribué",
-        meshDesc: "Sélectionnez un module pour le scan 6 poses (3s chacun) et le recto d'identité avec accueil par nom.",
-        charityTitle: "Don, Soutien & Retour Social",
-        charityDesc: "Simulation d'impact social avec don d'arrondi et épargne verte.",
-        profitLabel: "Bénéfice Net Estimé (KRW)",
-        calcProfitBtn: "Calculer",
-        ratesTitle: "Taux de Dépôt Variables ASI Pinny",
-        ratesDesc: "Taux variables selon ASI Pinny. Retrait anticipé : 2%.",
-        thTerm: "Durée",
-        thRange: "Plage de Taux",
-        thEarly: "Retrait Anticipé",
-        simTitle: "Simulateur d'Intérêts",
-        simDesc: "Saisissez le montant, la durée et le taux annuel (%).",
-        amtLabel: "Montant (KRW)",
-        termLabel: "Durée & Plage",
-        rateInputLabel: "Taux Annuel (%)",
-        calcInterestBtn: "Calculer",
-        interestResultLabel: "Résultat",
-        bankComingTitle: "HK-BANK Bientôt Disponible",
-        bankComingDesc: "Déploiement progressif des services bancaires. Contact : support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS Glasses Phone Bientôt Disponible",
-        glassesComingDesc: "Écosystème lunettes-téléphone indépendant à venir.",
-        footerText: "HKWB · HK-BANK · ljw2358 · support@hkwb.world",
-        navHome: "Accueil",
-        navRates: "Taux",
-        navBank: "Banque",
-        navGlasses: "Lunettes-Tél",
-        poseIdle: "Scan 6 poses en attente",
-        poseGuide: "Ordre : Face 3s → Droite 3s → Gauche 3s → Haut 3s → Bas 3s → Sourire 3s.",
-        startFaceBtn: "Démarrer Scan 6 Poses",
-        closeBtn: "Fermer",
-        cancelBtn: "Annuler",
-        idTypeLabel: "Pièce d'identité (Recto)",
-        idOptLicense: "Permis de conduire (Recto)",
-        idOptResident: "Carte nationale d'identité (Recto)",
-        nameLabel: "Nom (Pour l'accueil)",
-        namePlaceholder: "Ex. Jaewan Lee",
-        idFileLabel: "Image recto de la pièce (Optionnel)",
-        completeVerifyBtn: "Valider et Entrer",
-        poses: ["1/6 Face (3s)", "2/6 Droite (3s)", "3/6 Gauche (3s)", "4/6 Haut (3s)", "5/6 Bas (3s)", "6/6 Sourire (3s)"],
-        nodes: [
-          ["Wallet", "Connexion wallet"],
-          ["Transfert", "Transfert"],
-          ["Paiement", "Paiement"],
-          ["Dépôt", "Dépôt"],
-          ["Récompense", "Récompense"],
-          ["Revenu de Base", "UBI"],
-          ["Swap", "Swap"],
-          ["DEX Swap", "DEX Swap"],
-          ["LP Staking", "LP Staking"],
-          ["Quantité PI", "Solde PI"]
-        ],
-        terms: ["6 Mois", "1 An", "2 Ans", "3 Ans", "5 Ans"],
-        unitCurrency: "KRW"
-      },
-      za: {
-        dir: "ltr",
-        brandSub: "Referral: ljw2358 · Support: support@hkwb.world",
-        greetingPending: "Sawubona / Welcome (ID check pending)",
-        greetingWelcome: "Sawubona, {name}! ({node} · {idType})",
-        heroTitle: "Inclusive Digital Banking for Customer Success (South Africa)",
-        heroDesc: "Linking economic activity, Universal Basic Income (UBI), and transparent social support.",
-        statRatioLabel: "Liquidity Pool : Deposit Ratio",
-        statSplitLabel: "Net Profit: Social / Ops / Foundation",
-        statCharityLabel: "Reserve & Giving Philosophy",
-        statCharityVal: "10% Reserve · Up to 70%",
-        policyNotice: "Net profit split: 30% UBI, 30% operations, 30% HK Social Foundation, 10% reserve, plus up to 70% social return vision.",
-        meshTitle: "10 Distributed Mesh Modules",
-        meshDesc: "Select a module for 6-pose face scan (3s each) and front ID check with personalized greeting.",
-        charityTitle: "Giving, Sponsorship & Social Return Philosophy",
-        charityDesc: "Simulate public impact with spare-change giving and green savings ideas.",
-        profitLabel: "Estimated Net Profit (KRW)",
-        calcProfitBtn: "Calculate Allocation",
-        ratesTitle: "ASI Pinny Variable Deposit Rates",
-        ratesDesc: "Rates are variable per ASI Pinny. Early termination rate: 2%.",
-        thTerm: "Term",
-        thRange: "Variable Rate Range",
-        thEarly: "Early Termination Rate",
-        simTitle: "Deposit Interest Simulator",
-        simDesc: "Enter principal, term, and annual rate (%) to calculate interest.",
-        amtLabel: "Principal Amount (KRW)",
-        termLabel: "Term & Variable Rate Range",
-        rateInputLabel: "Annual Rate (%)",
-        calcInterestBtn: "Calculate Interest",
-        interestResultLabel: "Calculation Result",
-        bankComingTitle: "HK-BANK Digital Bank Coming Soon",
-        bankComingDesc: "Inclusive banking features will launch in stages. Contact: support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS Glasses Phone Coming Soon",
-        glassesComingDesc: "Standalone smart glasses phone platform coming soon.",
-        footerText: "HKWB · HK-BANK · Referral ljw2358 · support@hkwb.world",
-        navHome: "Home",
-        navRates: "Rates",
-        navBank: "Bank",
-        navGlasses: "Glasses",
-        poseIdle: "Waiting for 6-pose face scan",
-        poseGuide: "Order: Front 3s → Right 3s → Left 3s → Up 3s → Down 3s → Smile 3s.",
-        startFaceBtn: "Start 6-Pose Face Scan",
-        closeBtn: "Close",
-        cancelBtn: "Cancel",
-        idTypeLabel: "ID Type (Front Check)",
-        idOptLicense: "Driver's License (Front)",
-        idOptResident: "National ID Card (Front)",
-        nameLabel: "Name (For greeting)",
-        namePlaceholder: "e.g. Jaewan Lee",
-        idFileLabel: "Select ID Front Image (Optional)",
-        completeVerifyBtn: "Confirm & Enter",
-        poses: ["1/6 Front (3s)", "2/6 Right (3s)", "3/6 Left (3s)", "4/6 Up (3s)", "5/6 Down (3s)", "6/6 Smile (3s)"],
-        nodes: [
-          ["Wallet Connect", "Connect wallet"],
-          ["Transfer", "Instant transfer"],
-          ["Payment", "Online & offline pay"],
-          ["Deposit", "Variable deposits"],
-          ["Reward", "Activity rewards"],
-          ["Basic Income", "UBI distribution"],
-          ["Swap", "Instant swap"],
-          ["DEX Swap", "DEX liquidity swap"],
-          ["LP Staking", "LP staking"],
-          ["PI Balance", "PI holdings"]
-        ],
-        terms: ["6 Months", "1 Year", "2 Years", "3 Years", "5 Years"],
-        unitCurrency: "KRW"
-      },
-      hi: {
-        dir: "ltr",
-        brandSub: "रेफरल: ljw2358 · सहायता: support@hkwb.world",
-        greetingPending: "स्वागत है (पहचान सत्यापन प्रतीक्षित)",
-        greetingWelcome: "स्वागत है, {name}! ({node} · {idType} सत्यापित)",
-        heroTitle: "ग्राहक सफलता के लिए समावेशी डिजिटल बैंकिंग",
-        heroDesc: "आर्थिक गतिविधि, यूनिवर्सल बेसिक इनकम (UBI) और पारदर्शी सामाजिक योगदान को जोड़ता है।",
-        statRatioLabel: "लिक्विडिटी पूल : जमा अनुपात",
-        statSplitLabel: "शुद्ध लाभ: समाज / संचालन / फ़ाउंडेशन",
-        statCharityLabel: "रिज़र्व और दान दर्शन",
-        statCharityVal: "10% रिज़र्व · 70% तक",
-        policyNotice: "शुद्ध लाभ वितरण: 30% UBI, 30% संचालन, 30% HK सोशल फ़ाउंडेशन, 10% रिज़र्व और 70% तक सामाजिक योगदान दृष्टिकोण।",
-        meshTitle: "10 वितरित मेश मॉड्यूल",
-        meshDesc: "6-पोज़ फ़ेस स्कैन (प्रत्येक 3 सेकंड) और पहचान पत्र के आगे के भाग के सत्यापन के लिए मॉड्यूल चुनें।",
-        charityTitle: "दान, सहायता और सामाजिक योगदान दर्शन",
-        charityDesc: "चिल्लर दान और ग्रीन सेविंग्स अवधारणा के साथ सामाजिक योगदान का अनुमान लगाएँ।",
-        profitLabel: "अनुमानित शुद्ध लाभ (KRW)",
-        calcProfitBtn: "वितरण गणना करें",
-        ratesTitle: "ASI पिन्नी परिवर्तनीय जमा ब्याज दरें",
-        ratesDesc: "ब्याज दरें ASI पिन्नी मानकों के अनुसार परिवर्तनीय हैं। समय से पहले निकासी: 2%।",
-        thTerm: "अवधि",
-        thRange: "परिवर्तनीय दर सीमा",
-        thEarly: "समयपूर्व निकासी दर",
-        simTitle: "जमा ब्याज सिम्युलेटर",
-        simDesc: "मूलधन, अवधि और वार्षिक दर (%) दर्ज करके अनुमानित ब्याज देखें।",
-        amtLabel: "जमा मूलधन (KRW)",
-        termLabel: "अवधि और ब्याज दर सीमा",
-        rateInputLabel: "वार्षिक ब्याज दर (%)",
-        calcInterestBtn: "ब्याज की गणना करें",
-        interestResultLabel: "गणना परिणाम",
-        bankComingTitle: "HK-BANK इंटरनेट बैंकिंग शीघ्र आ रही है",
-        bankComingDesc: "समावेशी बैंकिंग सेवाएँ चरणबद्ध रूप से शुरू होंगी। संपर्क: support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS ग्लास फ़ोन प्लेटफ़ॉर्म शीघ्र आ रहा है",
-        glassesComingDesc: "स्वतंत्र स्मार्ट ग्लास फ़ोन इकोसिस्टम शीघ्र उपलब्ध होगा।",
-        footerText: "HKWB · HK-BANK · रेफरल ljw2358 · support@hkwb.world",
-        navHome: "होम",
-        navRates: "ब्याज दर",
-        navBank: "बैंक",
-        navGlasses: "ग्लास फ़ोन",
-        poseIdle: "6-पोज़ फ़ेस स्कैन की प्रतीक्षा",
-        poseGuide: "क्रम: सामने 3से → दाएँ 3से → बाएँ 3से → ऊपर 3से → नीचे 3से → मुस्कान 3से।",
-        startFaceBtn: "6-पोज़ स्कैन शुरू करें",
-        closeBtn: "बंद करें",
-        cancelBtn: "रद्द करें",
-        idTypeLabel: "पहचान पत्र प्रकार (सामने का भाग)",
-        idOptLicense: "ड्राइविंग लाइसेंस (सामने)",
-        idOptResident: "राष्ट्रीय पहचान पत्र (सामने)",
-        nameLabel: "नाम (अभिवादन के लिए)",
-        namePlaceholder: "उदा. जेवान ली",
-        idFileLabel: "पहचान पत्र के आगे की छवि चुनें (वैकल्पिक)",
-        completeVerifyBtn: "पुष्टि करें और प्रवेश करें",
-        poses: ["1/6 सामने (3से)", "2/6 दाएँ (3से)", "3/6 बाएँ (3से)", "4/6 ऊपर (3से)", "5/6 नीचे (3से)", "6/6 मुस्कान (3से)"],
-        nodes: [
-          ["वॉलेट कनेक्ट", "वॉलेट जोड़ें"],
-          ["ट्रांसफ़र", "तुरंत ट्रांसफ़र"],
-          ["भुगतान", "ऑनलाइन व ऑफ़लाइन भुगतान"],
-          ["जमा", "परिवर्तनीय जमा"],
-          ["रिवॉर्ड", "भागीदारी पुरस्कार"],
-          ["बेसिक इनकम", "UBI वितरण"],
-          ["स्वैप", "तुरंत अदला-बदली"],
-          ["DEX स्वैप", "DEX लिक्विडिटी स्वैप"],
-          ["LP स्टेकिंग", "लिक्विडिटी स्टेकिंग"],
-          ["PI मात्रा", "PI होल्डिंग व वितरण"]
-        ],
-        terms: ["6 महीने", "1 वर्ष", "2 वर्ष", "3 वर्ष", "5 वर्ष"],
-        unitCurrency: "KRW"
-      },
-      es: {
-        dir: "ltr",
-        brandSub: "Referido: ljw2358 · Soporte: support@hkwb.world",
-        greetingPending: "Bienvenido/a (Verificación pendiente)",
-        greetingWelcome: "¡Bienvenido/a, {name}! ({node} · {idType} verificado)",
-        heroTitle: "Banca Digital Inclusiva para el Éxito del Cliente",
-        heroDesc: "Conectamos actividad económica, renta básica universal (UBI) y retorno social transparente.",
-        statRatioLabel: "Proporción Pool Liquidez : Depósitos",
-        statSplitLabel: "Utilidad Neta: Social / Gestión / Fundación",
-        statCharityLabel: "Reserva y Filosofía de Donación",
-        statCharityVal: "10% Reserva · Hasta 70%",
-        policyNotice: "Distribución de utilidad neta: 30% UBI, 30% gestión, 30% Fundación Social HK, 10% reserva y hasta 70% de retorno social.",
-        meshTitle: "10 Módulos de Red Distribuida",
-        meshDesc: "Toca un módulo para escaneo facial en 6 poses (3s cada una) y frente de documento con saludo personalizado.",
-        charityTitle: "Filosofía de Donación, Apoyo e Impacto Social",
-        charityDesc: "Simula el retorno social junto con donación de cambio y ahorro verde.",
-        profitLabel: "Utilidad Neta Estimada (KRW)",
-        calcProfitBtn: "Calcular distribución",
-        ratesTitle: "Tasas de Depósito Variables ASI Pinny",
-        ratesDesc: "Las tasas son variables según ASI Pinny. Cancelación anticipada: 2% anual.",
-        thTerm: "Plazo",
-        thRange: "Rango de Tasa Variable",
-        thEarly: "Tasa Anticipada",
-        simTitle: "Simulador de Intereses de Depósito",
-        simDesc: "Ingresa capital, plazo y tasa anual (%) para estimar los intereses.",
-        amtLabel: "Capital (KRW)",
-        termLabel: "Plazo y Rango de Tasa",
-        rateInputLabel: "Tasa Anual (%)",
-        calcInterestBtn: "Calcular Intereses",
-        interestResultLabel: "Resultado del Cálculo",
-        bankComingTitle: "Banca Digital HK-BANK Próximamente",
-        bankComingDesc: "Las funciones inclusivas se abrirán por etapas. Contacto: support@hkwb.world",
-        glassesComingTitle: "Plataforma HK-NEXUS Gafas-Teléfono Próximamente",
-        glassesComingDesc: "El ecosistema de gafas inteligentes autónomas llegará al completarse.",
-        footerText: "HKWB · HK-BANK · Referido ljw2358 · support@hkwb.world",
-        navHome: "Inicio",
-        navRates: "Tasas",
-        navBank: "Banco",
-        navGlasses: "Gafas-Tel",
-        poseIdle: "Esperando escaneo facial de 6 poses",
-        poseGuide: "Orden: Frente 3s → Derecha 3s → Izquierda 3s → Arriba 3s → Abajo 3s → Sonrisa 3s.",
-        startFaceBtn: "Iniciar Escaneo 6 Poses",
-        closeBtn: "Cerrar",
-        cancelBtn: "Cancelar",
-        idTypeLabel: "Tipo de Documento (Frente)",
-        idOptLicense: "Licencia de Conducir (Frente)",
-        idOptResident: "Documento de Identidad (Frente)",
-        nameLabel: "Nombre (Para el saludo)",
-        namePlaceholder: "Ej. Jaewan Lee",
-        idFileLabel: "Seleccionar frente del documento (Opcional)",
-        completeVerifyBtn: "Confirmar y Entrar",
-        poses: ["1/6 Frente (3s)", "2/6 Derecha (3s)", "3/6 Izquierda (3s)", "4/6 Arriba (3s)", "5/6 Abajo (3s)", "6/6 Sonrisa (3s)"],
-        nodes: [
-          ["Conectar Billetera", "Conectar billetera"],
-          ["Transferencia", "Transferencia inmediata"],
-          ["Pago", "Pago en línea y presencial"],
-          ["Depósito", "Depósitos a plazo"],
-          ["Recompensa", "Recompensas"],
-          ["Renta Básica", "Distribución UBI"],
-          ["Swap", "Intercambio rápido"],
-          ["DEX Swap", "Intercambio DEX"],
-          ["LP Staking", "Staking de liquidez"],
-          ["Saldo PI", "Tenencia y reparto PI"]
-        ],
-        terms: ["6 Meses", "1 Año", "2 Años", "3 Años", "5 Años"],
-        unitCurrency: "KRW"
-      },
-      "pt-br": {
-        dir: "ltr",
-        brandSub: "Indicação: ljw2358 · Suporte: support@hkwb.world",
-        greetingPending: "Bem-vindo(a) (Verificação pendente)",
-        greetingWelcome: "Bem-vindo(a), {name}! ({node} · {idType} verificado)",
-        heroTitle: "Banco Digital Inclusivo para o Sucesso do Cliente",
-        heroDesc: "Unindo atividade econômica, renda básica universal (UBI) e retorno social transparente.",
-        statRatioLabel: "Proporção Pool Liquidez : Depósitos",
-        statSplitLabel: "Lucro Líquido: Social / Gestão / Fundação",
-        statCharityLabel: "Reserva e Filosofia de Doação",
-        statCharityVal: "10% Reserva · Até 70%",
-        policyNotice: "Distribuição do lucro líquido: 30% UBI, 30% gestão, 30% Fundação Social HK, 10% reserva e até 70% de retorno social.",
-        meshTitle: "10 Módulos de Rede Distribuída",
-        meshDesc: "Toque em um módulo para reconhecimento facial em 6 poses (3s cada) e frente do documento com saudação pelo nome.",
-        charityTitle: "Filosofia de Doação, Apoio e Impacto Social",
-        charityDesc: "Simule o retorno social com doação de trocos e poupança verde.",
-        profitLabel: "Lucro Líquido Estimado (KRW)",
-        calcProfitBtn: "Calcular distribuição",
-        ratesTitle: "Taxas de Depósito Variáveis ASI Pinny",
-        ratesDesc: "Taxas variáveis conforme ASI Pinny. Resgate antecipado: 2% ao ano.",
-        thTerm: "Prazo",
-        thRange: "Faixa de Taxa Variável",
-        thEarly: "Resgate Antecipado",
-        simTitle: "Simulador de Juros de Depósito",
-        simDesc: "Informe valor, prazo e taxa anual (%) para estimar os juros.",
-        amtLabel: "Valor Principal (KRW)",
-        termLabel: "Prazo e Faixa de Taxa",
-        rateInputLabel: "Taxa Anual (%)",
-        calcInterestBtn: "Calcular Juros",
-        interestResultLabel: "Resultado do Cálculo",
-        bankComingTitle: "Banco Digital HK-BANK em Breve",
-        bankComingDesc: "Recursos bancários inclusivos serão abertos em etapas. Contato: support@hkwb.world",
-        glassesComingTitle: "Plataforma HK-NEXUS Óculos-Telefone em Breve",
-        glassesComingDesc: "Ecossistema de óculos inteligentes independentes será lançado em breve.",
-        footerText: "HKWB · HK-BANK · Indicação ljw2358 · support@hkwb.world",
-        navHome: "Início",
-        navRates: "Taxas",
-        navBank: "Banco",
-        navGlasses: "Óculos-Tel",
-        poseIdle: "Aguardando leitura facial em 6 poses",
-        poseGuide: "Ordem: Frente 3s → Direita 3s → Esquerda 3s → Cima 3s → Baixo 3s → Sorriso 3s.",
-        startFaceBtn: "Iniciar Leitura 6 Poses",
-        closeBtn: "Fechar",
-        cancelBtn: "Cancelar",
-        idTypeLabel: "Tipo de Documento (Frente)",
-        idOptLicense: "Carteira de Motorista (Frente)",
-        idOptResident: "Documento de Identidade (Frente)",
-        nameLabel: "Nome (Para saudação)",
-        namePlaceholder: "Ex. Jaewan Lee",
-        idFileLabel: "Selecionar frente do documento (Opcional)",
-        completeVerifyBtn: "Confirmar e Entrar",
-        poses: ["1/6 Frente (3s)", "2/6 Direita (3s)", "3/6 Esquerda (3s)", "4/6 Cima (3s)", "5/6 Baixo (3s)", "6/6 Sorriso (3s)"],
-        nodes: [
-          ["Conectar Carteira", "Conectar carteira"],
-          ["Transferência", "Transferência instantânea"],
-          ["Pagamento", "Pagamento online e presencial"],
-          ["Depósito", "Depósitos a prazo"],
-          ["Recompensa", "Recompensas de participação"],
-          ["Renda Básica", "Distribuição UBI"],
-          ["Swap", "Troca imediata"],
-          ["DEX Swap", "Troca de liquidez DEX"],
-          ["LP Staking", "Staking de liquidez"],
-          ["Saldo PI", "Saldo e alocação PI"]
-        ],
-        terms: ["6 Meses", "1 Ano", "2 Anos", "3 Anos", "5 Anos"],
-        unitCurrency: "KRW"
-      },
-      uk: {
-        dir: "ltr",
-        brandSub: "Реферал: ljw2358 · Підтримка: support@hkwb.world",
-        greetingPending: "Вітаємо (очікування перевірки)",
-        greetingWelcome: "Вітаємо, {name}! ({node} · {idType} підтверджено)",
-        heroTitle: "Інклюзивний цифровий банкінг для успіху клієнтів",
-        heroDesc: "Поєднуємо економічну активність, базовий дохід (UBI) та прозору соціальну підтримку.",
-        statRatioLabel: "Пул ліквідності : Депозити",
-        statSplitLabel: "Чистий прибуток: Соціальне / Бізнес / Фонд",
-        statCharityLabel: "Резерв та філософія благодійності",
-        statCharityVal: "10% Резерв · До 70%",
-        policyNotice: "Розподіл чистого прибутку: 30% UBI, 30% управління, 30% фонд HK, 10% резерв та до 70% соціальної підтримки.",
-        meshTitle: "10 розподілених модулів мережі",
-        meshDesc: "Натисніть модуль для сканування обличчя у 6 позах (по 3 сек) та перевірки лицьового боку документа.",
-        charityTitle: "Філософія пожертв і соціального повернення",
-        charityDesc: "Моделювання благодійності, заокруглення платежів та зелених накопичень.",
-        profitLabel: "Очікуваний чистий прибуток (KRW)",
-        calcProfitBtn: "Розрахувати розподіл",
-        ratesTitle: "Плаваючі депозитні ставки ASI Pinny",
-        ratesDesc: "Ставки плаваючі згідно з правилами ASI Pinny. Дострокове розірвання: 2%.",
-        thTerm: "Строк",
-        thRange: "Діапазон ставки",
-        thEarly: "Достроковий вихід",
-        simTitle: "Калькулятор відсотків за депозитом",
-        simDesc: "Введіть суму, строк і річну ставку (%) для розрахунку відсотків.",
-        amtLabel: "Сума депозиту (KRW)",
-        termLabel: "Строк та діапазон ставки",
-        rateInputLabel: "Річна ставка (%)",
-        calcInterestBtn: "Розрахувати відсотки",
-        interestResultLabel: "Результат розрахунку",
-        bankComingTitle: "Інтернет-банк HK-BANK незабаром",
-        bankComingDesc: "Інклюзивні банківські сервіси відкриватимуться поетапно. Контакт: support@hkwb.world",
-        glassesComingTitle: "Платформа HK-NEXUS Glasses Phone незабаром",
-        glassesComingDesc: "Екосистема автономних смарт-окулярів з'явиться після готовності.",
-        footerText: "HKWB · HK-BANK · Реферал ljw2358 · support@hkwb.world",
-        navHome: "Головна",
-        navRates: "Ставки",
-        navBank: "Банк",
-        navGlasses: "Окуляри-фон",
-        poseIdle: "Очікування сканування у 6 позах",
-        poseGuide: "Порядок: прямо 3с → праворуч 3с → ліворуч 3с → вгору 3с → вниз 3с → усмішка 3с.",
-        startFaceBtn: "Почати сканування (6 поз)",
-        closeBtn: "Закрити",
-        cancelBtn: "Скасувати",
-        idTypeLabel: "Тип документа (лицьовий бік)",
-        idOptLicense: "Посвідчення водія (лицьовий бік)",
-        idOptResident: "Посвідчення особи (лицьовий бік)",
-        nameLabel: "Ім'я (для привітання)",
-        namePlaceholder: "Наприклад: Джеван Лі",
-        idFileLabel: "Фото лицьового боку документа (необов'язково)",
-        completeVerifyBtn: "Підтвердити та увійти",
-        poses: ["1/6 Прямо (3с)", "2/6 Праворуч (3с)", "3/6 Ліворуч (3с)", "4/6 Вгору (3с)", "5/6 Вниз (3с)", "6/6 Усмішка (3с)"],
-        nodes: [
-          ["Гаманець", "Підключення гаманця"],
-          ["Переказ", "Миттєвий переказ"],
-          ["Платіж", "Онлайн та офлайн оплата"],
-          ["Депозит", "Строкові депозити"],
-          ["Нагороди", "Бонуси за участь"],
-          ["Базовий дохід", "Виплати UBI"],
-          ["Своп", "Миттєвий обмін"],
-          ["DEX Своп", "Децентралізований обмін"],
-          ["LP Стейкінг", "Стейкінг ліквідності"],
-          ["Баланс PI", "Показники PI"]
-        ],
-        terms: ["6 міс.", "1 рік", "2 роки", "3 роки", "5 років"],
-        unitCurrency: "KRW"
-      },
-      ur: {
-        dir: "rtl",
-        brandSub: "ریفرل: ljw2358 · معاونت: support@hkwb.world",
-        greetingPending: "خوش آمدید (شناخت کی تصدیق زیر التواء)",
-        greetingWelcome: "خوش آمدید، {name}! ({node} · {idType} تصدیق شدہ)",
-        heroTitle: "صارفین کی کامیابی کے لیے جامع ڈیجیٹل بینکنگ",
-        heroDesc: "معاشی سرگرمی، یونیورسل بیسک انکم (UBI) اور شفاف سماجی تعاون کو یکجا کرتا ہے۔",
-        statRatioLabel: "لیکویڈیٹی پول : ڈپازٹ تناسب",
-        statSplitLabel: "خالص منافع: سماجی / انتظام / فاؤنڈیشن",
-        statCharityLabel: "ریزرو اور عطیہ کا فلسفہ",
-        statCharityVal: "10% ریزرو · 70% تک",
-        policyNotice: "خالص منافع کی تقسیم: 30% UBI، 30% انتظام، 30% HK سوشل فاؤنڈیشن، 10% ریزرو اور 70% تک سماجی تعاون کا وژن۔",
-        meshTitle: "10 تقسیم شدہ نیٹ ورک ماڈیولز",
-        meshDesc: "6 پوز فیس اسکین (ہر پوز 3 سیکنڈ) اور شناختی کارڈ کے سامنے والے حصے کی تصدیق کے لیے ماڈیول منتخب کریں۔",
-        charityTitle: "عطیہ، سرپرستی اور سماجی تعاون کا فلسفہ",
-        charityDesc: "ریزگاری عطیات اور گرین سیونگز کے ساتھ سماجی واپسی کا تخمینہ لگائیں۔",
-        profitLabel: "متوقع خالص منافع (KRW)",
-        calcProfitBtn: "تقسیم کا حساب لگائیں",
-        ratesTitle: "ASI پنی متغیر ڈپازٹ شرح سود",
-        ratesDesc: "شرح سود ASI پنی کے معیار کے مطابق متغیر ہے۔ قبل از وقت اخراج: 2%۔",
-        thTerm: "مدت",
-        thRange: "متغیر شرح کی حد",
-        thEarly: "قبل از وقت شرح",
-        simTitle: "ڈپازٹ منافع سمولیشن",
-        simDesc: "اصل رقم، مدت اور سالانہ شرح (%) درج کر کے متوقع منافع معلوم کریں۔",
-        amtLabel: "اصل رقم (KRW)",
-        termLabel: "مدت اور شرح کی حد",
-        rateInputLabel: "سالانہ شرح سود (%)",
-        calcInterestBtn: "منافع کا حساب لگائیں",
-        interestResultLabel: "حساب کا نتیجہ",
-        bankComingTitle: "HK-BANK انٹرنیٹ بینکنگ جلد آرہی ہے",
-        bankComingDesc: "جامع بینکنگ سہولیات مرحلہ وار شروع ہوں گی۔ رابطہ: support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS گلاسز فون پلیٹ فارم جلد آرہا ہے",
-        glassesComingDesc: "خودمختار اسمارٹ گلاسز فون نظام تیاری کے بعد پیش کیا جائے گا۔",
-        footerText: "HKWB · HK-BANK · ریفرل ljw2358 · support@hkwb.world",
-        navHome: "ہوم",
-        navRates: "شرح سود",
-        navBank: "بینک",
-        navGlasses: "گلاسز فون",
-        poseIdle: "6 پوز فیس اسکین کا انتظار",
-        poseGuide: "ترتیب: سامنے 3س ← دائیں 3س ← بائیں 3س ← اوپر 3س ← نیچے 3س ← مسکراہٹ 3س۔",
-        startFaceBtn: "6 پوز اسکین شروع کریں",
-        closeBtn: "بند کریں",
-        cancelBtn: "منسوخ کریں",
-        idTypeLabel: "شناختی دستاویز (سامنے کا رخ)",
-        idOptLicense: "ڈرائیونگ لائسنس (سامنے)",
-        idOptResident: "قومی شناختی کارڈ (سامنے)",
-        nameLabel: "نام (خوش آمدید کے لیے)",
-        namePlaceholder: "مثال: جیوان لی",
-        idFileLabel: "شناختی کارڈ کے سامنے کی تصویر (اختیاری)",
-        completeVerifyBtn: "تصدیق اور داخل ہوں",
-        poses: ["1/6 سامنے (3س)", "2/6 دائیں (3س)", "3/6 بائیں (3س)", "4/6 اوپر (3س)", "5/6 نیچے (3س)", "6/6 مسکراہٹ (3س)"],
-        nodes: [
-          ["والیٹ کنیکٹ", "والیٹ جوڑیں"],
-          ["منتقلی", "فوری منتقلی"],
-          ["ادائیگی", "آن لائن و آف لائن ادائیگی"],
-          ["ڈپازٹ", "متغیر ڈپازٹس"],
-          ["انعام", "شرکت کے انعامات"],
-          ["بنیادی آمدنی", "UBI تقسیم"],
-          ["سواپ", "فوری تبادلہ"],
-          ["DEX سواپ", "DEX لیکویڈیٹی تبادلہ"],
-          ["LP اسٹیکنگ", "لیکویڈیٹی اسٹیکنگ"],
-          ["PI مقدار", "PI بیلنس و تقسیم"]
-        ],
-        terms: ["6 ماہ", "1 سال", "2 سال", "3 سال", "5 سال"],
-        unitCurrency: "KRW"
-      },
-      "bn-wb": {
-        dir: "ltr",
-        brandSub: "রেফারেল: ljw2358 · সহায়তা: support@hkwb.world",
-        greetingPending: "স্বাগতম (পরিচয় যাচাই অপেক্ষমাণ)",
-        greetingWelcome: "স্বাগতম, {name}! ({node} · {idType} যাচাইকৃত)",
-        heroTitle: "গ্রাহকের সাফল্যে সহায়ক অন্তর্ভুক্তিমূলক ডিজিটাল ব্যাংকিং",
-        heroDesc: "অর্থনৈতিক কর্মকাণ্ড, সর্বজনীন মৌলিক আয় (UBI) এবং স্বচ্ছ জনকল্যাণকে যুক্ত করে।",
-        statRatioLabel: "লিকুইডিটি পুল : আমানত অনুপাত",
-        statSplitLabel: "নীট মুনাফা: সমাজ / পরিচালনা / ফাউন্ডেশন",
-        statCharityLabel: "রিজার্ভ ও দান দর্শন",
-        statCharityVal: "10% রিজার্ভ · সর্বোচ্চ 70%",
-        policyNotice: "নীট মুনাফা বণ্টন: 30% UBI, 30% পরিচালনা, 30% HK সোশ্যাল ফাউন্ডেশন, 10% রিজার্ভ এবং সর্বোচ্চ 70% জনকল্যাণ দৃষ্টিভঙ্গি।",
-        meshTitle: "১০টি ডিস্ট্রিবিউটেড মেশ মডিউল",
-        meshDesc: "৬-পোজ ফেস স্ক্যান (প্রতিটি ৩ সেকেন্ড) ও পরিচয়পত্রের সামনের অংশ যাচাই করতে মডিউল বেছে নিন।",
-        charityTitle: "দান, সহায়তা ও সামাজিক অবদান দর্শন",
-        charityDesc: "খুচরো দান ও গ্রিন সেভিংস ধারণার সাথে সামাজিক অবদান সিমুলেট করুন।",
-        profitLabel: "আনুমানিক নীট মুনাফা (KRW)",
-        calcProfitBtn: "বণ্টন হিসাব করুন",
-        ratesTitle: "ASI পিনি পরিবর্তনশীল আমানত সুদের হার",
-        ratesDesc: "সুদের হার ASI পিনি নীতি অনুযায়ী পরিবর্তনশীল। মেয়াদের আগে ভাঙলে: ২%।",
-        thTerm: "মেয়াদ",
-        thRange: "পরিবর্তনশীল হারের সীমা",
-        thEarly: "আগে ভাঙার হার",
-        simTitle: "আমানত সুদ সিমুলেটর",
-        simDesc: "আসল টাকা, মেয়াদ ও বার্ষিক হার (%) দিয়ে আনুমানিক সুদ হিসাব করুন।",
-        amtLabel: "আসল আমানত (KRW)",
-        termLabel: "মেয়াদ ও হারের সীমা",
-        rateInputLabel: "বার্ষিক সুদের হার (%)",
-        calcInterestBtn: "সুদ হিসাব করুন",
-        interestResultLabel: "হিসাবের ফলাফল",
-        bankComingTitle: "HK-BANK ইন্টারনেট ব্যাংকিং শীঘ্রই আসছে",
-        bankComingDesc: "অন্তর্ভুক্তিমূলক ব্যাংকিং ধাপে ধাপে চালু হবে। যোগাযোগ: support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS গ্লাস ফোন প্ল্যাটফর্ম শীঘ্রই আসছে",
-        glassesComingDesc: "স্বতন্ত্র স্মার্ট গ্লাস ফোন ইকোসিস্টেম দ্রুতই আসছে।",
-        footerText: "HKWB · HK-BANK · রেফারেল ljw2358 · support@hkwb.world",
-        navHome: "হোম",
-        navRates: "সুদের হার",
-        navBank: "ব্যাংক",
-        navGlasses: "গ্লাস ফোন",
-        poseIdle: "৬-পোজ ফেস স্ক্যানের অপেক্ষায়",
-        poseGuide: "ক্রম: সামনে ৩সে → ডানে ৩সে → বামে ৩সে → উপরে ৩সে → নিচে ৩সে → হাসি ৩সে।",
-        startFaceBtn: "৬-পোজ স্ক্যান শুরু করুন",
-        closeBtn: "বন্ধ করুন",
-        cancelBtn: "বাতিল",
-        idTypeLabel: "পরিচয়পত্রের ধরন (সামনের অংশ)",
-        idOptLicense: "ড্রাইভিং লাইসেন্স (সামনে)",
-        idOptResident: "পরিচয়পত্র (সামনে)",
-        nameLabel: "নাম (সম্ভাষণের জন্য)",
-        namePlaceholder: "যেমন: জেওয়ান লি",
-        idFileLabel: "পরিচয়পত্রের সামনের ছবি (ঐচ্ছিক)",
-        completeVerifyBtn: "নিশ্চিত করে প্রবেশ করুন",
-        poses: ["১/৬ সামনে (৩সে)", "২/৬ ডানে (৩সে)", "৩/৬ বামে (৩সে)", "৪/৬ উপরে (৩সে)", "৫/৬ নিচে (৩সে)", "৬/৬ হাসি (৩সে)"],
-        nodes: [
-          ["ওয়ালেট কানেক্ট", "ওয়ালেট যুক্ত করুন"],
-          ["ট্রান্সফার", "তাৎক্ষণিক ট্রান্সফার"],
-          ["পেমেন্ট", "অনলাইন ও অফলাইন পেমেন্ট"],
-          ["আমানত", "পরিবর্তনশীল আমানত"],
-          ["রিওয়ার্ড", "অংশগ্রহণ পুরস্কার"],
-          ["মৌলিক আয়", "UBI বণ্টন"],
-          ["সোয়াপ", "তাৎক্ষণিক বিনিময়"],
-          ["DEX সোয়াপ", "DEX লিকুইডিটি সোয়াপ"],
-          ["LP স্টেকিং", "লিকুইডিটি স্টেকিং"],
-          ["PI পরিমাণ", "PI স্থিতি ও বণ্টন"]
-        ],
-        terms: ["৬ মাস", "১ বছর", "২ বছর", "৩ বছর", "৫ বছর"],
-        unitCurrency: "KRW"
-      },
-      "bn-bd": {
-        dir: "ltr",
-        brandSub: "রেফারেল: ljw2358 · সাপোর্ট: support@hkwb.world",
-        greetingPending: "স্বাগতম (পরিচয় যাচাইয়ের অপেক্ষায়)",
-        greetingWelcome: "স্বাগতম, {name}! ({node} · {idType} যাচাইকৃত)",
-        heroTitle: "গ্রাহকের সাফল্যে সহায়ক অন্তর্ভুক্তিমূলক ডিজিটাল ব্যাংকিং",
-        heroDesc: "অর্থনৈতিক কার্যক্রম, সার্বজনীন মৌলিক আয় (UBI) এবং স্বচ্ছ জনকল্যাণকে একত্রিত করে।",
-        statRatioLabel: "লিকুইডিটি পুল : আমানত অনুপাত",
-        statSplitLabel: "নিট মুনাফা: সমাজ / পরিচালনা / ফাউন্ডেশন",
-        statCharityLabel: "রিজার্ভ ও দান দর্শন",
-        statCharityVal: "10% রিজার্ভ · সর্বোচ্চ 70%",
-        policyNotice: "নিট মুনাফা বণ্টন: 30% UBI, 30% পরিচালনা, 30% HK সোশ্যাল ফাউন্ডেশন, 10% রিজার্ভ এবং সর্বোচ্চ 70% জনকল্যাণ দৃষ্টিভঙ্গি।",
-        meshTitle: "১০টি ডিস্ট্রিবিউটেড মেশ মডিউল",
-        meshDesc: "৬-পোজ ফেস স্ক্যান (প্রতিটি ৩ সেকেন্ড) ও পরিচয়পত্রের সামনের অংশ যাচাই করতে মডিউল নির্বাচন করুন।",
-        charityTitle: "দান, সহায়তা ও সামাজিক অবদান দর্শন",
-        charityDesc: "খুচরা দান ও গ্রিন সেভিংস ধারণার সাথে সামাজিক অবদান সিমুলেট করুন।",
-        profitLabel: "আনুমানিক নিট মুনাফা (KRW)",
-        calcProfitBtn: "বণ্টন হিসাব করুন",
-        ratesTitle: "ASI পিনি পরিবর্তনশীল আমানত সুদের হার",
-        ratesDesc: "সুদের হার ASI পিনি নীতি অনুযায়ী পরিবর্তনশীল। মেয়াদপূর্তির আগে উত্তোলনে: ২%।",
-        thTerm: "মেয়াদ",
-        thRange: "পরিবর্তনশীল হারের পরিসর",
-        thEarly: "আগে উত্তোলনের হার",
-        simTitle: "আমানত সুদ সিমুলেটর",
-        simDesc: "আসল পরিমাণ, মেয়াদ ও বার্ষিক হার (%) দিয়ে আনুমানিক সুদ হিসাব করুন।",
-        amtLabel: "আসল আমানত (KRW)",
-        termLabel: "মেয়াদ ও হারের পরিসর",
-        rateInputLabel: "বার্ষিক সুদের হার (%)",
-        calcInterestBtn: "সুদ হিসাব করুন",
-        interestResultLabel: "হিসাবের ফলাফল",
-        bankComingTitle: "HK-BANK ইন্টারনেট ব্যাংকিং শীঘ্রই আসছে",
-        bankComingDesc: "অন্তর্ভুক্তিমূলক ব্যাংকিং সেবা ধাপে ধাপে চালু হবে। যোগাযোগ: support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS গ্লাস ফোন প্ল্যাটফর্ম শীঘ্রই আসছে",
-        glassesComingDesc: "স্বতন্ত্র স্মার্ট গ্লাস ফোন ইকোসিস্টেম দ্রুতই আসছে।",
-        footerText: "HKWB · HK-BANK · রেফারেল ljw2358 · support@hkwb.world",
-        navHome: "হোম",
-        navRates: "সুদের হার",
-        navBank: "ব্যাংক",
-        navGlasses: "গ্লাস ফোন",
-        poseIdle: "৬-পোজ ফেস স্ক্যানের অপেক্ষায়",
-        poseGuide: "ক্রম: সামনে ৩সে → ডানে ৩সে → বামে ৩সে → উপরে ৩সে → নিচে ৩সে → হাসি ৩সে।",
-        startFaceBtn: "৬-পোজ স্ক্যান শুরু করুন",
-        closeBtn: "বন্ধ করুন",
-        cancelBtn: "বাতিল",
-        idTypeLabel: "পরিচয়পত্রের ধরন (সামনের অংশ)",
-        idOptLicense: "ড্রাইভিং লাইসেন্স (সামনে)",
-        idOptResident: "জাতীয় পরিচয়পত্র (সামনে)",
-        nameLabel: "নাম (সম্ভাষণের জন্য)",
-        namePlaceholder: "যেমন: জেওয়ান লি",
-        idFileLabel: "পরিচয়পত্রের সামনের ছবি (ঐচ্ছিক)",
-        completeVerifyBtn: "নিশ্চিত করে প্রবেশ করুন",
-        poses: ["১/৬ সামনে (৩সে)", "২/৬ ডানে (৩সে)", "৩/৬ বামে (৩সে)", "৪/৬ উপরে (৩সে)", "৫/৬ নিচে (৩সে)", "৬/৬ হাসি (৩সে)"],
-        nodes: [
-          ["ওয়ালেট কানেক্ট", "ওয়ালেট যুক্ত করুন"],
-          ["ট্রান্সফার", "তাৎক্ষণিক ট্রান্সফার"],
-          ["পেমেন্ট", "অনলাইন ও অফলাইন পেমেন্ট"],
-          ["আমানত", "পরিবর্তনশীল আমানত"],
-          ["রিওয়ার্ড", "অংশগ্রহণ পুরস্কার"],
-          ["মৌলিক আয়", "UBI বণ্টন"],
-          ["সোয়াপ", "তাৎক্ষণিক বিনিময়"],
-          ["DEX সোয়াপ", "DEX লিকুইডিটি সোয়াপ"],
-          ["LP স্টেকিং", "লিকুইডিটি স্টেকিং"],
-          ["PI পরিমাণ", "PI স্থিতি ও বণ্টন"]
-        ],
-        terms: ["৬ মাস", "১ বছর", "২ বছর", "৩ বছর", "৫ বছর"],
-        unitCurrency: "KRW"
-      },
-      uz: {
-        dir: "ltr",
-        brandSub: "Tavsiya: ljw2358 · Yordam: support@hkwb.world",
-        greetingPending: "Xush kelibsiz (Shaxsni tasdiqlash kutilmoqda)",
-        greetingWelcome: "Xush kelibsiz, {name}! ({node} · {idType} tasdiqlandi)",
-        heroTitle: "Mijozlar Muvaffaqiyatini Qo‘llab-Quvvatlovchi Inklyuziv Raqamli Bank",
-        heroDesc: "Iqtisodiy faollik, universal asosiy daromad (UBI) va shaffof ijtimoiy yordamni birlashtiradi.",
-        statRatioLabel: "Likvidlik Puli : Omonat Nisbati",
-        statSplitLabel: "Sof Foyda: Ijtimoiy / Boshqaruv / Jamg‘arma",
-        statCharityLabel: "Zaxira va Xayriya Falsafasi",
-        statCharityVal: "10% Zaxira · 70% gacha",
-        policyNotice: "Sof foyda taqsimoti: 30% UBI, 30% boshqaruv, 30% HK Ijtimoiy Jamg‘armasi, 10% zaxira va 70% gacha ijtimoiy ko‘mak.",
-        meshTitle: "10 ta Taqsimlangan Tarmoq Moduli",
-        meshDesc: "6 holatda yuzni skanerlash (har biri 3 soniya) va hujjat old tomonini tekshirish uchun modulni tanlang.",
-        charityTitle: "Xayriya, Homiylik va Ijtimoiy Qaytarim Falsafasi",
-        charityDesc: "Mayda qoldiq xayriyasi va yashil jamg‘arma g‘oyalari bilan ijtimoiy ta’sirni simulyatsiya qiling.",
-        profitLabel: "Taxminiy Sof Foyda (KRW)",
-        calcProfitBtn: "Taqsimotni hisoblash",
-        ratesTitle: "ASI Pinny O‘zgaruvchan Omonat Foizlari",
-        ratesDesc: "Foizlar ASI Pinny qoidalariga ko‘ra o‘zgaruvchan. Muddatidan oldin yopish: 2%.",
-        thTerm: "Muddat",
-        thRange: "O‘zgaruvchan Foiz Oralig‘i",
-        thEarly: "Muddatidan Oldin",
-        simTitle: "Omonat Foizi Kalkulyatori",
-        simDesc: "Asosiy summa, muddat va yillik foiz (%) ni kiriting.",
-        amtLabel: "Asosiy Summa (KRW)",
-        termLabel: "Muddat va Foiz Oralig‘i",
-        rateInputLabel: "Yillik Foiz (%)",
-        calcInterestBtn: "Foizni Hisoblash",
-        interestResultLabel: "Hisob Natijasi",
-        bankComingTitle: "HK-BANK Internet Banki Tez Kunda",
-        bankComingDesc: "Inklyuziv bank xizmatlari bosqichma-bosqich ishga tushadi. Aloqa: support@hkwb.world",
-        glassesComingTitle: "HK-NEXUS Ko‘zoynak-Telefon Platformasi Tez Kunda",
-        glassesComingDesc: "Mustaqil aqlli ko‘zoynak ekotizimi tayyor bo‘lgach taqdim etiladi.",
-        footerText: "HKWB · HK-BANK · Tavsiya ljw2358 · support@hkwb.world",
-        navHome: "Bosh sahifa",
-        navRates: "Foizlar",
-        navBank: "Bank",
-        navGlasses: "Ko‘zoynak-Tel",
-        poseIdle: "6 holatda yuz skanerlash kutilmoqda",
-        poseGuide: "Tartib: To‘g‘ri 3s → O‘ng 3s → Chap 3s → Yuqori 3s → Past 3s → Tabassum 3s.",
-        startFaceBtn: "6 Holatda Skanerlash",
-        closeBtn: "Yopish",
-        cancelBtn: "Bekor qilish",
-        idTypeLabel: "Hujjat turi (Old tomoni)",
-        idOptLicense: "Haydovchilik guvohnomasi (Oldi)",
-        idOptResident: "Shaxsiy guvohnoma (Oldi)",
-        nameLabel: "Ism (Salomlashish uchun)",
-        namePlaceholder: "Masalan: Jaewan Lee",
-        idFileLabel: "Hujjat old tomoni rasmi (Ixtiyoriy)",
-        completeVerifyBtn: "Tasdiqlash va Kirish",
-        poses: ["1/6 To‘g‘ri (3s)", "2/6 O‘ng (3s)", "3/6 Chap (3s)", "4/6 Yuqori (3s)", "5/6 Past (3s)", "6/6 Tabassum (3s)"],
-        nodes: [
-          ["Hamyon ulash", "Hamyonni ulash"],
-          ["O‘tkazma", "Tezkor o‘tkazma"],
-          ["To‘lov", "Onlayn va oflayn to‘lov"],
-          ["Omonat", "O‘zgaruvchan omonat"],
-          ["Mukofot", "Ishtirok mukofotlari"],
-          ["Asosiy daromad", "UBI taqsimoti"],
-          ["Svop", "Tezkor almashish"],
-          ["DEX Svop", "DEX likvidlik almashuvi"],
-          ["LP Steyking", "Likvidlik steykingi"],
-          ["PI miqdori", "PI balansi va taqsimoti"]
-        ],
-        terms: ["6 oy", "1 yil", "2 yil", "3 yil", "5 yil"],
-        unitCurrency: "KRW"
-      }
-    };
+  <!-- 6자세 얼굴인식 & 신분증 실명 인사 모달 -->
+  <div class="modal-backdrop" id="kycModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>6자세 얼굴인식 & 신분증 실명 등록</h3>
+        <button class="close-btn" data-close="kycModal">닫기</button>
+      </div>
+      <p class="muted">정면(3초) · 오른쪽(3초) · 왼쪽(3초) · 위(3초) · 아래(3초) · 웃음(3초) 순서로 확인한 뒤 신분증 이름을 입력하면 입장 시 실명으로 인사합니다.</p>
+      <div class="form-row">
+        <input type="text" class="input-field" id="idNameInput" placeholder="신분증 성함 입력 (예: 홍길동)" />
+        <select class="input-field" id="idTypeSelect">
+          <option value="운전면허증">운전면허증</option>
+          <option value="주민등록증">주민등록증</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <button class="btn" id="runSixPoseBtn">6자세 스캔 및 신분증 등록 완료</button>
+      </div>
+      <div class="log-box" id="kycProgressLog">대기 중...</div>
+    </div>
+  </div>
 
-    const RATE_RANGES = [
-      { years: 0.5, min: 4, max: 7, rangeText: "4% ~ 7%", early: "2%" },
-      { years: 1, min: 6, max: 10, rangeText: "6% ~ 10%", early: "2%" },
-      { years: 2, min: 8, max: 14, rangeText: "8% ~ 14%", early: "2%" },
-      { years: 3, min: 10, max: 18, rangeText: "10% ~ 18%", early: "2%" },
-      { years: 5, min: 15, max: 23, rangeText: "15% ~ 23%", early: "2%" }
+  <script>
+    const rawCatalog = [
+      // AFRICA (54+ 국가·취약지역)
+      ["AFRICA", "나이지리아 · 영어/하우사어/요루바어/이그보어"],
+      ["AFRICA", "에티오피아 · 암하라어/오로모어/티그리냐어"],
+      ["AFRICA", "케냐 · 스와힐리어/영어"],
+      ["AFRICA", "탄자니아 · 스와힐리어"],
+      ["AFRICA", "우간다 · 영어/루간다어/스와힐리어"],
+      ["AFRICA", "가나 · 영어/아칸어(트위어)/에웨어"],
+      ["AFRICA", "르완다 · 키냐르완다어/영어/프랑스어"],
+      ["AFRICA", "부룬디 · 룬디어/프랑스어"],
+      ["AFRICA", "DR콩고 · 프랑스어/링갈라어/스와힐리어"],
+      ["AFRICA", "콩고공화국 · 프랑스어/링갈라어"],
+      ["AFRICA", "남수단 · 영어/딩카어/누에르어"],
+      ["AFRICA", "수단 · 아랍어/영어"],
+      ["AFRICA", "소말리아 · 소말리어/아랍어"],
+      ["AFRICA", "에리트레아 · 티그리냐어/아랍어"],
+      ["AFRICA", "지부티 · 프랑스어/아랍어/소말리어"],
+      ["AFRICA", "마다가스카르 · 말라가시어/프랑스어"],
+      ["AFRICA", "말라위 · 치체와어/영어"],
+      ["AFRICA", "잠비아 · 영어/벰바어/냐냐어"],
+      ["AFRICA", "짐바브웨 · 쇼나어/은데벨레어/영어"],
+      ["AFRICA", "모잠비크 · 포르투갈어/마쿠아어"],
+      ["AFRICA", "앙골라 · 포르투갈어/움분두어"],
+      ["AFRICA", "보츠와나 · 츠와나어/영어"],
+      ["AFRICA", "나미비아 · 영어/오시암보어"],
+      ["AFRICA", "남아프리카공화국 · 줄루어/코사어/영어"],
+      ["AFRICA", "에스와티니 · 스와티어/영어"],
+      ["AFRICA", "레소토 · 소토어/영어"],
+      ["AFRICA", "카메룬 · 프랑스어/영어"],
+      ["AFRICA", "중앙아프리카공화국 · 산고어/프랑스어"],
+      ["AFRICA", "차드 · 프랑스어/아랍어"],
+      ["AFRICA", "니제르 · 하우사어/프랑스어"],
+      ["AFRICA", "말리 · 밤바라어/프랑스어"],
+      ["AFRICA", "부르키나파소 · 모레어/프랑스어"],
+      ["AFRICA", "세네갈 · 월로프어/프랑스어"],
+      ["AFRICA", "감비아 · 영어/만딩카어/월로프어"],
+      ["AFRICA", "기니 · 프랑스어/풀라어/마닌카어"],
+      ["AFRICA", "기니비사우 · 포르투갈어/크리올"],
+      ["AFRICA", "시에라리온 · 크리오어/영어"],
+      ["AFRICA", "라이베리아 · 영어/크펠레어"],
+      ["AFRICA", "코트디부아르 · 프랑스어/바울레어"],
+      ["AFRICA", "토고 · 프랑스어/에웨어"],
+      ["AFRICA", "베냉 · 프랑스어/폰어"],
+      ["AFRICA", "모리타니 · 아랍어/프랑스어"],
+      ["AFRICA", "모로코 · 아랍어/타마지그트어"],
+      ["AFRICA", "알제리 · 아랍어/타마지그트어"],
+      ["AFRICA", "튀니지 · 아랍어"],
+      ["AFRICA", "리비아 · 아랍어"],
+      ["AFRICA", "이집트 · 아랍어"],
+      ["AFRICA", "모리셔스 · 영어/프랑스어/모리셔스 크레올"],
+      ["AFRICA", "코모로 · 코모로어/아랍어/프랑스어"],
+      ["AFRICA", "세이셸 · 세이셸 크레올/영어/프랑스어"],
+      ["AFRICA", "카보베르데 · 포르투갈어/카보베르데 크레올"],
+      ["AFRICA", "상투메프린시페 · 포르투갈어"],
+      ["AFRICA", "적도기니 · 스페인어/프랑스어/포르투갈어"],
+      ["AFRICA", "가봉 · 프랑스어"],
+
+      // ASIA & MIDDLE EAST (50+ 국가·지역)
+      ["ASIA", "대한민국 · 한국어"],
+      ["ASIA", "방글라데시 · 벵골어"],
+      ["ASIA", "파키스탄 · 우르두어/펀자브어/신디어"],
+      ["ASIA", "네팔 · 네팔어"],
+      ["ASIA", "스리랑카 · 신할라어/타밀어"],
+      ["ASIA", "부탄 · 종카어"],
+      ["ASIA", "아프가니스탄 · 파슈토어/다리어"],
+      ["ASIA", "인도 · 힌디어/영어/지역어"],
+      ["ASIA", "우즈베키스탄 · 우즈베크어"],
+      ["ASIA", "타지키스탄 · 타지크어"],
+      ["ASIA", "키르기스스탄 · 키르기스어/러시아어"],
+      ["ASIA", "투르크메니스탄 · 투르크멘어"],
+      ["ASIA", "카자흐스탄 · 카자흐어/러시아어"],
+      ["ASIA", "몽골 · 몽골어"],
+      ["ASIA", "캄보디아 · 크메르어"],
+      ["ASIA", "라오스 · 라오어"],
+      ["ASIA", "미얀마 · 버마어"],
+      ["ASIA", "베트남 · 베트남어"],
+      ["ASIA", "태국 · 태국어"],
+      ["ASIA", "인도네시아 · 인도네시아어"],
+      ["ASIA", "필리핀 · 필리피노어/영어"],
+      ["ASIA", "동티모르 · 테툼어/포르투갈어"],
+      ["ASIA", "말레이시아 · 말레이어/영어"],
+      ["ASIA", "싱가포르 · 영어/중국어/말레이어/타밀어"],
+      ["ASIA", "브루나이 · 말레이어"],
+      ["ASIA", "일본 · 일본어"],
+      ["ASIA", "중국 · 중국어"],
+      ["ASIA", "대만 · 중국어"],
+      ["ASIA", "홍콩 · 광둥어/영어"],
+      ["ASIA", "마카오 · 광둥어/포르투갈어"],
+      ["ASIA", "팔레스타인 · 아랍어"],
+      ["ASIA", "요르단 · 아랍어"],
+      ["ASIA", "레바논 · 아랍어"],
+      ["ASIA", "예멘 · 아랍어"],
+      ["ASIA", "시리아 · 아랍어"],
+      ["ASIA", "이라크 · 아랍어/쿠르드어"],
+      ["ASIA", "이란 · 페르시아어"],
+      ["ASIA", "사우디아라비아 · 아랍어"],
+      ["ASIA", "아랍에미리트 · 아랍어"],
+      ["ASIA", "카타르 · 아랍어"],
+      ["ASIA", "쿠웨이트 · 아랍어"],
+      ["ASIA", "바레인 · 아랍어"],
+      ["ASIA", "오만 · 아랍어"],
+      ["ASIA", "튀르키예 · 튀르키예어"],
+      ["ASIA", "조지아 · 조지아어"],
+      ["ASIA", "아르메니아 · 아르메니아어"],
+      ["ASIA", "아제르바이잔 · 아제르바이잔어"],
+      ["ASIA", "이스라엘 · 히브리어/아랍어"],
+      ["ASIA", "키프로스 · 그리스어/튀르키예어"],
+      ["ASIA", "몰디브 · 디베히어"],
+
+      // AMERICAS & CARIBBEAN (35+ 국가·지역)
+      ["AMERICAS", "아이티 · 아이티 크레올어/프랑스어"],
+      ["AMERICAS", "볼리비아 · 스페인어/케추아어/아이마라어"],
+      ["AMERICAS", "페루 · 스페인어/케추아어"],
+      ["AMERICAS", "온두라스 · 스페인어"],
+      ["AMERICAS", "니카라과 · 스페인어"],
+      ["AMERICAS", "과테말라 · 스페인어/마야어"],
+      ["AMERICAS", "엘살바도르 · 스페인어"],
+      ["AMERICAS", "파라과이 · 스페인어/과라니어"],
+      ["AMERICAS", "에콰도르 · 스페인어/케추아어"],
+      ["AMERICAS", "콜롬비아 · 스페인어"],
+      ["AMERICAS", "베네수엘라 · 스페인어"],
+      ["AMERICAS", "브라질 · 포르투갈어"],
+      ["AMERICAS", "아르헨티나 · 스페인어"],
+      ["AMERICAS", "칠레 · 스페인어"],
+      ["AMERICAS", "우루과이 · 스페인어"],
+      ["AMERICAS", "멕시코 · 스페인어"],
+      ["AMERICAS", "코스타리카 · 스페인어"],
+      ["AMERICAS", "파나마 · 스페인어"],
+      ["AMERICAS", "도미니카공화국 · 스페인어"],
+      ["AMERICAS", "쿠바 · 스페인어"],
+      ["AMERICAS", "자메이카 · 영어/자메이카 패투아"],
+      ["AMERICAS", "트리니다드토바고 · 영어"],
+      ["AMERICAS", "바하마 · 영어"],
+      ["AMERICAS", "바베이도스 · 영어"],
+      ["AMERICAS", "세인트루시아 · 영어"],
+      ["AMERICAS", "세인트빈센트그레나딘 · 영어"],
+      ["AMERICAS", "그레나다 · 영어"],
+      ["AMERICAS", "앤티가바부다 · 영어"],
+      ["AMERICAS", "도미니카연방 · 영어"],
+      ["AMERICAS", "세인트키츠네비스 · 영어"],
+      ["AMERICAS", "가이아나 · 영어"],
+      ["AMERICAS", "수리남 · 네덜란드어"],
+      ["AMERICAS", "벨리즈 · 영어/스페인어"],
+      ["AMERICAS", "캐나다 · 영어/프랑스어"],
+      ["AMERICAS", "미국 · 영어"],
+
+      // OCEANIA (16+ 국가·도서)
+      ["OCEANIA", "파푸아뉴기니 · 톡피신/히리모투/영어"],
+      ["OCEANIA", "바누아투 · 비슬라마/영어/프랑스어"],
+      ["OCEANIA", "피지 · 피지어/영어/힌디어"],
+      ["OCEANIA", "솔로몬제도 · 영어/솔로몬 피진"],
+      ["OCEANIA", "사모아 · 사모아어/영어"],
+      ["OCEANIA", "통가 · 통가어/영어"],
+      ["OCEANIA", "키리바시 · 길버트어/영어"],
+      ["OCEANIA", "미크로네시아연방 · 영어"],
+      ["OCEANIA", "마셜제도 · 마셜어/영어"],
+      ["OCEANIA", "팔라우 · 팔라우어/영어"],
+      ["OCEANIA", "나우루 · 나우루어/영어"],
+      ["OCEANIA", "투발루 · 투발루어/영어"],
+      ["OCEANIA", "뉴질랜드 · 영어/마오리어"],
+      ["OCEANIA", "호주 · 영어"],
+      ["OCEANIA", "쿡제도 · 쿡제도 마오리어/영어"],
+      ["OCEANIA", "니우에 · 니우에어/영어"],
+
+      // EUROPE & OTHERS (60+ 국가·지역)
+      ["EUROPE", "우크라이나 · 우크라이나어"],
+      ["EUROPE", "몰도바 · 루마니아어"],
+      ["EUROPE", "알바니아 · 알바니아어"],
+      ["EUROPE", "북마케도니아 · 마케도니아어"],
+      ["EUROPE", "코소보 · 알바니아어/세르비아어"],
+      ["EUROPE", "보스니아헤르체고비나 · 보스니아어/크로아티아어/세르비아어"],
+      ["EUROPE", "세르비아 · 세르비아어"],
+      ["EUROPE", "몬테네그로 · 몬테네그로어"],
+      ["EUROPE", "불가리아 · 불가리아어"],
+      ["EUROPE", "루마니아 · 루마니아어"],
+      ["EUROPE", "벨라루스 · 벨라루스어/러시아어"],
+      ["EUROPE", "러시아 · 러시아어"],
+      ["EUROPE", "독일 · 독일어"],
+      ["EUROPE", "프랑스 · 프랑스어"],
+      ["EUROPE", "이탈리아 · 이탈리아어"],
+      ["EUROPE", "스페인 · 스페인어"],
+      ["EUROPE", "포르투갈 · 포르투갈어"],
+      ["EUROPE", "영국 · 영어"],
+      ["EUROPE", "아일랜드 · 영어/아일랜드어"],
+      ["EUROPE", "네덜란드 · 네덜란드어"],
+      ["EUROPE", "벨기에 · 네덜란드어/프랑스어/독일어"],
+      ["EUROPE", "스위스 · 독일어/프랑스어/이탈리아어"],
+      ["EUROPE", "오스트리아 · 독일어"],
+      ["EUROPE", "폴란드 · 폴란드어"],
+      ["EUROPE", "체코 · 체코어"],
+      ["EUROPE", "슬로바키아 · 슬로바키아어"],
+      ["EUROPE", "헝가리 · 헝가리어"],
+      ["EUROPE", "그리스 · 그리스어"],
+      ["EUROPE", "크로아티아 · 크로아티아어"],
+      ["EUROPE", "슬로베니아 · 슬로베니아어"],
+      ["EUROPE", "에스토니아 · 에스토니아어"],
+      ["EUROPE", "라트비아 · 라트비아어"],
+      ["EUROPE", "리투아니아 · 리투아니아어"],
+      ["EUROPE", "스웨덴 · 스웨덴어"],
+      ["EUROPE", "노르웨이 · 노르웨이어"],
+      ["EUROPE", "핀란드 · 핀란드어/스웨덴어"],
+      ["EUROPE", "덴마크 · 덴마크어"],
+      ["EUROPE", "아이슬란드 · 아이슬란드어"],
+      ["EUROPE", "룩셈부르크 · 룩셈부르크어/프랑스어/독일어"],
+      ["EUROPE", "몰타 · 몰타어/영어"],
+      ["EUROPE", "안도라 · 카탈루냐어"],
+      ["EUROPE", "모나코 · 프랑스어"],
+      ["EUROPE", "리히텐슈타인 · 독일어"],
+      ["EUROPE", "산마리노 · 이탈리아어"],
+      ["EUROPE", "바티칸시국 · 이탈리아어/라틴어"],
+      ["EUROPE", "글로벌 다국어 허브 · 공용 언어팩"],
+      ["AFRICA", "서사하라 · 아랍어/스페인어"],
+      ["AFRICA", "잔지바르 · 스와힐리어"],
+      ["ASIA", "쿠르디스탄 자치지역 · 쿠르드어/아랍어"],
+      ["AMERICAS", "푸에르토리코 · 스페인어/영어"],
+      ["AMERICAS", "과들루프 · 프랑스어"],
+      ["AMERICAS", "마르티니크 · 프랑스어"],
+      ["AMERICAS", "프랑스령 기아나 · 프랑스어"],
+      ["AFRICA", "레위니옹 · 프랑스어"],
+      ["AFRICA", "마요트 · 프랑스어"],
+      ["OCEANIA", "누벨칼레도니 · 프랑스어"],
+      ["OCEANIA", "프랑스령 폴리네시아 · 프랑스어/타히티어"],
+      ["OCEANIA", "괌 · 영어/차모로어"],
+      ["OCEANIA", "북마리아나제도 · 영어/차모로어"],
+      ["OCEANIA", "아메리칸사모아 · 사모아어/영어"]
     ];
 
-    let currentLang = "ko";
-    let activeNodeName = "";
-    let scanTimer = null;
-    let verifiedUser = null;
+    const networkNodes = [
+      "지갑연결", "송금", "결재", "예치", "보상",
+      "기본소득", "스왑", "DEX스왑", "LP스테이킹", "PI수량"
+    ];
 
-    function t() {
-      return I18N[currentLang] || I18N.ko;
-    }
+    let catalog = rawCatalog.map(([region, label], i) => ({
+      id: `item-${i}`,
+      region,
+      label
+    }));
 
-    function applyLanguage(lang) {
-      currentLang = I18N[lang] ? lang : "ko";
-      const d = t();
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = d.dir || "ltr";
+    let activeRegion = "ALL";
+    let selectedBankMenu = "송금";
+    let greenPoints = 12400;
+    let changePool = 48900;
 
-      document.getElementById("brandSubText").textContent = d.brandSub;
-      updateGreetingBadge();
+    const langSelect = document.getElementById("langSelect");
+    const langCountBadge = document.getElementById("langCountBadge");
+    const countryFilteredList = document.getElementById("countryFilteredList");
 
-      document.getElementById("heroTitle").textContent = d.heroTitle;
-      document.getElementById("heroDesc").textContent = d.heroDesc;
-      document.getElementById("statRatioLabel").textContent = d.statRatioLabel;
-      document.getElementById("statSplitLabel").textContent = d.statSplitLabel;
-      document.getElementById("statCharityLabel").textContent = d.statCharityLabel;
-      document.getElementById("statCharityVal").textContent = d.statCharityVal;
-      document.getElementById("policyNotice").textContent = d.policyNotice;
-
-      document.getElementById("meshTitle").textContent = d.meshTitle;
-      document.getElementById("meshDesc").textContent = d.meshDesc;
-
-      document.getElementById("charityTitle").textContent = d.charityTitle;
-      document.getElementById("charityDesc").textContent = d.charityDesc;
-      document.getElementById("profitLabel").textContent = d.profitLabel;
-      document.getElementById("calcProfitBtn").textContent = d.calcProfitBtn;
-
-      document.getElementById("ratesTitle").textContent = d.ratesTitle;
-      document.getElementById("ratesDesc").textContent = d.ratesDesc;
-      document.getElementById("thTerm").textContent = d.thTerm;
-      document.getElementById("thRange").textContent = d.thRange;
-      document.getElementById("thEarly").textContent = d.thEarly;
-
-      document.getElementById("simTitle").textContent = d.simTitle;
-      document.getElementById("simDesc").textContent = d.simDesc;
-      document.getElementById("amtLabel").textContent = d.amtLabel;
-      document.getElementById("termLabel").textContent = d.termLabel;
-      document.getElementById("rateInputLabel").textContent = d.rateInputLabel;
-      document.getElementById("calcInterestBtn").textContent = d.calcInterestBtn;
-      document.getElementById("interestResultLabel").textContent = d.interestResultLabel;
-
-      const termSelect = document.getElementById("depositTerm");
-      RATE_RANGES.forEach((r, i) => {
-        if (termSelect.options[i]) {
-          termSelect.options[i].textContent = `${d.terms[i]} (${r.rangeText})`;
-        }
+    function getFilteredCountries() {
+      const q = (document.getElementById("countrySearchInput").value || "").trim().toLowerCase();
+      return catalog.filter((entry) => {
+        const matchRegion = activeRegion === "ALL" || entry.region === activeRegion;
+        const matchQuery = !q || entry.label.toLowerCase().includes(q);
+        return matchRegion && matchQuery;
       });
-
-      document.getElementById("bankComingTitle").textContent = d.bankComingTitle;
-      document.getElementById("bankComingDesc").textContent = d.bankComingDesc;
-      document.getElementById("glassesComingTitle").textContent = d.glassesComingTitle;
-      document.getElementById("glassesComingDesc").textContent = d.glassesComingDesc;
-      document.getElementById("footerText").textContent = d.footerText;
-
-      document.getElementById("navHome").textContent = d.navHome;
-      document.getElementById("navRates").textContent = d.navRates;
-      document.getElementById("navBank").textContent = d.navBank;
-      document.getElementById("navGlasses").textContent = d.navGlasses;
-
-      document.getElementById("poseGuide").textContent = d.poseGuide;
-      document.getElementById("startFaceBtn").textContent = d.startFaceBtn;
-      document.getElementById("closeFaceBtn").textContent = d.closeBtn;
-      document.getElementById("cancelIdBtn").textContent = d.cancelBtn;
-      document.getElementById("idTypeLabel").textContent = d.idTypeLabel;
-      document.getElementById("idOptLicense").textContent = d.idOptLicense;
-      document.getElementById("idOptResident").textContent = d.idOptResident;
-      document.getElementById("nameLabel").textContent = d.nameLabel;
-      document.getElementById("customerName").placeholder = d.namePlaceholder;
-      document.getElementById("idFileLabel").textContent = d.idFileLabel;
-      document.getElementById("completeVerifyBtn").textContent = d.completeVerifyBtn;
-
-      renderMesh();
-      renderRates();
-      calcProfit();
-      calcInterest();
     }
 
-    function updateGreetingBadge() {
-      const d = t();
-      const badge = document.getElementById("greetingBadge");
-      if (!verifiedUser) {
-        badge.textContent = d.greetingPending;
+    function renderCountriesAndSelect() {
+      const prevVal = langSelect.value;
+      langSelect.innerHTML = "";
+      catalog.forEach((entry) => {
+        const opt = document.createElement("option");
+        opt.value = entry.id;
+        opt.textContent = entry.label;
+        langSelect.appendChild(opt);
+      });
+      if (prevVal && catalog.some((c) => c.id === prevVal)) {
+        langSelect.value = prevVal;
+      }
+
+      const filtered = getFilteredCountries();
+      langCountBadge.textContent = `총 ${catalog.length}개국+ (검색 ${filtered.length}건)`;
+
+      if (!filtered.length) {
+        countryFilteredList.textContent = "일치하는 국가나 언어가 없습니다. '+ 국가/언어 추가' 버튼으로 직접 등록해 보세요.";
+      } else {
+        countryFilteredList.innerHTML = filtered
+          .map((item, idx) => `${idx + 1}. ${item.label}`)
+          .join(" &nbsp;|&nbsp; ");
+      }
+    }
+
+    function renderNodes() {
+      const wrap = document.getElementById("networkNodesList");
+      wrap.innerHTML = "";
+      networkNodes.forEach((name, idx) => {
+        const chip = document.createElement("span");
+        chip.className = "node-chip";
+        chip.textContent = `${idx + 1}. ${name}`;
+        wrap.appendChild(chip);
+      });
+    }
+
+    function updateAllocation() {
+      const ubiPct = Number(document.getElementById("ubiSlider").value);
+      const reservePct = 100 - ubiPct;
+      const basePool = 10000000;
+      const ubiAmt = Math.round((basePool * ubiPct) / 100);
+      const reserveAmt = basePool - ubiAmt;
+
+      document.getElementById("ubiPctLabel").textContent = `${ubiPct}%`;
+      document.getElementById("reservePctLabel").textContent = `${reservePct}%`;
+      document.getElementById("ubiAmountView").textContent = `${ubiAmt.toLocaleString()}원`;
+      document.getElementById("reserveAmountView").textContent = `${reserveAmt.toLocaleString()}원`;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // 탭 전환
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.tab;
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".section").forEach((sec) => {
+          sec.classList.toggle("active", sec.id === targetId);
+        });
+      });
+    });
+
+    // 권역 필터 및 검색
+    document.querySelectorAll(".region-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".region-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRegion = btn.dataset.region;
+        renderCountriesAndSelect();
+      });
+    });
+
+    document.getElementById("countrySearchInput").addEventListener("input", renderCountriesAndSelect);
+
+    // 드로어 및 모달 제어
+    document.getElementById("openDrawerBtn").addEventListener("click", () => openModal("drawerModal"));
+    document.getElementById("openAddLangBtn").addEventListener("click", () => openModal("addLangModal"));
+    document.getElementById("openKycBtn").addEventListener("click", () => openModal("kycModal"));
+    document.getElementById("startFaceFlowBtn").addEventListener("click", () => openModal("kycModal"));
+    document.getElementById("drawerKycBtn").addEventListener("click", () => {
+      closeModal("drawerModal");
+      openModal("kycModal");
+    });
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    document.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.jump;
+        document.querySelector(`.nav-item[data-tab="${tab}"]`).click();
+        closeModal("drawerModal");
+      });
+    });
+
+    // 국가/언어 추가
+    document.getElementById("saveNewLangBtn").addEventListener("click", () => {
+      const nameVal = document.getElementById("newLangNameInput").value.trim();
+      const regionVal = document.getElementById("newLangRegionSelect").value;
+      if (!nameVal) return;
+      const newEntry = {
+        id: `custom-${Date.now()}`,
+        region: regionVal,
+        label: nameVal
+      };
+      catalog.unshift(newEntry);
+      renderCountriesAndSelect();
+      langSelect.value = newEntry.id;
+      document.getElementById("newLangNameInput").value = "";
+      closeModal("addLangModal");
+    });
+
+    // 배분 슬라이더
+    document.getElementById("ubiSlider").addEventListener("input", updateAllocation);
+
+    // 녹색지출 · 잔돈 · 신용 조회
+    document.getElementById("simulateGreenBtn").addEventListener("click", () => {
+      greenPoints += 500;
+      document.getElementById("greenRewardView").textContent = `+${greenPoints.toLocaleString()} P`;
+    });
+
+    document.getElementById("simulateChangeBtn").addEventListener("click", () => {
+      changePool += 700;
+      document.getElementById("changePoolView").textContent = `${changePool.toLocaleString()}원`;
+    });
+
+    document.getElementById("checkCreditBtn").addEventListener("click", () => {
+      document.getElementById("creditScoreView").textContent = "KCB 850 · NICE 858 (확인됨)";
+    });
+
+    // 이율 계산기
+    document.getElementById("calcRateBtn").addEventListener("click", () => {
+      const principal = Number(document.getElementById("calcPrincipal").value) || 0;
+      const [yearsStr, minStr, maxStr] = document.getElementById("calcTerm").value.split("|");
+      const years = Number(yearsStr);
+      const minR = Number(minStr) / 100;
+      const maxR = Number(maxStr) / 100;
+      const earlyR = 0.02;
+
+      const minInterest = Math.round(principal * minR * years);
+      const maxInterest = Math.round(principal * maxR * years);
+      const earlyInterest = Math.round(principal * earlyR * years);
+
+      document.getElementById("rateCalcResult").innerHTML =
+        `예치금 <strong>${principal.toLocaleString()}원</strong> (${years}년 기준)<br/>` +
+        `• 예상 이자 범위(가변): <strong>${minInterest.toLocaleString()}원 ~ ${maxInterest.toLocaleString()}원</strong><br/>` +
+        `• 중도 해지 이자(2% 기준): <strong>${earlyInterest.toLocaleString()}원</strong>`;
+    });
+
+    // 기본 뱅킹 메뉴 선택 및 실행
+    document.querySelectorAll(".bank-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        document.querySelectorAll(".bank-tile").forEach((t) => t.classList.remove("selected"));
+        tile.classList.add("selected");
+        selectedBankMenu = tile.dataset.menu;
+      });
+    });
+
+    document.getElementById("executeBankActionBtn").addEventListener("click", () => {
+      const target = document.getElementById("bankTargetInput").value.trim() || "기본 계좌";
+      const amount = Number(document.getElementById("bankAmountInput").value) || 0;
+      const pin = document.getElementById("bankPinInput").value.trim();
+      const logBox = document.getElementById("bankActivityLog");
+
+      if (pin.length < 4) {
+        logBox.innerHTML = `<span style="color:#fcd34d;">6자리 액션 확인 코드를 입력해 주세요.</span><br/>` + logBox.innerHTML;
         return;
       }
-      badge.textContent = d.greetingWelcome
-        .replace("{name}", verifiedUser.name)
-        .replace("{node}", verifiedUser.node)
-        .replace("{idType}", verifiedUser.idType);
-    }
 
-    function renderMesh() {
-      const d = t();
-      const grid = document.getElementById("meshGrid");
-      grid.innerHTML = d.nodes.map(([name, sub], idx) => `
-        <button class="node-btn" onclick="openVerifyModal('${name.replace(/'/g, "\\'")}')">
-          <div class="node-num">0${idx + 1}</div>
-          <div class="node-name">${name}</div>
-          <div class="node-sub">${sub}</div>
-        </button>
-      `).join("");
-    }
+      const now = new Date().toLocaleTimeString("ko-KR");
+      logBox.innerHTML =
+        `[${now}] <strong>${selectedBankMenu}</strong> · 대상: ${target} · 금액: <strong>${amount.toLocaleString()}원</strong> (확인 완료)<br/>` +
+        logBox.innerHTML;
+      document.getElementById("bankPinInput").value = "";
+    });
 
-    function renderRates() {
-      const d = t();
-      const tbody = document.getElementById("rateTableBody");
-      tbody.innerHTML = RATE_RANGES.map((r, idx) => `
-        <tr>
-          <td><strong>${d.terms[idx]}</strong></td>
-          <td>${r.rangeText}</td>
-          <td>${r.early}</td>
-        </tr>
-      `).join("");
-    }
+    // 6자세 얼굴인식 & 신분증 실명 인사
+    document.getElementById("runSixPoseBtn").addEventListener("click", () => {
+      const name = document.getElementById("idNameInput").value.trim() || "회원";
+      const idType = document.getElementById("idTypeSelect").value;
+      const poses = ["정면 3초", "오른쪽 3초", "왼쪽 3초", "위 3초", "아래 3초", "웃음 3초"];
+      const kycLog = document.getElementById("kycProgressLog");
 
-    function switchTab(tab) {
-      document.querySelectorAll(".tab-panel").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
-      document.getElementById("tab-" + tab).classList.add("active");
-      document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add("active");
-    }
+      kycLog.innerHTML =
+        `6자세 확인 완료: ${poses.join(" → ")}<br/>` +
+        `${idType} 성함 등록 완료: <strong>${name}님</strong>`;
+      document.getElementById("greetingBanner").textContent = `${name}님 어서오세요`;
+    });
 
-    function openVerifyModal(nodeName) {
-      const d = t();
-      activeNodeName = nodeName;
-      clearInterval(scanTimer);
-      document.getElementById("modalTitle").textContent = `${nodeName} · ${d.meshTitle}`;
-      document.getElementById("modalSubtitle").textContent = d.meshDesc;
-      document.getElementById("stepFace").style.display = "block";
-      document.getElementById("stepId").style.display = "none";
-      document.getElementById("startFaceBtn").disabled = false;
-      document.getElementById("poseStatus").textContent = d.poseIdle;
-      document.getElementById("verifyModal").classList.add("open");
-    }
+    // 안경폰 출시 알림
+    document.getElementById("glassesNotifyBtn").addEventListener("click", () => {
+      alert("HK-NEXUS 안경폰 출시 알림이 등록되었습니다. (COMING SOON)");
+    });
 
-    function closeModal() {
-      clearInterval(scanTimer);
-      document.getElementById("verifyModal").classList.remove("open");
-    }
-
-    function runSixPoseScan() {
-      const d = t();
-      const btn = document.getElementById("startFaceBtn");
-      const status = document.getElementById("poseStatus");
-      btn.disabled = true;
-      let idx = 0;
-      let sec = 3;
-      status.textContent = `${d.poses[idx]} - ${sec}`;
-
-      scanTimer = setInterval(() => {
-        sec -= 1;
-        if (sec > 0) {
-          status.textContent = `${d.poses[idx]} - ${sec}`;
-        } else {
-          idx += 1;
-          if (idx < d.poses.length) {
-            sec = 3;
-            status.textContent = `${d.poses[idx]} - ${sec}`;
-          } else {
-            clearInterval(scanTimer);
-            document.getElementById("stepFace").style.display = "none";
-            document.getElementById("stepId").style.display = "block";
-          }
-        }
-      }, 1000);
-    }
-
-    function completeVerification() {
-      const d = t();
-      const rawName = (document.getElementById("customerName").value || "").trim();
-      const idType = document.getElementById("idType").value;
-      const displayName = rawName ? `${rawName}` : "고객";
-      verifiedUser = {
-        name: displayName,
-        node: activeNodeName,
-        idType: idType
-      };
-      updateGreetingBadge();
-      closeModal();
-      alert(
-        d.greetingWelcome
-          .replace("{name}", displayName)
-          .replace("{node}", activeNodeName)
-          .replace("{idType}", idType)
-      );
-    }
-
-    function calcProfit() {
-      const d = t();
-      const u = d.unitCurrency;
-      const p = Number(document.getElementById("profitInput").value) || 0;
-      const ubi = Math.round(p * 0.3);
-      const ops = Math.round(p * 0.3);
-      const fnd = Math.round(p * 0.3);
-      const rsv = Math.round(p * 0.1);
-      const maxCharity = Math.round(p * 0.7);
-      document.getElementById("profitResult").innerHTML = `
-        <div class="stat-box">
-          <div class="stat-label">UBI (30%)</div>
-          <div class="stat-val">${ubi.toLocaleString()} ${u}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">${d.statSplitLabel}</div>
-          <div class="stat-val">${ops.toLocaleString()} / ${fnd.toLocaleString()} ${u}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">${d.statCharityLabel}</div>
-          <div class="stat-val">${rsv.toLocaleString()} / ${maxCharity.toLocaleString()} ${u}</div>
-        </div>
-      `;
-    }
-
-    function syncSuggestedRate() {
-      const sel = document.getElementById("depositTerm");
-      const opt = sel.options[sel.selectedIndex];
-      const minR = Number(opt.dataset.min);
-      const maxR = Number(opt.dataset.max);
-      document.getElementById("customRate").value = ((minR + maxR) / 2).toFixed(1);
-    }
-
-    function calcInterest() {
-      const d = t();
-      const u = d.unitCurrency;
-      const amt = Number(document.getElementById("depositAmt").value) || 0;
-      const sel = document.getElementById("depositTerm");
-      const years = Number(sel.value) || 1;
-      const termLabel = d.terms[sel.selectedIndex] || `${years}Y`;
-      const rate = Number(document.getElementById("customRate").value) || 0;
-      const interest = Math.round(amt * (rate / 100) * years);
-      const earlyInterest = Math.round(amt * 0.02 * years);
-      document.getElementById("interestSummary").textContent =
-        `${termLabel} · ${rate}% → ${interest.toLocaleString()} ${u} (2%: ${earlyInterest.toLocaleString()} ${u})`;
-    }
-
-    applyLanguage("ko");
+    renderCountriesAndSelect();
+    renderNodes();
+    updateAllocation();
   </script>
 </body>
 </html>
