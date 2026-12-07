@@ -36,7 +36,6 @@
       padding: 16px;
     }
 
-    /* 상단바 */
     .top {
       display: flex;
       flex-wrap: wrap;
@@ -99,7 +98,7 @@
       padding: 8px 10px;
       font-size: 13px;
       font-weight: 700;
-      max-width: 200px;
+      max-width: 220px;
     }
 
     .btn {
@@ -128,7 +127,6 @@
       border: 1px solid var(--line);
     }
 
-    /* 혜택 히어로 */
     .hero {
       margin-top: 14px;
       border-radius: 24px;
@@ -183,7 +181,6 @@
       background: var(--tt-grad);
     }
 
-    /* 페이지 섹션 */
     .page {
       display: none;
       margin-top: 14px;
@@ -307,6 +304,40 @@
       color: #1e293b;
     }
 
+    details.wp-fold {
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+    }
+
+    details.wp-fold summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    details.wp-fold summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .wp-body {
+      margin-top: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -325,7 +356,6 @@
       font-size: 12px;
     }
 
-    /* 하단 4탭 */
     .bnav {
       position: fixed;
       left: 0;
@@ -366,7 +396,6 @@
       font-weight: 900;
     }
 
-    /* 모달 & 안내 뷰어 */
     .modal {
       display: none;
       position: fixed;
@@ -427,7 +456,7 @@
     }
 
     .doc-list {
-      max-height: 320px;
+      max-height: 340px;
       overflow-y: auto;
       padding: 12px;
       border-radius: 14px;
@@ -442,7 +471,6 @@
 </head>
 <body>
   <div class="app">
-    <!-- 상단바 -->
     <header class="top">
       <div class="brand">
         <div class="badge-logo">HK</div>
@@ -454,16 +482,15 @@
 
       <div class="top-controls">
         <select class="lang-sel" id="langSelect"></select>
-        <button class="btn btn-light" id="openDocsBtn">백서50·FAQ20·약관</button>
+        <button class="btn btn-light" id="openDocsBtn">FAQ20·약관</button>
         <button class="btn btn-light" id="openNameBtn">실명 인사</button>
       </div>
     </header>
 
-    <!-- 혜택 히어로 + 유튜브 & 틱톡 -->
     <section class="hero">
       <div>
-        <h1>빈민 기본소득 · 일자리 · 자립의 은행</h1>
-        <p>기본소득 10~30% · 회사 유보금 70~90% · 녹색지출 & 잔돈 나눔</p>
+        <h1 id="heroTitle">빈민 기본소득 · 일자리 · 자립의 은행</h1>
+        <p id="heroSub">기본소득 10~30% · 회사 유보금 70~90% · 녹색지출 & 잔돈 나눔</p>
       </div>
       <div class="sns-group">
         <a class="sns-link sns-yt" href="https://www.youtube.com" target="_blank" rel="noopener">▶ 유튜브</a>
@@ -471,26 +498,25 @@
       </div>
     </section>
 
-    <!-- 홈 -->
     <main class="page active" id="page-home">
       <div class="grid-2">
         <div class="card">
           <div class="card-title">
-            <span>혜택 배분 (기본소득 10~30%)</span>
+            <span id="allocTitle">혜택 배분 (기본소득 10~30%)</span>
             <span class="tag tag-green">유보금 70~90%</span>
           </div>
           <div class="row" style="justify-content:space-between; margin-top:2px;">
-            <span class="hint">기본소득 <strong id="ubiR">20%</strong></span>
-            <span class="hint">회사 유보금 <strong id="resR">80%</strong></span>
+            <span class="hint"><span id="ubiLbl">기본소득</span> <strong id="ubiR">20%</strong></span>
+            <span class="hint"><span id="resLbl">회사 유보금</span> <strong id="resR">80%</strong></span>
           </div>
           <input type="range" id="ubiSlider" min="10" max="30" value="20" />
           <div class="row" style="justify-content:space-between;">
             <div>
-              <div class="hint">기본소득 혜택</div>
+              <div class="hint" id="ubiSubLbl">기본소득 혜택</div>
               <div class="stat" id="ubiMoney">200만원</div>
             </div>
             <div style="text-align:right;">
-              <div class="hint">회사 유보금</div>
+              <div class="hint" id="resSubLbl">회사 유보금</div>
               <div class="stat" id="resMoney">800만원</div>
             </div>
           </div>
@@ -498,16 +524,16 @@
 
         <div class="card">
           <div class="card-title">
-            <span>일자리 & 자립 순환 (녹색·잔돈)</span>
-            <span class="tag">자립 지원</span>
+            <span id="jobTitle">일자리 & 자립 순환 (녹색·잔돈)</span>
+            <span class="tag" id="jobTag">자립 지원</span>
           </div>
           <div class="row" style="justify-content:space-between;">
             <div>
-              <div class="hint">녹색지출 보상</div>
+              <div class="hint" id="greenLbl">녹색지출 보상</div>
               <div class="stat" id="greenBox">+12,400 P</div>
             </div>
             <div style="text-align:right;">
-              <div class="hint">잔돈 상생 적립</div>
+              <div class="hint" id="changeLbl">잔돈 상생 적립</div>
               <div class="stat" id="changeBox">48,900원</div>
             </div>
           </div>
@@ -519,8 +545,18 @@
       </div>
 
       <div class="card">
+        <details class="wp-fold">
+          <summary>
+            <span id="wpSummary">HK-BANK 백서 50선 (빈민 기본소득 · 일자리 · 자립)</span>
+            <span class="tag tag-green" id="wpFoldTag">접힘 · 누르면 열림</span>
+          </summary>
+          <div class="wp-body" id="homeWhitepaperBox"></div>
+        </details>
+      </div>
+
+      <div class="card">
         <div class="card-title">
-          <span>글로벌 지원 국가·언어</span>
+          <span id="langCardTitle">글로벌 지원 국가·언어</span>
           <span class="tag" id="countryCount">60개+</span>
         </div>
         <div class="row">
@@ -530,7 +566,6 @@
       </div>
     </main>
 
-    <!-- 이율 -->
     <section class="page" id="page-rates">
       <div class="card">
         <div class="card-title">
@@ -552,7 +587,6 @@
       </div>
     </section>
 
-    <!-- 은행 -->
     <section class="page" id="page-bank">
       <div class="card">
         <div class="card-title">
@@ -576,7 +610,6 @@
       </div>
     </section>
 
-    <!-- 안경폰 -->
     <section class="page" id="page-glasses">
       <div class="card">
         <div class="card-title">
@@ -591,7 +624,6 @@
     </section>
   </div>
 
-  <!-- 하단 4탭 -->
   <nav class="bnav">
     <button class="b-btn active" data-p="page-home">홈</button>
     <button class="b-btn" data-p="page-rates">이율</button>
@@ -599,7 +631,6 @@
     <button class="b-btn" data-p="page-glasses">안경폰<span class="soon-txt">COMING SOON</span></button>
   </nav>
 
-  <!-- 실명 인사 모달 -->
   <div class="modal" id="nameModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -615,16 +646,14 @@
     </div>
   </div>
 
-  <!-- 백서50 · FAQ20 · 약관·개인정보·AML/KYC 모달 -->
   <div class="modal" id="docsModal">
     <div class="modal-card">
       <div class="modal-head">
-        <span>HK-BANK 기둥 문서 센터</span>
+        <span>HK-BANK 안내 센터</span>
         <button class="btn btn-light" data-close="docsModal">닫기</button>
       </div>
       <div class="doc-tabs" id="docTabs">
-        <button class="doc-tab active" data-doc="wp50">백서 50</button>
-        <button class="doc-tab" data-doc="faq20">FAQ 20</button>
+        <button class="doc-tab active" data-doc="faq20">FAQ 20</button>
         <button class="doc-tab" data-doc="terms">이용약관</button>
         <button class="doc-tab" data-doc="privacy">개인정보 처리방침</button>
         <button class="doc-tab" data-doc="aml">AML / KYC</button>
@@ -635,25 +664,182 @@
 
   <script>
     const list = [
-      "대한민국 · 한국어", "글로벌 · English", "케냐 · 스와힐리어", "탄자니아 · 스와힐리어",
-      "에티오피아 · 암하라어/오로모어", "나이지리아 · 하우사어/요루바어/이그보어",
-      "가나 · 트위어/에웨어", "우간다 · 루간다어", "르완다 · 키냐르완다어",
-      "부룬디 · 룬디어", "DR콩고 · 링갈라어", "마다가스카르 · 말라가시어",
-      "말라위 · 치체와어", "잠비아 · 벰바어", "짐바브웨 · 쇼나어", "모잠비크 · 포르투갈어",
-      "세네갈 · 월로프어", "말리 · 밤바라어", "부르키나파소 · 모레어", "남수단 · 딩카어",
-      "소말리아 · 소말리어", "방글라데시 · 벵골어", "파키스탄 · 우르두어", "네팔 · 네팔어",
-      "스리랑카 · 신할라어/타밀어", "아프가니스탄 · 파슈토어/다리어", "인도 · 힌디어",
-      "우즈베키스탄 · 우즈베크어", "타지키스탄 · 타지크어", "캄보디아 · 크메르어",
-      "라오스 · 라오어", "미얀마 · 버마어", "필리핀 · 필리피노어", "아이티 · 크레올어",
-      "볼리비아 · 케추아어/아이마라어", "페루 · 케추아어/스페인어", "파라과이 · 과라니어",
-      "온두라스 · 스페인어", "니카라과 · 스페인어", "파푸아뉴기니 · 톡피신",
-      "바누아투 · 비슬라마", "피지 · 피지어", "팔레스타인 · 아랍어", "예멘 · 아랍어",
-      "수단 · 아랍어", "중국 · 中文", "일본 · 日本語", "러시아 · Русский",
-      "베트남 · Tiếng Việt", "태국 · ไทย", "인도네시아 · Bahasa", "독일 · Deutsch",
-      "프랑스 · Français", "이탈리아 · Italiano", "스페인 · Español", "브라질 · Português",
-      "우크라이나 · Українська", "카메룬 · Français/English", "남아프리카공화국 · 줄루어/코사어",
-      "시에라리온 · 크리오어"
+      { label: "대한민국 · 한국어", lang: "ko" },
+      { label: "글로벌 · English", lang: "en" },
+      { label: "케냐 · 스와힐리어", lang: "sw" },
+      { label: "탄자니아 · 스와힐리어", lang: "sw" },
+      { label: "에티오피아 · 암하라어/오로모어", lang: "en" },
+      { label: "나이지리아 · 하우사어/요루바어/이그보어", lang: "en" },
+      { label: "가나 · 트위어/에웨어", lang: "en" },
+      { label: "우간다 · 루간다어", lang: "en" },
+      { label: "르완다 · 키냐르완다어", lang: "en" },
+      { label: "부룬디 · 룬디어", lang: "fr" },
+      { label: "DR콩고 · 링갈라어", lang: "fr" },
+      { label: "마다가스카르 · 말라가시어", lang: "fr" },
+      { label: "말라위 · 치체와어", lang: "en" },
+      { label: "잠비아 · 벰바어", lang: "en" },
+      { label: "짐바브웨 · 쇼나어", lang: "en" },
+      { label: "모잠비크 · 포르투갈어", lang: "pt" },
+      { label: "세네갈 · 월로프어", lang: "fr" },
+      { label: "말리 · 밤바라어", lang: "fr" },
+      { label: "부르키나파소 · 모레어", lang: "fr" },
+      { label: "남수단 · 딩카어", lang: "en" },
+      { label: "소말리아 · 소말리어", lang: "en" },
+      { label: "방글라데시 · 벵골어", lang: "en" },
+      { label: "파키스탄 · 우르두어", lang: "en" },
+      { label: "네팔 · 네팔어", lang: "en" },
+      { label: "스리랑카 · 신할라어/타밀어", lang: "en" },
+      { label: "아프가니스탄 · 파슈토어/다리어", lang: "en" },
+      { label: "인도 · 힌디어", lang: "en" },
+      { label: "우즈베키스탄 · 우즈베크어", lang: "en" },
+      { label: "타지키스탄 · 타지크어", lang: "en" },
+      { label: "캄보디아 · 크메르어", lang: "en" },
+      { label: "라오스 · 라오어", lang: "en" },
+      { label: "미얀마 · 버마어", lang: "en" },
+      { label: "필리핀 · 필리피노어", lang: "en" },
+      { label: "아이티 · 크레올어", lang: "fr" },
+      { label: "볼리비아 · 케추아어/아이마라어", lang: "es" },
+      { label: "페루 · 케추아어/스페인어", lang: "es" },
+      { label: "파라과이 · 과라니어", lang: "es" },
+      { label: "온두라스 · 스페인어", lang: "es" },
+      { label: "니카라과 · 스페인어", lang: "es" },
+      { label: "파푸아뉴기니 · 톡피신", lang: "en" },
+      { label: "바누아투 · 비슬라마", lang: "en" },
+      { label: "피지 · 피지어", lang: "en" },
+      { label: "팔레스타인 · 아랍어", lang: "ar" },
+      { label: "예멘 · 아랍어", lang: "ar" },
+      { label: "수단 · 아랍어", lang: "ar" },
+      { label: "중국 · 中文", lang: "en" },
+      { label: "일본 · 日本語", lang: "en" },
+      { label: "러시아 · Русский", lang: "en" },
+      { label: "베트남 · Tiếng Việt", lang: "en" },
+      { label: "태국 · ไทย", lang: "en" },
+      { label: "인도네시아 · Bahasa", "lang": "en" },
+      { label: "독일 · Deutsch", lang: "en" },
+      { label: "프랑스 · Français", lang: "fr" },
+      { label: "이탈리아 · Italiano", lang: "en" },
+      { label: "스페인 · Español", lang: "es" },
+      { label: "브라질 · Português", lang: "pt" },
+      { label: "우크라이나 · Українська", lang: "en" },
+      { label: "카메룬 · Français/English", lang: "fr" },
+      { label: "남아프리카공화국 · 줄루어/코사어", lang: "en" },
+      { label: "시에라리온 · 크리오어", lang: "en" }
     ];
+
+    const i18n = {
+      ko: {
+        heroTitle: "빈민 기본소득 · 일자리 · 자립의 은행",
+        heroSub: "기본소득 10~30% · 회사 유보금 70~90% · 녹색지출 & 잔돈 나눔",
+        allocTitle: "혜택 배분 (기본소득 10~30%)",
+        ubiLbl: "기본소득",
+        resLbl: "회사 유보금",
+        ubiSubLbl: "기본소득 혜택",
+        resSubLbl: "회사 유보금",
+        jobTitle: "일자리 & 자립 순환 (녹색·잔돈)",
+        jobTag: "자립 지원",
+        greenLbl: "녹색지출 보상",
+        changeLbl: "잔돈 상생 적립",
+        wpSummary: "HK-BANK 백서 50선 (빈민 기본소득 · 일자리 · 자립)",
+        wpFoldTag: "접힘 · 누르면 열림",
+        langCardTitle: "글로벌 지원 국가·언어"
+      },
+      en: {
+        heroTitle: "Basic Income · Jobs · Self-Reliance Bank",
+        heroSub: "Basic Income 10–30% · Company Reserve 70–90% · Green & Spare Change",
+        allocTitle: "Benefit Allocation (Basic Income 10–30%)",
+        ubiLbl: "Basic Income",
+        resLbl: "Company Reserve",
+        ubiSubLbl: "Basic Income Share",
+        resSubLbl: "Company Reserve Share",
+        jobTitle: "Jobs & Self-Reliance (Green & Change)",
+        jobTag: "Empowerment",
+        greenLbl: "Green Spend Reward",
+        changeLbl: "Spare Change Pool",
+        wpSummary: "HK-BANK Whitepaper 50 (Basic Income · Jobs · Self-Reliance)",
+        wpFoldTag: "Collapsed · Tap to Open",
+        langCardTitle: "Global Countries & Languages"
+      },
+      sw: {
+        heroTitle: "Benki ya Kipato cha Msingi · Kazi · Kujitegemea",
+        heroSub: "Kipato cha Msingi 10–30% · Akiba ya Kampuni 70–90% · Mazingira & Chenji",
+        allocTitle: "Mgawanyo wa Manufaa (10–30%)",
+        ubiLbl: "Kipato cha Msingi",
+        resLbl: "Akiba ya Kampuni",
+        ubiSubLbl: "Sehemu ya Kipato",
+        resSubLbl: "Sehemu ya Akiba",
+        jobTitle: "Kazi na Kujitegemea (Mazingira & Chenji)",
+        jobTag: "Msaada",
+        greenLbl: "Zawadi ya Matumizi ya Kijani",
+        changeLbl: "Akiba ya Chenji",
+        wpSummary: "Waraka 50 wa HK-BANK (Kipato · Kazi · Kujitegemea)",
+        wpFoldTag: "Imefungwa · Gusa Kufungua",
+        langCardTitle: "Nchi na Lugha Zinazoungwa Mkono"
+      },
+      fr: {
+        heroTitle: "Banque du Revenu de Base · Emploi · Autonomie",
+        heroSub: "Revenu de base 10–30% · Réserve entreprise 70–90% · Vert & Monnaie",
+        allocTitle: "Répartition des Bénéfices (10–30%)",
+        ubiLbl: "Revenu de base",
+        resLbl: "Réserve entreprise",
+        ubiSubLbl: "Part revenu de base",
+        resSubLbl: "Part réserve",
+        jobTitle: "Emploi & Autonomie (Vert & Monnaie)",
+        jobTag: "Autonomie",
+        greenLbl: "Récompense Verte",
+        changeLbl: "Cagnotte Monnaie",
+        wpSummary: "Livre Blanc 50 HK-BANK (Revenu · Emploi · Autonomie)",
+        wpFoldTag: "Replié · Toucher pour ouvrir",
+        langCardTitle: "Pays et Langues Pris en Charge"
+      },
+      es: {
+        heroTitle: "Banco de Ingreso Básico · Empleo · Autonomía",
+        heroSub: "Ingreso básico 10–30% · Reserva empresa 70–90% · Verde y Cambio",
+        allocTitle: "Distribución de Beneficios (10–30%)",
+        ubiLbl: "Ingreso básico",
+        resLbl: "Reserva empresa",
+        ubiSubLbl: "Aporte ingreso básico",
+        resSubLbl: "Aporte reserva",
+        jobTitle: "Empleo y Autonomía (Verde y Cambio)",
+        jobTag: "Autonomía",
+        greenLbl: "Recompensa Verde",
+        changeLbl: "Fondo de Cambio",
+        wpSummary: "Libro Blanco 50 HK-BANK (Ingreso · Empleo · Autonomía)",
+        wpFoldTag: "Plegado · Tocar para abrir",
+        langCardTitle: "Países e Idiomas Compatibles"
+      },
+      pt: {
+        heroTitle: "Banco de Renda Básica · Emprego · Autonomia",
+        heroSub: "Renda básica 10–30% · Reserva da empresa 70–90% · Verde e Troco",
+        allocTitle: "Distribuição de Benefícios (10–30%)",
+        ubiLbl: "Renda básica",
+        resLbl: "Reserva da empresa",
+        ubiSubLbl: "Parcela renda básica",
+        resSubLbl: "Parcela reserva",
+        jobTitle: "Emprego e Autonomia (Verde e Troco)",
+        jobTag: "Autonomia",
+        greenLbl: "Recompensa Verde",
+        changeLbl: "Fundo de Troco",
+        wpSummary: "Livro Branco 50 HK-BANK (Renda · Emprego · Autonomia)",
+        wpFoldTag: "Recolhido · Toque para abrir",
+        langCardTitle: "Países e Idiomas Suportados"
+      },
+      ar: {
+        heroTitle: "مصرف الدخل الأساسي · فرص العمل · الاستقلال",
+        heroSub: "الدخل الأساسي 10–30% · احتياطي الشركة 70–90% · أخضر وفائض",
+        allocTitle: "توزيع المنافع (10–30%)",
+        ubiLbl: "الدخل الأساسي",
+        resLbl: "احتياطي الشركة",
+        ubiSubLbl: "حصة الدخل الأساسي",
+        resSubLbl: "حصة الاحتياطي",
+        jobTitle: "العمل والاستقلال (الأخضر والفائض)",
+        jobTag: "تمكين",
+        greenLbl: "مكافأة الإنفاق الأخضر",
+        changeLbl: "صندوق الفائض",
+        wpSummary: "الكتاب الأبيض 50 لـ HK-BANK (الدخل · العمل · الاستقلال)",
+        wpFoldTag: "مطوي · اضغط للفتح",
+        langCardTitle: "الدول واللغات المدعومة"
+      }
+    };
 
     const wp50Items = Array.from({ length: 50 }, (_, i) => {
       const pillars = [
@@ -663,7 +849,7 @@
         "실탄과 균형: 기본소득(10~30%)과 회사 유보금(70~90%)",
         "글로벌 나눔: 아프리카 오지와 취약국 언어로 여는 기회"
       ];
-      return `${i + 1}. ${pillars[i % pillars.length]} (${i + 1}/50)`;
+      return `${i + 1}. ${pillars[i % pillars.length]}`;
     });
 
     const faq20Items = [
@@ -685,12 +871,11 @@
       "Q16. 문의 이메일은 어디인가요? — A. support@hkwb.world 입니다.",
       "Q17. 백서 50선의 핵심 주제는 무엇인가요? — A. 빈민 기본소득, 일자리 창출, 자립 지원의 세 축입니다.",
       "Q18. FAQ 20선은 무엇을 다루나요? — A. 이용 방법, 배분 비율, 이율, 인증, 자립 지원 절차를 안내합니다.",
-      "Q19. 이용약관과 개인정보 처리방침은 어디서 보나요? — A. 상단 '백서50·FAQ20·약관' 버튼에서 바로 확인할 수 있습니다.",
+      "Q19. 이용약관과 개인정보 처리방침은 어디서 보나요? — A. 상단 FAQ20·약관 버튼에서 바로 확인할 수 있습니다.",
       "Q20. AML/KYC는 왜 필요한가요? — A. 안전한 금융 거래와 신뢰를 지키기 위해 본인 확인과 이상거래 예방 기준을 따릅니다."
     ];
 
     const docsMap = {
-      wp50: wp50Items.join("<br/>"),
       faq20: faq20Items.join("<br/><br/>"),
       terms:
         "<strong>HK-BANK 이용약관 요약</strong><br/>" +
@@ -707,15 +892,40 @@
         "2. 자금세탁방지(AML) 기준에 따라 이상거래를 점검하고 필요한 확인 절차를 진행합니다."
     };
 
+    document.getElementById("homeWhitepaperBox").innerHTML = wp50Items.join("<br/>");
+
     const sel = document.getElementById("langSelect");
-    sel.innerHTML = list.map((item, i) => `<option value="${i}">${item}</option>`).join("");
+    sel.innerHTML = list.map((item, i) => `<option value="${i}">${item.label}</option>`).join("");
     document.getElementById("countryCount").textContent = `${list.length}개+`;
+
+    function applyLanguageByIndex(idx) {
+      const entry = list[idx] || list[0];
+      const pack = i18n[entry.lang] || i18n.ko;
+      document.getElementById("heroTitle").textContent = pack.heroTitle;
+      document.getElementById("heroSub").textContent = pack.heroSub;
+      document.getElementById("allocTitle").textContent = pack.allocTitle;
+      document.getElementById("ubiLbl").textContent = pack.ubiLbl;
+      document.getElementById("resLbl").textContent = pack.resLbl;
+      document.getElementById("ubiSubLbl").textContent = pack.ubiSubLbl;
+      document.getElementById("resSubLbl").textContent = pack.resSubLbl;
+      document.getElementById("jobTitle").textContent = pack.jobTitle;
+      document.getElementById("jobTag").textContent = pack.jobTag;
+      document.getElementById("greenLbl").textContent = pack.greenLbl;
+      document.getElementById("changeLbl").textContent = pack.changeLbl;
+      document.getElementById("wpSummary").textContent = pack.wpSummary;
+      document.getElementById("wpFoldTag").textContent = pack.wpFoldTag;
+      document.getElementById("langCardTitle").textContent = pack.langCardTitle;
+    }
+
+    sel.addEventListener("change", (e) => {
+      applyLanguageByIndex(Number(e.target.value));
+    });
 
     let selectedBank = "송금";
     let gPt = 12400;
     let cAmt = 48900;
 
-    document.getElementById("docContent").innerHTML = docsMap.wp50;
+    document.getElementById("docContent").innerHTML = docsMap.faq20;
 
     document.querySelectorAll(".doc-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -761,9 +971,9 @@
           "한국어 · 스와힐리어 · 암하라어 · 하우사어 · 벵골어 · 케추아어 등 지원";
         return;
       }
-      const found = list.filter((x) => x.toLowerCase().includes(q));
+      const found = list.filter((x) => x.label.toLowerCase().includes(q));
       document.getElementById("countryOutput").textContent =
-        found.length ? found.join(" · ") : "검색 결과가 없습니다.";
+        found.length ? found.map((x) => x.label).join(" · ") : "검색 결과가 없습니다.";
     });
 
     document.querySelectorAll(".m-btn").forEach((btn) => {
