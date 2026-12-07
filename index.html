@@ -196,6 +196,26 @@
       gap: 14px;
     }
 
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .split-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid #fff;
@@ -234,7 +254,7 @@
     }
 
     .stat {
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 900;
       letter-spacing: -0.4px;
       margin: 4px 0;
@@ -244,13 +264,6 @@
       font-size: 12px;
       color: var(--muted);
       font-weight: 700;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: #0284c7;
-      margin: 10px 0;
-      cursor: pointer;
     }
 
     .row {
@@ -490,7 +503,7 @@
     <section class="hero">
       <div>
         <h1 id="heroTitle">빈민 기본소득 · 일자리 · 자립의 은행</h1>
-        <p id="heroSub">기본소득 10~30% · 회사 유보금 70~90% · 녹색지출 & 잔돈 나눔</p>
+        <p id="heroSub">UBI 30% · HK사회재단 30% · 경영비 40%</p>
       </div>
       <div class="sns-group">
         <a class="sns-link sns-yt" href="https://www.youtube.com" target="_blank" rel="noopener">▶ 유튜브</a>
@@ -502,22 +515,21 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-title">
-            <span id="allocTitle">혜택 배분 (기본소득 10~30%)</span>
-            <span class="tag tag-green">유보금 70~90%</span>
+            <span id="allocTitle">순이익 배분 (30% / 30% / 40%)</span>
+            <span class="tag tag-green">확정 비율</span>
           </div>
-          <div class="row" style="justify-content:space-between; margin-top:2px;">
-            <span class="hint"><span id="ubiLbl">기본소득</span> <strong id="ubiR">20%</strong></span>
-            <span class="hint"><span id="resLbl">회사 유보금</span> <strong id="resR">80%</strong></span>
-          </div>
-          <input type="range" id="ubiSlider" min="10" max="30" value="20" />
-          <div class="row" style="justify-content:space-between;">
-            <div>
-              <div class="hint" id="ubiSubLbl">기본소득 혜택</div>
-              <div class="stat" id="ubiMoney">200만원</div>
+          <div class="grid-3">
+            <div class="split-box">
+              <div class="hint" id="ubiLbl">UBI (30%)</div>
+              <div class="stat" id="ubiMoney">300만원</div>
             </div>
-            <div style="text-align:right;">
-              <div class="hint" id="resSubLbl">회사 유보금</div>
-              <div class="stat" id="resMoney">800만원</div>
+            <div class="split-box">
+              <div class="hint" id="foundLbl">HK사회재단 (30%)</div>
+              <div class="stat" id="foundMoney">300만원</div>
+            </div>
+            <div class="split-box">
+              <div class="hint" id="opsLbl">경영비 (40%)</div>
+              <div class="stat" id="opsMoney">400만원</div>
             </div>
           </div>
         </div>
@@ -714,7 +726,7 @@
       { label: "러시아 · Русский", lang: "en" },
       { label: "베트남 · Tiếng Việt", lang: "en" },
       { label: "태국 · ไทย", lang: "en" },
-      { label: "인도네시아 · Bahasa", "lang": "en" },
+      { label: "인도네시아 · Bahasa", lang: "en" },
       { label: "독일 · Deutsch", lang: "en" },
       { label: "프랑스 · Français", lang: "fr" },
       { label: "이탈리아 · Italiano", lang: "en" },
@@ -729,12 +741,11 @@
     const i18n = {
       ko: {
         heroTitle: "빈민 기본소득 · 일자리 · 자립의 은행",
-        heroSub: "기본소득 10~30% · 회사 유보금 70~90% · 녹색지출 & 잔돈 나눔",
-        allocTitle: "혜택 배분 (기본소득 10~30%)",
-        ubiLbl: "기본소득",
-        resLbl: "회사 유보금",
-        ubiSubLbl: "기본소득 혜택",
-        resSubLbl: "회사 유보금",
+        heroSub: "UBI 30% · HK사회재단 30% · 경영비 40%",
+        allocTitle: "순이익 배분 (30% / 30% / 40%)",
+        ubiLbl: "UBI (30%)",
+        foundLbl: "HK사회재단 (30%)",
+        opsLbl: "경영비 (40%)",
         jobTitle: "일자리 & 자립 순환 (녹색·잔돈)",
         jobTag: "자립 지원",
         greenLbl: "녹색지출 보상",
@@ -745,12 +756,11 @@
       },
       en: {
         heroTitle: "Basic Income · Jobs · Self-Reliance Bank",
-        heroSub: "Basic Income 10–30% · Company Reserve 70–90% · Green & Spare Change",
-        allocTitle: "Benefit Allocation (Basic Income 10–30%)",
-        ubiLbl: "Basic Income",
-        resLbl: "Company Reserve",
-        ubiSubLbl: "Basic Income Share",
-        resSubLbl: "Company Reserve Share",
+        heroSub: "UBI 30% · HK Social Foundation 30% · Operations 40%",
+        allocTitle: "Profit Allocation (30% / 30% / 40%)",
+        ubiLbl: "UBI (30%)",
+        foundLbl: "HK Foundation (30%)",
+        opsLbl: "Operations (40%)",
         jobTitle: "Jobs & Self-Reliance (Green & Change)",
         jobTag: "Empowerment",
         greenLbl: "Green Spend Reward",
@@ -760,29 +770,27 @@
         langCardTitle: "Global Countries & Languages"
       },
       sw: {
-        heroTitle: "Benki ya Kipato cha Msingi · Kazi · Kujitegemea",
-        heroSub: "Kipato cha Msingi 10–30% · Akiba ya Kampuni 70–90% · Mazingira & Chenji",
-        allocTitle: "Mgawanyo wa Manufaa (10–30%)",
-        ubiLbl: "Kipato cha Msingi",
-        resLbl: "Akiba ya Kampuni",
-        ubiSubLbl: "Sehemu ya Kipato",
-        resSubLbl: "Sehemu ya Akiba",
+        heroTitle: "Benki ya Kipato · Kazi · Kujitegemea",
+        heroSub: "UBI 30% · HK Wakfu 30% · Uendeshaji 40%",
+        allocTitle: "Mgawanyo (30% / 30% / 40%)",
+        ubiLbl: "UBI (30%)",
+        foundLbl: "HK Wakfu (30%)",
+        opsLbl: "Uendeshaji (40%)",
         jobTitle: "Kazi na Kujitegemea (Mazingira & Chenji)",
         jobTag: "Msaada",
-        greenLbl: "Zawadi ya Matumizi ya Kijani",
+        greenLbl: "Zawadi ya Kijani",
         changeLbl: "Akiba ya Chenji",
         wpSummary: "Waraka 50 wa HK-BANK (Kipato · Kazi · Kujitegemea)",
         wpFoldTag: "Imefungwa · Gusa Kufungua",
         langCardTitle: "Nchi na Lugha Zinazoungwa Mkono"
       },
       fr: {
-        heroTitle: "Banque du Revenu de Base · Emploi · Autonomie",
-        heroSub: "Revenu de base 10–30% · Réserve entreprise 70–90% · Vert & Monnaie",
-        allocTitle: "Répartition des Bénéfices (10–30%)",
-        ubiLbl: "Revenu de base",
-        resLbl: "Réserve entreprise",
-        ubiSubLbl: "Part revenu de base",
-        resSubLbl: "Part réserve",
+        heroTitle: "Banque Revenu de Base · Emploi · Autonomie",
+        heroSub: "UBI 30% · Fondation HK 30% · Gestion 40%",
+        allocTitle: "Répartition (30% / 30% / 40%)",
+        ubiLbl: "UBI (30%)",
+        foundLbl: "Fondation HK (30%)",
+        opsLbl: "Gestion (40%)",
         jobTitle: "Emploi & Autonomie (Vert & Monnaie)",
         jobTag: "Autonomie",
         greenLbl: "Récompense Verte",
@@ -792,13 +800,12 @@
         langCardTitle: "Pays et Langues Pris en Charge"
       },
       es: {
-        heroTitle: "Banco de Ingreso Básico · Empleo · Autonomía",
-        heroSub: "Ingreso básico 10–30% · Reserva empresa 70–90% · Verde y Cambio",
-        allocTitle: "Distribución de Beneficios (10–30%)",
-        ubiLbl: "Ingreso básico",
-        resLbl: "Reserva empresa",
-        ubiSubLbl: "Aporte ingreso básico",
-        resSubLbl: "Aporte reserva",
+        heroTitle: "Banco Ingreso Básico · Empleo · Autonomía",
+        heroSub: "UBI 30% · Fundación HK 30% · Operación 40%",
+        allocTitle: "Distribución (30% / 30% / 40%)",
+        ubiLbl: "UBI (30%)",
+        foundLbl: "Fundación HK (30%)",
+        opsLbl: "Operación (40%)",
         jobTitle: "Empleo y Autonomía (Verde y Cambio)",
         jobTag: "Autonomía",
         greenLbl: "Recompensa Verde",
@@ -808,13 +815,12 @@
         langCardTitle: "Países e Idiomas Compatibles"
       },
       pt: {
-        heroTitle: "Banco de Renda Básica · Emprego · Autonomia",
-        heroSub: "Renda básica 10–30% · Reserva da empresa 70–90% · Verde e Troco",
-        allocTitle: "Distribuição de Benefícios (10–30%)",
-        ubiLbl: "Renda básica",
-        resLbl: "Reserva da empresa",
-        ubiSubLbl: "Parcela renda básica",
-        resSubLbl: "Parcela reserva",
+        heroTitle: "Banco Renda Básica · Emprego · Autonomia",
+        heroSub: "UBI 30% · Fundação HK 30% · Operação 40%",
+        allocTitle: "Distribuição (30% / 30% / 40%)",
+        ubiLbl: "UBI (30%)",
+        foundLbl: "Fundação HK (30%)",
+        opsLbl: "Operação (40%)",
         jobTitle: "Emprego e Autonomia (Verde e Troco)",
         jobTag: "Autonomia",
         greenLbl: "Recompensa Verde",
@@ -824,13 +830,12 @@
         langCardTitle: "Países e Idiomas Suportados"
       },
       ar: {
-        heroTitle: "مصرف الدخل الأساسي · فرص العمل · الاستقلال",
-        heroSub: "الدخل الأساسي 10–30% · احتياطي الشركة 70–90% · أخضر وفائض",
-        allocTitle: "توزيع المنافع (10–30%)",
-        ubiLbl: "الدخل الأساسي",
-        resLbl: "احتياطي الشركة",
-        ubiSubLbl: "حصة الدخل الأساسي",
-        resSubLbl: "حصة الاحتياطي",
+        heroTitle: "مصرف الدخل الأساسي · العمل · الاستقلال",
+        heroSub: "UBI 30% · مؤسسة HK 30% · التشغيل 40%",
+        allocTitle: "التوزيع (30% / 30% / 40%)",
+        ubiLbl: "UBI (30%)",
+        foundLbl: "مؤسسة HK (30%)",
+        opsLbl: "التشغيل (40%)",
         jobTitle: "العمل والاستقلال (الأخضر والفائض)",
         jobTag: "تمكين",
         greenLbl: "مكافأة الإنفاق الأخضر",
@@ -843,20 +848,20 @@
 
     const wp50Items = Array.from({ length: 50 }, (_, i) => {
       const pillars = [
-        "빈민 기본소득: 가난한 이웃이 쉽게 닿는 첫 혜택",
+        "빈민 기본소득(UBI 30%): 가난한 이웃이 쉽게 닿는 첫 혜택",
+        "HK사회재단(30%): 구호·공익 및 전략 목적 활용",
+        "경영비(40%): 안정적 운영과 일자리·사업 확장 실탄",
         "일자리 창출: 녹색지출·잔돈 상생으로 만드는 일터",
-        "자립의 길: 적립·신용(KCB·NICE)으로 스스로 서는 힘",
-        "실탄과 균형: 기본소득(10~30%)과 회사 유보금(70~90%)",
-        "글로벌 나눔: 아프리카 오지와 취약국 언어로 여는 기회"
+        "자립의 길: 적립·신용(KCB·NICE)으로 스스로 서는 힘"
       ];
       return `${i + 1}. ${pillars[i % pillars.length]}`;
     });
 
     const faq20Items = [
-      "Q1. 빈민도 기본소득 혜택을 받을 수 있나요? — A. 문턱을 낮추고 다국어·간편 절차로 더 많은 분께 기본소득(10~30% 배분 틀)이 닿게 합니다.",
-      "Q2. 일자리는 어떻게 만드나요? — A. 녹색지출 보상, 잔돈 상생 기구, 현장·지역 활동 연계를 통해 일할 기회를 넓힙니다.",
-      "Q3. 자립은 어떻게 돕나요? — A. 당장 한 끼 지원을 넘어 예·적금과 KCB·NICE 연계 기반의 합리적 금융으로 스스로 서게 돕습니다.",
-      "Q4. 순이익은 어떻게 나뉘나요? — A. 기본소득 10~30%, 회사 유보금 70~90% 범위로 운용합니다.",
+      "Q1. 빈민도 기본소득 혜택을 받을 수 있나요? — A. 문턱을 낮추고 다국어·간편 절차로 UBI 30% 배분 틀이 더 많은 분께 닿게 합니다.",
+      "Q2. 순이익은 어떻게 나뉘나요? — A. UBI 30%, HK사회재단 30%, 경영비 40% 구조로 운용합니다.",
+      "Q3. 일자리는 어떻게 만드나요? — A. 녹색지출 보상, 잔돈 상생 기구, 현장·지역 활동 연계를 통해 일할 기회를 넓힙니다.",
+      "Q4. 자립은 어떻게 돕나요? — A. 당장 한 끼 지원을 넘어 예·적금과 KCB·NICE 연계 기반의 합리적 금융으로 스스로 서게 돕습니다.",
       "Q5. 잔돈 상생 기구는 어떻게 작동하나요? — A. 이용자 동의와 기존 은행 협력·약관 기준에 맞춰 작은 잔돈을 모아 상생 적립금으로 연결합니다.",
       "Q6. 녹색지출 보상은 무엇인가요? — A. 친환경 소비·활동 참여 시 보상을 돌려주는 혜택입니다.",
       "Q7. KCB·NICE는 왜 연계하나요? — A. 정말 돈이 필요한 사람에게 공정하게 한도와 심사를 연결하기 위함입니다.",
@@ -864,13 +869,13 @@
       "Q9. 실명 인사는 어떻게 하나요? — A. 6자세 확인(각 3초)과 신분증 등록 후 입장 시 실명으로 인사합니다.",
       "Q10. 후진국·아프리카 언어를 넣은 이유는 무엇인가요? — A. 소외되기 쉬운 지역도 자기 언어로 쉽게 참여할 수 있도록 하기 위함입니다.",
       "Q11. 6자리 확인 코드는 어디에 쓰이나요? — A. 송금·입금·출금·예금·적금·대출 실행 전 확인용으로 씁니다.",
-      "Q12. 회사 유보금 70~90%는 어디에 쓰이나요? — A. 사업 확장, 제휴, 비상 자금 등 회사가 오래 살아남아 나눔을 잇는 실탄으로 씁니다.",
+      "Q12. 경영비 40%는 어디에 쓰이나요? — A. 시스템·인력·현장 일자리·사업 확장 등 회사를 단단히 지탱하는 실탄으로 씁니다.",
       "Q13. 유튜브와 틱톡은 왜 넣었나요? — A. 나눔과 자립의 이야기를 더 많은 사람과 빠르게 나누기 위함입니다.",
       "Q14. 안경폰(HK-NEXUS)은 언제 나오나요? — A. 현재 COMING SOON으로 준비 중이며 출시 알림을 신청할 수 있습니다.",
       "Q15. 추천인 ID는 무엇인가요? — A. ljw2358 입니다.",
       "Q16. 문의 이메일은 어디인가요? — A. support@hkwb.world 입니다.",
       "Q17. 백서 50선의 핵심 주제는 무엇인가요? — A. 빈민 기본소득, 일자리 창출, 자립 지원의 세 축입니다.",
-      "Q18. FAQ 20선은 무엇을 다루나요? — A. 이용 방법, 배분 비율, 이율, 인증, 자립 지원 절차를 안내합니다.",
+      "Q18. FAQ 20선은 무엇을 다루나요? — A. 이용 방법, 30/30/40 배분 비율, 이율, 인증, 자립 지원 절차를 안내합니다.",
       "Q19. 이용약관과 개인정보 처리방침은 어디서 보나요? — A. 상단 FAQ20·약관 버튼에서 바로 확인할 수 있습니다.",
       "Q20. AML/KYC는 왜 필요한가요? — A. 안전한 금융 거래와 신뢰를 지키기 위해 본인 확인과 이상거래 예방 기준을 따릅니다."
     ];
@@ -905,9 +910,8 @@
       document.getElementById("heroSub").textContent = pack.heroSub;
       document.getElementById("allocTitle").textContent = pack.allocTitle;
       document.getElementById("ubiLbl").textContent = pack.ubiLbl;
-      document.getElementById("resLbl").textContent = pack.resLbl;
-      document.getElementById("ubiSubLbl").textContent = pack.ubiSubLbl;
-      document.getElementById("resSubLbl").textContent = pack.resSubLbl;
+      document.getElementById("foundLbl").textContent = pack.foundLbl;
+      document.getElementById("opsLbl").textContent = pack.opsLbl;
       document.getElementById("jobTitle").textContent = pack.jobTitle;
       document.getElementById("jobTag").textContent = pack.jobTag;
       document.getElementById("greenLbl").textContent = pack.greenLbl;
@@ -943,15 +947,6 @@
       btn.addEventListener("click", () => {
         document.getElementById(btn.dataset.close).classList.remove("open");
       });
-    });
-
-    document.getElementById("ubiSlider").addEventListener("input", (e) => {
-      const u = Number(e.target.value);
-      const r = 100 - u;
-      document.getElementById("ubiR").textContent = `${u}%`;
-      document.getElementById("resR").textContent = `${r}%`;
-      document.getElementById("ubiMoney").textContent = `${u * 10}만원`;
-      document.getElementById("resMoney").textContent = `${r * 10}만원`;
     });
 
     document.getElementById("addGreenBtn").addEventListener("click", () => {
