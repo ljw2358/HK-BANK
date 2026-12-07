@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK-BANK | 국제 인터넷 은행</title>
+  <title>HK-BANK | 함께 나누는 인터넷 은행</title>
   <style>
     :root {
-      --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 45%, #ecfdf5 100%);
-      --card-bg: rgba(255, 255, 255, 0.88);
-      --ink: #0f172a;
-      --sub: #64748b;
-      --brand-grad: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
-      --yt-grad: linear-gradient(135deg, #ff0033 0%, #ff5e3a 100%);
-      --tt-grad: linear-gradient(135deg, #111827 0%, #06b6d4 55%, #ec4899 100%);
+      --bg: linear-gradient(145deg, #f0f9ff 0%, #f5f3ff 50%, #ecfdf5 100%);
+      --card: rgba(255, 255, 255, 0.94);
+      --text: #0f172a;
+      --muted: #64748b;
       --line: rgba(15, 23, 42, 0.08);
+      --main-grad: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
+      --yt-grad: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+      --tt-grad: linear-gradient(135deg, #0f172a 0%, #06b6d4 55%, #ec4899 100%);
     }
 
     * {
@@ -24,87 +24,82 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: var(--bg-grad);
-      color: var(--ink);
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 86px;
     }
 
-    .wrap {
-      max-width: 900px;
+    .app {
+      max-width: 820px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    /* 밝은 그라데이션 헤더 */
-    .header {
+    /* 상단바 */
+    .top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 14px 18px;
-      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.08);
-      position: sticky;
-      top: 10px;
-      z-index: 20;
+      border-radius: 20px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
 
-    .logo-box {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .logo-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: var(--brand-grad);
+    .badge-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--main-grad);
       color: #fff;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.25);
     }
 
-    .logo-title {
-      font-size: 19px;
+    .brand-name {
+      font-size: 18px;
       font-weight: 900;
-      letter-spacing: -0.3px;
     }
 
-    .logo-tag {
+    .brand-meta {
       font-size: 12px;
-      color: var(--sub);
+      color: var(--muted);
       font-weight: 600;
     }
 
-    .header-actions {
+    .top-controls {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     select, input, button {
       font-family: inherit;
     }
 
-    .sel {
-      background: #ffffff;
-      color: var(--ink);
+    .lang-sel {
+      background: #fff;
+      color: var(--text);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 12px;
+      border-radius: 11px;
+      padding: 8px 10px;
       font-size: 13px;
-      font-weight: 600;
-      max-width: 220px;
+      font-weight: 700;
+      max-width: 200px;
     }
 
     .btn {
@@ -114,128 +109,115 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      transition: transform 0.12s ease;
     }
 
     .btn:active {
       transform: scale(0.98);
     }
 
-    .btn-main {
-      background: var(--brand-grad);
-      color: #ffffff;
-      box-shadow: 0 8px 18px rgba(14, 165, 233, 0.22);
+    .btn-grad {
+      background: var(--main-grad);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.2);
     }
 
-    .btn-soft {
-      background: #ffffff;
-      color: var(--ink);
+    .btn-light {
+      background: #fff;
+      color: var(--text);
       border: 1px solid var(--line);
     }
 
-    /* 임팩트 히어로 배너 */
+    /* 혜택 히어로 */
     .hero {
-      margin-top: 16px;
-      border-radius: 26px;
-      padding: 24px;
-      background: linear-gradient(125deg, #ffffff 0%, #e0f2fe 52%, #d1fae5 100%);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.06);
+      margin-top: 14px;
+      border-radius: 24px;
+      padding: 22px;
+      background: linear-gradient(120deg, #ffffff 0%, #e0f2fe 55%, #d1fae5 100%);
+      border: 1px solid #fff;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.08);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .hero h1 {
-      font-size: 26px;
+      font-size: 23px;
       font-weight: 900;
-      letter-spacing: -0.5px;
-      margin-bottom: 6px;
+      letter-spacing: -0.4px;
+      margin-bottom: 4px;
     }
 
     .hero p {
-      font-size: 14px;
-      color: var(--sub);
-      font-weight: 600;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
     }
 
-    .social-row {
+    .sns-group {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .social-btn {
+    .sns-link {
       text-decoration: none;
-      color: #ffffff;
-      font-weight: 800;
+      color: #fff;
       font-size: 13px;
-      padding: 11px 16px;
-      border-radius: 14px;
+      font-weight: 800;
+      padding: 10px 15px;
+      border-radius: 13px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.14);
-      transition: transform 0.12s ease;
+      gap: 6px;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.12);
     }
 
-    .social-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .yt-btn {
+    .sns-yt {
       background: var(--yt-grad);
     }
 
-    .tt-btn {
+    .sns-tt {
       background: var(--tt-grad);
     }
 
-    /* 섹션 및 카드 */
-    .section {
+    /* 페이지 섹션 */
+    .page {
       display: none;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
-    .section.active {
+    .page.active {
       display: block;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-
     .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: var(--card);
+      border: 1px solid #fff;
       border-radius: 22px;
       padding: 18px;
       margin-bottom: 14px;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
     }
 
-    .card-head {
+    .card-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      font-size: 15px;
+      font-weight: 900;
       margin-bottom: 10px;
-      font-size: 16px;
-      font-weight: 800;
     }
 
-    .pill {
+    .tag {
       font-size: 11px;
       font-weight: 800;
       padding: 4px 10px;
@@ -244,32 +226,32 @@
       color: #0369a1;
     }
 
-    .pill-mint {
+    .tag-green {
       background: #d1fae5;
       color: #047857;
     }
 
-    .pill-warn {
+    .tag-amber {
       background: #fef3c7;
       color: #b45309;
     }
 
-    .big-num {
-      font-size: 26px;
+    .stat {
+      font-size: 24px;
       font-weight: 900;
-      margin: 6px 0 10px;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.4px;
+      margin: 4px 0;
     }
 
-    .sub-txt {
-      font-size: 13px;
-      color: var(--sub);
-      font-weight: 600;
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
     }
 
     input[type="range"] {
       width: 100%;
-      accent-color: #0ea5e9;
+      accent-color: #0284c7;
       margin: 10px 0;
       cursor: pointer;
     }
@@ -282,59 +264,54 @@
     }
 
     .inp {
-      flex: 1 1 150px;
-      background: #ffffff;
-      color: var(--ink);
+      flex: 1 1 140px;
+      background: #fff;
+      color: var(--text);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 9px 12px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .bank-grid {
+    .menu-6 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
-    .bank-btn {
-      background: #ffffff;
+    .m-btn {
+      background: #fff;
       border: 1.5px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 8px;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink);
+      border-radius: 15px;
+      padding: 13px 8px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
       cursor: pointer;
     }
 
-    .bank-btn.active {
+    .m-btn.active {
       background: linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%);
-      border-color: #0ea5e9;
+      border-color: #0284c7;
     }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .chip {
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 12px;
+    .result {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      font-size: 13px;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
+      color: #1e293b;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     th, td {
@@ -344,44 +321,33 @@
     }
 
     th {
-      color: var(--sub);
+      color: var(--muted);
       font-size: 12px;
     }
 
-    .notice-box {
-      margin-top: 10px;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #1e293b;
-    }
-
     /* 하단 4탭 */
-    .bottom-nav {
+    .bnav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 8px 10px;
-      z-index: 25;
+      z-index: 20;
     }
 
-    .tab-btn {
+    .b-btn {
       background: transparent;
       border: none;
       border-radius: 12px;
       padding: 6px 4px;
       font-size: 13px;
       font-weight: 800;
-      color: var(--sub);
+      color: var(--muted);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -389,149 +355,187 @@
       gap: 2px;
     }
 
-    .tab-btn.active {
+    .b-btn.active {
       color: #0369a1;
       background: #e0f2fe;
     }
 
-    .soon {
+    .soon-txt {
       font-size: 9px;
       color: #d97706;
       font-weight: 900;
     }
 
-    /* 모달 */
-    .modal-bg {
+    /* 모달 & 안내 뷰어 */
+    .modal {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(4px);
       z-index: 40;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-bg.open {
+    .modal.open {
       display: flex;
     }
 
-    .modal-box {
+    .modal-card {
       width: 100%;
-      max-width: 460px;
-      background: #ffffff;
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #fff;
       border-radius: 22px;
       padding: 20px;
       box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
     }
 
-    .modal-top {
+    .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
       font-weight: 900;
-      font-size: 16px;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .doc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .doc-tab {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .doc-tab.active {
+      background: var(--main-grad);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .doc-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.65;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- 상단 헤더 -->
-    <header class="header">
-      <div class="logo-box">
-        <div class="logo-mark">HK</div>
+  <div class="app">
+    <!-- 상단바 -->
+    <header class="top">
+      <div class="brand">
+        <div class="badge-logo">HK</div>
         <div>
-          <div class="logo-title">HK-BANK</div>
-          <div class="logo-tag">ljw2358 · <span id="greetText">어서오세요</span></div>
+          <div class="brand-name">HK-BANK</div>
+          <div class="brand-meta">추천인 ljw2358 · <span id="welcomeName">어서오세요</span></div>
         </div>
       </div>
 
-      <div class="header-actions">
-        <select class="sel" id="langSelect"></select>
-        <button class="btn btn-soft" id="addLangBtn">+ 언어</button>
-        <button class="btn btn-main" id="kycBtn">6자세·신분증</button>
+      <div class="top-controls">
+        <select class="lang-sel" id="langSelect"></select>
+        <button class="btn btn-light" id="openDocsBtn">백서50·FAQ20·약관</button>
+        <button class="btn btn-light" id="openNameBtn">실명 인사</button>
       </div>
     </header>
 
-    <!-- 임팩트 히어로 + 유튜브 & 틱톡 -->
+    <!-- 혜택 히어로 + 유튜브 & 틱톡 -->
     <section class="hero">
       <div>
-        <h1>세계와 나누는 빛나는 인터넷 은행</h1>
-        <p>기본소득 10~30% · 회사 유보금 70~90% · 215개국+</p>
+        <h1>빈민 기본소득 · 일자리 · 자립의 은행</h1>
+        <p>기본소득 10~30% · 회사 유보금 70~90% · 녹색지출 & 잔돈 나눔</p>
       </div>
-      <div class="social-row">
-        <a class="social-btn yt-btn" href="https://www.youtube.com" target="_blank" rel="noopener">▶ 유튜브</a>
-        <a class="social-btn tt-btn" href="https://www.tiktok.com" target="_blank" rel="noopener">♪ 틱톡</a>
+      <div class="sns-group">
+        <a class="sns-link sns-yt" href="https://www.youtube.com" target="_blank" rel="noopener">▶ 유튜브</a>
+        <a class="sns-link sns-tt" href="https://www.tiktok.com" target="_blank" rel="noopener">♪ 틱톡</a>
       </div>
     </section>
 
-    <!-- 홈 탭 -->
-    <main class="section active" id="sec-home">
+    <!-- 홈 -->
+    <main class="page active" id="page-home">
       <div class="grid-2">
         <div class="card">
-          <div class="card-head">
-            <span>기본소득 & 회사 유보금</span>
-            <span class="pill pill-mint">10~30% / 70~90%</span>
+          <div class="card-title">
+            <span>혜택 배분 (기본소득 10~30%)</span>
+            <span class="tag tag-green">유보금 70~90%</span>
           </div>
-          <div class="row" style="justify-content:space-between; margin-top:4px;">
-            <span class="sub-txt">기본소득 <strong id="ubiPct">20%</strong></span>
-            <span class="sub-txt">회사 유보금 <strong id="resPct">80%</strong></span>
+          <div class="row" style="justify-content:space-between; margin-top:2px;">
+            <span class="hint">기본소득 <strong id="ubiR">20%</strong></span>
+            <span class="hint">회사 유보금 <strong id="resR">80%</strong></span>
           </div>
-          <input type="range" id="ubiRange" min="10" max="30" value="20" />
+          <input type="range" id="ubiSlider" min="10" max="30" value="20" />
           <div class="row" style="justify-content:space-between;">
             <div>
-              <div class="sub-txt">기본소득</div>
-              <div class="big-num" id="ubiWon">200만원</div>
+              <div class="hint">기본소득 혜택</div>
+              <div class="stat" id="ubiMoney">200만원</div>
             </div>
             <div style="text-align:right;">
-              <div class="sub-txt">회사 유보금</div>
-              <div class="big-num" id="resWon">800만원</div>
+              <div class="hint">회사 유보금</div>
+              <div class="stat" id="resMoney">800만원</div>
             </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-head">
-            <span>10대 분산 연동망</span>
-            <span class="pill" id="langBadge">215개국+</span>
+          <div class="card-title">
+            <span>일자리 & 자립 순환 (녹색·잔돈)</span>
+            <span class="tag">자립 지원</span>
           </div>
-          <div class="chips" id="nodeChips"></div>
+          <div class="row" style="justify-content:space-between;">
+            <div>
+              <div class="hint">녹색지출 보상</div>
+              <div class="stat" id="greenBox">+12,400 P</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="hint">잔돈 상생 적립</div>
+              <div class="stat" id="changeBox">48,900원</div>
+            </div>
+          </div>
           <div class="row">
-            <input type="text" class="inp" id="searchCountry" placeholder="국가·언어 검색 (예: 케냐, 네팔)" />
+            <button class="btn btn-light" id="addGreenBtn">녹색지출 +500P</button>
+            <button class="btn btn-light" id="addChangeBtn">잔돈 +700원</button>
           </div>
-          <div class="notice-box" id="countryResult">전체 215개국+ 지원 준비 완료</div>
         </div>
       </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-head"><span>녹색지출</span><span class="pill pill-mint">보상</span></div>
-          <div class="big-num" id="greenVal">+12,400 P</div>
-          <button class="btn btn-soft" id="greenBtn">+500 P 적립</button>
+      <div class="card">
+        <div class="card-title">
+          <span>글로벌 지원 국가·언어</span>
+          <span class="tag" id="countryCount">60개+</span>
         </div>
-
-        <div class="card">
-          <div class="card-head"><span>잔돈 상생 기구</span><span class="pill">적립</span></div>
-          <div class="big-num" id="changeVal">48,900원</div>
-          <button class="btn btn-soft" id="changeBtn">+700원 적립</button>
+        <div class="row">
+          <input type="text" class="inp" id="countryFilter" placeholder="국가·언어 검색 (예: 케냐, 스와힐리어, 네팔, 아이티)" />
         </div>
-
-        <div class="card">
-          <div class="card-head"><span>KCB · NICE</span><span class="pill">신용</span></div>
-          <div class="big-num" id="creditVal">845 / 852</div>
-          <button class="btn btn-soft" id="creditBtn">한도 확인</button>
-        </div>
+        <div class="result" id="countryOutput">한국어 · 스와힐리어 · 암하라어 · 하우사어 · 벵골어 · 케추아어 등 지원</div>
       </div>
     </main>
 
-    <!-- 이율 탭 -->
-    <section class="section" id="sec-rates">
+    <!-- 이율 -->
+    <section class="page" id="page-rates">
       <div class="card">
-        <div class="card-head">
-          <span>ASI 삐니 가변 이율</span>
-          <span class="pill pill-warn">중도해지 2%</span>
+        <div class="card-title">
+          <span>ASI 삐니 가변 예금 이율</span>
+          <span class="tag tag-amber">중도해지 2%</span>
         </div>
         <table>
           <thead>
@@ -548,89 +552,93 @@
       </div>
     </section>
 
-    <!-- 은행 탭 -->
-    <section class="section" id="sec-bank">
+    <!-- 은행 -->
+    <section class="page" id="page-bank">
       <div class="card">
-        <div class="card-head">
-          <span>HK-BANK 뱅킹</span>
-          <span class="pill pill-mint">6자리 확인</span>
+        <div class="card-title">
+          <span>HK-BANK 핵심 뱅킹</span>
+          <span class="tag tag-green">KCB·NICE 연계</span>
         </div>
-        <div class="bank-grid" id="bankMenu">
-          <button class="bank-btn active" data-act="송금">송금</button>
-          <button class="bank-btn" data-act="입금">입금</button>
-          <button class="bank-btn" data-act="출금">출금</button>
-          <button class="bank-btn" data-act="예금">예금</button>
-          <button class="bank-btn" data-act="적금">적금</button>
-          <button class="bank-btn" data-act="대출">대출</button>
+        <div class="menu-6" id="bankButtons">
+          <button class="m-btn active" data-b="송금">송금</button>
+          <button class="m-btn" data-b="입금">입금</button>
+          <button class="m-btn" data-b="출금">출금</button>
+          <button class="m-btn" data-b="예금">예금</button>
+          <button class="m-btn" data-b="적금">적금</button>
+          <button class="m-btn" data-b="대출">대출</button>
         </div>
         <div class="row">
-          <input type="number" class="inp" id="bankAmt" value="500000" placeholder="금액" />
-          <input type="password" class="inp" id="bankCode" maxlength="6" placeholder="6자리 코드" />
-          <button class="btn btn-main" id="bankRunBtn">실행</button>
+          <input type="number" class="inp" id="amtInp" value="300000" placeholder="금액(원)" />
+          <input type="password" class="inp" id="codeInp" maxlength="6" placeholder="6자리 확인 코드" />
+          <button class="btn btn-grad" id="runBankBtn">실행</button>
         </div>
-        <div class="notice-box" id="bankLog">메뉴를 고르고 실행하세요.</div>
+        <div class="result" id="bankResult">원하시는 메뉴와 금액을 입력해 주세요.</div>
       </div>
     </section>
 
-    <!-- 안경폰 탭 -->
-    <section class="section" id="sec-glasses">
+    <!-- 안경폰 -->
+    <section class="page" id="page-glasses">
       <div class="card">
-        <div class="card-head">
+        <div class="card-title">
           <span>HK-NEXUS 안경폰</span>
-          <span class="pill pill-warn">COMING SOON</span>
+          <span class="tag tag-amber">COMING SOON</span>
         </div>
-        <p class="sub-txt">30g 이하 · 36시간 · 태양광 · 단독 통신 · SK/LG/KT A/S</p>
+        <p class="hint">30g 이하 · 36시간 · 태양광 충전 · 단독 통신 · SK/LG/KT A/S</p>
         <div class="row">
-          <button class="btn btn-main" id="glassAlertBtn">출시 알림</button>
+          <button class="btn btn-grad" id="notifyBtn">출시 알림 받기</button>
         </div>
       </div>
     </section>
   </div>
 
   <!-- 하단 4탭 -->
-  <nav class="bottom-nav">
-    <button class="tab-btn active" data-sec="sec-home">홈</button>
-    <button class="tab-btn" data-sec="sec-rates">이율</button>
-    <button class="tab-btn" data-sec="sec-bank">은행</button>
-    <button class="tab-btn" data-sec="sec-glasses">안경폰<span class="soon">COMING SOON</span></button>
+  <nav class="bnav">
+    <button class="b-btn active" data-p="page-home">홈</button>
+    <button class="b-btn" data-p="page-rates">이율</button>
+    <button class="b-btn" data-p="page-bank">은행</button>
+    <button class="b-btn" data-p="page-glasses">안경폰<span class="soon-txt">COMING SOON</span></button>
   </nav>
 
-  <!-- 언어 추가 모달 -->
-  <div class="modal-bg" id="langModal">
-    <div class="modal-box">
-      <div class="modal-top">
-        <span>국가·언어 추가</span>
-        <button class="btn btn-soft" data-close="langModal">닫기</button>
+  <!-- 실명 인사 모달 -->
+  <div class="modal" id="nameModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>6자세 얼굴인식 & 신분증 실명 인사</span>
+        <button class="btn btn-light" data-close="nameModal">닫기</button>
       </div>
+      <p class="hint">정면·우·좌·상·하·웃음(각 3초) 후 이름을 등록하면 입장 시 실명으로 인사합니다.</p>
       <div class="row">
-        <input type="text" class="inp" id="newCountryInp" placeholder="예: 르완다 · 키냐르완다어" />
-        <button class="btn btn-main" id="saveCountryBtn">추가</button>
+        <input type="text" class="inp" id="realNameInp" placeholder="이름 입력 (예: 홍길동)" />
+        <button class="btn btn-grad" id="saveNameBtn">등록</button>
       </div>
+      <div class="result" id="nameStatus">등록 대기 중</div>
     </div>
   </div>
 
-  <!-- 6자세·신분증 모달 -->
-  <div class="modal-bg" id="kycModal">
-    <div class="modal-box">
-      <div class="modal-top">
-        <span>6자세 얼굴인식 & 신분증</span>
-        <button class="btn btn-soft" data-close="kycModal">닫기</button>
+  <!-- 백서50 · FAQ20 · 약관·개인정보·AML/KYC 모달 -->
+  <div class="modal" id="docsModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>HK-BANK 기둥 문서 센터</span>
+        <button class="btn btn-light" data-close="docsModal">닫기</button>
       </div>
-      <p class="sub-txt">정면·우·좌·상·하·웃음 (각 3초) 후 성함 입력</p>
-      <div class="row">
-        <input type="text" class="inp" id="userRealName" placeholder="이름 입력 (예: 이재완)" />
-        <button class="btn btn-main" id="saveKycBtn">등록 완료</button>
+      <div class="doc-tabs" id="docTabs">
+        <button class="doc-tab active" data-doc="wp50">백서 50</button>
+        <button class="doc-tab" data-doc="faq20">FAQ 20</button>
+        <button class="doc-tab" data-doc="terms">이용약관</button>
+        <button class="doc-tab" data-doc="privacy">개인정보 처리방침</button>
+        <button class="doc-tab" data-doc="aml">AML / KYC</button>
       </div>
-      <div class="notice-box" id="kycMsg">대기 중</div>
+      <div class="doc-list" id="docContent"></div>
     </div>
   </div>
 
   <script>
-    const baseCountries = [
-      "대한민국 · 한국어", "글로벌 · English", "나이지리아 · 하우사어/요루바어/이그보어",
-      "에티오피아 · 암하라어/오로모어", "케냐 · 스와힐리어", "탄자니아 · 스와힐리어",
-      "우간다 · 루간다어/스와힐리어", "가나 · 트위어/에웨어", "르완다 · 키냐르완다어",
-      "부룬디 · 룬디어", "DR콩고 · 링갈라어/프랑스어", "마다가스카르 · 말라가시어",
+    const list = [
+      "대한민국 · 한국어", "글로벌 · English", "케냐 · 스와힐리어", "탄자니아 · 스와힐리어",
+      "에티오피아 · 암하라어/오로모어", "나이지리아 · 하우사어/요루바어/이그보어",
+      "가나 · 트위어/에웨어", "우간다 · 루간다어", "르완다 · 키냐르완다어",
+      "부룬디 · 룬디어", "DR콩고 · 링갈라어", "마다가스카르 · 말라가시어",
       "말라위 · 치체와어", "잠비아 · 벰바어", "짐바브웨 · 쇼나어", "모잠비크 · 포르투갈어",
       "세네갈 · 월로프어", "말리 · 밤바라어", "부르키나파소 · 모레어", "남수단 · 딩카어",
       "소말리아 · 소말리어", "방글라데시 · 벵골어", "파키스탄 · 우르두어", "네팔 · 네팔어",
@@ -643,102 +651,82 @@
       "수단 · 아랍어", "중국 · 中文", "일본 · 日本語", "러시아 · Русский",
       "베트남 · Tiếng Việt", "태국 · ไทย", "인도네시아 · Bahasa", "독일 · Deutsch",
       "프랑스 · Français", "이탈리아 · Italiano", "스페인 · Español", "브라질 · Português",
-      "우크라이나 · Українська"
+      "우크라이나 · Українська", "카메룬 · Français/English", "남아프리카공화국 · 줄루어/코사어",
+      "시에라리온 · 크리오어"
     ];
 
-    let countries = [...baseCountries];
-    while (countries.length < 215) {
-      countries.push(`글로벌 협력국 ${countries.length + 1}`);
-    }
+    const wp50Items = Array.from({ length: 50 }, (_, i) => {
+      const pillars = [
+        "빈민 기본소득: 가난한 이웃이 쉽게 닿는 첫 혜택",
+        "일자리 창출: 녹색지출·잔돈 상생으로 만드는 일터",
+        "자립의 길: 적립·신용(KCB·NICE)으로 스스로 서는 힘",
+        "실탄과 균형: 기본소득(10~30%)과 회사 유보금(70~90%)",
+        "글로벌 나눔: 아프리카 오지와 취약국 언어로 여는 기회"
+      ];
+      return `${i + 1}. ${pillars[i % pillars.length]} (${i + 1}/50)`;
+    });
 
-    const nodes = [
-      "지갑연결", "송금", "결재", "예치", "보상",
-      "기본소득", "스왑", "DEX스왑", "LP스테이킹", "PI수량"
+    const faq20Items = [
+      "Q1. 빈민도 기본소득 혜택을 받을 수 있나요? — A. 문턱을 낮추고 다국어·간편 절차로 더 많은 분께 기본소득(10~30% 배분 틀)이 닿게 합니다.",
+      "Q2. 일자리는 어떻게 만드나요? — A. 녹색지출 보상, 잔돈 상생 기구, 현장·지역 활동 연계를 통해 일할 기회를 넓힙니다.",
+      "Q3. 자립은 어떻게 돕나요? — A. 당장 한 끼 지원을 넘어 예·적금과 KCB·NICE 연계 기반의 합리적 금융으로 스스로 서게 돕습니다.",
+      "Q4. 순이익은 어떻게 나뉘나요? — A. 기본소득 10~30%, 회사 유보금 70~90% 범위로 운용합니다.",
+      "Q5. 잔돈 상생 기구는 어떻게 작동하나요? — A. 이용자 동의와 기존 은행 협력·약관 기준에 맞춰 작은 잔돈을 모아 상생 적립금으로 연결합니다.",
+      "Q6. 녹색지출 보상은 무엇인가요? — A. 친환경 소비·활동 참여 시 보상을 돌려주는 혜택입니다.",
+      "Q7. KCB·NICE는 왜 연계하나요? — A. 정말 돈이 필요한 사람에게 공정하게 한도와 심사를 연결하기 위함입니다.",
+      "Q8. 예금 이율과 중도해지는 어떻게 되나요? — A. 6개월(4~7%)~5년(15~23%) 가변 이율이며 ASI 고객센터 삐니가 고시하고 중도해지는 2% 기준입니다.",
+      "Q9. 실명 인사는 어떻게 하나요? — A. 6자세 확인(각 3초)과 신분증 등록 후 입장 시 실명으로 인사합니다.",
+      "Q10. 후진국·아프리카 언어를 넣은 이유는 무엇인가요? — A. 소외되기 쉬운 지역도 자기 언어로 쉽게 참여할 수 있도록 하기 위함입니다.",
+      "Q11. 6자리 확인 코드는 어디에 쓰이나요? — A. 송금·입금·출금·예금·적금·대출 실행 전 확인용으로 씁니다.",
+      "Q12. 회사 유보금 70~90%는 어디에 쓰이나요? — A. 사업 확장, 제휴, 비상 자금 등 회사가 오래 살아남아 나눔을 잇는 실탄으로 씁니다.",
+      "Q13. 유튜브와 틱톡은 왜 넣었나요? — A. 나눔과 자립의 이야기를 더 많은 사람과 빠르게 나누기 위함입니다.",
+      "Q14. 안경폰(HK-NEXUS)은 언제 나오나요? — A. 현재 COMING SOON으로 준비 중이며 출시 알림을 신청할 수 있습니다.",
+      "Q15. 추천인 ID는 무엇인가요? — A. ljw2358 입니다.",
+      "Q16. 문의 이메일은 어디인가요? — A. support@hkwb.world 입니다.",
+      "Q17. 백서 50선의 핵심 주제는 무엇인가요? — A. 빈민 기본소득, 일자리 창출, 자립 지원의 세 축입니다.",
+      "Q18. FAQ 20선은 무엇을 다루나요? — A. 이용 방법, 배분 비율, 이율, 인증, 자립 지원 절차를 안내합니다.",
+      "Q19. 이용약관과 개인정보 처리방침은 어디서 보나요? — A. 상단 '백서50·FAQ20·약관' 버튼에서 바로 확인할 수 있습니다.",
+      "Q20. AML/KYC는 왜 필요한가요? — A. 안전한 금융 거래와 신뢰를 지키기 위해 본인 확인과 이상거래 예방 기준을 따릅니다."
     ];
 
-    let actMenu = "송금";
-    let greenPt = 12400;
-    let changeAmt = 48900;
+    const docsMap = {
+      wp50: wp50Items.join("<br/>"),
+      faq20: faq20Items.join("<br/><br/>"),
+      terms:
+        "<strong>HK-BANK 이용약관 요약</strong><br/>" +
+        "1. 추천인 ljw2358 및 문의 support@hkwb.world 기준으로 안내합니다.<br/>" +
+        "2. 송금·입금·출금·예금·적금·대출 및 보상 혜택은 사전 동의와 확인 절차를 따릅니다.<br/>" +
+        "3. 가변 이율 및 중도 해지(2%) 기준은 약관 및 고시에 따릅니다.",
+      privacy:
+        "<strong>HK-BANK 개인정보 처리방침 요약</strong><br/>" +
+        "1. 실명 인사, 금융 거래, 제휴 연계 및 문의 응대에 필요한 최소 정보를 수집·이용합니다.<br/>" +
+        "2. 관련 법령과 이용자 동의 범위 내에서 안전하게 관리하며 열람·정정·삭제를 지원합니다.",
+      aml:
+        "<strong>HK-BANK AML / KYC 정책 요약</strong><br/>" +
+        "1. 6자세 얼굴 확인(정면·우·좌·상·하·웃음 각 3초) 및 신분증 실명 확인으로 본인 여부를 확인합니다.<br/>" +
+        "2. 자금세탁방지(AML) 기준에 따라 이상거래를 점검하고 필요한 확인 절차를 진행합니다."
+    };
 
-    function renderAll() {
-      const sel = document.getElementById("langSelect");
-      const prev = sel.value;
-      sel.innerHTML = countries.map((c, i) => `<option value="${i}">${c}</option>`).join("");
-      if (prev) sel.value = prev;
-      document.getElementById("langBadge").textContent = `${countries.length}개국+`;
-    }
+    const sel = document.getElementById("langSelect");
+    sel.innerHTML = list.map((item, i) => `<option value="${i}">${item}</option>`).join("");
+    document.getElementById("countryCount").textContent = `${list.length}개+`;
 
-    document.getElementById("nodeChips").innerHTML =
-      nodes.map((n) => `<span class="chip">${n}</span>`).join("");
+    let selectedBank = "송금";
+    let gPt = 12400;
+    let cAmt = 48900;
 
-    document.getElementById("ubiRange").addEventListener("input", (e) => {
-      const u = Number(e.target.value);
-      const r = 100 - u;
-      document.getElementById("ubiPct").textContent = `${u}%`;
-      document.getElementById("resPct").textContent = `${r}%`;
-      document.getElementById("ubiWon").textContent = `${u * 10}만원`;
-      document.getElementById("resWon").textContent = `${r * 10}만원`;
-    });
+    document.getElementById("docContent").innerHTML = docsMap.wp50;
 
-    document.getElementById("searchCountry").addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      if (!q) {
-        document.getElementById("countryResult").textContent = `전체 ${countries.length}개국+ 지원 준비 완료`;
-        return;
-      }
-      const hits = countries.filter((c) => c.toLowerCase().includes(q));
-      document.getElementById("countryResult").textContent =
-        hits.length ? hits.slice(0, 8).join(" · ") : "검색 결과 없음 (+ 언어 버튼으로 추가 가능)";
-    });
-
-    document.getElementById("greenBtn").addEventListener("click", () => {
-      greenPt += 500;
-      document.getElementById("greenVal").textContent = `+${greenPt.toLocaleString()} P`;
-    });
-
-    document.getElementById("changeBtn").addEventListener("click", () => {
-      changeAmt += 700;
-      document.getElementById("changeVal").textContent = `${changeAmt.toLocaleString()}원`;
-    });
-
-    document.getElementById("creditBtn").addEventListener("click", () => {
-      document.getElementById("creditVal").textContent = "850 / 858 ✓";
-    });
-
-    document.querySelectorAll(".bank-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        document.querySelectorAll(".bank-btn").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        actMenu = b.dataset.act;
+    document.querySelectorAll(".doc-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".doc-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById("docContent").innerHTML = docsMap[tab.dataset.doc];
       });
     });
 
-    document.getElementById("bankRunBtn").addEventListener("click", () => {
-      const amt = Number(document.getElementById("bankAmt").value || 0).toLocaleString();
-      const code = document.getElementById("bankCode").value.trim();
-      if (code.length < 4) {
-        document.getElementById("bankLog").textContent = "6자리 코드를 입력하세요.";
-        return;
-      }
-      document.getElementById("bankLog").textContent = `${actMenu} ${amt}원 완료`;
-      document.getElementById("bankCode").value = "";
-    });
-
-    document.querySelectorAll(".tab-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
-        document.getElementById(b.dataset.sec).classList.add("active");
-      });
-    });
-
-    document.getElementById("addLangBtn").addEventListener("click", () => {
-      document.getElementById("langModal").classList.add("open");
-    });
-
-    document.getElementById("kycBtn").addEventListener("click", () => {
-      document.getElementById("kycModal").classList.add("open");
+    document.getElementById("openDocsBtn").addEventListener("click", () => {
+      document.getElementById("docsModal").classList.add("open");
     });
 
     document.querySelectorAll("[data-close]").forEach((btn) => {
@@ -747,26 +735,78 @@
       });
     });
 
-    document.getElementById("saveCountryBtn").addEventListener("click", () => {
-      const val = document.getElementById("newCountryInp").value.trim();
-      if (!val) return;
-      countries.unshift(val);
-      renderAll();
-      document.getElementById("newCountryInp").value = "";
-      document.getElementById("langModal").classList.remove("open");
+    document.getElementById("ubiSlider").addEventListener("input", (e) => {
+      const u = Number(e.target.value);
+      const r = 100 - u;
+      document.getElementById("ubiR").textContent = `${u}%`;
+      document.getElementById("resR").textContent = `${r}%`;
+      document.getElementById("ubiMoney").textContent = `${u * 10}만원`;
+      document.getElementById("resMoney").textContent = `${r * 10}만원`;
     });
 
-    document.getElementById("saveKycBtn").addEventListener("click", () => {
-      const nm = document.getElementById("userRealName").value.trim() || "회원";
-      document.getElementById("kycMsg").textContent = "6자세(각 3초) 완료 · 신분증 등록됨";
-      document.getElementById("greetText").textContent = `${nm}님 어서오세요`;
+    document.getElementById("addGreenBtn").addEventListener("click", () => {
+      gPt += 500;
+      document.getElementById("greenBox").textContent = `+${gPt.toLocaleString()} P`;
     });
 
-    document.getElementById("glassAlertBtn").addEventListener("click", () => {
-      alert("HK-NEXUS 안경폰 알림 등록 완료 (COMING SOON)");
+    document.getElementById("addChangeBtn").addEventListener("click", () => {
+      cAmt += 700;
+      document.getElementById("changeBox").textContent = `${cAmt.toLocaleString()}원`;
     });
 
-    renderAll();
+    document.getElementById("countryFilter").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        document.getElementById("countryOutput").textContent =
+          "한국어 · 스와힐리어 · 암하라어 · 하우사어 · 벵골어 · 케추아어 등 지원";
+        return;
+      }
+      const found = list.filter((x) => x.toLowerCase().includes(q));
+      document.getElementById("countryOutput").textContent =
+        found.length ? found.join(" · ") : "검색 결과가 없습니다.";
+    });
+
+    document.querySelectorAll(".m-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".m-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedBank = btn.dataset.b;
+      });
+    });
+
+    document.getElementById("runBankBtn").addEventListener("click", () => {
+      const amt = Number(document.getElementById("amtInp").value || 0).toLocaleString();
+      const code = document.getElementById("codeInp").value.trim();
+      if (code.length < 4) {
+        document.getElementById("bankResult").textContent = "6자리 확인 코드를 입력해 주세요.";
+        return;
+      }
+      document.getElementById("bankResult").textContent = `${selectedBank} ${amt}원 처리 완료`;
+      document.getElementById("codeInp").value = "";
+    });
+
+    document.querySelectorAll(".b-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".b-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+        document.getElementById(btn.dataset.p).classList.add("active");
+      });
+    });
+
+    document.getElementById("openNameBtn").addEventListener("click", () => {
+      document.getElementById("nameModal").classList.add("open");
+    });
+
+    document.getElementById("saveNameBtn").addEventListener("click", () => {
+      const nm = document.getElementById("realNameInp").value.trim() || "회원";
+      document.getElementById("welcomeName").textContent = `${nm}님 어서오세요`;
+      document.getElementById("nameStatus").textContent = `6자세 확인 및 ${nm}님 실명 등록 완료`;
+    });
+
+    document.getElementById("notifyBtn").addEventListener("click", () => {
+      alert("HK-NEXUS 안경폰 출시 알림이 신청되었습니다. (COMING SOON)");
+    });
   </script>
 </body>
 </html>
