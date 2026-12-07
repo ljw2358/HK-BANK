@@ -6,20 +6,20 @@
   <title>HK BANK | Web2 디지털 뱅킹 &amp; UBI 허브</title>
   <style>
     :root {
-      --bg-card: rgba(255, 255, 255, 0.94);
-      --bg-soft: #f5f0ff;
-      --text-main: #1d1533;
-      --text-sub: #564975;
-      --purple-1: #6d28d9;
-      --purple-2: #9333ea;
-      --rose-1: #db2777;
-      --border: #dfd6f7;
-      --grad-page: linear-gradient(135deg, #efe8ff 0%, #f8f5ff 48%, #fce7f3 100%);
-      --grad-header: linear-gradient(90deg, rgba(245, 238, 255, 0.95) 0%, rgba(255, 255, 255, 0.95) 50%, rgba(253, 232, 244, 0.95) 100%);
-      --grad-hero: linear-gradient(125deg, #4c1d95 0%, #7e22ce 52%, #be185d 100%);
-      --grad-btn: linear-gradient(135deg, #6d28d9 0%, #a21caf 100%);
+      --bg-card: rgba(24, 17, 48, 0.92);
+      --bg-soft: rgba(45, 29, 86, 0.78);
+      --text-main: #f5f0ff;
+      --text-sub: #c6b8e8;
+      --violet-1: #a855f7;
+      --violet-2: #7c3aed;
+      --rose-1: #ec4899;
+      --border: rgba(168, 85, 247, 0.34);
+      --grad-page: linear-gradient(135deg, #0b0818 0%, #1c103b 48%, #2d1238 100%);
+      --grad-header: linear-gradient(90deg, rgba(16, 11, 34, 0.95) 0%, rgba(33, 18, 66, 0.95) 55%, rgba(48, 17, 56, 0.95) 100%);
+      --grad-hero: linear-gradient(125deg, #3b0764 0%, #6d28d9 52%, #be185d 100%);
+      --grad-btn: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
       --grad-gold: linear-gradient(135deg, #d97706 0%, #ec4899 100%);
-      --grad-text: linear-gradient(135deg, #5b21b6 0%, #c026d3 100%);
+      --grad-text: linear-gradient(135deg, #e9d5ff 0%, #f9a8d4 100%);
     }
 
     * {
@@ -63,7 +63,7 @@
     .ref-badge {
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--purple-1);
+      color: #f0abfc;
       margin-top: 2px;
     }
 
@@ -77,11 +77,16 @@
     select, button, input {
       font-family: inherit;
       color: var(--text-main);
-      background: linear-gradient(180deg, #ffffff 0%, #f3ecff 100%);
+      background: linear-gradient(180deg, #27194a 0%, #191033 100%);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 12px;
       font-size: 0.88rem;
+    }
+
+    select option {
+      background: #191033;
+      color: #f5f0ff;
     }
 
     button {
@@ -91,7 +96,7 @@
     }
 
     button:hover {
-      filter: brightness(0.97);
+      filter: brightness(1.08);
     }
 
     button:active {
@@ -127,11 +132,11 @@
     .hero {
       background: var(--grad-hero);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(244, 114, 182, 0.35);
       border-radius: 18px;
       padding: 22px;
       margin-bottom: 16px;
-      box-shadow: 0 12px 26px rgba(91, 33, 182, 0.18);
+      box-shadow: 0 12px 28px rgba(15, 6, 36, 0.45);
     }
 
     .hero h1 {
@@ -140,7 +145,7 @@
     }
 
     .hero p {
-      color: rgba(255, 255, 255, 0.93);
+      color: rgba(255, 255, 255, 0.92);
       font-size: 0.94rem;
     }
 
@@ -173,16 +178,17 @@
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 243, 255, 0.95) 100%);
+      background: linear-gradient(165deg, rgba(31, 20, 62, 0.95) 0%, rgba(20, 13, 42, 0.96) 100%);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.06);
+      box-shadow: 0 8px 20px rgba(8, 4, 20, 0.35);
     }
 
     .card h2, .card h3 {
       font-size: 1.03rem;
       margin-bottom: 8px;
+      color: #ffffff;
     }
 
     .muted {
@@ -203,7 +209,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-      background: linear-gradient(160deg, #ffffff 0%, #f3e8ff 100%);
+      background: linear-gradient(155deg, rgba(46, 26, 92, 0.9) 0%, rgba(26, 15, 54, 0.95) 100%);
     }
 
     .service-btn {
@@ -211,23 +217,24 @@
       text-align: left;
       padding: 12px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #f6f0ff 0%, #fdf2f8 100%);
+      background: linear-gradient(135deg, rgba(58, 31, 112, 0.88) 0%, rgba(76, 23, 88, 0.88) 100%);
       border: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      color: #ffffff;
     }
 
     .service-btn .tag {
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--purple-1);
+      color: #f9a8d4;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(29, 21, 51, 0.65);
+      background: rgba(7, 4, 18, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -244,10 +251,11 @@
       max-width: 540px;
       max-height: 88vh;
       overflow-y: auto;
-      background: linear-gradient(180deg, #ffffff 0%, #f5efff 100%);
+      background: linear-gradient(170deg, #241447 0%, #150c2b 100%);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
+      color: var(--text-main);
     }
 
     .modal-header {
@@ -258,8 +266,8 @@
     }
 
     .pose-box {
-      background: linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%);
-      border: 1px dashed var(--purple-2);
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.65) 0%, rgba(131, 24, 67, 0.65) 100%);
+      border: 1px dashed #e879f9;
       border-radius: 12px;
       padding: 16px;
       text-align: center;
@@ -269,24 +277,24 @@
     .pose-name {
       font-size: 1.22rem;
       font-weight: 800;
-      color: var(--purple-1);
+      color: #f5d0fe;
     }
 
     .pose-timer {
       font-size: 1.8rem;
       font-weight: 800;
-      color: var(--rose-1);
+      color: #fbcfe8;
       margin-top: 6px;
     }
 
     .accordion-item {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.22);
       padding: 6px 0;
     }
 
     .accordion-trigger {
       width: 100%;
-      background: linear-gradient(90deg, rgba(237, 233, 254, 0.7) 0%, rgba(252, 231, 243, 0.65) 100%);
+      background: linear-gradient(90deg, rgba(55, 30, 107, 0.85) 0%, rgba(78, 24, 86, 0.82) 100%);
       border: 1px solid var(--border);
       border-radius: 10px;
       text-align: left;
@@ -296,11 +304,12 @@
       align-items: center;
       gap: 8px;
       font-size: 0.88rem;
+      color: #ffffff;
     }
 
     .accordion-icon {
       font-weight: 800;
-      color: var(--purple-1);
+      color: #f9a8d4;
       flex-shrink: 0;
     }
 
@@ -309,7 +318,7 @@
       padding: 9px 12px 11px;
       color: var(--text-sub);
       font-size: 0.85rem;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(17, 10, 36, 0.9);
       border: 1px solid var(--border);
       border-top: none;
       border-radius: 0 0 10px 10px;
@@ -317,7 +326,7 @@
 
     .accordion-item.open .accordion-trigger {
       border-radius: 10px 10px 0 0;
-      background: linear-gradient(90deg, rgba(221, 214, 254, 0.9) 0%, rgba(251, 207, 232, 0.85) 100%);
+      background: linear-gradient(90deg, rgba(91, 33, 182, 0.92) 0%, rgba(157, 23, 77, 0.88) 100%);
     }
 
     .accordion-item.open .accordion-body {
@@ -327,7 +336,7 @@
     .chat-log {
       max-height: 220px;
       overflow-y: auto;
-      background: linear-gradient(180deg, #f3ebff 0%, #fdf2f8 100%);
+      background: linear-gradient(180deg, rgba(19, 11, 41, 0.92) 0%, rgba(34, 16, 58, 0.92) 100%);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px;
@@ -351,8 +360,8 @@
     }
 
     .msg.bot {
-      background: #e9d8fd;
-      color: var(--text-main);
+      background: rgba(67, 36, 122, 0.9);
+      color: #f5f0ff;
       align-self: flex-start;
     }
 
@@ -381,17 +390,18 @@
       background: var(--bg-soft);
       border: 1px solid transparent;
       font-size: 0.82rem;
+      color: var(--text-main);
     }
 
     .nav-btn.active {
-      border-color: var(--purple-1);
-      background: linear-gradient(135deg, #ddd6fe 0%, #fbcfe8 100%);
-      color: var(--text-main);
+      border-color: #e879f9;
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.85) 0%, rgba(190, 24, 93, 0.85) 100%);
+      color: #ffffff;
     }
 
     .coming-tag {
       font-size: 0.65rem;
-      color: var(--rose-1);
+      color: #fbcfe8;
       font-weight: 700;
       margin-top: 2px;
     }
@@ -423,8 +433,8 @@
 <body>
   <header>
     <div>
-      <div class="brand-title">HK BANK · HKWB</div>
-      <div class="ref-badge">추천인 ID: ljw2358</div>
+      <div class="brand-title" id="uiBrandTitle">HK BANK · HKWB</div>
+      <div class="ref-badge" id="uiRefBadge">추천인 ID: ljw2358</div>
     </div>
 
     <div class="header-actions">
@@ -451,7 +461,7 @@
 
       <!-- 송금·출금·예금·입금 기본 금융 -->
       <div class="card" style="margin-bottom:16px;">
-        <h2>기본 금융 거래 (송금 · 출금 · 예금 · 입금)</h2>
+        <h2 id="uiTxSectionTitle">기본 금융 거래 (송금 · 출금 · 예금 · 입금)</h2>
         <div class="grid-4 mt-8">
           <div class="action-box">
             <h3>송금</h3>
@@ -656,23 +666,23 @@
 
   <footer>
     <div>HK BANK · HKWB · 추천인 ID: ljw2358</div>
-    <div>공식 문의: <a href="mailto:support@hkwb.world" style="color:var(--purple-1); font-weight:700;">support@hkwb.world</a></div>
+    <div>공식 문의: <a href="mailto:support@hkwb.world" style="color:#f0abfc; font-weight:700;">support@hkwb.world</a></div>
   </footer>
 
   <!-- 하단 4개 네모칸 네비게이션 -->
   <nav class="bottom-nav" aria-label="하단 메뉴">
     <button type="button" class="nav-btn active" data-tab="home">
-      <span>홈</span>
+      <span class="tab-label">홈</span>
     </button>
     <button type="button" class="nav-btn" data-tab="rates">
-      <span>이율</span>
+      <span class="tab-label">이율</span>
     </button>
     <button type="button" class="nav-btn" data-tab="bank">
-      <span>은행</span>
+      <span class="tab-label">은행</span>
       <span class="coming-tag">COMING SOON</span>
     </button>
     <button type="button" class="nav-btn" data-tab="glasses">
-      <span>안경폰</span>
+      <span class="tab-label">안경폰</span>
       <span class="coming-tag">COMING SOON</span>
     </button>
   </nav>
@@ -738,18 +748,18 @@
   </div>
 
   <script>
-    // 1. 230개국 이상 언어 선택 목록
+    // 1. 230개국 이상 언어 선택 목록 및 실제 화면 반영
     const baseLangs = [
-      { code: "ko", label: "한국어 (KO)", hero: "HK BANK Web2 디지털 뱅킹 & 기본소득 허브", desc: "기존 디지털 금융 앱보다 유리한 보상 이율과 기본소득(UBI), KCB·NICE 신용평가 보완, 녹색 장려금, 잔돈 기부를 통한 빈민·난민 지원까지 담은 Web2 디지털 뱅크입니다." },
-      { code: "en", label: "English (EN)", hero: "HK BANK Web2 Digital Banking & UBI Hub", desc: "A Web2 digital bank with competitive rates, UBI, KCB/NICE credit support, green incentives, and spare-change aid for underserved communities." },
-      { code: "zh", label: "中文 (ZH)", hero: "HK BANK 数字银行与基本收入平台", desc: "面向全球230多个国家和地区的数字金融、绿色奖励、零钱捐赠与基本收入服务平台。" },
-      { code: "ja", label: "日本語 (JA)", hero: "HK BANK デジタルバンキング＆ベーシックインカム", desc: "230以上の国と地域に向けて高水準の預金金利、グリーン特典、お釣り寄付、ベーシックインカムを提供するデジタル銀行です。" },
-      { code: "es", label: "Español (ES)", hero: "HK BANK Banca Digital e Ingreso Básico", desc: "Banca digital con mejores tasas, bonos verdes, donación de cambio y apoyo de ingreso básico para más de 230 países." },
-      { code: "fr", label: "Français (FR)", hero: "HK BANK Banque Numérique & Revenu de Base", desc: "Services bancaires numériques, bonus verts, don de monnaie et revenu de base pour plus de 230 pays." },
-      { code: "de", label: "Deutsch (DE)", hero: "HK BANK Digitales Banking & Grundeinkommen", desc: "Digitales Banking mit attraktiven Zinsen, grünen Boni, Kleingeldspenden und Grundeinkommen für über 230 Länder." },
-      { code: "ar", label: "العربية (AR)", hero: "HK BANK للخدمات المصرفية الرقمية والدخل الأساسي", desc: "منصة مصرفية رقمية ومكافآت خضراء وتبرع بالفكة ودخل أساسي لأكثر من 230 دولة." },
-      { code: "hi", label: "हिन्दी (HI)", hero: "HK BANK डिजिटल बैंकिंग और बेसिक इनकम", desc: "230 से अधिक देशों के लिए डिजिटल बैंकिंग, ग्रीन बोनस और बेसिक इनकम सहायता।" },
-      { code: "vi", label: "Tiếng Việt (VI)", hero: "HK BANK Ngân Hàng Số & Thu Nhập Cơ Bản", desc: "Ngân hàng số hỗ trợ lãi suất hấp dẫn, thưởng xanh, quyên góp tiền lẻ và thu nhập cơ bản cho hơn 230 quốc gia." }
+      { code: "ko", label: "한국어 (KO)", refText: "추천인 ID: ljw2358", authBtn: "본인·신분증 인증", policyBtn: "약관·정책", hero: "HK BANK Web2 디지털 뱅킹 & 기본소득 허브", desc: "기존 디지털 금융 앱보다 유리한 보상 이율과 기본소득(UBI), KCB·NICE 신용평가 보완, 녹색 장려금, 잔돈 기부를 통한 빈민·난민 지원까지 담은 Web2 디지털 뱅크입니다.", txTitle: "기본 금융 거래 (송금 · 출금 · 예금 · 입금)", tabs: ["홈", "이율", "은행", "안경폰"] },
+      { code: "en", label: "English (EN)", refText: "Referral ID: ljw2358", authBtn: "ID & Face Verify", policyBtn: "Terms & Policy", hero: "HK BANK Web2 Digital Banking & UBI Hub", desc: "A Web2 digital bank with competitive rates, UBI, KCB/NICE credit support, green incentives, and spare-change aid for underserved communities.", txTitle: "Core Banking (Transfer · Withdraw · Deposit · Inflow)", tabs: ["Home", "Rates", "Bank", "Glasses"] },
+      { code: "zh", label: "中文 (ZH)", refText: "推荐人 ID: ljw2358", authBtn: "实名与证件认证", policyBtn: "条款与政策", hero: "HK BANK 数字银行与基本收入平台", desc: "面向全球230多个国家和地区的数字金融、绿色奖励、零钱捐赠与基本收入服务平台。", txTitle: "基础金融服务（转账 · 取款 · 存款 · 入金）", tabs: ["首页", "利率", "银行", "眼镜手机"] },
+      { code: "ja", label: "日本語 (JA)", refText: "紹介ID: ljw2358", authBtn: "本人・本人確認書類", policyBtn: "規約・ポリシー", hero: "HK BANK デジタルバンキング＆ベーシックインカム", desc: "230以上の国と地域に向けて高水準の預金金利、グリーン特典、お釣り寄付、ベーシックインカムを提供するデジタル銀行です。", txTitle: "基本金融取引（送金・出金・預金・入金）", tabs: ["ホーム", "金利", "銀行", "メガネフォン"] },
+      { code: "es", label: "Español (ES)", refText: "ID de referido: ljw2358", authBtn: "Verificación ID", policyBtn: "Términos y Política", hero: "HK BANK Banca Digital e Ingreso Básico", desc: "Banca digital con mejores tasas, bonos verdes, donación de cambio y apoyo de ingreso básico para más de 230 países.", txTitle: "Operaciones Básicas (Transferir · Retirar · Depositar)", tabs: ["Inicio", "Tasas", "Banco", "Gafas"] },
+      { code: "fr", label: "Français (FR)", refText: "ID parrain : ljw2358", authBtn: "Vérification ID", policyBtn: "Conditions", hero: "HK BANK Banque Numérique & Revenu de Base", desc: "Services bancaires numériques, bonus verts, don de monnaie et revenu de base pour plus de 230 pays.", txTitle: "Services Bancaires (Virement · Retrait · Dépôt)", tabs: ["Accueil", "Taux", "Banque", "Lunettes"] },
+      { code: "de", label: "Deutsch (DE)", refText: "Empfehlungs-ID: ljw2358", authBtn: "Ausweisprüfung", policyBtn: "Richtlinien", hero: "HK BANK Digitales Banking & Grundeinkommen", desc: "Digitales Banking mit attraktiven Zinsen, grünen Boni, Kleingeldspenden und Grundeinkommen für über 230 Länder.", txTitle: "Basis-Banking (Überweisen · Abheben · Einzahlen)", tabs: ["Start", "Zinsen", "Bank", "Brille"] },
+      { code: "ar", label: "العربية (AR)", refText: "معرف الإحالة: ljw2358", authBtn: "توثيق الهوية", policyBtn: "السياسات", hero: "HK BANK للخدمات المصرفية الرقمية والدخل الأساسي", desc: "منصة مصرفية رقمية ومكافآت خضراء وتبرع بالفكة ودخل أساسي لأكثر من 230 دولة.", txTitle: "الخدمات المصرفية الأساسية", tabs: ["الرئيسية", "الفائدة", "البنك", "النظارة"] },
+      { code: "hi", label: "हिन्दी (HI)", refText: "रेफरल ID: ljw2358", authBtn: "पहचान सत्यापन", policyBtn: "नियम व नीति", hero: "HK BANK डिजिटल बैंकिंग और बेसिक इनकम", desc: "230 से अधिक देशों के लिए डिजिटल बैंकिंग, ग्रीन बोनस और बेसिक इनकम सहायता।", txTitle: "बुनियादी बैंकिंग सेवाएं", tabs: ["होम", "दरें", "बैंक", "ग्लास फोन"] },
+      { code: "vi", label: "Tiếng Việt (VI)", refText: "Mã giới thiệu: ljw2358", authBtn: "Xác thực giấy tờ", policyBtn: "Điều khoản", hero: "HK BANK Ngân Hàng Số & Thu Nhập Cơ Bản", desc: "Ngân hàng số hỗ trợ lãi suất hấp dẫn, thưởng xanh, quyên góp tiền lẻ và thu nhập cơ bản cho hơn 230 quốc gia.", txTitle: "Giao Dịch Cơ Bản", tabs: ["Trang chủ", "Lãi suất", "Ngân hàng", "Kính"] }
     ];
 
     const extraRegions = [
@@ -784,8 +794,13 @@
       allLanguages.push({
         code: `lang_${idx + 1}`,
         label: name,
+        refText: "추천인 ID: ljw2358",
+        authBtn: "본인·신분증 인증",
+        policyBtn: "약관·정책",
         hero: `HK BANK · ${name}`,
-        desc: `${name} 지역 및 언어권 사용자를 위한 HK BANK Web2 디지털 뱅킹 및 기본소득(UBI) 화면입니다.`
+        desc: `${name} 지역 및 언어권 사용자를 위한 HK BANK Web2 디지털 뱅킹 및 기본소득(UBI) 화면입니다.`,
+        txTitle: `기본 금융 거래 (${name})`,
+        tabs: ["홈", "이율", "은행", "안경폰"]
       });
     });
 
@@ -797,11 +812,22 @@
       langSelect.appendChild(opt);
     });
 
-    langSelect.addEventListener("change", () => {
-      const selected = allLanguages.find((l) => l.code === langSelect.value) || allLanguages[0];
+    function applyLanguage(code) {
+      const selected = allLanguages.find((l) => l.code === code) || allLanguages[0];
+      document.getElementById("uiRefBadge").textContent = selected.refText;
+      document.getElementById("openVerifyBtn").textContent = selected.authBtn;
+      document.getElementById("openPolicyBtn").textContent = selected.policyBtn;
       document.getElementById("uiHeroTitle").textContent = selected.hero;
       document.getElementById("uiHeroDesc").textContent = selected.desc;
-    });
+      document.getElementById("uiTxSectionTitle").textContent = selected.txTitle;
+
+      const tabLabels = document.querySelectorAll(".bottom-nav .tab-label");
+      selected.tabs.forEach((txt, i) => {
+        if (tabLabels[i]) tabLabels[i].textContent = txt;
+      });
+    }
+
+    langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
 
     // 2. 기본 거래 알림
     function handleTx(type, inputId) {
