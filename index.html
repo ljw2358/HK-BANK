@@ -3,35 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · HK-BANK 디지털 뱅킹 &amp; 차세대 금융</title>
+  <title>HKWB · HK-BANK 디지털 뱅킹</title>
   <style>
     :root {
       --bg-primary: #07080a;
-      --bg-secondary: #0e1014;
-      --bg-card: #13161c;
-      --bg-elevated: #191d26;
-      --bg-input: #0b0d11;
-      --border-subtle: #232834;
-      --border-strong: #323949;
+      --bg-secondary: #0e1015;
+      --bg-card: #141820;
+      --bg-elevated: #1b202b;
+      --bg-input: #0a0c10;
+      --border-subtle: #252b38;
+      --border-strong: #374054;
       --text-primary: #e8ecf2;
-      --text-secondary: #a4aebd;
-      --text-muted: #6f798a;
-      --accent-gold: #d4af37;
-      --accent-gold-soft: rgba(212, 175, 55, 0.14);
-      --accent-cyan: #25a8c4;
-      --accent-cyan-soft: rgba(37, 168, 196, 0.14);
-      --accent-emerald: #1ea672;
-      --accent-emerald-soft: rgba(30, 166, 114, 0.14);
-      --accent-amber: #d9822b;
-      --accent-amber-soft: rgba(217, 130, 43, 0.14);
-      --accent-rose: #c94a5a;
-      --accent-rose-soft: rgba(201, 74, 90, 0.14);
-      --accent-slate: #5c7cfa;
-      --accent-slate-soft: rgba(92, 124, 250, 0.14);
+      --text-secondary: #a8b2c2;
+      --text-muted: #707b8e;
+      --gold: #e0b841;
+      --gold-bg: rgba(224, 184, 65, 0.14);
+      --cyan: #2ab7d5;
+      --cyan-bg: rgba(42, 183, 213, 0.14);
+      --emerald: #22b57c;
+      --emerald-bg: rgba(34, 181, 124, 0.14);
+      --amber: #e38d32;
+      --amber-bg: rgba(227, 141, 50, 0.14);
+      --rose: #d9536f;
+      --rose-bg: rgba(217, 83, 111, 0.14);
+      --violet: #8b6cf6;
+      --violet-bg: rgba(139, 108, 246, 0.14);
+      --blue: #4c8dff;
+      --blue-bg: rgba(76, 141, 255, 0.14);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --bottom-nav-height: 74px;
+      --nav-height: 74px;
       --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -49,15 +51,10 @@
       line-height: 1.5;
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: calc(var(--bottom-nav-height) + 28px);
+      padding-bottom: calc(var(--nav-height) + 28px);
     }
 
-    a {
-      color: var(--accent-cyan);
-      text-decoration: none;
-    }
-
-    button, select, input, textarea {
+    button, select, input {
       font-family: inherit;
       color: inherit;
     }
@@ -71,83 +68,56 @@
     .app-shell {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 18px 16px 32px;
+      padding: 16px;
     }
 
-    /* Top Header & Language Selector */
     .top-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       background: var(--bg-secondary);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      margin-bottom: 18px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
     }
 
-    .brand-block {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .brand-title-row {
+    .brand-row {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .brand-badge {
       padding: 5px 10px;
       border-radius: var(--radius-sm);
-      background: var(--accent-gold-soft);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      color: var(--accent-gold);
+      background: var(--gold-bg);
+      border: 1px solid rgba(224, 184, 65, 0.45);
+      color: var(--gold);
       font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 0.04em;
+      font-size: 0.9rem;
     }
 
     .brand-title {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      color: var(--text-primary);
     }
 
-    .brand-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-
-    .meta-tag {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .lang-control {
+    .lang-box {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 8px 12px;
+      padding: 7px 12px;
     }
 
     .lang-label {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
       white-space: nowrap;
     }
@@ -156,18 +126,13 @@
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 7px 10px;
+      padding: 6px 10px;
       font-size: 0.88rem;
-      color: var(--text-primary);
-      min-width: 190px;
+      min-width: 210px;
+      max-width: 280px;
       outline: none;
     }
 
-    .lang-select:focus {
-      border-color: var(--accent-gold);
-    }
-
-    /* Section & Card Layouts */
     .page-section {
       display: none;
     }
@@ -181,17 +146,13 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      margin: 22px 0 12px;
+      gap: 8px;
+      margin: 18px 0 12px;
     }
 
     .section-title {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 700;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .section-sub {
@@ -199,22 +160,35 @@
       color: var(--text-muted);
     }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-    }
-
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+    .pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 16px;
     }
 
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .pill-gold { background: var(--gold-bg); border-color: rgba(224, 184, 65, 0.35); color: #f0cf67; }
+    .pill-cyan { background: var(--cyan-bg); border-color: rgba(42, 183, 213, 0.35); color: #67d8f0; }
+    .pill-emerald { background: var(--emerald-bg); border-color: rgba(34, 181, 124, 0.35); color: #5ce0ab; }
+    .pill-violet { background: var(--violet-bg); border-color: rgba(139, 108, 246, 0.35); color: #b6a0ff; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
     @media (max-width: 860px) {
-      .dashboard-grid {
+      .stat-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -226,57 +200,38 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
+
+    .stat-card.gold-border { border-top: 3px solid var(--gold); }
+    .stat-card.cyan-border { border-top: 3px solid var(--cyan); }
+    .stat-card.emerald-border { border-top: 3px solid var(--emerald); }
 
     .stat-label {
       font-size: 0.84rem;
       color: var(--text-secondary);
     }
 
-    .stat-value {
-      font-size: 1.45rem;
+    .stat-val {
+      font-size: 1.42rem;
       font-weight: 800;
       font-family: var(--font-mono);
     }
 
-    .stat-value.gold { color: var(--accent-gold); }
-    .stat-value.cyan { color: var(--accent-cyan); }
-    .stat-value.emerald { color: var(--accent-emerald); }
+    .stat-val.gold { color: var(--gold); }
+    .stat-val.cyan { color: var(--cyan); }
+    .stat-val.emerald { color: var(--emerald); }
 
-    .stat-desc {
+    .stat-note {
       font-size: 0.78rem;
       color: var(--text-muted);
     }
 
-    .allocation-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .allocation-pill {
-      padding: 4px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* Banking Action Grid */
     .action-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     @media (max-width: 720px) {
@@ -293,34 +248,28 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-    }
-
-    .action-top {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      gap: 12px;
     }
 
     .action-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      color: var(--text-primary);
+      margin-bottom: 4px;
     }
 
     .action-desc {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
     }
 
-    .action-controls {
+    .control-row {
       display: flex;
       gap: 8px;
-      align-items: center;
       flex-wrap: wrap;
+      align-items: center;
     }
 
-    .input-field {
+    .input-box {
       flex: 1;
       min-width: 140px;
       background: var(--bg-input);
@@ -328,69 +277,69 @@
       border-radius: var(--radius-sm);
       padding: 9px 12px;
       font-size: 0.88rem;
-      color: var(--text-primary);
       outline: none;
     }
 
-    .input-field:focus {
-      border-color: var(--accent-cyan);
+    .input-box:focus {
+      border-color: var(--cyan);
     }
 
-    /* Distinct Non-White Buttons */
     .btn {
       padding: 9px 15px;
       border-radius: var(--radius-sm);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      transition: transform 0.12s ease, opacity 0.15s ease;
       border: 1px solid transparent;
       white-space: nowrap;
+      transition: transform 0.12s ease;
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    .btn:active { transform: scale(0.98); }
+    .btn-cyan { background: var(--cyan-bg); border-color: rgba(42, 183, 213, 0.5); color: #67d8f0; }
+    .btn-emerald { background: var(--emerald-bg); border-color: rgba(34, 181, 124, 0.5); color: #5ce0ab; }
+    .btn-gold { background: var(--gold-bg); border-color: rgba(224, 184, 65, 0.5); color: #f0cf67; }
+    .btn-amber { background: var(--amber-bg); border-color: rgba(227, 141, 50, 0.5); color: #f6b26b; }
+    .btn-rose { background: var(--rose-bg); border-color: rgba(217, 83, 111, 0.5); color: #f38ba1; }
+    .btn-violet { background: var(--violet-bg); border-color: rgba(139, 108, 246, 0.5); color: #b6a0ff; }
+    .btn-blue { background: var(--blue-bg); border-color: rgba(76, 141, 255, 0.5); color: #8cb7ff; }
+
+    .channel-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    .btn-transfer {
-      background: var(--accent-cyan-soft);
-      border-color: rgba(37, 168, 196, 0.45);
-      color: #67d4ec;
+    @media (max-width: 720px) {
+      .channel-bar {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .btn-deposit {
-      background: var(--accent-emerald-soft);
-      border-color: rgba(30, 166, 114, 0.45);
-      color: #55d6a4;
+    .channel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .btn-withdraw {
-      background: var(--accent-amber-soft);
-      border-color: rgba(217, 130, 43, 0.45);
-      color: #f2aa63;
+    .channel-name {
+      font-size: 0.92rem;
+      font-weight: 700;
     }
 
-    .btn-gold {
-      background: var(--accent-gold-soft);
-      border-color: rgba(212, 175, 55, 0.45);
-      color: #ebd076;
+    .channel-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
-    .btn-slate {
-      background: var(--accent-slate-soft);
-      border-color: rgba(92, 124, 250, 0.45);
-      color: #93abff;
-    }
-
-    .btn-rose {
-      background: var(--accent-rose-soft);
-      border-color: rgba(201, 74, 90, 0.45);
-      color: #ee8290;
-    }
-
-    /* Rate Cards & Simulator */
     .rate-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -405,25 +354,11 @@
       gap: 6px;
     }
 
-    .rate-term {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
+    .rate-term { font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; }
+    .rate-val { font-size: 1.24rem; font-weight: 800; color: var(--gold); font-family: var(--font-mono); }
+    .rate-sub { font-size: 0.76rem; color: var(--text-muted); }
 
-    .rate-range {
-      font-size: 1.22rem;
-      font-weight: 800;
-      color: var(--accent-gold);
-      font-family: var(--font-mono);
-    }
-
-    .rate-note {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .sim-box {
+    .calc-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -431,15 +366,14 @@
       margin-bottom: 18px;
     }
 
-    .sim-row {
+    .calc-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
-      margin-top: 12px;
-      margin-bottom: 14px;
+      margin: 12px 0 14px;
     }
 
-    .sim-result {
+    .calc-summary {
       background: var(--bg-secondary);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
@@ -448,84 +382,14 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    /* ASI Consulting & Customer Center 삐니 */
-    .asi-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-top: 18px;
-    }
-
-    .asi-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 12px;
-    }
-
-    .asi-badge {
-      background: var(--accent-cyan-soft);
-      border: 1px solid rgba(37, 168, 196, 0.4);
-      color: #67d4ec;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .chat-log {
-      max-height: 220px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .chat-msg {
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      max-width: 88%;
-    }
-
-    .chat-msg.bot {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      align-self: flex-start;
-    }
-
-    .chat-msg.user {
-      background: var(--accent-gold-soft);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      color: #f3dc8d;
-      align-self: flex-end;
-    }
-
-    .chat-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    /* 전체 Menu View */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .menu-card {
@@ -539,24 +403,12 @@
       gap: 12px;
     }
 
-    .menu-card-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .menu-card-desc {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .doc-drawer {
+    .doc-panel {
       background: var(--bg-secondary);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       padding: 18px;
-      margin-top: 12px;
+      margin-bottom: 18px;
     }
 
     .doc-list {
@@ -574,30 +426,89 @@
       padding: 10px 12px;
     }
 
-    /* Toast / Feedback Banner */
-    .status-toast {
-      margin-top: 12px;
-      padding: 11px 14px;
+    .asi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .asi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .asi-tag {
+      background: var(--violet-bg);
+      border: 1px solid rgba(139, 108, 246, 0.45);
+      color: #b6a0ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .chat-box {
+      max-height: 200px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .chat-line {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      max-width: 88%;
+    }
+
+    .chat-line.bot {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      align-self: flex-start;
+    }
+
+    .chat-line.me {
+      background: var(--gold-bg);
+      border: 1px solid rgba(224, 184, 65, 0.35);
+      color: #f4dc8c;
+      align-self: flex-end;
+    }
+
+    .toast {
+      margin-bottom: 14px;
+      padding: 10px 14px;
       border-radius: var(--radius-md);
       background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
+      border: 1px solid var(--cyan);
+      color: #8be5f8;
       font-size: 0.85rem;
       display: none;
     }
 
-    .status-toast.visible {
+    .toast.show {
       display: block;
     }
 
-    /* Fixed Bottom Square Navigation Bar */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      height: var(--bottom-nav-height);
-      background: #090b0e;
+      height: var(--nav-height);
+      background: #080a0d;
       border-top: 1px solid var(--border-strong);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -606,7 +517,7 @@
       z-index: 100;
     }
 
-    .bottom-tab {
+    .nav-btn {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
@@ -619,361 +530,660 @@
       transition: all 0.14s ease;
     }
 
-    .bottom-tab:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
+    .nav-btn[data-tab="home"].active {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
-    .bottom-tab.active {
-      background: var(--accent-gold-soft);
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
+    .nav-btn[data-tab="rates"].active {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      color: #5ce0ab;
     }
 
-    .bottom-tab[data-tab="rates"].active {
-      background: var(--accent-emerald-soft);
-      border-color: var(--accent-emerald);
-      color: #55d6a4;
+    .nav-btn[data-tab="web3-rates"].active {
+      background: var(--cyan-bg);
+      border-color: var(--cyan);
+      color: #67d8f0;
     }
 
-    .bottom-tab[data-tab="web3-rates"].active {
-      background: var(--accent-cyan-soft);
-      border-color: var(--accent-cyan);
-      color: #67d4ec;
-    }
-
-    .bottom-tab[data-tab="all"].active {
-      background: var(--accent-slate-soft);
-      border-color: var(--accent-slate);
-      color: #93abff;
+    .nav-btn[data-tab="all"].active {
+      background: var(--violet-bg);
+      border-color: var(--violet);
+      color: #b6a0ff;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
     <header class="top-header">
-      <div class="brand-block">
-        <div class="brand-title-row">
-          <span class="brand-mark">HKWB</span>
-          <h1 class="brand-title" id="ui-brand-title">HK-BANK 디지털 뱅킹 &amp; 차세대 금융</h1>
-        </div>
-        <div class="brand-meta">
-          <span class="meta-tag" id="ui-meta-ref">추천인 코드: ljw2358</span>
-          <span class="meta-tag" id="ui-meta-support">문의: support@hkwb.world</span>
-          <span class="meta-tag" id="ui-meta-links">웹3 포털: hkwb.world · HK-BANK: ljw2358.github.io/HK-BANK</span>
-        </div>
+      <div class="brand-row">
+        <span class="brand-badge">HKWB</span>
+        <h1 class="brand-title" data-i18n="brandTitle">HK-BANK 디지털 뱅킹</h1>
       </div>
 
-      <div class="lang-control">
-        <label class="lang-label" for="lang-select" id="ui-lang-label">언어 선택 (20개국어)</label>
-        <select id="lang-select" class="lang-select" aria-label="언어 선택">
-          <option value="ko">1. 한국어 (KO)</option>
-          <option value="en">2. English (EN)</option>
-          <option value="zh-CN">3. 简体中文 (ZH-CN)</option>
-          <option value="zh-TW">4. 繁體中文 (ZH-TW)</option>
-          <option value="ja">5. 日本語 (JA)</option>
-          <option value="es">6. Español (ES)</option>
-          <option value="fr">7. Français (FR)</option>
-          <option value="de">8. Deutsch (DE)</option>
-          <option value="vi">9. Tiếng Việt (VI)</option>
-          <option value="th">10. ไทย (TH)</option>
-          <option value="id">11. Bahasa Indonesia (ID)</option>
-          <option value="ru">12. Русский (RU)</option>
-          <option value="ar">13. العربية (AR)</option>
-          <option value="pt">14. Português (PT)</option>
-          <option value="hi">15. हिन्दी (HI)</option>
-          <option value="it">16. Italiano (IT)</option>
-          <option value="tr">17. Türkçe (TR)</option>
-          <option value="mn">18. Монгол (MN)</option>
-          <option value="uz">19. Oʻzbek (UZ)</option>
-          <option value="ms">20. Bahasa Melayu (MS)</option>
-        </select>
+      <div class="lang-box">
+        <label class="lang-label" for="lang-select" data-i18n="langLabel">언어 (60개국어)</label>
+        <select id="lang-select" class="lang-select" aria-label="언어 선택"></select>
       </div>
     </header>
 
-    <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- 1. 홈 SECTION -->
+    <!-- 1. 홈 -->
     <section id="section-home" class="page-section active">
       <div class="section-header">
-        <h2 class="section-title" id="ui-dash-title">계좌 자산 대시보드</h2>
-        <span class="section-sub" id="ui-dash-sub">수익 배분 원칙: UBI 30% · 회사 경영비 30% · HK 사회재단 최대 30%</span>
+        <h2 class="section-title" data-i18n="dashTitle">계좌 자산 대시보드</h2>
+        <span class="section-sub" data-i18n="dashSub">추천인 ljw2358 · support@hkwb.world</span>
       </div>
 
-      <div class="allocation-bar">
-        <span class="allocation-pill" id="ui-alloc-ubi">UBI 배분 30%</span>
-        <span class="allocation-pill" id="ui-alloc-ops">회사 경영비 30%</span>
-        <span class="allocation-pill" id="ui-alloc-found">HK 사회재단 최대 30%</span>
-        <span class="allocation-pill" id="ui-alloc-ratio">유동성 풀 7 : 예치 3</span>
+      <div class="pill-strip">
+        <span class="pill pill-gold" data-i18n="pillUbi">UBI 30%</span>
+        <span class="pill pill-cyan" data-i18n="pillOps">회사 경영비 30%</span>
+        <span class="pill pill-emerald" data-i18n="pillFound">HK 사회재단 최대 30%</span>
+        <span class="pill pill-violet" data-i18n="pillRatio">유동성 풀 7 : 예치 3</span>
       </div>
 
-      <div class="dashboard-grid">
-        <div class="stat-card">
-          <span class="stat-label" id="ui-stat-cash-label">종합 현금 자산</span>
-          <span class="stat-value gold" id="cash-balance">₩ 12,840,000</span>
-          <span class="stat-desc" id="ui-stat-cash-desc">HK-BANK 디지털 발행 통합 잔고</span>
+      <div class="stat-grid">
+        <div class="stat-card gold-border">
+          <span class="stat-label" data-i18n="cashLabel">종합 현금 자산</span>
+          <span class="stat-val gold" id="cash-val">₩ 12,840,000</span>
+          <span class="stat-note" data-i18n="cashNote">HK-BANK 디지털 통합 잔고</span>
         </div>
 
-        <div class="stat-card">
-          <span class="stat-label" id="ui-stat-pi-label">파이코인 연동 자산</span>
-          <span class="stat-value cyan" id="pi-balance">11,778.8954 π</span>
-          <span class="stat-desc" id="ui-stat-pi-desc">계좌 연결 원장 연동 잔고</span>
+        <div class="stat-card cyan-border">
+          <span class="stat-label" data-i18n="piLabel">파이코인 연동 자산</span>
+          <span class="stat-val cyan" id="pi-val">11,778.8954 π</span>
+          <span class="stat-note" data-i18n="piNote">계좌 원장 연동 잔고</span>
         </div>
 
-        <div class="stat-card">
-          <span class="stat-label" id="ui-stat-interest-label">실시간 누적 이자</span>
-          <span class="stat-value emerald" id="accrued-interest">₩ 482,659.0271</span>
-          <span class="stat-desc" id="ui-stat-interest-desc">초단위 실시간 누적 반영</span>
+        <div class="stat-card emerald-border">
+          <span class="stat-label" data-i18n="intLabel">실시간 누적 이자</span>
+          <span class="stat-val emerald" id="int-val">₩ 482,659.0271</span>
+          <span class="stat-note" data-i18n="intNote">초단위 실시간 누적</span>
         </div>
       </div>
 
       <div class="section-header">
-        <h2 class="section-title" id="ui-actions-title">핵심 뱅킹 기능</h2>
-        <span class="section-sub" id="ui-actions-sub">각 기능별 전용 버튼으로 즉시 처리</span>
+        <h2 class="section-title" data-i18n="actTitle">핵심 뱅킹 기능</h2>
+        <span class="section-sub" data-i18n="actSub">송금·입금·예치·적금·대출·파이코인/이자</span>
       </div>
 
+      <!-- 2x3 Grid (6 Core Banking Cards) -->
       <div class="action-grid">
         <div class="action-card">
-          <div class="action-top">
-            <h3 class="action-title" id="ui-act-transfer-title">즉시 송금</h3>
-            <p class="action-desc" id="ui-act-transfer-desc">계좌 또는 추천인(ljw2358) 네트워크로 KRW 금액을 전송합니다.</p>
+          <div>
+            <h3 class="action-title" data-i18n="transferTitle">즉시 송금</h3>
+            <p class="action-desc" data-i18n="transferDesc">계좌 또는 추천인(ljw2358) 네트워크로 송금합니다.</p>
           </div>
-          <div class="action-controls">
-            <input type="number" id="transfer-amount" class="input-field" placeholder="송금 금액 (KRW)" min="1000" step="1000" />
-            <button type="button" class="btn btn-transfer" id="btn-transfer">송금하기</button>
-          </div>
-        </div>
-
-        <div class="action-card">
-          <div class="action-top">
-            <h3 class="action-title" id="ui-act-deposit-title">계좌 입금</h3>
-            <p class="action-desc" id="ui-act-deposit-desc">기본 계좌에 현금 잔고를 충전하고 실시간 이자 반영을 시작합니다.</p>
-          </div>
-          <div class="action-controls">
-            <input type="number" id="deposit-amount" class="input-field" placeholder="입금 금액 (KRW)" min="1000" step="1000" />
-            <button type="button" class="btn btn-deposit" id="btn-deposit">입금하기</button>
+          <div class="control-row">
+            <input type="number" id="in-transfer" class="input-box" data-i18n-placeholder="transferPlaceholder" placeholder="송금 금액 (KRW)" min="1000" step="1000" />
+            <button type="button" class="btn btn-cyan" id="btn-transfer" data-i18n="transferBtn">송금하기</button>
           </div>
         </div>
 
         <div class="action-card">
-          <div class="action-top">
-            <h3 class="action-title" id="ui-act-term-title">기간별 예치</h3>
-            <p class="action-desc" id="ui-act-term-desc">선택 기간의 가변이율 조건으로 예치 자산을 운용합니다.</p>
+          <div>
+            <h3 class="action-title" data-i18n="depositTitle">계좌 입금</h3>
+            <p class="action-desc" data-i18n="depositDesc">기본 계좌에 현금 잔고를 입금합니다.</p>
           </div>
-          <div class="action-controls">
-            <input type="number" id="term-amount" class="input-field" placeholder="예치 금액 (KRW)" min="1000" step="1000" />
-            <button type="button" class="btn btn-gold" id="btn-term-deposit">예치하기</button>
+          <div class="control-row">
+            <input type="number" id="in-deposit" class="input-box" data-i18n-placeholder="depositPlaceholder" placeholder="입금 금액 (KRW)" min="1000" step="1000" />
+            <button type="button" class="btn btn-emerald" id="btn-deposit" data-i18n="depositBtn">입금하기</button>
           </div>
         </div>
 
         <div class="action-card">
-          <div class="action-top">
-            <h3 class="action-title" id="ui-act-pi-title">파이코인 수량 조회</h3>
-            <p class="action-desc" id="ui-act-pi-desc">연동된 파이코인 수량과 예상 환산 가치를 확인합니다.</p>
+          <div>
+            <h3 class="action-title" data-i18n="termTitle">기간별 예치</h3>
+            <p class="action-desc" data-i18n="termDesc">선택 기간의 가변이율 조건으로 예치합니다.</p>
           </div>
-          <div class="action-controls">
-            <button type="button" class="btn btn-slate" id="btn-pi-check">수량 확인</button>
-            <button type="button" class="btn btn-withdraw" id="btn-interest-claim">이자 수령</button>
+          <div class="control-row">
+            <input type="number" id="in-term" class="input-box" data-i18n-placeholder="termPlaceholder" placeholder="예치 금액 (KRW)" min="1000" step="1000" />
+            <button type="button" class="btn btn-gold" id="btn-term" data-i18n="termBtn">예치하기</button>
           </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <h3 class="action-title" data-i18n="savingTitle">정기 적금</h3>
+            <p class="action-desc" data-i18n="savingDesc">목표 기간 동안 적립식 계좌로 납입합니다.</p>
+          </div>
+          <div class="control-row">
+            <input type="number" id="in-saving" class="input-box" data-i18n-placeholder="savingPlaceholder" placeholder="적금 납입액 (KRW)" min="1000" step="1000" />
+            <button type="button" class="btn btn-blue" id="btn-saving" data-i18n="savingBtn">적금 납입</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <h3 class="action-title" data-i18n="loanTitle">대출 신청</h3>
+            <p class="action-desc" data-i18n="loanDesc">심사 기준에 따라 대출 한도를 신청하고 입금받습니다.</p>
+          </div>
+          <div class="control-row">
+            <input type="number" id="in-loan" class="input-box" data-i18n-placeholder="loanPlaceholder" placeholder="대출 신청액 (KRW)" min="10000" step="10000" />
+            <button type="button" class="btn btn-rose" id="btn-loan" data-i18n="loanBtn">대출 신청</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <h3 class="action-title" data-i18n="piManageTitle">파이코인 &amp; 이자 관리</h3>
+            <p class="action-desc" data-i18n="piManageDesc">파이코인 수량을 확인하거나 누적 이자를 수령합니다.</p>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn btn-violet" id="btn-pi" data-i18n="piCheckBtn">수량 확인</button>
+            <button type="button" class="btn btn-amber" id="btn-claim" data-i18n="claimBtn">이자 수령</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="channelTitle">웹3 채널 및 미디어 연동</h2>
+        <span class="section-sub" data-i18n="channelSub">웹3 포털 · YouTube · TikTok</span>
+      </div>
+
+      <div class="channel-bar">
+        <div class="channel-card">
+          <div>
+            <div class="channel-name" style="color: var(--cyan);" data-i18n="web3ChName">웹3 포털 (HKWB)</div>
+            <div class="channel-sub">hkwb.world · ljw2358.github.io/HK-BANK</div>
+          </div>
+          <button type="button" class="btn btn-cyan" data-channel="web3" data-i18n="web3ChBtn">연결 확인</button>
+        </div>
+
+        <div class="channel-card">
+          <div>
+            <div class="channel-name" style="color: var(--rose);" data-i18n="ytChName">YouTube 채널</div>
+            <div class="channel-sub" data-i18n="ytChSub">HKWB 공식 영상 및 안내 콘텐츠</div>
+          </div>
+          <button type="button" class="btn btn-rose" data-channel="youtube" data-i18n="ytChBtn">YouTube 열기</button>
+        </div>
+
+        <div class="channel-card">
+          <div>
+            <div class="channel-name" style="color: var(--blue);" data-i18n="ttChName">TikTok 피드</div>
+            <div class="channel-sub" data-i18n="ttChSub">HKWB 쇼츠 및 실시간 소식</div>
+          </div>
+          <button type="button" class="btn btn-blue" data-channel="tiktok" data-i18n="ttChBtn">TikTok 열기</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. 이율 SECTION -->
+    <!-- 2. 이율 -->
     <section id="section-rates" class="page-section">
       <div class="section-header">
-        <h2 class="section-title" id="ui-rates-title">가변 예치 이율 안내</h2>
-        <span class="section-sub" id="ui-rates-sub">ASI 삐니가 시장 및 운용 지표에 따라 가변 이율을 수시 고시합니다 (중도해지 이율 2%)</span>
+        <h2 class="section-title" data-i18n="ratesTitle">가변 예치 이율 안내</h2>
+        <span class="section-sub" data-i18n="ratesSub">ASI 삐니 가변 고시 · 중도해지 이율 2%</span>
       </div>
 
       <div class="rate-grid">
         <div class="rate-card">
-          <span class="rate-term">6개월 예치</span>
-          <span class="rate-range">4% ~ 7%</span>
-          <span class="rate-note">가변 적용 · 중도해지 시 2%</span>
+          <span class="rate-term" data-i18n="term6m">6개월 예치</span>
+          <span class="rate-val">4% ~ 7%</span>
+          <span class="rate-sub" data-i18n="rateNoteVar">가변 이율 · 중도해지 2%</span>
         </div>
         <div class="rate-card">
-          <span class="rate-term">1년 예치</span>
-          <span class="rate-range">6% ~ 10%</span>
-          <span class="rate-note">가변 적용 · 중도해지 시 2%</span>
+          <span class="rate-term" data-i18n="term1y">1년 예치</span>
+          <span class="rate-val">6% ~ 10%</span>
+          <span class="rate-sub" data-i18n="rateNoteVar">가변 이율 · 중도해지 2%</span>
         </div>
         <div class="rate-card">
-          <span class="rate-term">2년 예치</span>
-          <span class="rate-range">8% ~ 14%</span>
-          <span class="rate-note">가변 적용 · 중도해지 시 2%</span>
+          <span class="rate-term" data-i18n="term2y">2년 예치</span>
+          <span class="rate-val">8% ~ 14%</span>
+          <span class="rate-sub" data-i18n="rateNoteVar">가변 이율 · 중도해지 2%</span>
         </div>
         <div class="rate-card">
-          <span class="rate-term">3년 예치</span>
-          <span class="rate-range">10% ~ 18%</span>
-          <span class="rate-note">가변 적용 · 중도해지 시 2%</span>
+          <span class="rate-term" data-i18n="term3y">3년 예치</span>
+          <span class="rate-val">10% ~ 18%</span>
+          <span class="rate-sub" data-i18n="rateNoteVar">가변 이율 · 중도해지 2%</span>
         </div>
         <div class="rate-card">
-          <span class="rate-term">5년 예치</span>
-          <span class="rate-range">15% ~ 23%</span>
-          <span class="rate-note">가변 적용 · 중도해지 시 2%</span>
+          <span class="rate-term" data-i18n="term5y">5년 예치</span>
+          <span class="rate-val">15% ~ 23%</span>
+          <span class="rate-sub" data-i18n="rateNoteVar">가변 이율 · 중도해지 2%</span>
         </div>
       </div>
 
-      <div class="sim-box">
-        <h3 class="action-title" id="ui-sim-title">예상 만기 이자 계산기</h3>
-        <div class="sim-row">
+      <div class="calc-card">
+        <h3 class="action-title" data-i18n="calcTitle">예상 만기 이자 계산기</h3>
+        <div class="calc-grid">
           <div>
-            <label class="stat-label" for="sim-principal">예치 원금 (KRW)</label>
-            <input type="number" id="sim-principal" class="input-field" value="10000000" min="10000" step="100000" />
+            <label class="stat-label" for="calc-principal" data-i18n="calcPrincipalLabel">예치 원금 (KRW)</label>
+            <input type="number" id="calc-principal" class="input-box" value="10000000" min="10000" step="100000" />
           </div>
           <div>
-            <label class="stat-label" for="sim-period">예치 기간</label>
-            <select id="sim-period" class="input-field">
-              <option value="0.5" data-min="4" data-max="7">6개월 (4%~7%)</option>
-              <option value="1" data-min="6" data-max="10" selected>1년 (6%~10%)</option>
-              <option value="2" data-min="8" data-max="14">2년 (8%~14%)</option>
-              <option value="3" data-min="10" data-max="18">3년 (10%~18%)</option>
-              <option value="5" data-min="15" data-max="23">5년 (15%~23%)</option>
+            <label class="stat-label" for="calc-period" data-i18n="calcPeriodLabel">예치 기간</label>
+            <select id="calc-period" class="input-box">
+              <option value="0.5" data-min="4" data-max="7" data-i18n="opt6m">6개월 (4%~7%)</option>
+              <option value="1" data-min="6" data-max="10" selected data-i18n="opt1y">1년 (6%~10%)</option>
+              <option value="2" data-min="8" data-max="14" data-i18n="opt2y">2년 (8%~14%)</option>
+              <option value="3" data-min="10" data-max="18" data-i18n="opt3y">3년 (10%~18%)</option>
+              <option value="5" data-min="15" data-max="23" data-i18n="opt5y">5년 (15%~23%)</option>
             </select>
           </div>
           <div>
-            <label class="stat-label" for="sim-rate">적용 연이율 (%)</label>
-            <input type="number" id="sim-rate" class="input-field" value="8" min="2" max="35" step="0.5" />
+            <label class="stat-label" for="calc-rate" data-i18n="calcRateLabel">적용 연이율 (%)</label>
+            <input type="number" id="calc-rate" class="input-box" value="8" min="2" max="35" step="0.5" />
           </div>
         </div>
-        <div class="sim-result">
-          <span>예상 이자: <strong id="sim-interest-out" style="color: var(--accent-emerald);">₩ 800,000</strong></span>
-          <span>예상 만기 수령액: <strong id="sim-total-out" style="color: var(--accent-gold);">₩ 10,800,000</strong></span>
-          <span>중도해지(2%) 이자: <strong id="sim-early-out" style="color: var(--accent-amber);">₩ 100,000</strong></span>
+        <div class="calc-summary">
+          <span><span data-i18n="outIntLabel">예상 이자:</span> <strong id="out-int" style="color: var(--emerald);">₩ 800,000</strong></span>
+          <span><span data-i18n="outTotLabel">예상 만기 수령액:</span> <strong id="out-tot" style="color: var(--gold);">₩ 10,800,000</strong></span>
+          <span><span data-i18n="outEarlyLabel">중도해지(2%) 이자:</span> <strong id="out-early" style="color: var(--amber);">₩ 100,000</strong></span>
         </div>
       </div>
     </section>
 
-    <!-- 3. 웹3 이율 SECTION -->
+    <!-- 3. 웹3 이율 -->
     <section id="section-web3-rates" class="page-section">
       <div class="section-header">
-        <h2 class="section-title" id="ui-web3-title">웹3 유동성 및 스테이킹 이율</h2>
-        <span class="section-sub" id="ui-web3-sub">유동성 풀 7 : 예치 3 비율 기반 웹3 수익률 안내</span>
+        <h2 class="section-title" data-i18n="web3RatesTitle">웹3 유동성 및 스테이킹 이율</h2>
+        <span class="section-sub" data-i18n="web3RatesSub">유동성 풀 7 : 예치 3 비율 기반</span>
       </div>
 
       <div class="rate-grid">
         <div class="rate-card">
-          <span class="rate-term">웹3 LP 스테이킹</span>
-          <span class="rate-range">12% ~ 21%</span>
-          <span class="rate-note">유동성 풀 70% 배분 기준</span>
+          <span class="rate-term" data-i18n="lpRateTitle">웹3 LP 스테이킹</span>
+          <span class="rate-val" style="color: var(--cyan);">12% ~ 21%</span>
+          <span class="rate-sub" data-i18n="lpRateSub">유동성 풀 70% 배분 기준</span>
         </div>
         <div class="rate-card">
-          <span class="rate-term">웹3 예치 연동</span>
-          <span class="rate-range">6% ~ 18%</span>
-          <span class="rate-note">예치 30% 배분 기준</span>
+          <span class="rate-term" data-i18n="w3DepRateTitle">웹3 예치 연동</span>
+          <span class="rate-val" style="color: var(--emerald);">6% ~ 18%</span>
+          <span class="rate-sub" data-i18n="w3DepRateSub">예치 30% 배분 기준</span>
         </div>
         <div class="rate-card">
-          <span class="rate-term">웹3 기본소득(UBI) 풀</span>
-          <span class="rate-range">30%</span>
-          <span class="rate-note">순수익 UBI 배분 비율</span>
+          <span class="rate-term" data-i18n="w3UbiRateTitle">웹3 UBI 배분 풀</span>
+          <span class="rate-val" style="color: var(--violet);">30%</span>
+          <span class="rate-sub" data-i18n="w3UbiRateSub">순수익 UBI 배분 기준</span>
         </div>
       </div>
     </section>
 
-    <!-- 4. 전체 SECTION -->
+    <!-- 4. 전체 -->
     <section id="section-all" class="page-section">
       <div class="section-header">
-        <h2 class="section-title" id="ui-all-title">전체 메뉴</h2>
-        <span class="section-sub" id="ui-all-sub">HKWB · HK-BANK 문서, 규정, 관리 및 설정 항목</span>
+        <h2 class="section-title" data-i18n="allTitle">전체 메뉴</h2>
+        <span class="section-sub" data-i18n="allSub">문서, 규정, 내역 및 설정</span>
       </div>
 
       <div class="menu-grid">
         <div class="menu-card">
           <div>
-            <h3 class="menu-card-title">백서 50선</h3>
-            <p class="menu-card-desc">HKWB 디지털 뱅킹, UBI 분배 구조, 웹3 금융 아키텍처 핵심 요약 50선</p>
+            <h3 class="action-title" data-i18n="docWpTitle">백서 50선</h3>
+            <p class="action-desc" data-i18n="docWpDesc">HKWB 구조, UBI 배분, 웹3 금융 핵심 요약</p>
           </div>
-          <button type="button" class="btn btn-gold" data-open-doc="whitepaper">백서 열기</button>
+          <button type="button" class="btn btn-gold" data-doc="whitepaper" data-i18n="docWpBtn">백서 열기</button>
         </div>
 
         <div class="menu-card">
           <div>
-            <h3 class="menu-card-title">FAQ 20선</h3>
-            <p class="menu-card-desc">계좌 운용, 가변이율, 중도해지 2%, 추천인(ljw2358) 및 지원 안내</p>
+            <h3 class="action-title" data-i18n="docFaqTitle">FAQ 20선</h3>
+            <p class="action-desc" data-i18n="docFaqDesc">가변이율, 중도해지 2%, 추천인 ljw2358 안내</p>
           </div>
-          <button type="button" class="btn btn-cyan" data-open-doc="faq">FAQ 열기</button>
+          <button type="button" class="btn btn-cyan" data-doc="faq" data-i18n="docFaqBtn">FAQ 열기</button>
         </div>
 
         <div class="menu-card">
           <div>
-            <h3 class="menu-card-title">이용약관 &amp; 개인정보처리방침</h3>
-            <p class="menu-card-desc">서비스 이용약관 및 개인정보 보호·동의 원칙 안내</p>
+            <h3 class="action-title" data-i18n="docTermsTitle">이용약관 &amp; 개인정보처리방침</h3>
+            <p class="action-desc" data-i18n="docTermsDesc">서비스 이용약관 및 개인정보 보호 기준</p>
           </div>
-          <button type="button" class="btn btn-slate" data-open-doc="terms">약관 보기</button>
+          <button type="button" class="btn btn-violet" data-doc="terms" data-i18n="docTermsBtn">약관 보기</button>
         </div>
 
         <div class="menu-card">
           <div>
-            <h3 class="menu-card-title">AML 규정 &amp; 가변이율 정책</h3>
-            <p class="menu-card-desc">자금세탁방지(AML) 기준 및 ASI 삐니 가변이율 고시 기준</p>
+            <h3 class="action-title" data-i18n="docAmlTitle">AML 규정 &amp; 가변이율 정책</h3>
+            <p class="action-desc" data-i18n="docAmlDesc">자금세탁방지(AML) 및 ASI 삐니 이율 고시 기준</p>
           </div>
-          <button type="button" class="btn btn-emerald" data-open-doc="aml">규정 보기</button>
+          <button type="button" class="btn btn-emerald" data-doc="aml" data-i18n="docAmlBtn">규정 보기</button>
         </div>
 
         <div class="menu-card">
           <div>
-            <h3 class="menu-card-title">사용자 관리 &amp; 거래 내역</h3>
-            <p class="menu-card-desc">계정 프로필, 추천인 코드 확인 및 최근 입출금·송금 내역 조회</p>
+            <h3 class="action-title" data-i18n="docHistTitle">사용자 관리 &amp; 거래 내역</h3>
+            <p class="action-desc" data-i18n="docHistDesc">계정 정보 및 최근 입금·송금·예치·적금·대출 내역</p>
           </div>
-          <button type="button" class="btn btn-gold" data-open-doc="history">내역 조회</button>
+          <button type="button" class="btn btn-amber" data-doc="history" data-i18n="docHistBtn">내역 조회</button>
         </div>
 
         <div class="menu-card">
           <div>
-            <h3 class="menu-card-title">고객 지원 &amp; 앱 설정</h3>
-            <p class="menu-card-desc">공식 메일(support@hkwb.world), 언어 및 화면 표시 설정</p>
+            <h3 class="action-title" data-i18n="docSetTitle">고객 지원 &amp; 앱 설정</h3>
+            <p class="action-desc" data-i18n="docSetDesc">support@hkwb.world 및 언어·미디어 설정</p>
           </div>
-          <button type="button" class="btn btn-rose" data-open-doc="settings">설정 열기</button>
+          <button type="button" class="btn btn-rose" data-doc="settings" data-i18n="docSetBtn">설정 열기</button>
         </div>
       </div>
 
-      <div id="doc-drawer" class="doc-drawer">
-        <h3 id="doc-drawer-title" class="action-title">백서 50선 주요 항목</h3>
-        <div id="doc-drawer-list" class="doc-list">
-          <div class="doc-item"><strong>01. HKWB 모체 구조:</strong> 웹3 기반 모체와 HK-BANK 인터넷 뱅킹의 유기적 연동 구조</div>
-          <div class="doc-item"><strong>02. 순수익 배분 원칙:</strong> UBI 30%, 회사 경영비 30%, HK 사회재단 최대 30% 배분 체계</div>
-          <div class="doc-item"><strong>03. 유동성 운용 비율:</strong> 유동성 풀 7 대 예치 3 비율로 안정성과 유동성을 동시에 확보</div>
-          <div class="doc-item"><strong>04. 다국어 글로벌 접근성:</strong> 20개국어 및 글로벌 다국어 지원을 통한 모국어 금융 접근</div>
-        </div>
+      <div id="doc-panel" class="doc-panel">
+        <h3 id="doc-title" class="action-title" data-i18n="docPanelTitle">백서 50선 주요 항목</h3>
+        <div id="doc-list" class="doc-list"></div>
       </div>
     </section>
 
     <!-- ASI 컨설팅 & 고객센터 삐니 -->
-    <section class="asi-panel" aria-label="ASI 컨설팅 및 고객센터 삐니">
-      <div class="asi-header">
+    <section class="asi-box" aria-label="ASI 컨설팅 및 고객센터 삐니">
+      <div class="asi-top">
         <div>
-          <h2 class="section-title" id="ui-asi-title">ASI 컨설팅 &amp; 고객센터 삐니</h2>
-          <p class="section-sub" id="ui-asi-sub">이율 변동, 예치 계산, 송금·입금 안내 및 HKWB 서비스 문의를 지원합니다.</p>
+          <h2 class="section-title" data-i18n="asiTitle">ASI 컨설팅 &amp; 고객센터 삐니</h2>
+          <p class="section-sub" data-i18n="asiSub">송금·입금·예치·적금·대출, 이율, 웹3·YouTube·TikTok 안내</p>
         </div>
-        <span class="asi-badge">ASI 삐니 온라인</span>
+        <span class="asi-tag" id="asi-lang-badge">ASI 삐니 · KO</span>
       </div>
 
-      <div id="chat-log" class="chat-log">
-        <div class="chat-msg bot">
-          안녕하세요, 혜공 형님. ASI 고객센터 삐니입니다. 가변이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%, 중도해지 2%), 송금·입금, 전체 메뉴에 대해 무엇이든 물어보세요.
-        </div>
-      </div>
+      <div id="chat-box" class="chat-box"></div>
 
-      <div class="chat-input-row">
-        <input type="text" id="chat-input" class="input-field" placeholder="삐니에게 질문 입력 (예: 5년 이율, 송금 방법, 추천인)" />
-        <button type="button" class="btn btn-cyan" id="btn-chat-send">질문 전송</button>
+      <div class="control-row">
+        <input type="text" id="chat-input" class="input-box" data-i18n-placeholder="chatPlaceholder" placeholder="삐니에게 문의 입력" />
+        <button type="button" class="btn btn-cyan" id="btn-chat" data-i18n="chatBtn">질문 전송</button>
       </div>
     </section>
   </div>
 
   <!-- Fixed Bottom Square Navigation Bar -->
   <nav class="bottom-nav" aria-label="하단 고정 메뉴">
-    <button type="button" class="bottom-tab active" data-tab="home" id="nav-home">홈</button>
-    <button type="button" class="bottom-tab" data-tab="rates" id="nav-rates">이율</button>
-    <button type="button" class="bottom-tab" data-tab="web3-rates" id="nav-web3-rates">웹3 이율</button>
-    <button type="button" class="bottom-tab" data-tab="all" id="nav-all">전체</button>
+    <button type="button" class="nav-btn active" data-tab="home" id="tab-home" data-i18n="navHome">홈</button>
+    <button type="button" class="nav-btn" data-tab="rates" id="tab-rates" data-i18n="navRates">이율</button>
+    <button type="button" class="nav-btn" data-tab="web3-rates" id="tab-web3-rates" data-i18n="navWeb3">웹3 이율</button>
+    <button type="button" class="nav-btn" data-tab="all" id="tab-all" data-i18n="navAll">전체</button>
   </nav>
 
   <script>
     (function () {
+      const LANGUAGES_60 = [
+        { code: "ko", name: "한국어 (Korean)" },
+        { code: "en", name: "English" },
+        { code: "zh-CN", name: "简体中文" },
+        { code: "zh-TW", name: "繁體中文" },
+        { code: "ja", name: "日本語" },
+        { code: "es", name: "Español" },
+        { code: "fr", name: "Français" },
+        { code: "de", name: "Deutsch" },
+        { code: "vi", name: "Tiếng Việt" },
+        { code: "th", name: "ไทย" },
+        { code: "id", name: "Bahasa Indonesia" },
+        { code: "ms", name: "Bahasa Melayu" },
+        { code: "ru", name: "Русский" },
+        { code: "ar", name: "العربية" },
+        { code: "pt", name: "Português" },
+        { code: "hi", name: "हिन्दी" },
+        { code: "it", name: "Italiano" },
+        { code: "tr", name: "Türkçe" },
+        { code: "mn", name: "Монгол" },
+        { code: "uz", name: "Oʻzbek" },
+        { code: "kk", name: "Қазақ тілі" },
+        { code: "tg", name: "Тоҷикӣ" },
+        { code: "ky", name: "Кыргызча" },
+        { code: "fa", name: "فارسی" },
+        { code: "ur", name: "اردو" },
+        { code: "bn", name: "বাংলা" },
+        { code: "ta", name: "தமிழ்" },
+        { code: "te", name: "తెలుగు" },
+        { code: "mr", name: "मराठी" },
+        { code: "gu", name: "ગુજરાતી" },
+        { code: "pa", name: "ਪੰਜਾਬੀ" },
+        { code: "ne", name: "नेपाली" },
+        { code: "si", name: "සිංහල" },
+        { code: "km", name: "ខ្មែរ" },
+        { code: "lo", name: "ລາວ" },
+        { code: "my", name: "မြန်မာ" },
+        { code: "tl", name: "Filipino" },
+        { code: "sw", name: "Kiswahili" },
+        { code: "am", name: "አማርኛ" },
+        { code: "ha", name: "Hausa" },
+        { code: "yo", name: "Yorùbá" },
+        { code: "ig", name: "Igbo" },
+        { code: "zu", name: "isiZulu" },
+        { code: "af", name: "Afrikaans" },
+        { code: "nl", name: "Nederlands" },
+        { code: "sv", name: "Svenska" },
+        { code: "no", name: "Norsk" },
+        { code: "da", name: "Dansk" },
+        { code: "fi", name: "Suomi" },
+        { code: "pl", name: "Polski" },
+        { code: "cs", name: "Čeština" },
+        { code: "sk", name: "Slovenčina" },
+        { code: "hu", name: "Magyar" },
+        { code: "ro", name: "Română" },
+        { code: "bg", name: "Български" },
+        { code: "uk", name: "Українська" },
+        { code: "el", name: "Ελληνικά" },
+        { code: "he", name: "עברית" },
+        { code: "sr", name: "Српски" },
+        { code: "hr", name: "Hrvatski" }
+      ];
+
+      const DICT = {
+        ko: {
+          brandTitle: "HK-BANK 디지털 뱅킹",
+          langLabel: "언어 (60개국어)",
+          dashTitle: "계좌 자산 대시보드",
+          dashSub: "추천인 ljw2358 · support@hkwb.world",
+          pillUbi: "UBI 30%",
+          pillOps: "회사 경영비 30%",
+          pillFound: "HK 사회재단 최대 30%",
+          pillRatio: "유동성 풀 7 : 예치 3",
+          cashLabel: "종합 현금 자산",
+          cashNote: "HK-BANK 디지털 통합 잔고",
+          piLabel: "파이코인 연동 자산",
+          piNote: "계좌 원장 연동 잔고",
+          intLabel: "실시간 누적 이자",
+          intNote: "초단위 실시간 누적",
+          actTitle: "핵심 뱅킹 기능",
+          actSub: "송금·입금·예치·적금·대출·파이코인/이자",
+          transferTitle: "즉시 송금",
+          transferDesc: "계좌 또는 추천인(ljw2358) 네트워크로 송금합니다.",
+          transferPlaceholder: "송금 금액 (KRW)",
+          transferBtn: "송금하기",
+          depositTitle: "계좌 입금",
+          depositDesc: "기본 계좌에 현금 잔고를 입금합니다.",
+          depositPlaceholder: "입금 금액 (KRW)",
+          depositBtn: "입금하기",
+          termTitle: "기간별 예치",
+          termDesc: "선택 기간의 가변이율 조건으로 예치합니다.",
+          termPlaceholder: "예치 금액 (KRW)",
+          termBtn: "예치하기",
+          savingTitle: "정기 적금",
+          savingDesc: "목표 기간 동안 적립식 계좌로 납입합니다.",
+          savingPlaceholder: "적금 납입액 (KRW)",
+          savingBtn: "적금 납입",
+          loanTitle: "대출 신청",
+          loanDesc: "심사 기준에 따라 대출 한도를 신청하고 입금받습니다.",
+          loanPlaceholder: "대출 신청액 (KRW)",
+          loanBtn: "대출 신청",
+          piManageTitle: "파이코인 & 이자 관리",
+          piManageDesc: "파이코인 수량을 확인하거나 누적 이자를 수령합니다.",
+          piCheckBtn: "수량 확인",
+          claimBtn: "이자 수령",
+          channelTitle: "웹3 채널 및 미디어 연동",
+          channelSub: "웹3 포털 · YouTube · TikTok",
+          web3ChName: "웹3 포털 (HKWB)",
+          web3ChBtn: "연결 확인",
+          ytChName: "YouTube 채널",
+          ytChSub: "HKWB 공식 영상 및 안내 콘텐츠",
+          ytChBtn: "YouTube 열기",
+          ttChName: "TikTok 피드",
+          ttChSub: "HKWB 쇼츠 및 실시간 소식",
+          ttChBtn: "TikTok 열기",
+          ratesTitle: "가변 예치 이율 안내",
+          ratesSub: "ASI 삐니 가변 고시 · 중도해지 이율 2%",
+          term6m: "6개월 예치",
+          term1y: "1년 예치",
+          term2y: "2년 예치",
+          term3y: "3년 예치",
+          term5y: "5년 예치",
+          rateNoteVar: "가변 이율 · 중도해지 2%",
+          calcTitle: "예상 만기 이자 계산기",
+          calcPrincipalLabel: "예치 원금 (KRW)",
+          calcPeriodLabel: "예치 기간",
+          calcRateLabel: "적용 연이율 (%)",
+          opt6m: "6개월 (4%~7%)",
+          opt1y: "1년 (6%~10%)",
+          opt2y: "2년 (8%~14%)",
+          opt3y: "3년 (10%~18%)",
+          opt5y: "5년 (15%~23%)",
+          outIntLabel: "예상 이자:",
+          outTotLabel: "예상 만기 수령액:",
+          outEarlyLabel: "중도해지(2%) 이자:",
+          web3RatesTitle: "웹3 유동성 및 스테이킹 이율",
+          web3RatesSub: "유동성 풀 7 : 예치 3 비율 기반",
+          lpRateTitle: "웹3 LP 스테이킹",
+          lpRateSub: "유동성 풀 70% 배분 기준",
+          w3DepRateTitle: "웹3 예치 연동",
+          w3DepRateSub: "예치 30% 배분 기준",
+          w3UbiRateTitle: "웹3 UBI 배분 풀",
+          w3UbiRateSub: "순수익 UBI 배분 기준",
+          allTitle: "전체 메뉴",
+          allSub: "문서, 규정, 내역 및 설정",
+          docWpTitle: "백서 50선",
+          docWpDesc: "HKWB 구조, UBI 배분, 웹3 금융 핵심 요약",
+          docWpBtn: "백서 열기",
+          docFaqTitle: "FAQ 20선",
+          docFaqDesc: "가변이율, 중도해지 2%, 추천인 ljw2358 안내",
+          docFaqBtn: "FAQ 열기",
+          docTermsTitle: "이용약관 & 개인정보처리방침",
+          docTermsDesc: "서비스 이용약관 및 개인정보 보호 기준",
+          docTermsBtn: "약관 보기",
+          docAmlTitle: "AML 규정 & 가변이율 정책",
+          docAmlDesc: "자금세탁방지(AML) 및 ASI 삐니 이율 고시 기준",
+          docAmlBtn: "규정 보기",
+          docHistTitle: "사용자 관리 & 거래 내역",
+          docHistDesc: "계정 정보 및 최근 입금·송금·예치·적금·대출 내역",
+          docHistBtn: "내역 조회",
+          docSetTitle: "고객 지원 & 앱 설정",
+          docSetDesc: "support@hkwb.world 및 언어·미디어 설정",
+          docSetBtn: "설정 열기",
+          docPanelTitle: "백서 50선 주요 항목",
+          asiTitle: "ASI 컨설팅 & 고객센터 삐니",
+          asiSub: "송금·입금·예치·적금·대출, 이율, 웹3·YouTube·TikTok 안내",
+          chatPlaceholder: "삐니에게 문의 입력",
+          chatBtn: "질문 전송",
+          navHome: "홈",
+          navRates: "이율",
+          navWeb3: "웹3 이율",
+          navAll: "전체",
+          greeting: "안녕하세요, 혜공 형님. ASI 고객센터 삐니입니다. 송금·입금·예치·적금·대출, 가변이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%, 중도해지 2%), 웹3·YouTube·TikTok 안내를 지원합니다."
+        },
+        en: {
+          brandTitle: "HK-BANK Digital Banking",
+          langLabel: "Language (60)",
+          dashTitle: "Account Asset Dashboard",
+          dashSub: "Referral ljw2358 · support@hkwb.world",
+          pillUbi: "UBI 30%",
+          pillOps: "Operations 30%",
+          pillFound: "HK Foundation up to 30%",
+          pillRatio: "Liquidity Pool 7 : Deposit 3",
+          cashLabel: "Total Cash Balance",
+          cashNote: "HK-BANK Unified Digital Balance",
+          piLabel: "Linked Pi Balance",
+          piNote: "Connected Ledger Balance",
+          intLabel: "Accrued Interest",
+          intNote: "Real-time per-second accrual",
+          actTitle: "Core Banking Actions",
+          actSub: "Transfer · Deposit · Term · Saving · Loan · Pi/Interest",
+          transferTitle: "Instant Transfer",
+          transferDesc: "Send funds across accounts or referral network (ljw2358).",
+          transferPlaceholder: "Amount (KRW)",
+          transferBtn: "Send Funds",
+          depositTitle: "Account Deposit",
+          depositDesc: "Deposit cash into your primary account.",
+          depositPlaceholder: "Amount (KRW)",
+          depositBtn: "Deposit",
+          termTitle: "Term Deposit",
+          termDesc: "Place funds under variable term rates.",
+          termPlaceholder: "Amount (KRW)",
+          termBtn: "Deposit Term",
+          savingTitle: "Installment Saving",
+          savingDesc: "Contribute funds into a scheduled saving plan.",
+          savingPlaceholder: "Saving Amount (KRW)",
+          savingBtn: "Save Funds",
+          loanTitle: "Loan Application",
+          loanDesc: "Apply for a loan and credit funds upon approval.",
+          loanPlaceholder: "Loan Amount (KRW)",
+          loanBtn: "Apply Loan",
+          piManageTitle: "Pi & Interest Control",
+          piManageDesc: "Check Pi balance or claim accrued interest.",
+          piCheckBtn: "Check Pi",
+          claimBtn: "Claim Interest",
+          channelTitle: "Web3 & Media Channels",
+          channelSub: "Web3 Portal · YouTube · TikTok",
+          web3ChName: "Web3 Portal (HKWB)",
+          web3ChBtn: "Verify Link",
+          ytChName: "YouTube Channel",
+          ytChSub: "HKWB official videos & guides",
+          ytChBtn: "Open YouTube",
+          ttChName: "TikTok Feed",
+          ttChSub: "HKWB short updates",
+          ttChBtn: "Open TikTok",
+          ratesTitle: "Variable Deposit Rates",
+          ratesSub: "ASI Bini variable notice · Early exit 2%",
+          term6m: "6 Months",
+          term1y: "1 Year",
+          term2y: "2 Years",
+          term3y: "3 Years",
+          term5y: "5 Years",
+          rateNoteVar: "Variable · Early exit 2%",
+          calcTitle: "Maturity Interest Calculator",
+          calcPrincipalLabel: "Principal (KRW)",
+          calcPeriodLabel: "Term",
+          calcRateLabel: "Annual Rate (%)",
+          opt6m: "6M (4%~7%)",
+          opt1y: "1Y (6%~10%)",
+          opt2y: "2Y (8%~14%)",
+          opt3y: "3Y (10%~18%)",
+          opt5y: "5Y (15%~23%)",
+          outIntLabel: "Est. Interest:",
+          outTotLabel: "Est. Maturity Total:",
+          outEarlyLabel: "Early Exit (2%):",
+          web3RatesTitle: "Web3 Liquidity & Staking Rates",
+          web3RatesSub: "Liquidity Pool 7 : Deposit 3 ratio",
+          lpRateTitle: "Web3 LP Staking",
+          lpRateSub: "70% Liquidity Pool allocation",
+          w3DepRateTitle: "Web3 Term Link",
+          w3DepRateSub: "30% Deposit allocation",
+          w3UbiRateTitle: "Web3 UBI Pool",
+          w3UbiRateSub: "Net profit UBI allocation",
+          allTitle: "All Menu",
+          allSub: "Documents, rules, history & settings",
+          docWpTitle: "50 Whitepapers",
+          docWpDesc: "HKWB architecture, UBI & Web3 finance",
+          docWpBtn: "Open Whitepapers",
+          docFaqTitle: "20 FAQs",
+          docFaqDesc: "Rates, 2% early exit & referral ljw2358",
+          docFaqBtn: "Open FAQ",
+          docTermsTitle: "Terms & Privacy Policy",
+          docTermsDesc: "Service terms & privacy standards",
+          docTermsBtn: "View Terms",
+          docAmlTitle: "AML Rules & Rate Policy",
+          docAmlDesc: "Anti-money laundering & ASI Bini rates",
+          docAmlBtn: "View Policy",
+          docHistTitle: "User & Transaction Log",
+          docHistDesc: "Account details & recent activity",
+          docHistBtn: "View Log",
+          docSetTitle: "Support & App Settings",
+          docSetDesc: "support@hkwb.world & media links",
+          docSetBtn: "Open Settings",
+          docPanelTitle: "50 Whitepapers Highlights",
+          asiTitle: "ASI Consulting & Support Bini",
+          asiSub: "Transfers, deposits, savings, loans, rates, Web3, YouTube & TikTok",
+          chatPlaceholder: "Ask Bini",
+          chatBtn: "Send",
+          navHome: "Home",
+          navRates: "Rates",
+          navWeb3: "Web3 Rates",
+          navAll: "All",
+          greeting: "Welcome. ASI Support Bini is active. Ask about transfers, deposits, savings, loans, variable rates (6M 4~7%, 1Y 6~10%, 2Y 8~14%, 3Y 10~18%, 5Y 15~23%, early exit 2%), Web3, YouTube, or TikTok."
+        }
+      };
+
       const state = {
         cash: 12840000,
+        saving: 0,
+        loan: 0,
         pi: 11778.8954,
         interest: 482659.0271,
         lang: "ko",
@@ -982,211 +1192,88 @@
         ]
       };
 
-      const i18n = {
-        ko: {
-          brandTitle: "HK-BANK 디지털 뱅킹 & 차세대 금융",
-          ref: "추천인 코드: ljw2358",
-          support: "문의: support@hkwb.world",
-          links: "웹3 포털: hkwb.world · HK-BANK: ljw2358.github.io/HK-BANK",
-          langLabel: "언어 선택 (20개국어)",
-          dashTitle: "계좌 자산 대시보드",
-          dashSub: "수익 배분 원칙: UBI 30% · 회사 경영비 30% · HK 사회재단 최대 30%",
-          cashLabel: "종합 현금 자산",
-          cashDesc: "HK-BANK 디지털 발행 통합 잔고",
-          piLabel: "파이코인 연동 자산",
-          piDesc: "계좌 연결 원장 연동 잔고",
-          interestLabel: "실시간 누적 이자",
-          interestDesc: "초단위 실시간 누적 반영",
-          actionsTitle: "핵심 뱅킹 기능",
-          actionsSub: "각 기능별 전용 버튼으로 즉시 처리",
-          transferTitle: "즉시 송금",
-          transferDesc: "계좌 또는 추천인(ljw2358) 네트워크로 KRW 금액을 전송합니다.",
-          transferBtn: "송금하기",
-          depositTitle: "계좌 입금",
-          depositDesc: "기본 계좌에 현금 잔고를 충전하고 실시간 이자 반영을 시작합니다.",
-          depositBtn: "입금하기",
-          termTitle: "기간별 예치",
-          termDesc: "선택 기간의 가변이율 조건으로 예치 자산을 운용합니다.",
-          termBtn: "예치하기",
-          piCheckBtn: "수량 확인",
-          interestClaimBtn: "이자 수령",
-          ratesTitle: "가변 예치 이율 안내",
-          ratesSub: "ASI 삐니가 시장 및 운용 지표에 따라 가변 이율을 수시 고시합니다 (중도해지 이율 2%)",
-          web3Title: "웹3 유동성 및 스테이킹 이율",
-          web3Sub: "유동성 풀 7 : 예치 3 비율 기반 웹3 수익률 안내",
-          allTitle: "전체 메뉴",
-          allSub: "HKWB · HK-BANK 문서, 규정, 관리 및 설정 항목",
-          asiTitle: "ASI 컨설팅 & 고객센터 삐니",
-          asiSub: "이율 변동, 예치 계산, 송금·입금 안내 및 HKWB 서비스 문의를 지원합니다.",
-          navHome: "홈",
-          navRates: "이율",
-          navWeb3: "웹3 이율",
-          navAll: "전체"
-        },
-        en: {
-          brandTitle: "HK-BANK Digital Banking & Next-Gen Finance",
-          ref: "Referral ID: ljw2358",
-          support: "Support: support@hkwb.world",
-          links: "Web3 Portal: hkwb.world · HK-BANK: ljw2358.github.io/HK-BANK",
-          langLabel: "Language (20 Languages)",
-          dashTitle: "Account Asset Dashboard",
-          dashSub: "Profit Allocation: UBI 30% · Operations 30% · HK Foundation up to 30%",
-          cashLabel: "Total Cash Assets",
-          cashDesc: "HK-BANK Integrated Digital Balance",
-          piLabel: "Linked Pi Balance",
-          piDesc: "Connected Ledger Balance",
-          interestLabel: "Accrued Interest",
-          interestDesc: "Real-time per-second accrual",
-          actionsTitle: "Core Banking Actions",
-          actionsSub: "Dedicated action buttons per operation",
-          transferTitle: "Instant Transfer",
-          transferDesc: "Send KRW across accounts or referral network (ljw2358).",
-          transferBtn: "Send Funds",
-          depositTitle: "Account Deposit",
-          depositDesc: "Add cash balance to your primary account.",
-          depositBtn: "Add Deposit",
-          termTitle: "Term Placement",
-          termDesc: "Allocate funds under variable term interest rates.",
-          termBtn: "Place Term",
-          piCheckBtn: "Check Balance",
-          interestClaimBtn: "Claim Interest",
-          ratesTitle: "Variable Deposit Rates",
-          ratesSub: "ASI Bini updates variable rates dynamically (Early termination rate: 2%)",
-          web3Title: "Web3 Liquidity & Staking Rates",
-          web3Sub: "Based on Liquidity Pool 7 : Deposit 3 ratio",
-          allTitle: "All Menu",
-          allSub: "HKWB & HK-BANK documents, rules, logs, and settings",
-          asiTitle: "ASI Consulting & Support Bini",
-          asiSub: "Ask about rates, term calculations, transfers, and HKWB services.",
-          navHome: "Home",
-          navRates: "Rates",
-          navWeb3: "Web3 Rates",
-          navAll: "All"
-        }
-      };
+      const langSelect = document.getElementById("lang-select");
+      LANGUAGES_60.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = item.code;
+        opt.textContent = `${idx + 1}. ${item.name}`;
+        langSelect.appendChild(opt);
+      });
 
-      const docContents = {
-        whitepaper: {
-          title: "백서 50선 주요 항목",
-          items: [
-            "<strong>01. HKWB 모체 구조:</strong> 웹3 기반 모체와 HK-BANK 인터넷 뱅킹의 유기적 연동 구조",
-            "<strong>02. 순수익 배분 원칙:</strong> UBI 30%, 회사 경영비 30%, HK 사회재단 최대 30% 배분 체계",
-            "<strong>03. 유동성 운용 비율:</strong> 유동성 풀 7 대 예치 3 비율로 안정성과 유동성을 확보",
-            "<strong>04. 글로벌 접근성:</strong> 20개국어 및 글로벌 다국어 지원을 통한 모국어 금융 접근"
-          ]
-        },
-        faq: {
-          title: "FAQ 20선 주요 질문",
-          items: [
-            "<strong>Q1. 가변 이율은 어떻게 적용되나요?</strong> 기간별 구간(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%) 내에서 ASI 삐니 고시 기준이 적용됩니다.",
-            "<strong>Q2. 중도 해지 시 이자는 어떻게 되나요?</strong> 중도 해지 이율은 2% 기준으로 안내됩니다.",
-            "<strong>Q3. 추천인 코드는 무엇인가요?</strong> 공식 추천인 코드는 ljw2358이며 문의 메일은 support@hkwb.world입니다.",
-            "<strong>Q4. 하단 메뉴는 어떻게 구성되어 있나요?</strong> 홈, 이율, 웹3 이율, 전체 네 개의 고정 네모 탭으로 구성됩니다."
-          ]
-        },
-        terms: {
-          title: "이용약관 & 개인정보처리방침",
-          items: [
-            "<strong>이용약관:</strong> HKWB 및 HK-BANK 서비스 이용 시 건전한 금융 거래 및 계정 보안을 준수해야 합니다.",
-            "<strong>개인정보처리방침:</strong> 개인정보 보호법 기준에 따라 수집 목적 범위 내에서만 정보를 처리하며 무단 유출·제공을 금지합니다."
-          ]
-        },
-        aml: {
-          title: "AML 규정 & 가변이율 정책",
-          items: [
-            "<strong>AML 규정:</strong> 이상 거래 모니터링 및 고객 확인 절차를 통해 자금세탁 위험을 예방합니다.",
-            "<strong>가변이율 정책:</strong> 6개월(4~7%), 1년(6~10%), 2년(8~14%), 3년(10~18%), 5년(15~23%) 및 중도해지 2% 원칙을 따릅니다."
-          ]
-        },
-        history: {
-          title: "사용자 관리 & 거래 내역",
-          items: state.logs.map((entry, idx) => `<strong>내역 #${idx + 1}:</strong> ${entry}`)
-        },
-        settings: {
-          title: "고객 지원 & 앱 설정",
-          items: [
-            "<strong>공식 고객지원:</strong> support@hkwb.world",
-            "<strong>추천인 코드:</strong> ljw2358",
-            "<strong>테마 설정:</strong> 블랙/다크 메탈 통일 테마 적용 완료"
-          ]
-        }
-      };
-
-      const toastEl = document.getElementById("status-toast");
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("visible");
+      function buildPackForLang(code, langName) {
+        if (DICT[code]) return DICT[code];
+        const base = DICT.en;
+        return {
+          ...base,
+          brandTitle: `HK-BANK Digital Banking · ${langName}`,
+          langLabel: `${langName} (60)`,
+          dashTitle: `Asset Dashboard · ${langName}`,
+          asiTitle: `ASI Consulting & Bini (${langName})`,
+          greeting: `[${langName}] ASI Bini active. Transfers, deposits, savings, loans, variable rates: 6M 4~7%, 1Y 6~10%, 2Y 8~14%, 3Y 10~18%, 5Y 15~23%, early exit 2%. Referral: ljw2358 · support@hkwb.world.`
+        };
       }
 
-      function formatKrw(num) {
-        return "₩ " + Math.round(num).toLocaleString("ko-KR");
+      const toastEl = document.getElementById("toast");
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add("show");
       }
 
-      function formatPreciseKrw(num) {
-        return "₩ " + num.toLocaleString("ko-KR", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      function fmtKrw(n) {
+        return "₩ " + Math.round(n).toLocaleString("ko-KR");
+      }
+
+      function fmtExactKrw(n) {
+        return "₩ " + n.toLocaleString("ko-KR", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
       }
 
       function renderBalances() {
-        document.getElementById("cash-balance").textContent = formatKrw(state.cash);
-        document.getElementById("pi-balance").textContent = state.pi.toLocaleString("ko-KR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + " π";
-        document.getElementById("accrued-interest").textContent = formatPreciseKrw(state.interest);
+        document.getElementById("cash-val").textContent = fmtKrw(state.cash);
+        document.getElementById("pi-val").textContent = state.pi.toLocaleString("ko-KR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + " π";
+        document.getElementById("int-val").textContent = fmtExactKrw(state.interest);
       }
 
-      function applyLanguage(langCode) {
-        state.lang = langCode;
-        const pack = i18n[langCode] || i18n.en;
-        const setText = (id, val) => {
-          const el = document.getElementById(id);
-          if (el && val) el.textContent = val;
-        };
-        setText("ui-brand-title", pack.brandTitle);
-        setText("ui-meta-ref", pack.ref);
-        setText("ui-meta-support", pack.support);
-        setText("ui-meta-links", pack.links);
-        setText("ui-lang-label", pack.langLabel);
-        setText("ui-dash-title", pack.dashTitle);
-        setText("ui-dash-sub", pack.dashSub);
-        setText("ui-stat-cash-label", pack.cashLabel);
-        setText("ui-stat-cash-desc", pack.cashDesc);
-        setText("ui-stat-pi-label", pack.piLabel);
-        setText("ui-stat-pi-desc", pack.piDesc);
-        setText("ui-stat-interest-label", pack.interestLabel);
-        setText("ui-stat-interest-desc", pack.interestDesc);
-        setText("ui-actions-title", pack.actionsTitle);
-        setText("ui-actions-sub", pack.actionsSub);
-        setText("ui-act-transfer-title", pack.transferTitle);
-        setText("ui-act-transfer-desc", pack.transferDesc);
-        setText("btn-transfer", pack.transferBtn);
-        setText("ui-act-deposit-title", pack.depositTitle);
-        setText("ui-act-deposit-desc", pack.depositDesc);
-        setText("btn-deposit", pack.depositBtn);
-        setText("ui-act-term-title", pack.termTitle);
-        setText("ui-act-term-desc", pack.termDesc);
-        setText("btn-term-deposit", pack.termBtn);
-        setText("btn-pi-check", pack.piCheckBtn);
-        setText("btn-interest-claim", pack.interestClaimBtn);
-        setText("ui-rates-title", pack.ratesTitle);
-        setText("ui-rates-sub", pack.ratesSub);
-        setText("ui-web3-title", pack.web3Title);
-        setText("ui-web3-sub", pack.web3Sub);
-        setText("ui-all-title", pack.allTitle);
-        setText("ui-all-sub", pack.allSub);
-        setText("ui-asi-title", pack.asiTitle);
-        setText("ui-asi-sub", pack.asiSub);
-        setText("nav-home", pack.navHome);
-        setText("nav-rates", pack.navRates);
-        setText("nav-web3-rates", pack.navWeb3);
-        setText("nav-all", pack.navAll);
+      const chatBox = document.getElementById("chat-box");
+      function addMsg(role, text) {
+        const div = document.createElement("div");
+        div.className = "chat-line " + role;
+        div.textContent = text;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
       }
 
-      document.getElementById("lang-select").addEventListener("change", (e) => {
-        const val = e.target.value;
-        applyLanguage(val);
-        showToast("선택된 언어 코드: " + val);
+      function applyAllTranslations(code) {
+        const meta = LANGUAGES_60.find((l) => l.code === code) || LANGUAGES_60[0];
+        const pack = buildPackForLang(meta.code, meta.name);
+        state.lang = meta.code;
+        document.documentElement.lang = meta.code.split("-")[0];
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (pack[key] !== undefined) {
+            el.textContent = pack[key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (pack[key] !== undefined) {
+            el.placeholder = pack[key];
+          }
+        });
+
+        document.getElementById("asi-lang-badge").textContent = `ASI 삐니 · ${meta.code.toUpperCase()}`;
+        chatBox.innerHTML = "";
+        addMsg("bot", pack.greeting);
+        renderDoc("whitepaper");
+        showToast(`[${meta.name}] 전체 화면 언어가 변환되었습니다.`);
+      }
+
+      langSelect.addEventListener("change", (e) => {
+        applyAllTranslations(e.target.value);
       });
 
-      // Bottom navigation switching
-      const tabs = document.querySelectorAll(".bottom-tab");
+      const navBtns = document.querySelectorAll(".nav-btn");
       const sections = {
         home: document.getElementById("section-home"),
         rates: document.getElementById("section-rates"),
@@ -1194,183 +1281,244 @@
         all: document.getElementById("section-all")
       };
 
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const target = tab.getAttribute("data-tab");
-          tabs.forEach((t) => t.classList.remove("active"));
-          tab.classList.add("active");
-          Object.keys(sections).forEach((key) => {
-            sections[key].classList.toggle("active", key === target);
+      navBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          navBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          Object.keys(sections).forEach((k) => {
+            sections[k].classList.toggle("active", k === target);
           });
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
       });
 
-      // Banking actions with distinct labels
       document.getElementById("btn-transfer").addEventListener("click", () => {
-        const input = document.getElementById("transfer-amount");
+        const input = document.getElementById("in-transfer");
         const amt = Number(input.value);
-        if (!amt || amt <= 0) {
-          showToast("송금할 금액을 입력해 주세요.");
-          return;
-        }
-        if (amt > state.cash) {
-          showToast("현금 잔고가 부족합니다.");
-          return;
-        }
+        if (!amt || amt <= 0) return showToast("송금할 금액을 입력해 주세요.");
+        if (amt > state.cash) return showToast("현금 잔고가 부족합니다.");
         state.cash -= amt;
-        state.logs.unshift(`송금 완료: ${formatKrw(amt)} (추천인 ljw2358 네트워크)`);
+        state.logs.unshift(`송금 완료: ${fmtKrw(amt)} (ljw2358)`);
         input.value = "";
         renderBalances();
-        showToast(`${formatKrw(amt)} 송금이 완료되었습니다.`);
+        showToast(`${fmtKrw(amt)} 송금이 완료되었습니다.`);
       });
 
       document.getElementById("btn-deposit").addEventListener("click", () => {
-        const input = document.getElementById("deposit-amount");
+        const input = document.getElementById("in-deposit");
         const amt = Number(input.value);
-        if (!amt || amt <= 0) {
-          showToast("입금할 금액을 입력해 주세요.");
-          return;
-        }
+        if (!amt || amt <= 0) return showToast("입금할 금액을 입력해 주세요.");
         state.cash += amt;
-        state.logs.unshift(`입금 완료: ${formatKrw(amt)}`);
+        state.logs.unshift(`입금 완료: ${fmtKrw(amt)}`);
         input.value = "";
         renderBalances();
-        showToast(`${formatKrw(amt)} 입금이 반영되었습니다.`);
+        showToast(`${fmtKrw(amt)} 입금이 반영되었습니다.`);
       });
 
-      document.getElementById("btn-term-deposit").addEventListener("click", () => {
-        const input = document.getElementById("term-amount");
+      document.getElementById("btn-term").addEventListener("click", () => {
+        const input = document.getElementById("in-term");
         const amt = Number(input.value);
-        if (!amt || amt <= 0) {
-          showToast("예치할 금액을 입력해 주세요.");
-          return;
-        }
-        if (amt > state.cash) {
-          showToast("예치 가능한 현금 잔고가 부족합니다.");
-          return;
-        }
+        if (!amt || amt <= 0) return showToast("예치할 금액을 입력해 주세요.");
+        if (amt > state.cash) return showToast("예치 가능한 현금 잔고가 부족합니다.");
         state.cash -= amt;
-        state.logs.unshift(`기간별 예치 등록: ${formatKrw(amt)}`);
+        state.logs.unshift(`기간별 예치 등록: ${fmtKrw(amt)}`);
         input.value = "";
         renderBalances();
-        showToast(`${formatKrw(amt)} 기간별 예치가 등록되었습니다.`);
+        showToast(`${fmtKrw(amt)} 기간별 예치가 등록되었습니다.`);
       });
 
-      document.getElementById("btn-pi-check").addEventListener("click", () => {
-        const estKrw = state.pi * 1200;
-        showToast(`연동 파이코인: ${state.pi.toFixed(4)} π (참고 환산 약 ${formatKrw(estKrw)})`);
+      document.getElementById("btn-saving").addEventListener("click", () => {
+        const input = document.getElementById("in-saving");
+        const amt = Number(input.value);
+        if (!amt || amt <= 0) return showToast("적금 납입액을 입력해 주세요.");
+        if (amt > state.cash) return showToast("현금 잔고가 부족합니다.");
+        state.cash -= amt;
+        state.saving += amt;
+        state.logs.unshift(`정기 적금 납입: ${fmtKrw(amt)} (누적 적금 ${fmtKrw(state.saving)})`);
+        input.value = "";
+        renderBalances();
+        showToast(`${fmtKrw(amt)} 정기 적금 납입이 완료되었습니다.`);
       });
 
-      document.getElementById("btn-interest-claim").addEventListener("click", () => {
+      document.getElementById("btn-loan").addEventListener("click", () => {
+        const input = document.getElementById("in-loan");
+        const amt = Number(input.value);
+        if (!amt || amt <= 0) return showToast("대출 신청액을 입력해 주세요.");
+        state.loan += amt;
+        state.cash += amt;
+        state.logs.unshift(`대출 신청 승인 및 입금: ${fmtKrw(amt)} (누적 대출 ${fmtKrw(state.loan)})`);
+        input.value = "";
+        renderBalances();
+        showToast(`${fmtKrw(amt)} 대출이 실행되어 계좌에 반영되었습니다.`);
+      });
+
+      document.getElementById("btn-pi").addEventListener("click", () => {
+        showToast(`연동 파이코인 수량: ${state.pi.toFixed(4)} π`);
+      });
+
+      document.getElementById("btn-claim").addEventListener("click", () => {
         const claimed = Math.floor(state.interest);
-        if (claimed <= 0) {
-          showToast("수령할 누적 이자가 아직 없습니다.");
-          return;
-        }
+        if (claimed <= 0) return showToast("수령할 누적 이자가 없습니다.");
         state.cash += claimed;
         state.interest -= claimed;
-        state.logs.unshift(`누적 이자 수령: ${formatKrw(claimed)}`);
+        state.logs.unshift(`누적 이자 수령: ${fmtKrw(claimed)}`);
         renderBalances();
-        showToast(`누적 이자 ${formatKrw(claimed)}를 현금 잔고로 수령했습니다.`);
+        showToast(`누적 이자 ${fmtKrw(claimed)}를 현금 잔고에 반영했습니다.`);
       });
 
-      // Interest calculator
-      const simPrincipal = document.getElementById("sim-principal");
-      const simPeriod = document.getElementById("sim-period");
-      const simRate = document.getElementById("sim-rate");
-
-      function updateSim() {
-        const p = Math.max(0, Number(simPrincipal.value) || 0);
-        const years = Number(simPeriod.value) || 1;
-        const r = Math.max(0, Number(simRate.value) || 0) / 100;
-        const interestAmt = p * r * years;
-        const totalAmt = p + interestAmt;
-        const earlyAmt = p * 0.02 * years;
-
-        document.getElementById("sim-interest-out").textContent = formatKrw(interestAmt);
-        document.getElementById("sim-total-out").textContent = formatKrw(totalAmt);
-        document.getElementById("sim-early-out").textContent = formatKrw(earlyAmt);
-      }
-
-      simPeriod.addEventListener("change", () => {
-        const opt = simPeriod.options[simPeriod.selectedIndex];
-        const minR = Number(opt.getAttribute("data-min"));
-        const maxR = Number(opt.getAttribute("data-max"));
-        simRate.value = ((minR + maxR) / 2).toFixed(1);
-        updateSim();
-      });
-
-      simPrincipal.addEventListener("input", updateSim);
-      simRate.addEventListener("input", updateSim);
-
-      // All menu document drawer
-      document.querySelectorAll("[data-open-doc]").forEach((btn) => {
+      // Web3, YouTube, TikTok buttons (형님 채널 URL로 교체 가능)
+      document.querySelectorAll("[data-channel]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const key = btn.getAttribute("data-open-doc");
-          const data = key === "history"
-            ? {
-                title: "사용자 관리 & 거래 내역",
-                items: state.logs.map((entry, i) => `<strong>내역 #${i + 1}:</strong> ${entry}`)
-              }
-            : docContents[key];
-          if (!data) return;
-          document.getElementById("doc-drawer-title").textContent = data.title;
-          document.getElementById("doc-drawer-list").innerHTML = data.items
-            .map((html) => `<div class="doc-item">${html}</div>`)
-            .join("");
+          const ch = btn.getAttribute("data-channel");
+          if (ch === "web3") {
+            showToast("웹3 포털(hkwb.world · ljw2358.github.io/HK-BANK) 연동 상태가 활성화되었습니다.");
+          } else if (ch === "youtube") {
+            window.open("https://www.youtube.com/@your-channel-id", "_blank", "noopener,noreferrer");
+            showToast("YouTube 채널 연결 창을 열었습니다.");
+          } else if (ch === "tiktok") {
+            window.open("https://www.tiktok.com/@your-tiktok-id", "_blank", "noopener,noreferrer");
+            showToast("TikTok 피드 연결 창을 열었습니다.");
+          }
         });
       });
 
-      // ASI 삐니 chat
-      const chatLog = document.getElementById("chat-log");
-      const chatInput = document.getElementById("chat-input");
+      const calcPrincipal = document.getElementById("calc-principal");
+      const calcPeriod = document.getElementById("calc-period");
+      const calcRate = document.getElementById("calc-rate");
 
-      function appendChat(sender, text) {
-        const div = document.createElement("div");
-        div.className = "chat-msg " + sender;
-        div.textContent = text;
-        chatLog.appendChild(div);
-        chatLog.scrollTop = chatLog.scrollHeight;
+      function updateCalc() {
+        const p = Math.max(0, Number(calcPrincipal.value) || 0);
+        const yr = Number(calcPeriod.value) || 1;
+        const r = Math.max(0, Number(calcRate.value) || 0) / 100;
+        const interestAmt = p * r * yr;
+        const totalAmt = p + interestAmt;
+        const earlyAmt = p * 0.02 * yr;
+
+        document.getElementById("out-int").textContent = fmtKrw(interestAmt);
+        document.getElementById("out-tot").textContent = fmtKrw(totalAmt);
+        document.getElementById("out-early").textContent = fmtKrw(earlyAmt);
       }
 
-      function replyBini(q) {
-        if (q.includes("이율") || q.includes("5년") || q.includes("해지")) {
+      calcPeriod.addEventListener("change", () => {
+        const opt = calcPeriod.options[calcPeriod.selectedIndex];
+        const minR = Number(opt.getAttribute("data-min"));
+        const maxR = Number(opt.getAttribute("data-max"));
+        calcRate.value = ((minR + maxR) / 2).toFixed(1);
+        updateCalc();
+      });
+
+      calcPrincipal.addEventListener("input", updateCalc);
+      calcRate.addEventListener("input", updateCalc);
+
+      const docMap = {
+        whitepaper: {
+          title: "백서 50선 주요 항목",
+          items: [
+            "<strong>01. HKWB 구조:</strong> 웹3 기반 모체와 HK-BANK 인터넷 뱅킹 연동",
+            "<strong>02. 수익 배분:</strong> UBI 30%, 회사 경영비 30%, HK 사회재단 최대 30%",
+            "<strong>03. 운용 비율:</strong> 유동성 풀 7 대 예치 3 비율 운용",
+            "<strong>04. 글로벌 확장:</strong> 60개국어 지원 및 YouTube·TikTok 채널 연동"
+          ]
+        },
+        faq: {
+          title: "FAQ 20선 주요 질문",
+          items: [
+            "<strong>Q1. 가변 이율 범위는 어떻게 되나요?</strong> 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%입니다.",
+            "<strong>Q2. 중도 해지 이율은 몇 퍼센트인가요?</strong> 중도 해지 이율은 2%입니다.",
+            "<strong>Q3. 추천인 코드와 공식 문의는 무엇인가요?</strong> 추천인 ljw2358, 문의 support@hkwb.world입니다."
+          ]
+        },
+        terms: {
+          title: "이용약관 & 개인정보처리방침",
+          items: [
+            "<strong>이용약관:</strong> 안전한 금융 서비스 이용 및 계정 보호 기준을 준수합니다.",
+            "<strong>개인정보처리방침:</strong> 수집 목적 범위 내에서만 안전하게 처리하며 무단 제공을 금합니다."
+          ]
+        },
+        aml: {
+          title: "AML 규정 & 가변이율 정책",
+          items: [
+            "<strong>AML 규정:</strong> 이상 거래 탐지 및 고객 확인 절차로 투명한 거래를 유지합니다.",
+            "<strong>가변이율 정책:</strong> ASI 삐니 고시 기준과 중도해지 2% 원칙을 적용합니다."
+          ]
+        },
+        settings: {
+          title: "고객 지원 & 앱 설정",
+          items: [
+            "<strong>공식 메일:</strong> support@hkwb.world",
+            "<strong>추천인 코드:</strong> ljw2358",
+            "<strong>연동 채널:</strong> 웹3 포털 · YouTube · TikTok"
+          ]
+        }
+      };
+
+      function renderDoc(key) {
+        const data = key === "history"
+          ? {
+              title: "사용자 관리 & 거래 내역",
+              items: state.logs.map((item, idx) => `<strong>#${idx + 1}</strong> ${item}`)
+            }
+          : docMap[key];
+        if (!data) return;
+        document.getElementById("doc-title").textContent = data.title;
+        document.getElementById("doc-list").innerHTML = data.items
+          .map((line) => `<div class="doc-item">${line}</div>`)
+          .join("");
+      }
+
+      document.querySelectorAll("[data-doc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderDoc(btn.getAttribute("data-doc"));
+        });
+      });
+
+      const chatInput = document.getElementById("chat-input");
+
+      function answerBini(q) {
+        if (q.includes("적금") || q.includes("saving")) {
+          return `현재 누적 적금 잔액은 ${fmtKrw(state.saving)}입니다. 홈 화면의 정기 적금 카드에서 바로 납입할 수 있습니다.`;
+        }
+        if (q.includes("대출") || q.includes("loan")) {
+          return `현재 누적 대출 금액은 ${fmtKrw(state.loan)}입니다. 홈 화면의 대출 신청 카드에서 신청액을 입력해 실행할 수 있습니다.`;
+        }
+        if (q.includes("이율") || q.includes("5년") || q.includes("해지") || q.includes("rate")) {
           return "가변 이율은 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%이며, 중도 해지 이율은 2%입니다.";
         }
-        if (q.includes("배분") || q.includes("ubi") || q.includes("재단")) {
-          return "순수익 배분 원칙은 UBI 30%, 회사 경영비 30%, HK 사회재단 최대 30%이며, 유동성 풀 7 대 예치 3 비율로 운용됩니다.";
+        if (q.includes("youtube") || q.includes("유튜브") || q.includes("tiktok") || q.includes("틱톡") || q.includes("웹3")) {
+          return "홈 화면의 웹3 포털, YouTube, TikTok 연동 버튼으로 바로 연결할 수 있습니다.";
         }
         if (q.includes("추천") || q.includes("ljw2358") || q.includes("문의") || q.includes("메일")) {
           return "추천인 코드는 ljw2358이며 공식 문의 창구는 support@hkwb.world입니다.";
         }
-        return "ASI 삐니가 확인했습니다. 현재 선택된 언어는 " + state.lang + "이며, 하단 '홈', '이율', '웹3 이율', '전체' 탭에서 상세 기능을 바로 이용하실 수 있습니다.";
+        return `ASI 삐니가 확인했습니다 (${state.lang}). 하단 홈, 이율, 웹3 이율, 전체 메뉴에서 원하시는 기능을 바로 선택해 보세요.`;
       }
 
-      document.getElementById("btn-chat-send").addEventListener("click", () => {
-        const text = chatInput.value.trim();
-        if (!text) return;
-        appendChat("user", text);
+      document.getElementById("btn-chat").addEventListener("click", () => {
+        const val = chatInput.value.trim();
+        if (!val) return;
+        addMsg("me", val);
         chatInput.value = "";
         setTimeout(() => {
-          appendChat("bot", replyBini(text.toLowerCase()));
+          addMsg("bot", answerBini(val.toLowerCase()));
         }, 120);
       });
 
       chatInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
-          document.getElementById("btn-chat-send").click();
+          document.getElementById("btn-chat").click();
         }
       });
 
-      // Gentle real-time interest increment
       setInterval(() => {
         state.interest += 0.0125;
         renderBalances();
       }, 1000);
 
       renderBalances();
-      updateSim();
+      updateCalc();
+      renderDoc("whitepaper");
+      addMsg("bot", DICT.ko.greeting);
     })();
   </script>
 </body>
