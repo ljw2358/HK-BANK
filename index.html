@@ -45,7 +45,7 @@
       color: var(--text-primary);
       line-height: 1.55;
       min-height: 100vh;
-      padding-bottom: 94px;
+      padding-bottom: 92px;
     }
 
     /* 상단 헤더 */
@@ -160,7 +160,7 @@
       box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
     }
 
-    /* 좌측 햄버거 드로어 */
+    /* 좌측 햄버거(삼선) 드로어 */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -177,7 +177,7 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: min(330px, 88vw);
+      width: min(335px, 88vw);
       height: 100vh;
       background: linear-gradient(180deg, #0f1b36 0%, #091124 100%);
       border-right: 1px solid rgba(56, 189, 248, 0.32);
@@ -295,7 +295,7 @@
       color: var(--text-secondary);
     }
 
-    /* 3대 자산 카드 (각 카드별 컬러 포인트) */
+    /* 3대 자산 카드 */
     .assets-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -657,59 +657,62 @@
       text-decoration: underline;
     }
 
-    /* 백서 · FAQ · 이용약관 · 개인정보 처리 방침 · AML 문서 허브 */
-    .doc-pill-bar {
+    /* 푸터 (이메일 입력 포트 + 공식 문의 + 정책 바로가기) */
+    .site-footer {
+      max-width: 1040px;
+      margin: 6px auto 0;
+      padding: 0 16px;
+    }
+
+    .footer-card {
+      background: linear-gradient(160deg, rgba(13, 24, 49, 0.95), rgba(7, 13, 28, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-email-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .footer-email-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(99, 179, 237, 0.18);
+      font-size: 12px;
+      color: var(--text-secondary);
     }
 
-    .doc-pill {
-      background: linear-gradient(135deg, #15264c, #0e1a35);
-      border: 1px solid rgba(99, 179, 237, 0.3);
-      color: var(--text-primary);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
+    .footer-link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-cyan);
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .doc-pill.active,
-    .doc-pill:hover {
-      border-color: var(--accent-cyan);
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(168, 85, 247, 0.24));
-      color: #ffffff;
-    }
-
-    .doc-viewer {
-      background: var(--bg-input);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .doc-viewer h4 {
-      color: var(--accent-cyan);
-      font-size: 15px;
-    }
-
-    .doc-viewer ul {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .doc-viewer strong {
-      color: #ffffff;
+      text-decoration: underline;
     }
 
     /* Web3 & 안경폰 탭 내부 그리드 */
@@ -794,11 +797,11 @@
       background: linear-gradient(180deg, rgba(34, 211, 238, 0.16), rgba(168, 85, 247, 0.08));
     }
 
-    /* 모달 */
+    /* 문서 모달 (백서 50선 / FAQ 20선 / 약관 / 개인정보 / AML) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 16, 0.8);
+      background: rgba(2, 6, 16, 0.82);
       z-index: 80;
       display: none;
       align-items: center;
@@ -811,13 +814,32 @@
     }
 
     .modal-card {
-      width: min(640px, 100%);
-      max-height: 84vh;
+      width: min(740px, 100%);
+      max-height: 85vh;
       overflow-y: auto;
       background: linear-gradient(165deg, #101f3f 0%, #091226 100%);
       border: 1px solid var(--border-accent);
       border-radius: var(--radius-lg);
       padding: 20px;
+    }
+
+    .doc-list-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .doc-entry {
+      background: rgba(8, 15, 32, 0.88);
+      border: 1px solid rgba(99, 179, 237, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .doc-entry strong {
+      color: var(--accent-cyan);
     }
   </style>
 </head>
@@ -826,7 +848,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <button id="menuOpenBtn" class="icon-btn" aria-label="메뉴 열기">☰</button>
+        <button id="menuOpenBtn" class="icon-btn" aria-label="삼선 메뉴 열기">☰</button>
         <div class="brand-block">
           <div class="brand-row">
             <span class="brand-title">HKWB</span>
@@ -854,19 +876,19 @@
     </div>
   </header>
 
-  <!-- 좌측 햄버거 드로어 -->
+  <!-- 좌측 햄버거(삼선) 드로어 -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="sideDrawer" class="drawer" aria-label="사이드 메뉴">
+  <aside id="sideDrawer" class="drawer" aria-label="삼선 메뉴">
     <div class="drawer-header">
-      <strong>HKWB 문서 &amp; 정책 메뉴</strong>
+      <strong>HKWB 삼선 메뉴</strong>
       <button id="menuCloseBtn" class="icon-btn" aria-label="메뉴 닫기">✕</button>
     </div>
-    <button class="drawer-menu-btn" onclick="openDocModal('whitepaper')">
-      <span>백서</span>
+    <button class="drawer-menu-btn" onclick="openDocModal('whitepaper50')">
+      <span>백서 50선 (50항목)</span>
       <span>→</span>
     </button>
-    <button class="drawer-menu-btn" onclick="openDocModal('faq')">
-      <span>FAQ</span>
+    <button class="drawer-menu-btn" onclick="openDocModal('faq20')">
+      <span>FAQ 20선 (20항목)</span>
       <span>→</span>
     </button>
     <button class="drawer-menu-btn" onclick="openDocModal('terms')">
@@ -890,7 +912,7 @@
 
   <!-- 메인 콘텐츠 -->
   <main class="container">
-    <!-- TAB 1: 홈 (기간별 예치 이율 안내는 '이율' 탭에서 제공하므로 홈에서는 제외) -->
+    <!-- TAB 1: 홈 (문서 섹션 및 기간별 예치 이율 안내는 제외) -->
     <section id="tab-home" class="tab-pane active">
       <!-- 3대 자산 카드 -->
       <div class="section-card">
@@ -1006,7 +1028,7 @@
 
         <div id="chatBox" class="chat-box">
           <div class="msg bot">
-            안녕하세요, 혜공 형님! <strong>ASI 고객센터 삐니</strong>입니다. 이율 고시, Web3 UBI 지급, 백서·약관·AML 문의 무엇이든 입력해 주세요.
+            안녕하세요, 혜공 형님! <strong>ASI 고객센터 삐니</strong>입니다. 이율 고시, Web3 UBI 지급, 백서 50선·FAQ 20선·이용약관·개인정보 처리 방침·AML 문의 무엇이든 입력해 주세요.
           </div>
         </div>
 
@@ -1032,24 +1054,6 @@
           <p class="section-sub">핵심 기능 요약, UBI 소식 및 실시간 업데이트 숏폼 콘텐츠</p>
           <a class="channel-link" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok 채널 바로가기 →</a>
         </div>
-      </div>
-
-      <!-- 백서 · FAQ · 이용약관 · 개인정보 처리 방침 · AML 통합 문서 섹션 -->
-      <div id="policyHubSection" class="section-card">
-        <div class="section-head">
-          <h2 class="section-title">백서 · FAQ · 이용약관 · 개인정보 처리 방침 · AML</h2>
-          <span class="section-sub">문서 탭을 눌러 본문을 바로 확인하세요</span>
-        </div>
-
-        <div class="doc-pill-bar">
-          <button class="doc-pill active" data-doc="whitepaper" onclick="selectInlineDoc('whitepaper')">백서</button>
-          <button class="doc-pill" data-doc="faq" onclick="selectInlineDoc('faq')">FAQ</button>
-          <button class="doc-pill" data-doc="terms" onclick="selectInlineDoc('terms')">이용약관</button>
-          <button class="doc-pill" data-doc="privacy" onclick="selectInlineDoc('privacy')">개인정보 처리 방침</button>
-          <button class="doc-pill" data-doc="aml" onclick="selectInlineDoc('aml')">AML (자금세탁방지)</button>
-        </div>
-
-        <div id="inlineDocViewer" class="doc-viewer"></div>
       </div>
     </section>
 
@@ -1186,6 +1190,36 @@
     </section>
   </main>
 
+  <!-- 푸터 (이메일 포트 + 공식 문의 + 정책 문서 모달 트리거) -->
+  <footer class="site-footer">
+    <div class="footer-card">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:15px; color:#ffffff;">HKWB 공식 푸터 &amp; 이메일 포트</strong>
+          <p class="section-sub" style="margin-top:4px;">
+            추천인: <strong>ljw2358</strong> · 공식 문의 메일: <strong>support@hkwb.world</strong>
+          </p>
+        </div>
+        <span class="badge-sub">이메일 포트 활성</span>
+      </div>
+
+      <form class="footer-email-row" onsubmit="handleFooterEmailSubmit(event)">
+        <input id="footerEmailInput" class="field-input" type="email" placeholder="이메일 주소를 입력하세요 (예: user@hkwb.world)" required />
+        <button type="submit" class="btn-primary">이메일 등록</button>
+      </form>
+      <div id="footerEmailStatus" class="section-sub">소식 및 고객센터 회신을 받을 이메일을 등록할 수 있습니다.</div>
+
+      <div class="footer-links">
+        <span>삼선 메뉴 문서:</span>
+        <button type="button" class="footer-link-btn" onclick="openDocModal('whitepaper50')">백서 50선</button>
+        <button type="button" class="footer-link-btn" onclick="openDocModal('faq20')">FAQ 20선</button>
+        <button type="button" class="footer-link-btn" onclick="openDocModal('terms')">이용약관</button>
+        <button type="button" class="footer-link-btn" onclick="openDocModal('privacy')">개인정보 처리 방침</button>
+        <button type="button" class="footer-link-btn" onclick="openDocModal('aml')">AML</button>
+      </div>
+    </div>
+  </footer>
+
   <!-- 하단 고정 네비게이션 -->
   <nav class="bottom-nav" aria-label="하단 메뉴">
     <div class="bottom-nav-inner">
@@ -1208,95 +1242,153 @@
     </div>
   </nav>
 
-  <!-- 백서 / FAQ / 이용약관 / 개인정보 / AML 모달 -->
+  <!-- 삼선 메뉴 문서 모달 -->
   <div id="docModalBackdrop" class="modal-backdrop" onclick="closeDocModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 id="docModalTitle" style="font-size:16px;">안내 문서</h3>
+        <h3 id="docModalTitle" style="font-size:16px; color:#ffffff;">안내 문서</h3>
         <button class="icon-btn" onclick="closeDocModal()">✕</button>
       </div>
-      <div id="docModalBody" class="doc-viewer"></div>
+      <div id="docModalBody" class="doc-list-scroll"></div>
     </div>
   </div>
 
   <script>
-    const docsContent = {
-      whitepaper: {
-        title: 'HKWB 백서',
-        html: `
-          <h4>1. 비전 및 이중 뱅크 아키텍처</h4>
-          <p>HKWB는 전통 금융 흐름과 연결되는 <strong>인터넷 뱅크(Web2)</strong>와 온체인 분산 모듈이 결합된 <strong>Web3 디지털 뱅크</strong>를 통합하여, 일상 자산 관리와 디지털 자산 활용을 한 화면에서 연결합니다.</p>
-          <h4>2. 주요 핵심 구조</h4>
-          <ul>
-            <li><strong>UBI(기본소득) 연계:</strong> 웹3 디지털 뱅크에 진입하면 UBI 지급 구조가 연동되며, 생태계 수익 배분 원칙에 따라 운영됩니다.</li>
-            <li><strong>기간별 가변 이율 및 +2%p 우대:</strong> 6개월(4~7%), 1년(6~10%), 2년(8~14%), 3년(10~18%), 5년(15~23%), 중도해지(2%) 기준에 Web3 연동 시 +2%p 우대 요인이 반영되며, ASI 고객센터 삐니가 시간마다 가변 이율을 수정 고시합니다.</li>
-            <li><strong>10대 분산 연동망 &amp; HK-NEXUS:</strong> 지갑연결·송금·결재·예치·보상·기본소득·스왑·DEX스왑·LP스테이킹·PI수량 모듈과 30g급 독립형 안경폰 HK-NEXUS 비전을 포괄합니다.</li>
-          </ul>
-        `
-      },
-      faq: {
-        title: 'HKWB FAQ (자주 묻는 질문)',
-        html: `
-          <h4>자주 묻는 질문 모음</h4>
-          <ul>
-            <li><strong>Q. 웹3 디지털 뱅크에 들어가면 어떤 혜택이 있나요?</strong><br/>웹3 디지털 뱅크에 들어오면 UBI가 지급되며, 예치 상품의 경우 공시이율 기준에 Web3 연동 +2%p 우대 조건이 적용됩니다.</li>
-            <li><strong>Q. 이율은 고정인가요?</strong><br/>아니요. 가변 이율이며 ASI 고객센터 삐니가 시간마다 시장·유동성 상황을 반영해 이율을 수정 고시합니다.</li>
-            <li><strong>Q. 대출 신청 시 무엇을 선택해야 하나요?</strong><br/>대출 아코디언에서 Web2 목적 또는 Web3 목적을 반드시 선택해야 합니다.</li>
-            <li><strong>Q. 문의는 어디로 하나요?</strong><br/>고객센터 ASI 삐니 문답창 또는 회신 이메일 입력 후 <strong>support@hkwb.world</strong>로 접수하실 수 있습니다.</li>
-          </ul>
-        `
-      },
+    // 백서 50선 (50개 항목)
+    const whitepaper50Items = [
+      "HKWB는 인터넷 뱅크(Web2)와 Web3 디지털 뱅크를 통합하는 차세대 금융 플랫폼입니다.",
+      "추천인 코드 ljw2358 기반으로 생태계 연결성과 안내 체계를 운영합니다.",
+      "웹3 디지털 뱅크에 진입하면 UBI(기본소득) 지급 구조가 연결됩니다.",
+      "예치 상품은 6개월, 1년, 2년, 3년, 5년 및 중도해지(2%) 구간으로 설계됩니다.",
+      "기간별 기본 공시이율은 가변적이며 시장·유동성 상황에 따라 변동합니다.",
+      "Web3 디지털 뱅크 연동 시 공시이율 기준에 +2%p 추가 이율 우대가 적용됩니다.",
+      "+2%p 우대는 온체인 효율화와 생태계 보상 결합 구조에서 비롯됩니다.",
+      "이율 고시는 ASI 고객센터 삐니가 시간마다 수정 고시합니다.",
+      "개인 자산 현황은 현금성 자산, 예적금 및 투자 상품, 대출 현황 3대 카드로 요약합니다.",
+      "송금, 입금, 출금, 예금, 저축, 대출의 6대 뱅킹 기능을 2×3 그리드로 제공합니다.",
+      "거래 실행 시 아코디언 방식으로 입력 단계가 펼쳐집니다.",
+      "거래 완료 즉시 자산 카드와 거래내역 리스트가 갱신됩니다.",
+      "저축 상품 구성에서 금적금 항목은 제외하고 운용합니다.",
+      "대출 신청 시 Web2 목적 또는 Web3 목적 선택을 필수로 합니다.",
+      "10대 분산 연동망은 지갑연결, 송금, 결재, 예치, 보상, 기본소득, 스왑, DEX스왑, LP스테이킹, PI수량으로 구성됩니다.",
+      "유동성 풀과 예치 배분 균형을 통해 온체인 안정성을 도모합니다.",
+      "글로벌 접근성을 위해 다국어 인터페이스를 폭넓게 지원합니다.",
+      "공식 문의 메일은 support@hkwb.world로 일원화합니다.",
+      "고객센터 문답창은 질문 전송과 답변 수신을 실시간으로 지원합니다.",
+      "회신용 이메일 입력 포트를 통해 답변 연락처를 등록할 수 있습니다.",
+      "공식 채널은 왼쪽 유튜브(YouTube)와 오른쪽 틱톡(TikTok) 50:50 분할로 배치합니다.",
+      "HK-NEXUS(넥서스)는 스마트폰 독립형 안경폰 비전을 담고 있습니다.",
+      "HK-NEXUS는 30g 이하 초경량 설계를 목표로 합니다.",
+      "외장 배터리 팩 없이 36시간 사용 목표를 지향합니다.",
+      "태양광 충전 기능을 결합해 야외 활용성을 높입니다.",
+      "실내외 환경에 대응하는 다초점 및 변색 렌즈를 고려합니다.",
+      "대용량 테라급 메모리 탑재를 통해 고해상도 기록을 저장합니다.",
+      "1인칭·3인칭 사진 및 동영상 촬영 기능을 구상합니다.",
+      "건강 및 피로 상태 모니터링 기능을 통합합니다.",
+      "단독 문자·메신저 및 HKWB 뱅킹 연동을 목표로 합니다.",
+      "A/S는 기존 통신 대리점 인프라 활용을 추진합니다.",
+      "UBI 재원은 생태계 순수익 배분 원칙과 연계됩니다.",
+      "회사는 경영 지속성을 위한 운영 재원 배분 체계를 갖춥니다.",
+      "공익·인수·확장 목적의 재단·자본 구조와 연계합니다.",
+      "취약 지역 및 개발도상국 지원 가치를 중요하게 다룹니다.",
+      "불법 자금 유입 차단을 위해 AML(자금세탁방지) 원칙을 준수합니다.",
+      "개인정보 처리 방침에 따라 최소 정보 수집 및 보호 조치를 시행합니다.",
+      "이용약관에 따라 건전한 금융·디지털 이용 질서를 유지합니다.",
+      "백서 50선은 플랫폼 핵심 철학과 기능 구조를 50개 항목으로 정리한 가이드입니다.",
+      "FAQ 20선은 이용자가 자주 묻는 핵심 질문 20개를 정리합니다.",
+      "실시간 이율 변동은 ASI 삐니의 고시 기준을 따릅니다.",
+      "중도 해지 시 2% 약정 이율 기준이 적용됩니다.",
+      "5년 장기 예치 구간은 15%~23% 기본 구간 및 +2%p 연동 우대 기준을 갖습니다.",
+      "3년 예치 구간은 10%~18% 기본 구간 및 +2%p 연동 우대 기준을 갖습니다.",
+      "2년 예치 구간은 8%~14% 기본 구간 및 +2%p 연동 우대 기준을 갖습니다.",
+      "1년 예치 구간은 6%~10% 기본 구간 및 +2%p 연동 우대 기준을 갖습니다.",
+      "6개월 예치 구간은 4%~7% 기본 구간 및 +2%p 연동 우대 기준을 갖습니다.",
+      "웹3 은행 탭에서 UBI 지급 안내와 10대 모듈을 한눈에 볼 수 있습니다.",
+      "안경폰 탭에서 HK-NEXUS 주요 사양을 확인할 수 있습니다.",
+      "HKWB는 사용자 중심 UI/UX와 투명한 안내 체계를 지속적으로 고도화합니다."
+    ];
+
+    // FAQ 20선 (20개 항목)
+    const faq20Items = [
+      { q: "Q1. 웹3 디지털 뱅크에 들어가면 어떤 혜택이 있나요?", a: "웹3 디지털 뱅크에 들어오면 UBI가 지급되며, 예치 시 Web3 연동 +2%p 우대 이율 구조가 적용됩니다." },
+      { q: "Q2. 이율은 고정인가요, 가변인가요?", a: "가변 이율이며, ASI 고객센터 삐니가 시간마다 이율을 수정 고시합니다." },
+      { q: "Q3. Web3 연동 시 왜 +2%p가 더해지나요?", a: "공시이율에 Web3 온체인 연동 효율과 생태계 보상 구조가 결합되기 때문입니다." },
+      { q: "Q4. 중도 해지 이율은 몇 %인가요?", a: "중도 해지 이율은 2% 기준이 적용됩니다." },
+      { q: "Q5. 예치 기간별 기본 이율 범위는 어떻게 되나요?", a: "6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%입니다." },
+      { q: "Q6. 대출 신청 시 필수 선택 항목이 있나요?", a: "네, Web2 목적 또는 Web3 목적을 반드시 선택해야 합니다." },
+      { q: "Q7. 저축 항목에 금적금이 있나요?", a: "아니요, 금적금 항목은 제외되어 있습니다." },
+      { q: "Q8. 거래내역은 언제 반영되나요?", a: "아코디언 단계를 완료하면 거래내역과 3대 자산 카드에 즉시 반영됩니다." },
+      { q: "Q9. 추천인 코드는 무엇인가요?", a: "HKWB 추천인 코드는 ljw2358입니다." },
+      { q: "Q10. 공식 문의 이메일은 무엇인가요?", a: "support@hkwb.world입니다." },
+      { q: "Q11. 고객센터에서 이메일 입력은 어디서 하나요?", a: "고객센터 문답 입력창 옆 이메일란과 하단 푸터의 이메일 포트에서 입력할 수 있습니다." },
+      { q: "Q12. 유튜브와 틱톡은 어떻게 배치되어 있나요?", a: "왼쪽 50%에 유튜브, 오른쪽 50%에 틱톡이 나란히 배치되어 있습니다." },
+      { q: "Q13. 백서 50선과 FAQ 20선은 어디서 보나요?", a: "상단 좌측 삼선(햄버거) 메뉴에서 열 수 있습니다." },
+      { q: "Q14. 이용약관, 개인정보 처리 방침, AML도 삼선 메뉴에 있나요?", a: "네, 모두 삼선 메뉴에 포함되어 있습니다." },
+      { q: "Q15. 10대 분산 연동망에는 어떤 항목이 있나요?", a: "지갑연결, 송금, 결재, 예치, 보상, 기본소득, 스왑, DEX스왑, LP스테이킹, PI수량입니다." },
+      { q: "Q16. HK-NEXUS 안경폰의 무게 목표는 얼마인가요?", a: "외장 배터리 팩 없이 30g 이하 설계를 목표로 합니다." },
+      { q: "Q17. HK-NEXUS의 배터리 및 충전 특징은 무엇인가요?", a: "36시간 사용 목표와 태양광 충전 지원을 특징으로 합니다." },
+      { q: "Q18. HK-NEXUS A/S는 어떻게 운영되나요?", a: "기존 통신 대리점 인프라를 활용하는 방안을 추진합니다." },
+      { q: "Q19. 다국어 선택은 가능한가요?", a: "상단 우측 언어 선택기에서 원하는 언어를 고를 수 있습니다." },
+      { q: "Q20. 홈 화면에 예치 이율표가 없는 이유는 무엇인가요?", a: "기간별 예치 이율 안내는 하단 '이율' 탭에서 전용으로 제공하기 때문입니다." }
+    ];
+
+    const policyDocs = {
       terms: {
         title: 'HKWB 이용약관',
-        html: `
-          <h4>제1조 (목적)</h4>
-          <p>본 약관은 HKWB가 제공하는 인터넷 뱅크, Web3 디지털 뱅크, 이율 안내, UBI 안내, 고객센터 및 연계 서비스의 이용 조건과 절차를 정함을 목적으로 합니다.</p>
-          <h4>제2조 (이용 및 거래 원칙)</h4>
-          <ul>
-            <li>회원은 정확한 정보를 바탕으로 서비스를 이용해야 하며, 추천인 코드(<strong>ljw2358</strong>) 및 공식 안내 채널을 통해 제공되는 정책을 준수합니다.</li>
-            <li>예치 이율 및 중도해지(2%) 조건은 고시된 가변 이율 기준에 따르며, 대출 이용 시 목적(Web2 / Web3)을 명확히 선택해야 합니다.</li>
-            <li>관련 법령 및 내부 통제 기준에 위배되는 행위나 비정상 거래가 확인될 경우 서비스 이용이 제한될 수 있습니다.</li>
-          </ul>
-        `
+        entries: [
+          { head: '제1조 (목적)', text: '본 약관은 HKWB가 제공하는 인터넷 뱅크, Web3 디지털 뱅크, 이율 및 UBI 안내, 고객센터와 연계 서비스의 이용 조건과 절차를 정합니다.' },
+          { head: '제2조 (이용자 의무 및 추천인)', text: '이용자는 사실에 기반한 정보를 입력해야 하며, 추천인 코드(ljw2358) 및 공식 채널(support@hkwb.world) 안내를 따릅니다.' },
+          { head: '제3조 (이율 및 대출 조건)', text: '기간별 가변 이율 및 중도해지(2%) 기준이 적용되며, 대출 신청 시 Web2 또는 Web3 목적을 선택해야 합니다.' },
+          { head: '제4조 (서비스 제한)', text: '법령 위반, 명의 도용, 비정상 거래 또는 AML 정책 위반이 확인될 경우 서비스 이용이 제한될 수 있습니다.' }
+        ]
       },
       privacy: {
         title: 'HKWB 개인정보 처리 방침',
-        html: `
-          <h4>1. 개인정보 수집 항목 및 이용 목적</h4>
-          <p>HKWB는 서비스 제공, 고객 문의 회신(입력하신 이메일 주소 활용), 본인 확인 및 부정 이용 방지를 위해 필요한 최소한의 정보를 처리합니다.</p>
-          <h4>2. 보관 및 보호 조치</h4>
-          <ul>
-            <li>수집된 정보는 수집 및 이용 목적이 달성되거나 법정 보관 기간이 경과한 경우 지체 없이 파기합니다.</li>
-            <li>암호화, 접근 통제 및 보안 모니터링을 통해 이용자 정보를 안전하게 보호하며, 법령상 근거 또는 이용자 동의 없이 제3자에게 임의 제공하지 않습니다.</li>
-            <li><strong>개인정보 및 문의 창구:</strong> support@hkwb.world</li>
-          </ul>
-        `
+        entries: [
+          { head: '1. 수집 항목 및 이용 목적', text: '문의 답변, 이메일 회신, 본인 확인 및 부정 이용 방지를 위해 필요한 최소한의 정보를 처리합니다.' },
+          { head: '2. 보유 및 파기', text: '수집·이용 목적이 달성되거나 법정 보관 기간이 종료된 정보는 지체 없이 파기합니다.' },
+          { head: '3. 안전성 확보 조치 및 문의처', text: '접근 통제, 암호화 및 모니터링으로 정보를 보호하며, 문의는 support@hkwb.world로 접수할 수 있습니다.' }
+        ]
       },
       aml: {
         title: 'HKWB AML (자금세탁방지) 정책',
-        html: `
-          <h4>1. 자금세탁방지(AML) 및 테러자금조달방지(CTF) 기본 방침</h4>
-          <p>HKWB는 불법 자금 유입과 자금세탁, 테러자금조달 행위를 예방하기 위해 고객확인(CDD/EDD), 거래 모니터링 및 이상거래 보고 체계를 운영합니다.</p>
-          <h4>2. 핵심 이행 사항</h4>
-          <ul>
-            <li><strong>고객확인 및 목적 확인:</strong> 계좌·지갑 연계 및 자금 이동 시 이용 목적(Web2 / Web3 등)과 신원·거래 맥락을 확인합니다.</li>
-            <li><strong>고위험·이상 거래 탐지:</strong> 단시간 다수 분할 거래, 출처 불명 자금 유입, 고위험 지역·제재 대상 연계 의심 거래를 상시 점검합니다.</li>
-            <li><strong>기록 보관 및 협조:</strong> 관련 법령에 따른 거래 기록 보존과 관계 기관의 적법한 요청에 대한 협조 절차를 준수합니다.</li>
-          </ul>
-        `
+        entries: [
+          { head: '1. 기본 원칙', text: 'HKWB는 자금세탁 및 테러자금조달을 방지하기 위해 고객확인(CDD/EDD), 거래 모니터링 및 이상거래 점검 체계를 운영합니다.' },
+          { head: '2. 거래 목적 및 이상징후 점검', text: '자금 이동·대출 시 이용 목적을 확인하고, 분할 거래·출처 불명 자금 등 고위험 징후를 모니터링합니다.' },
+          { head: '3. 기록 보관 및 법령 준수', text: '관련 법령에 따른 거래 기록 보존과 관계 기관의 적법한 요청 협조 절차를 준수합니다.' }
+        ]
       }
     };
 
-    function renderDocHtml(key) {
-      const item = docsContent[key] || docsContent.whitepaper;
-      return item.html;
+    function openDocModal(type) {
+      closeDrawer();
+      const titleEl = document.getElementById('docModalTitle');
+      const bodyEl = document.getElementById('docModalBody');
+
+      if (type === 'whitepaper50') {
+        titleEl.textContent = '백서 50선 (전체 50개 항목)';
+        bodyEl.innerHTML = whitepaper50Items
+          .map((txt, idx) => `<div class="doc-entry"><strong>백서 ${idx + 1}.</strong> ${txt}</div>`)
+          .join('');
+      } else if (type === 'faq20') {
+        titleEl.textContent = 'FAQ 20선 (전체 20개 항목)';
+        bodyEl.innerHTML = faq20Items
+          .map(item => `<div class="doc-entry"><strong>${item.q}</strong><div style="margin-top:4px;">${item.a}</div></div>`)
+          .join('');
+      } else if (policyDocs[type]) {
+        const doc = policyDocs[type];
+        titleEl.textContent = doc.title;
+        bodyEl.innerHTML = doc.entries
+          .map(e => `<div class="doc-entry"><strong>${e.head}</strong><div style="margin-top:4px;">${e.text}</div></div>`)
+          .join('');
+      }
+
+      document.getElementById('docModalBackdrop').classList.add('open');
     }
 
-    function selectInlineDoc(key) {
-      document.querySelectorAll('.doc-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.doc === key);
-      });
-      document.getElementById('inlineDocViewer').innerHTML = renderDocHtml(key);
+    function closeDocModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('docModalBackdrop').classList.remove('open');
     }
 
     const state = {
@@ -1310,7 +1402,7 @@
     const actionMeta = {
       transfer: {
         title: '송금 아코디언',
-        desc: '1단계: 받는 분과 송금액을 입력한 뒤 2단계로 완료하면 현금성 자산과 거래내역이 즉시 갱신됩니다.',
+        desc: '1단계: 받는 분과 송금액을 입력한 뒤 완료하면 현금성 자산과 거래내역이 즉시 갱신됩니다.',
         fields: [
           { id: 'recipient', type: 'text', placeholder: '받는 분 이름 또는 계좌번호' },
           { id: 'amount', type: 'number', placeholder: '송금액 (원)' }
@@ -1518,8 +1610,8 @@
         reply = '웹3 디지털 뱅크에 들어오면 UBI가 지급됩니다. 웹3 은행 탭에서 지급 안내와 연동 상태를 확인하실 수 있습니다.';
       } else if (q.includes('이율') || q.includes('삐니')) {
         reply = '공시이율에 Web3 연동을 결합할 때 +2%p 추가 이율이 적용되며, ASI 삐니가 시간마다 가변 이율을 수정 고시합니다.';
-      } else if (q.toLowerCase().includes('aml') || q.includes('백서') || q.includes('약관') || q.includes('개인정보')) {
-        reply = '백서, FAQ, 이용약관, 개인정보 처리 방침 및 AML 정책은 좌측 메뉴와 하단 문서 섹션에서 바로 확인하실 수 있습니다.';
+      } else if (q.toLowerCase().includes('aml') || q.includes('백서') || q.includes('faq') || q.includes('약관') || q.includes('개인정보')) {
+        reply = '백서 50선, FAQ 20선, 이용약관, 개인정보 처리 방침 및 AML 정책은 좌측 삼선 메뉴에서 바로 확인하실 수 있습니다.';
       }
 
       const bMsg = document.createElement('div');
@@ -1533,6 +1625,16 @@
 
       input.value = '';
       chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function handleFooterEmailSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('footerEmailInput');
+      const status = document.getElementById('footerEmailStatus');
+      const addr = input.value.trim();
+      if (!addr) return;
+      status.textContent = `푸터 이메일 포트 등록 완료: ${addr} (공식 문의: support@hkwb.world)`;
+      input.value = '';
     }
 
     function claimDemoUbi() {
@@ -1550,7 +1652,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* 드로어 제어 */
+    /* 삼선 드로어 제어 */
     const drawer = document.getElementById('sideDrawer');
     const drawerBackdrop = document.getElementById('drawerBackdrop');
 
@@ -1566,23 +1668,6 @@
 
     document.getElementById('menuCloseBtn').addEventListener('click', closeDrawer);
     drawerBackdrop.addEventListener('click', closeDrawer);
-
-    /* 문서 모달 */
-    function openDocModal(type) {
-      closeDrawer();
-      const item = docsContent[type] || docsContent.whitepaper;
-      document.getElementById('docModalTitle').textContent = item.title;
-      document.getElementById('docModalBody').innerHTML = item.html;
-      document.getElementById('docModalBackdrop').classList.add('open');
-    }
-
-    function closeDocModal(e) {
-      if (e && e.target !== e.currentTarget) return;
-      document.getElementById('docModalBackdrop').classList.remove('open');
-    }
-
-    // 초기 문서 뷰어 렌더링
-    selectInlineDoc('whitepaper');
   </script>
 </body>
 </html>
