@@ -95,11 +95,6 @@
       transform: translateY(-1px);
     }
 
-    .brand-block {
-      display: flex;
-      flex-direction: column;
-    }
-
     .brand-row {
       display: flex;
       align-items: center;
@@ -124,22 +119,6 @@
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(56, 189, 248, 0.12));
       color: var(--accent-cyan);
       border: 1px solid rgba(34, 211, 238, 0.45);
-    }
-
-    .badge-ref {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(129, 140, 248, 0.16));
-      color: #e9d5ff;
-      border: 1px solid rgba(192, 132, 252, 0.45);
-    }
-
-    .brand-motto {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 2px;
     }
 
     .lang-select {
@@ -239,16 +218,47 @@
     .container {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 18px 16px;
+      padding: 16px 16px 8px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
+    }
+
+    /* 모토 전용 칸 */
+    .motto-box-card {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(129, 140, 248, 0.16), rgba(168, 85, 247, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(2, 8, 24, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .motto-box-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+    }
+
+    .motto-box-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: rgba(8, 15, 32, 0.72);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
     .tab-pane {
       display: none;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .tab-pane.active {
@@ -657,7 +667,7 @@
       text-decoration: underline;
     }
 
-    /* 푸터 (이메일 입력 포트 + 공식 문의 + 정책 바로가기) */
+    /* 푸터 (추천인 정보 이동 + 이메일 포트 + 공식 문의 + 정책 바로가기) */
     .site-footer {
       max-width: 1040px;
       margin: 6px auto 0;
@@ -797,7 +807,7 @@
       background: linear-gradient(180deg, rgba(34, 211, 238, 0.16), rgba(168, 85, 247, 0.08));
     }
 
-    /* 문서 모달 (백서 50선 / FAQ 20선 / 약관 / 개인정보 / AML) */
+    /* 문서 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -844,18 +854,14 @@
   </style>
 </head>
 <body>
-  <!-- 상단 헤더 -->
+  <!-- 상단 헤더 (추천인 표시 삭제됨) -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
         <button id="menuOpenBtn" class="icon-btn" aria-label="삼선 메뉴 열기">☰</button>
-        <div class="brand-block">
-          <div class="brand-row">
-            <span class="brand-title">HKWB</span>
-            <span class="badge-sub">인터넷 뱅크</span>
-            <span class="badge-ref">추천인 ljw2358</span>
-          </div>
-          <p class="brand-motto">차곡차곡 쌓이는 즐거움, 더 커지는 당신의 자산</p>
+        <div class="brand-row">
+          <span class="brand-title">HKWB</span>
+          <span class="badge-sub">인터넷 뱅크</span>
         </div>
       </div>
 
@@ -910,15 +916,21 @@
     </div>
   </aside>
 
-  <!-- 메인 콘텐츠 -->
+  <!-- 메인 컨테이너 -->
   <main class="container">
-    <!-- TAB 1: 홈 (문서 섹션 및 기간별 예치 이율 안내는 제외) -->
+    <!-- 독립 모토 전용 칸 -->
+    <div class="motto-box-card" role="region" aria-label="HKWB 모토">
+      <span class="motto-box-text">차곡차곡 쌓이는 즐거움, 더 커지는 당신의 자산</span>
+      <span class="motto-box-tag">HKWB ASSET</span>
+    </div>
+
+    <!-- TAB 1: 홈 -->
     <section id="tab-home" class="tab-pane active">
-      <!-- 3대 자산 카드 -->
+      <!-- 3대 자산 카드 (추천인 표기 삭제됨) -->
       <div class="section-card">
         <div class="section-head">
           <h2 class="section-title">개인 자산 현황</h2>
-          <span class="section-sub">추천인 코드: <strong>ljw2358</strong> · 실시간 반영</span>
+          <span class="section-sub">실시간 반영</span>
         </div>
         <div class="assets-grid">
           <div class="asset-card cash">
@@ -1057,7 +1069,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: 이율 (Web2 + Web3 동일 조건 & +2%p 이유) -->
+    <!-- TAB 2: 이율 -->
     <section id="tab-rates" class="tab-pane">
       <div class="section-card">
         <div class="section-head">
@@ -1122,7 +1134,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: 웹3 은행 (HKW / HKWB Web3 디지털 뱅크 & UBI) -->
+    <!-- TAB 3: 웹3 은행 -->
     <section id="tab-web3" class="tab-pane">
       <div class="section-card">
         <div class="section-head">
@@ -1160,7 +1172,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: 안경폰 (HK-NEXUS) -->
+    <!-- TAB 4: 안경폰 -->
     <section id="tab-glasses" class="tab-pane">
       <div class="section-card">
         <div class="section-head">
@@ -1190,24 +1202,24 @@
     </section>
   </main>
 
-  <!-- 푸터 (이메일 포트 + 공식 문의 + 정책 문서 모달 트리거) -->
+  <!-- 푸터 (추천인 정보 이동 + 이메일 포트 + 공식 문의 + 정책 바로가기) -->
   <footer class="site-footer">
     <div class="footer-card">
       <div class="footer-top">
         <div>
-          <strong style="font-size:15px; color:#ffffff;">HKWB 공식 푸터 &amp; 이메일 포트</strong>
+          <strong style="font-size:15px; color:#ffffff;">HKWB 공식 푸터</strong>
           <p class="section-sub" style="margin-top:4px;">
             추천인: <strong>ljw2358</strong> · 공식 문의 메일: <strong>support@hkwb.world</strong>
           </p>
         </div>
-        <span class="badge-sub">이메일 포트 활성</span>
+        <span class="badge-sub">추천인 &amp; 이메일 포트</span>
       </div>
 
       <form class="footer-email-row" onsubmit="handleFooterEmailSubmit(event)">
         <input id="footerEmailInput" class="field-input" type="email" placeholder="이메일 주소를 입력하세요 (예: user@hkwb.world)" required />
         <button type="submit" class="btn-primary">이메일 등록</button>
       </form>
-      <div id="footerEmailStatus" class="section-sub">소식 및 고객센터 회신을 받을 이메일을 등록할 수 있습니다.</div>
+      <div id="footerEmailStatus" class="section-sub">푸터 이메일 포트를 통해 문의·소식 회신용 이메일을 등록할 수 있습니다.</div>
 
       <div class="footer-links">
         <span>삼선 메뉴 문서:</span>
@@ -1318,7 +1330,7 @@
       { q: "Q6. 대출 신청 시 필수 선택 항목이 있나요?", a: "네, Web2 목적 또는 Web3 목적을 반드시 선택해야 합니다." },
       { q: "Q7. 저축 항목에 금적금이 있나요?", a: "아니요, 금적금 항목은 제외되어 있습니다." },
       { q: "Q8. 거래내역은 언제 반영되나요?", a: "아코디언 단계를 완료하면 거래내역과 3대 자산 카드에 즉시 반영됩니다." },
-      { q: "Q9. 추천인 코드는 무엇인가요?", a: "HKWB 추천인 코드는 ljw2358입니다." },
+      { q: "Q9. 추천인 코드는 무엇인가요?", a: "HKWB 추천인 코드는 ljw2358이며 푸터에서 확인하실 수 있습니다." },
       { q: "Q10. 공식 문의 이메일은 무엇인가요?", a: "support@hkwb.world입니다." },
       { q: "Q11. 고객센터에서 이메일 입력은 어디서 하나요?", a: "고객센터 문답 입력창 옆 이메일란과 하단 푸터의 이메일 포트에서 입력할 수 있습니다." },
       { q: "Q12. 유튜브와 틱톡은 어떻게 배치되어 있나요?", a: "왼쪽 50%에 유튜브, 오른쪽 50%에 틱톡이 나란히 배치되어 있습니다." },
