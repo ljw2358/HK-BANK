@@ -1169,5 +1169,127 @@
       });
     });
   </script>
+<!-- HKWB · HK-BANK · HK-NEXUS 통합 연동 플로팅 바 & 데이터 동기화 스크립트 -->
+<style>
+  #hk-ecosystem-bridge {
+    position: fixed;
+    bottom: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+    display: flex;
+    gap: 8px;
+    background: rgba(11, 17, 32, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    padding: 8px 14px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  .hk-bridge-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .hk-btn-web3 {
+    background: linear-gradient(135deg, #d4af37, #f3d06b);
+    color: #0b1120;
+  }
+  .hk-btn-web2 {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #ffffff;
+  }
+  .hk-btn-nexus {
+    background: linear-gradient(135deg, #0d9488, #14b8a6);
+    color: #ffffff;
+  }
+  .hk-bridge-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+</style>
+
+<div id="hk-ecosystem-bridge">
+  <button type="button" class="hk-bridge-btn hk-btn-web3" id="hk-go-web3" onclick="hkNavigate('web3')">
+    🌐 웹3 은행 (HKWB)
+  </button>
+  <button type="button" class="hk-bridge-btn hk-btn-web2" id="hk-go-web2" onclick="hkNavigate('web2')">
+    🏦 은행 (HK-BANK)
+  </button>
+  <button type="button" class="hk-bridge-btn hk-btn-nexus" id="hk-go-nexus" onclick="hkNavigate('nexus')">
+    👓 넥서스 안경폰
+  </button>
+</div>
+
+<script>
+  (function () {
+    const HK_URLS = {
+      web3: "https://hkwb.world",
+      web2: "https://ljw2358.github.io/HK-BANK",
+      nexus: "https://lzw2358.github.io/hk-nexus"
+    };
+
+    // 1. 페이지 진입 시 URL 파라미터에서 넘어온 상태값을 localStorage에 동기화
+    const params = new URLSearchParams(window.location.search);
+    const syncKeys = ["ref", "lang", "user", "wallet"];
+
+    syncKeys.forEach((key) => {
+      const val = params.get(key);
+      if (val) {
+        localStorage.setItem("hk_" + key, val);
+      }
+    });
+
+    // 기본 추천인 코드 보장
+    if (!localStorage.getItem("hk_ref")) {
+      localStorage.setItem("hk_ref", "ljw2358");
+    }
+
+    // 2. 현재 위치(웹3 vs 웹2 vs 넥서스)에 맞춰 버튼 표시 정리
+    const currentUrl = window.location.href.toLowerCase();
+    const btnWeb3 = document.getElementById("hk-go-web3");
+    const btnWeb2 = document.getElementById("hk-go-web2");
+    const btnNexus = document.getElementById("hk-go-nexus");
+
+    if (currentUrl.includes("hk-bank")) {
+      // 웹2에서는 웹3 이동 버튼("은행(웹3)")과 넥서스 버튼만 노출
+      if (btnWeb2) btnWeb2.style.display = "none";
+      if (btnWeb3) btnWeb3.textContent = "🏦 은행 (Web3 이동)";
+    } else if (currentUrl.includes("hk-nexus")) {
+      // 넥서스에서는 웹3, 웹2 버튼 노출
+      if (btnNexus) btnNexus.style.display = "none";
+    } else {
+      // 웹3(HKWB)에서는 웹2 이동 버튼("은행")과 넥서스 버튼만 노출
+      if (btnWeb3) btnWeb3.style.display = "none";
+      if (btnWeb2) btnWeb2.textContent = "🏦 은행 (Web2 이동)";
+    }
+
+    // 3. 상태값(추천인, 언어, 사용자명, 지갑)을 달고 이동하는 함수
+    window.hkNavigate = function (target) {
+      const baseUrl = HK_URLS[target];
+      if (!baseUrl) return;
+
+      const urlObj = new URL(baseUrl);
+      const ref = localStorage.getItem("hk_ref") || "ljw2358";
+      const lang = localStorage.getItem("hk_lang") || localStorage.getItem("lang") || "ko";
+      const user = localStorage.getItem("hk_user") || localStorage.getItem("userName") || "";
+      const wallet = localStorage.getItem("hk_wallet") || localStorage.getItem("walletAddress") || "";
+
+      urlObj.searchParams.set("ref", ref);
+      if (lang) urlObj.searchParams.set("lang", lang);
+      if (user) urlObj.searchParams.set("user", user);
+      if (wallet) urlObj.searchParams.set("wallet", wallet);
+
+      window.location.href = urlObj.toString();
+    };
+  })();
+</script>
+
 </body>
 </html>
