@@ -891,7 +891,7 @@
         <span>은행</span>
         <span class="nav-sub">HK-BANK</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="nexus">
+      <button type="button" class="nav-btn" data-tab="NEXUS">
         <span>안경폰</span>
         <span class="nav-sub">HK-NEXUS</span>
       </button>
@@ -1159,8 +1159,8 @@
         } else if (tab === "bank") {
           document.getElementById("bankSection").scrollIntoView({ behavior: "smooth" });
           showToast("HK-BANK 뱅킹 서비스로 이동");
-        } else if (tab === "nexus") {
-          window.open("https://lzw2358.github.io/hk-nexus", "_blank", "noopener,noreferrer");
+        } else if (tab === "NEXUS") {
+          window.open("https://lzw2358.github.io/hk-NEXUS", "_blank", "noopener,noreferrer");
           showToast("HK-NEXUS 페이지 열기");
         } else {
           document.getElementById("homeSection").scrollIntoView({ behavior: "smooth" });
@@ -1205,7 +1205,7 @@
     background: linear-gradient(135deg, #2563eb, #3b82f6);
     color: #ffffff;
   }
-  .hk-btn-nexus {
+  .hk-btn-NEXUS {
     background: linear-gradient(135deg, #0d9488, #14b8a6);
     color: #ffffff;
   }
@@ -1222,7 +1222,7 @@
   <button type="button" class="hk-bridge-btn hk-btn-web2" id="hk-go-web2" onclick="hkNavigate('web2')">
     🏦 은행 (HK-BANK)
   </button>
-  <button type="button" class="hk-bridge-btn hk-btn-nexus" id="hk-go-nexus" onclick="hkNavigate('nexus')">
+  <button type="button" class="hk-bridge-btn hk-btn-NEXUS" id="hk-go-NEXUS" onclick="hkNavigate('NEXUS')">
     👓 넥서스 안경폰
   </button>
 </div>
@@ -1232,7 +1232,7 @@
     const HK_URLS = {
       web3: "https://hkwb.world",
       web2: "https://ljw2358.github.io/HK-BANK",
-      nexus: "https://ljw2358.github.io/hk-nexus"
+      NEXUS: "https://ljw2358.github.io/hk-NEXUS"
     };
 
     // 1. 페이지 진입 시 URL 파라미터에서 넘어온 상태값을 localStorage에 동기화
@@ -1255,15 +1255,15 @@
     const currentUrl = window.location.href.toLowerCase();
     const btnWeb3 = document.getElementById("hk-go-web3");
     const btnWeb2 = document.getElementById("hk-go-web2");
-    const btnNexus = document.getElementById("hk-go-nexus");
+    const btnNEXUS = document.getElementById("hk-go-NEXUS");
 
     if (currentUrl.includes("hk-bank")) {
       // 웹2에서는 웹3 이동 버튼("은행(웹3)")과 넥서스 버튼만 노출
       if (btnWeb2) btnWeb2.style.display = "none";
       if (btnWeb3) btnWeb3.textContent = "🏦 은행 (Web3 이동)";
-    } else if (currentUrl.includes("hk-nexus")) {
+    } else if (currentUrl.includes("hk-NEXUS")) {
       // 넥서스에서는 웹3, 웹2 버튼 노출
-      if (btnNexus) btnNexus.style.display = "none";
+      if (btnNEXUS) btnNEXUS.style.display = "none";
     } else {
       // 웹3(HKWB)에서는 웹2 이동 버튼("은행")과 넥서스 버튼만 노출
       if (btnWeb3) btnWeb3.style.display = "none";
