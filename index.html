@@ -2,21 +2,22 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HK-NEXUS | 초연결 3D 스마트 안경폰</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HK-BANK · HKWB 인터넷 뱅크</title>
   <style>
     :root {
-      --bg-base: #050811;
-      --bg-elevated: #0c1222;
-      --bg-glass: rgba(16, 24, 44, 0.72);
-      --gold-primary: #f6c453;
-      --gold-soft: #ffe299;
-      --cyan-neon: #00f0ff;
-      --blue-deep: #2563eb;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-glow: rgba(0, 240, 255, 0.35);
+      --bg-navy: #060b1f;
+      --bg-panel: #0f193b;
+      --bg-card: #15224d;
+      --bg-subcard: #1c2c61;
+      --gold: #f5b800;
+      --gold-soft: rgba(245, 184, 0, 0.15);
+      --gold-border: rgba(245, 184, 0, 0.42);
+      --cyan: #25d0ff;
+      --green: #22d38b;
+      --text: #f5f7ff;
+      --muted: #a6b2d4;
+      --border: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -27,1163 +28,697 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.22) 0%, transparent 55%),
-        radial-gradient(circle at 85% 25%, rgba(246, 196, 83, 0.1) 0%, transparent 45%),
-        linear-gradient(180deg, #070c18 0%, #04060d 100%);
-      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif;
+      background: linear-gradient(180deg, #040817 0%, #0a1330 55%, #060b1f 100%);
+      color: var(--text);
       min-height: 100vh;
-      padding-bottom: 88px;
-      overflow-x: hidden;
-      letter-spacing: -0.02em;
+      padding-bottom: 92px;
+      line-height: 1.45;
     }
 
-    /* 상단 헤더: 왼쪽 햄버거+HK-NEXUS, 오른쪽 깔끔한 언어 창 (ASI 삐니 삭제) */
-    header {
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Top Bar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      height: 60px;
-      padding: 0 18px;
-      background: rgba(5, 8, 17, 0.82);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border-subtle);
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(6, 11, 31, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .header-left {
+    .topbar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .menu-btn {
       width: 38px;
       height: 38px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text);
       font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .menu-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: var(--gold-primary);
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
     }
 
     .brand-title {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      background: linear-gradient(135deg, #ffffff 15%, var(--gold-soft) 55%, var(--cyan-neon) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
     }
 
-    /* 우측 상단 고급스러운 언어 선택 드롭다운 */
-    .lang-wrapper {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
+    .brand-sub {
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 700;
     }
 
     .lang-select {
-      appearance: none;
-      -webkit-appearance: none;
-      padding: 8px 30px 8px 14px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(15, 23, 42, 0.85));
-      border: 1px solid rgba(246, 196, 83, 0.38);
-      color: var(--gold-soft);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      outline: none;
-      transition: all 0.2s ease;
-    }
-
-    .lang-select:hover, .lang-select:focus {
-      border-color: var(--cyan-neon);
-      color: #ffffff;
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.18);
-    }
-
-    .lang-select option {
-      background: #0a1020;
-      color: #f8fafc;
+      max-width: 148px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-border);
+      background: var(--bg-panel);
+      color: var(--text);
+      font-size: 12px;
       font-weight: 600;
     }
 
-    .lang-wrapper::after {
-      content: "▾";
-      position: absolute;
-      right: 12px;
-      font-size: 11px;
-      color: var(--gold-primary);
-      pointer-events: none;
-    }
-
-    /* 상단 혜택 티커 */
-    .benefit-bar {
-      background: linear-gradient(90deg, rgba(246, 196, 83, 0.14), rgba(0, 240, 255, 0.12), rgba(246, 196, 83, 0.14));
-      border-bottom: 1px solid rgba(246, 196, 83, 0.22);
-      padding: 9px 14px;
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--gold-soft);
-    }
-
     .container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 18px 16px;
-    }
-
-    /* 히어로 3D 안경폰 쇼케이스 카드 */
-    .hero-showcase {
-      position: relative;
-      border-radius: 28px;
-      padding: 24px 18px 20px;
-      background: linear-gradient(165deg, rgba(20, 30, 56, 0.9) 0%, rgba(8, 13, 26, 0.96) 100%);
-      border: 1px solid rgba(246, 196, 83, 0.28);
-      box-shadow:
-        0 24px 50px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      margin-bottom: 22px;
-      overflow: hidden;
-    }
-
-    .hero-showcase::before {
-      content: "";
-      position: absolute;
-      top: -60px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 260px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(0, 240, 255, 0.22), transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-top-row {
+      padding: 14px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1a2963 0%, #0d1738 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .hero h1 {
+      font-size: 18px;
+      font-weight: 800;
       margin-bottom: 6px;
     }
 
-    .hero-eyebrow {
-      font-size: 11px;
+    .hero p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ref-bar {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(4, 8, 23, 0.65);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: #ffe07d;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.12em;
-      color: var(--gold-primary);
-      text-transform: uppercase;
-    }
-
-    .hud-chip {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 240, 255, 0.12);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      color: var(--cyan-neon);
-    }
-
-    .hero-headline {
-      font-size: 21px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .hero-subline {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-
-    /* 고품격 3D 안경폰 스테이지 */
-    .stage-3d {
-      height: 225px;
-      perspective: 1100px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      cursor: grab;
-      user-select: none;
-    }
-
-    .stage-3d:active {
-      cursor: grabbing;
-    }
-
-    .pedestal-glow {
-      position: absolute;
-      bottom: 14px;
-      width: 240px;
-      height: 36px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.35) 0%, rgba(246, 196, 83, 0.12) 45%, transparent 72%);
-      transform: rotateX(68deg);
-      pointer-events: none;
-    }
-
-    .glasses-3d-rig {
-      width: 300px;
-      height: 116px;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-      animation: hoverFloat 4.2s ease-in-out infinite;
-    }
-
-    @keyframes hoverFloat {
-      0%, 100% { transform: translateY(0px) rotateX(var(--rx, 8deg)) rotateY(var(--ry, -14deg)); }
-      50% { transform: translateY(-8px) rotateX(var(--rx, 8deg)) rotateY(var(--ry, -14deg)); }
-    }
-
-    .front-chassis {
-      position: absolute;
-      inset: 0;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transform: translateZ(24px);
-      transform-style: preserve-3d;
     }
 
-    .lens-housing {
-      width: 128px;
-      height: 82px;
-      padding: 3px;
-      border-radius: 24px 20px 36px 34px;
-      background: linear-gradient(145deg, #f8fafc 0%, #94a3b8 35%, #334155 70%, var(--gold-primary) 100%);
-      box-shadow:
-        0 12px 26px rgba(0, 0, 0, 0.6),
-        0 0 20px rgba(0, 240, 255, 0.25);
-      position: relative;
+    .pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
     }
 
-    .lens-housing.right {
-      border-radius: 20px 24px 34px 36px;
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
-    .lens-glass {
-      width: 100%;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.26) 0%, rgba(15, 23, 42, 0.65) 55%, rgba(246, 196, 83, 0.24) 100%);
-      backdrop-filter: blur(4px);
-      position: relative;
-      overflow: hidden;
+    .asset-box {
+      background: var(--bg-subcard);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .asset-box .label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .asset-box .val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--gold);
+      word-break: break-all;
+    }
+
+    .bank-grid-2x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .bank-action {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .bank-action:hover,
+    .bank-action.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .calc-box {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.35s ease;
+      gap: 10px;
     }
 
-    .lens-glass::after {
-      content: "";
-      position: absolute;
-      top: -40%;
-      left: -65%;
-      width: 55%;
-      height: 180%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-      transform: rotate(24deg);
-      animation: sweepLight 3.8s infinite;
-    }
-
-    @keyframes sweepLight {
-      0% { left: -65%; }
-      48%, 100% { left: 145%; }
-    }
-
-    .hud-primary {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--cyan-neon);
-      text-shadow: 0 0 8px rgba(0, 240, 255, 0.85);
-    }
-
-    .hud-secondary {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--gold-soft);
-      margin-top: 3px;
-    }
-
-    .nose-bridge {
-      width: 34px;
-      height: 12px;
-      margin-top: -22px;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #f8fafc 0%, #64748b 60%, #1e293b 100%);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-      position: relative;
-    }
-
-    .nose-bridge::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 8px;
-      right: 8px;
-      height: 3px;
-      border-radius: 2px;
-      background: var(--gold-primary);
-    }
-
-    .temple-arm {
-      position: absolute;
-      top: 26px;
-      width: 126px;
-      height: 14px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, #0f172a 0%, #334155 50%, #1e293b 100%);
-      border: 1px solid rgba(246, 196, 83, 0.45);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
-    }
-
-    .temple-arm.left {
-      left: -52px;
-      transform-origin: right center;
-      transform: rotateY(78deg) translateZ(-14px);
-    }
-
-    .temple-arm.right {
-      right: -52px;
-      transform-origin: left center;
-      transform: rotateY(-78deg) translateZ(-14px);
-    }
-
-    .solar-cell-bar {
-      position: absolute;
-      top: 3px;
-      left: 14px;
-      right: 14px;
-      height: 6px;
-      border-radius: 3px;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--gold-primary) 0px,
-        var(--gold-primary) 7px,
-        #0f172a 7px,
-        #0f172a 9px
-      );
-    }
-
-    .view-controls {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .pill-btn {
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .pill-btn:hover, .pill-btn.active {
-      background: rgba(0, 240, 255, 0.16);
-      border-color: var(--cyan-neon);
-      color: #ffffff;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 22px 2px 12px;
-    }
-
-    .section-header h2 {
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .section-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--gold-primary);
-    }
-
-    /* 2x3 프리미엄 글래스모피즘 스펙 카드 */
-    .spec-grid {
+    .field-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
-      margin-bottom: 22px;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
-    .spec-card {
-      background: var(--bg-glass);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 15px 14px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .spec-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(246, 196, 83, 0.45);
-    }
-
-    .spec-badge-icon {
-      width: 34px;
-      height: 34px;
+    input, select {
+      width: 100%;
+      padding: 10px;
       border-radius: 10px;
-      background: rgba(246, 196, 83, 0.12);
-      border: 1px solid rgba(246, 196, 83, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      background: #0b1433;
+      color: var(--text);
+      font-size: 13px;
     }
 
-    .spec-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--gold-soft);
-      margin-bottom: 4px;
-    }
-
-    .spec-text {
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
-    /* 파이결재 10% 할인 계산기 */
-    .pi-card {
-      background: linear-gradient(145deg, rgba(16, 24, 44, 0.92), rgba(10, 15, 29, 0.96));
-      border: 1px solid rgba(246, 196, 83, 0.35);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 22px;
-    }
-
-    .pi-input-group {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .input-field {
-      flex: 1;
-      background: rgba(4, 6, 13, 0.7);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 11px 14px;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .input-field:focus {
-      border-color: var(--gold-primary);
-    }
-
-    .gold-btn {
-      padding: 0 18px;
-      border-radius: 12px;
+    .btn-gold {
+      width: 100%;
+      padding: 11px;
+      border-radius: 11px;
       border: none;
-      background: linear-gradient(135deg, var(--gold-soft), var(--gold-primary));
-      color: #050811;
+      background: var(--gold);
+      color: #081026;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .pi-summary {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(246, 196, 83, 0.08);
-      border: 1px solid rgba(246, 196, 83, 0.2);
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .rate-table th,
+    .rate-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .rate-table th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .rate-table td:last-child {
+      color: var(--gold);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .log-item {
+      background: var(--bg-subcard);
+      border-radius: 9px;
+      padding: 8px 10px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-    }
-
-    /* 10대 분산 연동망 버튼 그리드 */
-    .network-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-      margin-bottom: 24px;
-    }
-
-    .net-node {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 11px 4px;
-      color: var(--text-primary);
-      font-size: 11.5px;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .net-node:hover {
-      border-color: var(--cyan-neon);
-      color: var(--cyan-neon);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.18);
-    }
-
-    /* 하단 푸터 (추천인 ID: ljw2358 배치) */
-    footer {
-      margin-top: 10px;
-      padding: 24px 16px;
-      border-radius: 22px;
-      background: rgba(10, 15, 28, 0.9);
-      border: 1px solid var(--border-subtle);
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.75;
-    }
-
-    .footer-referral-pill {
-      display: inline-flex;
-      align-items: center;
       gap: 8px;
-      padding: 8px 16px;
-      margin-bottom: 12px;
-      border-radius: 999px;
-      background: rgba(246, 196, 83, 0.12);
-      border: 1px solid rgba(246, 196, 83, 0.42);
-      color: var(--gold-soft);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
     }
 
-    .footer-socials {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin: 8px 0 10px;
-    }
-
-    .footer-socials a {
-      color: var(--cyan-neon);
-      text-decoration: none;
+    .log-item span:last-child {
+      color: var(--green);
       font-weight: 700;
+      white-space: nowrap;
     }
 
-    /* 사이드 햄버거 메뉴 드로어 */
-    .drawer-overlay {
+    /* Drawer */
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
+      z-index: 50;
       display: none;
-      z-index: 220;
     }
 
-    .drawer-panel {
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
       position: fixed;
       top: 0;
-      left: -290px;
-      width: 280px;
-      height: 100%;
-      background: #080d1a;
-      border-right: 1px solid var(--border-subtle);
-      padding: 22px 16px;
-      z-index: 250;
-      transition: left 0.26s ease;
-    }
-
-    .drawer-panel.open {
       left: 0;
+      width: min(85vw, 360px);
+      height: 100vh;
+      background: #0b1433;
+      border-right: 1px solid var(--gold-border);
+      z-index: 60;
+      padding: 16px;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
     }
 
-    .drawer-link {
-      padding: 14px 10px;
-      border-bottom: 1px solid var(--border-subtle);
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
-      font-weight: 700;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
       cursor: pointer;
     }
 
-    /* 6방향 얼굴인식 & 신분증 인증 모달 */
-    .modal-wrap {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 300;
+    .menu-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
     }
 
-    .modal-box {
-      width: 100%;
-      max-width: 390px;
-      background: #0d1424;
-      border: 1px solid var(--border-glow);
-      border-radius: 24px;
-      padding: 22px 18px;
-      text-align: center;
-    }
-
-    .scan-circle {
-      width: 124px;
-      height: 124px;
-      margin: 16px auto;
-      border-radius: 50%;
-      border: 3px dashed var(--cyan-neon);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .menu-box h3 {
       font-size: 13px;
-      font-weight: 800;
-      color: var(--cyan-neon);
-      box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.18);
+      color: var(--gold);
+      margin-bottom: 8px;
     }
 
-    /* 하단 4탭 고정 내비게이션 */
-    .bottom-bar {
+    .menu-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
       position: fixed;
       bottom: 0;
-      left: 0;
-      right: 0;
-      height: 68px;
-      background: rgba(5, 8, 17, 0.94);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border-subtle);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(6, 11, 31, 0.96);
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      z-index: 150;
+      padding: 8px 6px;
+      z-index: 40;
     }
 
-    .tab-btn {
-      background: none;
+    .nav-btn {
+      background: transparent;
       border: none;
-      color: var(--text-secondary);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+      gap: 2px;
     }
 
-    .tab-btn.active {
-      color: var(--gold-soft);
+    .nav-btn.active {
+      color: var(--gold);
+      background: var(--gold-soft);
     }
 
-    .sub-badge {
+    .nav-sub {
       font-size: 9px;
-      color: var(--cyan-neon);
+      color: var(--cyan);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #081026;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      z-index: 80;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
     }
   </style>
 </head>
 <body>
-
-  <!-- 상단 헤더: ASI 삐니 고객센터 삭제 -> 언어 선택 창 배치 -->
-  <header>
-    <div class="header-left">
-      <button class="menu-btn" onclick="toggleDrawer()" aria-label="전체 메뉴">☰</button>
-      <div class="brand-title">HK-NEXUS</div>
-    </div>
-    <div class="lang-wrapper">
-      <select class="lang-select" id="langSelect" onchange="switchLang(this.value)" aria-label="언어 선택">
-        <option value="ko">🌐 한국어</option>
-        <option value="en">🌐 English</option>
-        <option value="ja">🌐 日本語</option>
-        <option value="zh">🌐 中文 (简体)</option>
-        <option value="zh-TW">🌐 中文 (繁體)</option>
-        <option value="es">🌐 Español</option>
-        <option value="fr">🌐 Français</option>
-        <option value="de">🌐 Deutsch</option>
-        <option value="it">🌐 Italiano</option>
-        <option value="pt">🌐 Português</option>
-        <option value="ru">🌐 Русский</option>
-        <option value="vi">🌐 Tiếng Việt</option>
-        <option value="th">🌐 ไทย</option>
-        <option value="id">🌐 Bahasa Indonesia</option>
-        <option value="ms">🌐 Bahasa Melayu</option>
-        <option value="tl">🌐 Filipino</option>
-        <option value="hi">🌐 हिन्दी</option>
-        <option value="bn">🌐 বাংলা</option>
-        <option value="ar">🌐 العربية</option>
-        <option value="tr">🌐 Türkçe</option>
-        <option value="fa">🌐 فارسی</option>
-        <option value="ur">🌐 اردو</option>
-        <option value="nl">🌐 Nederlands</option>
-        <option value="pl">🌐 Polski</option>
-        <option value="uk">🌐 Українська</option>
-        <option value="sv">🌐 Svenska</option>
-        <option value="no">🌐 Norsk</option>
-        <option value="da">🌐 Dansk</option>
-        <option value="fi">🌐 Suomi</option>
-        <option value="el">🌐 Ελληνικά</option>
-        <option value="he">🌐 עברית</option>
-        <option value="cs">🌐 Čeština</option>
-        <option value="hu">🌐 Magyar</option>
-        <option value="ro">🌐 Română</option>
-        <option value="bg">🌐 Български</option>
-        <option value="hr">🌐 Hrvatski</option>
-        <option value="sr">🌐 Српски</option>
-        <option value="sk">🌐 Slovenčina</option>
-        <option value="sl">🌐 Slovenščina</option>
-        <option value="lt">🌐 Lietuvių</option>
-        <option value="lv">🌐 Latviešu</option>
-        <option value="et">🌐 Eesti</option>
-        <option value="sw">🌐 Kiswahili</option>
-        <option value="am">🌐 አማርኛ</option>
-        <option value="yo">🌐 Yorùbá</option>
-        <option value="ha">🌐 Hausa</option>
-        <option value="zu">🌐 isiZulu</option>
-        <option value="af">🌐 Afrikaans</option>
-        <option value="km">🌐 ខ្មែរ</option>
-        <option value="lo">🌐 ລາວ</option>
-        <option value="my">🌐 မြန်မာ</option>
-        <option value="ne">🌐 नेपाली</option>
-        <option value="si">🌐 සිංහල</option>
-        <option value="ta">🌐 தமிழ்</option>
-        <option value="te">🌐 తెలుగు</option>
-        <option value="mr">🌐 मराठी</option>
-        <option value="gu">🌐 ગુજરાતી</option>
-        <option value="kn">🌐 ಕನ್ನಡ</option>
-        <option value="ml">🌐 മലയാളം</option>
-        <option value="mn">🌐 Монгол</option>
-      </select>
-    </div>
-  </header>
-
-  <div class="benefit-bar" id="benefitBar">
-    ⚡ 파이결재(Pi Pay) 결제 시 전 제품 10% 즉시 할인 적용
-  </div>
-
-  <main class="container">
-
-    <!-- 3D 스마트 안경폰 인터랙티브 쇼케이스 -->
-    <section class="hero-showcase">
-      <div class="hero-top-row">
-        <span class="hero-eyebrow">NEXT-GEN WEARABLE</span>
-        <span class="hud-chip" id="hudStatus">변색 · 다초점 HUD</span>
-      </div>
-      <h1 class="hero-headline" id="heroHeadline">HK-NEXUS 3D 안경폰</h1>
-      <p class="hero-subline" id="heroSubline">30g 초경량 티타늄 · 태양광 36시간 · 휴대폰 없는 단독 통신</p>
-
-      <div class="stage-3d" id="stage3d">
-        <div class="pedestal-glow"></div>
-        <div class="glasses-3d-rig" id="glassesRig">
-          <div class="temple-arm left"><div class="solar-cell-bar"></div></div>
-          <div class="temple-arm right"><div class="solar-cell-bar"></div></div>
-          <div class="front-chassis">
-            <div class="lens-housing left">
-              <div class="lens-glass" id="leftGlass">
-                <div class="hud-primary">30g ULTRA</div>
-                <div class="hud-secondary">SOLAR 36H</div>
-              </div>
-            </div>
-            <div class="nose-bridge"></div>
-            <div class="lens-housing right">
-              <div class="lens-glass" id="rightGlass">
-                <div class="hud-primary">1TB · 3인칭</div>
-                <div class="hud-secondary">AI 생체체크</div>
-              </div>
-            </div>
-          </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="openMenuBtn" aria-label="메뉴 열기">☰</button>
+        <div class="brand-group">
+          <span class="brand-title">HK-BANK</span>
+          <span class="brand-sub">인터넷 뱅크</span>
         </div>
       </div>
+      <select class="lang-select" id="langSelect" aria-label="언어 선택">
+        <option value="ko">1. 한국어</option>
+        <option value="en">2. English</option>
+        <option value="zh">3. 中文</option>
+        <option value="ja">4. 日本語</option>
+        <option value="es">5. Español</option>
+        <option value="fr">6. Français</option>
+        <option value="de">7. Deutsch</option>
+        <option value="ar">8. العربية</option>
+        <option value="ru">9. Русский</option>
+        <option value="vi">10. Tiếng Việt</option>
+      </select>
+    </header>
 
-      <div class="view-controls">
-        <button class="pill-btn active" onclick="setViewAngle(4, 0, this)">정면</button>
-        <button class="pill-btn" onclick="setViewAngle(10, -28, this)">좌측 3D</button>
-        <button class="pill-btn" onclick="setViewAngle(10, 28, this)">우측 3D</button>
-        <button class="pill-btn" onclick="toggleSunTint(this)">변색 렌즈</button>
-      </div>
-    </section>
+    <main class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <h1 id="heroTitle">안전하고 투명한 자산 성장, HK-BANK</h1>
+        <p id="heroDesc">HKWB 생태계와 연동된 인터넷 뱅크 · ASI 고객센터 삐니가 기간별 가변 이율을 고시합니다.</p>
+        <div class="ref-bar">추천인: ljw2358 · 문의: support@hkwb.world</div>
+      </section>
 
-    <!-- 핵심 하드웨어 2x3 그리드 -->
-    <div class="section-header">
-      <h2 id="specSectionTitle">핵심 하드웨어 & AI 사양</h2>
-      <span class="section-tag">SK · LG · KT 대리점 A/S</span>
-    </div>
+      <!-- Asset Cards -->
+      <section class="card">
+        <div class="card-title">
+          <span id="assetSectionTitle">자산 현황</span>
+          <span class="pill">7:3 풀/예치</span>
+        </div>
+        <div class="asset-grid">
+          <div class="asset-box">
+            <div class="label">통합 잔액</div>
+            <div class="val" id="balanceDisplay">₩ 12,840,000</div>
+          </div>
+          <div class="asset-box">
+            <div class="label">예치 원금</div>
+            <div class="val" id="depositDisplay">₩ 5,000,000</div>
+          </div>
+          <div class="asset-box">
+            <div class="label">누적 이자</div>
+            <div class="val" id="interestDisplay">₩ 482,658</div>
+          </div>
+        </div>
+      </section>
 
-    <section class="spec-grid">
-      <div class="spec-card">
-        <div class="spec-badge-icon">🪶</div>
-        <div class="spec-title">30g 초경량 프레임</div>
-        <div class="spec-text">외장 배터리 없이 하루 종일 가볍게 착용하는 초슬림 설계</div>
-      </div>
-      <div class="spec-card">
-        <div class="spec-badge-icon">☀️</div>
-        <div class="spec-title">태양광 36시간 배터리</div>
-        <div class="spec-text">안경다리 고효율 솔라 셀 내장으로 야외 활동 시 자동 충전</div>
-      </div>
-      <div class="spec-card">
-        <div class="spec-badge-icon">💾</div>
-        <div class="spec-title">1TB 테라급 메모리</div>
-        <div class="spec-text">휴대폰 연결 없이 단독 통화·문자·카카오톡 및 대용량 저장</div>
-      </div>
-      <div class="spec-card">
-        <div class="spec-badge-icon">👓</div>
-        <div class="spec-title">다초점 · 자동 변색 렌즈</div>
-        <div class="spec-text">자외선 감응 자동 선글라스 변색 및 시력 맞춤형 다초점</div>
-      </div>
-      <div class="spec-card">
-        <div class="spec-badge-icon">🎥</div>
-        <div class="spec-title">1인칭 · 3인칭 셀프 촬영</div>
-        <div class="spec-text">시선 그대로의 1인칭과 공간 AI 3인칭 구도 사진·동영상</div>
-      </div>
-      <div class="spec-card">
-        <div class="spec-badge-icon">🩺</div>
-        <div class="spec-title">혈액 · 피로도 건강 체크</div>
-        <div class="spec-text">광학 생체 센서를 통한 실시간 피로도 및 혈류 상태 측정</div>
-      </div>
-    </section>
+      <!-- 2x3 Banking Grid -->
+      <section class="card">
+        <div class="card-title">
+          <span>뱅킹 서비스 (2×3)</span>
+          <span class="pill" id="selectedServiceBadge">입출금</span>
+        </div>
+        <div class="bank-grid-2x3" id="serviceGrid">
+          <button type="button" class="bank-action active" data-svc="입출금">입출금</button>
+          <button type="button" class="bank-action" data-svc="송금">송금</button>
+          <button type="button" class="bank-action" data-svc="예치">예치</button>
+          <button type="button" class="bank-action" data-svc="대출">대출</button>
+          <button type="button" class="bank-action" data-svc="환전">환전</button>
+          <button type="button" class="bank-action" data-svc="UBI 수령">UBI 수령</button>
+        </div>
+      </section>
 
-    <!-- 파이결재 10% 할인 계산기 -->
-    <section class="pi-card">
-      <div style="font-size:15px; font-weight:800; color:var(--gold-soft);" id="piCalcTitle">🪙 파이결재(Pi Pay) 10% 할인 계산기</div>
-      <div class="pi-input-group">
-        <input type="number" id="piInput" class="input-field" value="100" min="1" oninput="updatePiPrice()" />
-        <button class="gold-btn" onclick="updatePiPrice()">계산하기</button>
+      <!-- Deposit & Interest Calculator -->
+      <section class="card" id="rateSection">
+        <div class="card-title">
+          <span>기간별 이율 & 예치 계산기</span>
+          <span class="pill">중도해지 2%</span>
+        </div>
+        <div class="calc-box">
+          <div class="field-row">
+            <input type="number" id="amountInput" value="1000000" min="10000" step="10000" placeholder="금액 (원)" />
+            <select id="termSelect">
+              <option value="0.5|5.5">6개월 (4~7% · 기준 5.5%)</option>
+              <option value="1|8.0" selected>1년 (6~10% · 기준 8.0%)</option>
+              <option value="2|11.0">2년 (8~14% · 기준 11.0%)</option>
+              <option value="3|14.0">3년 (10~18% · 기준 14.0%)</option>
+              <option value="5|19.0">5년 (15~23% · 기준 19.0%)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <select id="trackSelect">
+              <option value="basic">기본 트랙</option>
+              <option value="web3">Web3 연동 (+2%p)</option>
+            </select>
+            <button type="button" class="btn-gold" id="execBtn">실행 및 기록</button>
+          </div>
+          <div class="asset-box" id="calcResult">
+            예상 만기 이자: ₩ 80,000 · 중도 해지(2%) 시: ₩ 20,000
+          </div>
+        </div>
+
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>예치 기간</th>
+              <th>가변 이율 범위</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>6개월</td><td>4% ~ 7%</td></tr>
+            <tr><td>1년</td><td>6% ~ 10%</td></tr>
+            <tr><td>2년</td><td>8% ~ 14%</td></tr>
+            <tr><td>3년</td><td>10% ~ 18%</td></tr>
+            <tr><td>5년</td><td>15% ~ 23%</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Transaction Log -->
+      <section class="card">
+        <div class="card-title">
+          <span>최근 거래 내역</span>
+          <span class="pill">실시간</span>
+        </div>
+        <div class="log-list" id="logList">
+          <div class="log-item"><span>UBI 배당 입금</span><span>+₩ 30,000</span></div>
+          <div class="log-item"><span>1년 예치 이자 반영</span><span>+₩ 12,400</span></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Drawer Menu (단일 백서 목록만 유지) -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="sideDrawer">
+      <div class="drawer-head">
+        <div>
+          <div style="font-size:15px; font-weight:800; color:var(--gold);">HK-BANK 메뉴</div>
+          <div style="font-size:11px; color:var(--muted);">ljw2358 · support@hkwb.world</div>
+        </div>
+        <button class="close-btn" id="closeMenuBtn">✕</button>
       </div>
-      <div class="pi-summary">
-        <span>10% 할인 실결제액</span>
-        <strong style="color:var(--cyan-neon); font-size:15px;" id="piOutput">90.00 Pi (10.00 Pi 절약)</strong>
+
+      <div class="menu-box">
+        <h3>HKWB 백서 안내</h3>
+        <ul>
+          <li>• 제1장: 디지털 금융 & UBI 구조</li>
+          <li>• 제2장: 기간별 가변 이율 및 7:3 배분</li>
+          <li>• 제3장: HK-BANK & HK-NEXUS 연동</li>
+        </ul>
       </div>
-    </section>
 
-    <!-- 10대 분산 연동망 -->
-    <div class="section-header">
-      <h2 id="netSectionTitle">🌐 10대 분산 연동망</h2>
-      <span class="section-tag">유동성 풀 7 : 예치 3</span>
-    </div>
-
-    <section class="network-grid">
-      <button class="net-node" onclick="openAuthModal('지갑연결')">지갑연결</button>
-      <button class="net-node" onclick="openAuthModal('송금')">송금</button>
-      <button class="net-node" onclick="openAuthModal('결재')">결재</button>
-      <button class="net-node" onclick="openAuthModal('예치')">예치</button>
-      <button class="net-node" onclick="openAuthModal('보상')">보상</button>
-      <button class="net-node" onclick="openAuthModal('기본소득')">기본소득</button>
-      <button class="net-node" onclick="openAuthModal('스왑')">스왑</button>
-      <button class="net-node" onclick="openAuthModal('DEX스왑')">DEX스왑</button>
-      <button class="net-node" onclick="openAuthModal('LP스테이킹')">LP스테이킹</button>
-      <button class="net-node" onclick="openAuthModal('PI수량')">PI수량</button>
-    </section>
-
-    <!-- 하단 푸터: 추천인 ID: ljw2358 배치 -->
-    <footer>
-      <div class="footer-referral-pill" onclick="copyReferralId()">
-        <span>추천인 ID: ljw2358</span>
-        <span>📋 복사</span>
+      <div class="menu-box">
+        <h3>FAQ & 정책</h3>
+        <ul>
+          <li>• 중도 해지 시 2% 이자 기준 적용</li>
+          <li>• 문의: support@hkwb.world</li>
+        </ul>
       </div>
-      <div class="footer-socials">
-        <a href="https://www.youtube.com" target="_blank" rel="noopener">▶ YouTube 공식채널</a>
-        <span>|</span>
-        <a href="https://www.tiktok.com" target="_blank" rel="noopener">♪ TikTok 공식채널</a>
-      </div>
-      <div>공식 문의 및 A/S 지원: support@hkwb.world</div>
-      <div>전국 SK · LG · KT 공식 대리점 안경폰 A/S 센터 연동</div>
-      <div style="margin-top:6px; font-size:11px; opacity:0.75;">© 2026 HKWB · HK-NEXUS. All Rights Reserved.</div>
-    </footer>
-  </main>
+    </aside>
 
-  <!-- 사이드 드로어 메뉴 -->
-  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
-  <aside class="drawer-panel" id="drawerPanel">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
-      <strong style="font-size:16px; color:var(--gold-soft);">HK-NEXUS 메뉴</strong>
-      <button class="menu-btn" onclick="toggleDrawer()">✕</button>
-    </div>
-    <div class="drawer-link" onclick="showAlert('백서 (Whitepaper)', 'HKWB 및 HK-NEXUS는 30g 초경량 스마트 안경폰과 Web3 분산 금융, 전 세계 기본소득(UBI 30%) 환원 생태계를 구축합니다.')">📄 백서 (50대 핵심 비전) <span>›</span></div>
-    <div class="drawer-link" onclick="showAlert('자주 묻는 질문 (FAQ)', 'Q. 휴대폰 없이 단독 사용이 가능한가요?\nA. 네, 단독 통화·문자·카카오톡 및 1TB 저장이 가능합니다.\n\nQ. A/S는 어디서 받나요?\nA. 전국 SK, LG, KT 대리점을 통해 지원됩니다.')">❓ 자주 묻는 질문 <span>›</span></div>
-    <div class="drawer-link" onclick="showAlert('가변 예치 이율 안내', '• 6개월: 4% ~ 7%\n• 1년: 6% ~ 10%\n• 2년: 8% ~ 14%\n• 3년: 10% ~ 18%\n• 5년: 15% ~ 23%\n(중도해지 이율 2%)')">📈 가변 예치 이율 안내 <span>›</span></div>
-    <div class="drawer-link" onclick="showAlert('약관 및 개인정보 보호', '6방향 얼굴인식 및 신분증 인증 정보는 암호화되어 본인 확인 및 환영 인사 외 목적으로 외부 유출되지 않습니다.')">🛡️ 이용약관 · 개인정보 · AML <span>›</span></div>
-  </aside>
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="home">
+        <span>홈</span>
+        <span class="nav-sub">HOME</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="rate">
+        <span>이율</span>
+        <span class="nav-sub">RATE</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="bank">
+        <span>은행</span>
+        <span class="nav-sub">HK-BANK</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="nexus">
+        <span>안경폰</span>
+        <span class="nav-sub">HK-NEXUS</span>
+      </button>
+    </nav>
 
-  <!-- 6방향 얼굴인식 & 신분증 인증 모달 -->
-  <div class="modal-wrap" id="authModal">
-    <div class="modal-box">
-      <h3 style="font-size:17px; color:var(--gold-soft); margin-bottom:6px;" id="modalTitle">10대 분산 연동망 인증</h3>
-      <p style="font-size:12px; color:var(--text-secondary); line-height:1.5;">
-        정면 → 우측 → 좌측 → 위 → 아래 → 웃음 (각 3초)<br>얼굴인식 후 신분증을 등록합니다.
-      </p>
-      <div class="scan-circle" id="scanStatus">정면 3초 대기</div>
-      <input type="text" id="memberNameInput" class="input-field" style="width:100%; font-size:13px; text-align:center;" placeholder="신분증 성함 입력 (예: 이재완)" />
-      <button class="gold-btn" style="width:100%; padding:13px; margin-top:10px; font-size:14px;" onclick="startBiometricScan()">얼굴인식 및 신분증 인증 시작</button>
-      <button class="pill-btn" style="width:100%; margin-top:8px;" onclick="closeAuthModal()">닫기</button>
-    </div>
+    <div class="toast" id="toast"></div>
   </div>
 
-  <!-- 하단 4탭 고정 내비게이션 -->
-  <nav class="bottom-bar">
-    <button class="tab-btn active" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-      <span>🏠</span>
-      <span>홈</span>
-    </button>
-    <button class="tab-btn" onclick="document.getElementById('piInput').focus()">
-      <span>🪙</span>
-      <span>이율 · 파이</span>
-    </button>
-    <button class="tab-btn" onclick="showAlert('HK-BANK', 'HK-BANK 인터넷 전문은행 서비스가 곧 오픈됩니다.')">
-      <span>🏦</span>
-      <span>은행 <span class="sub-badge">COMING SOON</span></span>
-    </button>
-    <button class="tab-btn" onclick="setViewAngle(12, -28)">
-      <span>🕶️</span>
-      <span>안경폰 <span class="sub-badge">3D VIEW</span></span>
-    </button>
-  </nav>
-
   <script>
-    const stage3d = document.getElementById('stage3d');
-    const glassesRig = document.getElementById('glassesRig');
-    let dragging = false;
-    let prevX = 0, prevY = 0;
-    let angleX = 8, angleY = -14;
-    let tinted = false;
-
-    function applyRotation() {
-      glassesRig.style.setProperty('--rx', `${angleX}deg`);
-      glassesRig.style.setProperty('--ry', `${angleY}deg`);
-      glassesRig.style.transform = `rotateX(${angleX}deg) rotateY(${angleY}deg)`;
-    }
-    applyRotation();
-
-    stage3d.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      prevX = e.clientX;
-      prevY = e.clientY;
-    });
-
-    window.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - prevX;
-      const dy = e.clientY - prevY;
-      angleY = Math.max(-55, Math.min(55, angleY + dx * 0.42));
-      angleX = Math.max(-32, Math.min(32, angleX - dy * 0.42));
-      prevX = e.clientX;
-      prevY = e.clientY;
-      applyRotation();
-    });
-
-    window.addEventListener('pointerup', () => {
-      dragging = false;
-    });
-
-    function setViewAngle(rx, ry, btn) {
-      angleX = rx;
-      angleY = ry;
-      applyRotation();
-      if (btn) {
-        document.querySelectorAll('.view-controls .pill-btn').forEach(el => el.classList.remove('active'));
-        btn.classList.add('active');
-      }
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
     }
 
-    function toggleSunTint(btn) {
-      tinted = !tinted;
-      const leftGlass = document.getElementById('leftGlass');
-      const rightGlass = document.getElementById('rightGlass');
-      const bg = tinted
-        ? 'linear-gradient(135deg, rgba(10, 15, 28, 0.94), rgba(30, 41, 59, 0.9))'
-        : 'linear-gradient(135deg, rgba(0, 240, 255, 0.26) 0%, rgba(15, 23, 42, 0.65) 55%, rgba(246, 196, 83, 0.24) 100%)';
-      leftGlass.style.background = bg;
-      rightGlass.style.background = bg;
-      document.getElementById('hudStatus').textContent = tinted ? '선글라스 변색 ON' : '변색 · 다초점 HUD';
-      if (btn) btn.classList.toggle('active', tinted);
-    }
-
-    // 다국어 전환 기능
-    const translations = {
-      ko: {
-        benefit: '⚡ 파이결재(Pi Pay) 결제 시 전 제품 10% 즉시 할인 적용',
-        headline: 'HK-NEXUS 3D 안경폰',
-        subline: '30g 초경량 티타늄 · 태양광 36시간 · 휴대폰 없는 단독 통신',
-        specTitle: '핵심 하드웨어 & AI 사양',
-        piTitle: '🪙 파이결재(Pi Pay) 10% 할인 계산기',
-        netTitle: '🌐 10대 분산 연동망'
-      },
-      en: {
-        benefit: '⚡ Instant 10% OFF on all products with Pi Pay',
-        headline: 'HK-NEXUS 3D Smart Glasses Phone',
-        subline: '30g Ultra-Light Titanium · 36H Solar Power · Standalone Calling',
-        specTitle: 'Core Hardware & AI Specs',
-        piTitle: '🪙 Pi Pay 10% Discount Calculator',
-        netTitle: '🌐 10 Decentralized Network Nodes'
-      },
-      ja: {
-        benefit: '⚡ Pi決済（Pi Pay）で全製品10%即時割引適用',
-        headline: 'HK-NEXUS 3D スマートグラスフォン',
-        subline: '30g超軽量チタン・太陽光36時間・スマホ不要の単独通信',
-        specTitle: 'コアハードウェア＆AI仕様',
-        piTitle: '🪙 Pi決済 10%割引計算機',
-        netTitle: '🌐 10大分散連動ネットワーク'
-      },
-      zh: {
-        benefit: '⚡ 使用 Pi 支付 (Pi Pay) 全场立享 10% 折扣优惠',
-        headline: 'HK-NEXUS 3D 智能眼镜手机',
-        subline: '30g超轻钛合金 · 太阳能36小时续航 · 无需手机独立通话',
-        specTitle: '核心硬件与 AI 规格',
-        piTitle: '🪙 Pi 支付 10% 折扣计算器',
-        netTitle: '🌐 十大分布式联动网络'
-      },
-      es: {
-        benefit: '⚡ 10% de descuento inmediato en todos los productos con Pi Pay',
-        headline: 'HK-NEXUS Gafas Teléfono 3D',
-        subline: 'Titanio ultraligero de 30g · Solar 36H · Comunicación independiente',
-        specTitle: 'Especificaciones de Hardware e IA',
-        piTitle: '🪙 Calculadora 10% Descuento Pi Pay',
-        netTitle: '🌐 Red Descentralizada de 10 Nodos'
-      },
-      fr: {
-        benefit: '⚡ 10 % de réduction immédiate sur tous les produits avec Pi Pay',
-        headline: 'HK-NEXUS Lunettes-Téléphone 3D',
-        subline: 'Titane ultra-léger 30g · Solaire 36h · Communication autonome',
-        specTitle: 'Spécifications Matérielles & IA',
-        piTitle: '🪙 Calculateur Réduction 10% Pi Pay',
-        netTitle: '🌐 Réseau Décentralisé à 10 Nœuds'
-      },
-      de: {
-        benefit: '⚡ Sofort 10 % Rabatt auf alle Produkte mit Pi Pay',
-        headline: 'HK-NEXUS 3D Smart-Brillen-Telefon',
-        subline: '30g Ultraleicht-Titan · 36 Std. Solar · Eigenständige Kommunikation',
-        specTitle: 'Hardware- & KI-Spezifikationen',
-        piTitle: '🪙 Pi Pay 10% Rabattrechner',
-        netTitle: '🌐 10 Dezentrale Netzwerk-Knoten'
-      },
-      vi: {
-        benefit: '⚡ Giảm ngay 10% cho tất cả sản phẩm khi thanh toán bằng Pi Pay',
-        headline: 'Điện Thoại Kính Thông Minh 3D HK-NEXUS',
-        subline: 'Titan siêu nhẹ 30g · Pin năng lượng mặt trời 36H · Liên lạc độc lập',
-        specTitle: 'Thông Số Phần Cứng & AI Cốt Lõi',
-        piTitle: '🪙 Máy Tính Giảm Giá 10% Pi Pay',
-        netTitle: '🌐 Mạng Lưới Liên Kết Phi Tập Trung 10 Nút'
-      },
-      th: {
-        benefit: '⚡ รับส่วนลดทันที 10% สำหรับสินค้าทั้งหมดเมื่อชำระด้วย Pi Pay',
-        headline: 'HK-NEXUS แว่นตาอัจฉริยะ 3D',
-        subline: 'ไทเทเนียมน้ำหนักเบา 30g · พลังงานแสงอาทิตย์ 36 ชม. · โทรได้ในตัว',
-        specTitle: 'สเปกฮาร์ดแวร์หลักและ AI',
-        piTitle: '🪙 เครื่องคำนวณส่วนลด 10% Pi Pay',
-        netTitle: '🌐 เครือข่ายกระจายศูนย์ 10 โหนด'
-      },
-      ar: {
-        benefit: '⚡ خصم فوري 10% على جميع المنتجات عند الدفع عبر Pi Pay',
-        headline: 'هاتف النظارة الذكية ثلاثية الأبعاد HK-NEXUS',
-        subline: 'تيتانيوم فائق الخفة 30 جم · شحن شمسي 36 ساعة · اتصال مستقل',
-        specTitle: 'مواصفات الأجهزة والذكاء الاصطناعي',
-        piTitle: '🪙 حاسبة خصم 10% عبر Pi Pay',
-        netTitle: '🌐 شبكة الربط اللامركزية العشرية'
-      }
+    // Language switch
+    const I18N = {
+      ko: { title: "안전하고 투명한 자산 성장, HK-BANK", sub: "HKWB 생태계와 연동된 인터넷 뱅크 · ASI 고객센터 삐니가 기간별 가변 이율을 고시합니다." },
+      en: { title: "Safe & Transparent Asset Growth, HK-BANK", sub: "Internet banking connected to the HKWB ecosystem with variable period rates." },
+      zh: { title: "安全透明的资产增长 · HK-BANK", sub: "连接 HKWB 生态的网络银行，支持多期浮动利率。" },
+      ja: { title: "安全で透明な資産成長、HK-BANK", sub: "HKWBエコシステムと連携するインターネットバンク・期間別変動金利をご案内します。" },
+      es: { title: "Crecimiento Seguro y Transparente · HK-BANK", sub: "Banca digital conectada al ecosistema HKWB." },
+      fr: { title: "Croissance d'Actifs Sûre et Claire · HK-BANK", sub: "Banque en ligne connectée à l'écosystème HKWB." },
+      de: { title: "Sicheres & Transparentes Wachstum · HK-BANK", sub: "Internet-Banking im HKWB-Ökosystem." },
+      ar: { title: "نمو آمن وشفاف للأصول · HK-BANK", sub: "خدمات مصرفية رقمية مرتبطة بمنظومة HKWB." },
+      ru: { title: "Надёжный рост активов · HK-BANK", sub: "Интернет-банк в экосистеме HKWB." },
+      vi: { title: "Tăng Trưởng Tài Sản Minh Bạch · HK-BANK", sub: "Ngân hàng số kết nối hệ sinh thái HKWB." }
     };
 
-    function switchLang(code) {
-      const t = translations[code] || translations.en;
-      document.getElementById('benefitBar').textContent = t.benefit;
-      document.getElementById('heroHeadline').textContent = t.headline;
-      document.getElementById('heroSubline').textContent = t.subline;
-      document.getElementById('specSectionTitle').textContent = t.specTitle;
-      document.getElementById('piCalcTitle').textContent = t.piTitle;
-      document.getElementById('netSectionTitle').textContent = t.netTitle;
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      const pack = I18N[e.target.value] || I18N.ko;
+      document.getElementById("heroTitle").textContent = pack.title;
+      document.getElementById("heroDesc").textContent = pack.sub;
+      showToast("언어가 변경되었습니다.");
+    });
+
+    // 2x3 Service selection
+    let currentService = "입출금";
+    const badge = document.getElementById("selectedServiceBadge");
+    document.querySelectorAll(".bank-action").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".bank-action").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentService = btn.dataset.svc;
+        badge.textContent = currentService;
+        showToast(`${currentService} 메뉴 선택됨`);
+      });
+    });
+
+    // Calculator
+    const amountInput = document.getElementById("amountInput");
+    const termSelect = document.getElementById("termSelect");
+    const trackSelect = document.getElementById("trackSelect");
+    const calcResult = document.getElementById("calcResult");
+
+    function updateCalc() {
+      const amt = Math.max(0, Number(amountInput.value) || 0);
+      const [yearsStr, baseRateStr] = termSelect.value.split("|");
+      const years = Number(yearsStr);
+      const bonus = trackSelect.value === "web3" ? 2 : 0;
+      const rate = (Number(baseRateStr) + bonus) / 100;
+      const estInterest = Math.round(amt * rate * years);
+      const earlyInterest = Math.round(amt * 0.02);
+      calcResult.textContent =
+        `예상 이자(${(rate * 100).toFixed(1)}%): ₩ ${estInterest.toLocaleString()} · 중도 해지(2%) 시: ₩ ${earlyInterest.toLocaleString()}`;
     }
 
-    function updatePiPrice() {
-      const amount = parseFloat(document.getElementById('piInput').value) || 0;
-      const finalVal = (amount * 0.9).toFixed(2);
-      const savedVal = (amount * 0.1).toFixed(2);
-      document.getElementById('piOutput').textContent = `${finalVal} Pi (${savedVal} Pi 절약)`;
-    }
+    amountInput.addEventListener("input", updateCalc);
+    termSelect.addEventListener("change", updateCalc);
+    trackSelect.addEventListener("change", updateCalc);
+    updateCalc();
 
-    function toggleDrawer() {
-      const panel = document.getElementById('drawerPanel');
-      const overlay = document.getElementById('drawerOverlay');
-      const isOpen = panel.classList.toggle('open');
-      overlay.style.display = isOpen ? 'block' : 'none';
-    }
+    const logList = document.getElementById("logList");
+    document.getElementById("execBtn").addEventListener("click", () => {
+      const amt = Math.max(0, Number(amountInput.value) || 0);
+      if (!amt) return showToast("금액을 입력해 주세요.");
+      const row = document.createElement("div");
+      row.className = "log-item";
+      row.innerHTML = `<span>${currentService} 실행 (${trackSelect.value.toUpperCase()})</span><span>₩ ${amt.toLocaleString()}</span>`;
+      logList.prepend(row);
+      showToast(`${currentService} ₩ ${amt.toLocaleString()} 처리 완료`);
+    });
 
-    function showAlert(title, body) {
-      alert(`[${title}]\n\n${body}`);
-    }
+    // Drawer
+    const sideDrawer = document.getElementById("sideDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    document.getElementById("openMenuBtn").addEventListener("click", () => {
+      sideDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+    });
+    const closeDrawer = () => {
+      sideDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+    };
+    document.getElementById("closeMenuBtn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
 
-    function copyReferralId() {
-      navigator.clipboard?.writeText('ljw2358');
-      alert('추천인 ID (ljw2358)가 복사되었습니다.');
-    }
-
-    function openAuthModal(moduleName) {
-      document.getElementById('modalTitle').textContent = `[${moduleName}] 보안 인증`;
-      document.getElementById('scanStatus').textContent = '정면 3초 준비';
-      document.getElementById('authModal').style.display = 'flex';
-    }
-
-    function closeAuthModal() {
-      document.getElementById('authModal').style.display = 'none';
-    }
-
-    function startBiometricScan() {
-      const sequence = [
-        '정면 3초 ✓',
-        '우측 3초 ✓',
-        '좌측 3초 ✓',
-        '위로 3초 ✓',
-        '아래로 3초 ✓',
-        '웃음 3초 ✓',
-        '신분증 등록 완료!'
-      ];
-      const statusBox = document.getElementById('scanStatus');
-      let step = 0;
-      const interval = setInterval(() => {
-        statusBox.textContent = sequence[step];
-        step++;
-        if (step >= sequence.length) {
-          clearInterval(interval);
-          const userName = document.getElementById('memberNameInput').value.trim() || '고객';
-          setTimeout(() => {
-            alert(`${userName}님 어서오세요! 10대 분산 연동망 인증이 완료되었습니다.`);
-            closeAuthModal();
-          }, 400);
+    // Bottom Nav
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        if (tab === "rate") {
+          document.getElementById("rateSection").scrollIntoView({ behavior: "smooth" });
+          showToast("기간별 이율 섹션으로 이동");
+        } else if (tab === "nexus") {
+          window.open("https://lzw2358.github.io/hk-nexus", "_blank", "noopener,noreferrer");
+          showToast("HK-NEXUS 페이지 열기");
+        } else {
+          showToast(`${btn.querySelector("span").textContent} 화면`);
         }
-      }, 600);
-    }
+      });
+    });
   </script>
 </body>
 </html>
