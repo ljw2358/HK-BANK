@@ -309,8 +309,38 @@
     color: #34d399;
     font-weight: 600;
     font-size: 13px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     word-break: keep-all;
+  }
+
+  .rate-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-void);
+  }
+
+  .rate-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .rate-table th, .rate-table td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .rate-table th {
+    color: var(--gold-bright);
+    background: rgba(212, 175, 55, 0.08);
+    font-weight: 700;
+  }
+
+  .rate-table tr:last-child td {
+    border-bottom: none;
   }
 
   .result-box {
@@ -440,7 +470,7 @@
       <div class="hero-tag" id="heroTag">✦ 프라이빗 웹3 디지털 뱅킹 시스템</div>
       <h1 class="hero-title" id="heroTitle">인류의 자산을 안전하게 잇는 글로벌 금융의 표준</h1>
       <p class="hero-desc" id="heroDesc">
-        HKWB 생태계와 연동된 글로벌 디지털 인터넷 뱅크입니다. 예치와 송금을 중심으로 기본 이율 및 +2% 웹3 우대 이율을 제공하며, 투명한 자산 운용을 지원합니다.
+        HKWB 생태계와 연동된 글로벌 디지털 인터넷 뱅크입니다. 금융 예치와 송금을 중심으로 기본 HK BANK 이율 및 +2% 상향된 웹3 디지털 은행 이율을 비교할 수 있습니다.
       </p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="#deposit-sim" id="actionDeposit">예치 상품 확인하기</a>
@@ -453,7 +483,7 @@
       <div class="service-card" onclick="document.getElementById('deposit-sim').scrollIntoView({ behavior: 'smooth' });">
         <div class="service-icon">🏛️</div>
         <div class="service-name">금융 예치</div>
-        <div class="service-meta">기간별 이율 매칭 및 배당 즉시 재투자</div>
+        <div class="service-meta">기간별 기본 HK BANK 이율 및 +2% 웹3 디지털 은행 이율</div>
       </div>
       <div class="service-card" onclick="alert('웹3 Instant 송금 기능이 실행됩니다. 수취인 주소 및 계좌 정보를 확인하세요.')">
         <div class="service-icon">⚡</div>
@@ -470,29 +500,49 @@
         </div>
         <div style="font-size: 30px; font-weight: 800; margin: 14px 0;">₩ 14,820,000,000</div>
         <p style="color:var(--text-secondary); font-size: 13px;">
-          추천인: ljw2358 · 기본 이자 기준 및 웹3 우대 이율 자동 적용
+          추천인: ljw2358 · 기본 HK BANK 이율 및 웹3 디지털 은행 이율(+2%) 기준 안내
         </p>
       </div>
       <div class="card">
         <div class="card-title">
-          <span id="rateCardLabel">운용 이율 기준 (웹3 우대)</span>
+          <span id="rateCardLabel">이율 기준 (기본 vs 웹3 +2%)</span>
           <span style="color:#10b981;">▲ +2.00%</span>
         </div>
         <div style="font-size: 30px; font-weight: 800; margin: 14px 0; color:#10b981;">기본 + 2% APY</div>
         <p style="color:var(--text-secondary); font-size: 13px;">
-          6개월 기준 기본 4.7% · 웹3 우대 6.7% 적용 · 중도 해지 2% 기준
+          6개월 기본 4~7% · 웹3 디지털 은행 6~9% · 중도 해지 2% 기준
         </p>
       </div>
     </section>
 
     <section class="sim-panel" id="deposit-sim">
       <h2 style="font-size: 22px; margin-bottom: 6px;" id="simTitle">개인맞춤 예치 &amp; 이율 계산기</h2>
-      <p style="color:var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
-        예치 수량과 운용 기간을 선택하여 기본 이율과 +2% 웹3 우대 이율 기준 예상 수령액을 실시간으로 확인하세요.
+      <p style="color:var(--text-secondary); font-size: 14px; margin-bottom: 18px;">
+        예치 수량과 기간을 선택하여 기본 HK BANK 이율과 +2% 상향된 웹3 디지털 은행 이율 기준 예상 수령액을 확인하세요.
       </p>
 
       <div class="rate-banner">
-        ★ 안내: 기본 이율은 6개월 기준 4.7%로 설정되어 있으며, 웹3 디지털 뱅킹 연동 시 +2%가 더해진 6.7% 우대 이율이 적용됩니다. 중도 해지 시 2% 기준이 반영됩니다.
+        ★ 안내: 기본 HK BANK 이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%)과 +2% 상향된 웹3 디지털 은행 이율(6개월 6~9%, 1년 8~12%, 2년 10~16%, 3년 12~20%, 5년 17~25%)이 적용되며, 중도 해지는 2% 기준입니다.
+      </div>
+
+      <div class="rate-table-wrap">
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>예치 기간</th>
+              <th>기본 HK BANK 이율</th>
+              <th>웹3 디지털 은행 이율 (+2%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>6개월</td><td>4% ~ 7%</td><td>6% ~ 9%</td></tr>
+            <tr><td>1년</td><td>6% ~ 10%</td><td>8% ~ 12%</td></tr>
+            <tr><td>2년</td><td>8% ~ 14%</td><td>10% ~ 16%</td></tr>
+            <tr><td>3년</td><td>10% ~ 18%</td><td>12% ~ 20%</td></tr>
+            <tr><td>5년</td><td>15% ~ 23%</td><td>17% ~ 25%</td></tr>
+            <tr><td>중도 해지</td><td>2%</td><td>2%</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="grid-2" style="margin-bottom: 18px;">
@@ -501,25 +551,27 @@
           <input type="number" class="input-field" value="10000000" min="1" id="amountInput">
         </div>
         <div class="form-group">
-          <label for="termSelect">운용 기간 및 이율 구분</label>
+          <label for="termSelect">운용 기간 및 이율 구분 (중간값 기준 계산)</label>
           <select class="select-field" id="termSelect">
-            <option value="base_6m">6개월 · 기본 이율 (4.7%)</option>
-            <option value="web3_6m" selected>6개월 · 웹3 우대 이율 (6.7%)</option>
-            <option value="base_1y">1년 · 기본 이율</option>
-            <option value="web3_1y">1년 · 웹3 우대 이율</option>
-            <option value="base_2y">2년 · 기본 이율</option>
-            <option value="web3_2y">2년 · 웹3 우대 이율</option>
-            <option value="base_3y">3년 · 기본 이율</option>
-            <option value="web3_3y">3년 · 웹3 우대 이율</option>
+            <option value="base_6m">6개월 · 기본 HK BANK 이율 (4~7%)</option>
+            <option value="web3_6m" selected>6개월 · 웹3 디지털 은행 이율 (6~9%, +2%)</option>
+            <option value="base_1y">1년 · 기본 HK BANK 이율 (6~10%)</option>
+            <option value="web3_1y">1년 · 웹3 디지털 은행 이율 (8~12%, +2%)</option>
+            <option value="base_2y">2년 · 기본 HK BANK 이율 (8~14%)</option>
+            <option value="web3_2y">2년 · 웹3 디지털 은행 이율 (10~16%, +2%)</option>
+            <option value="base_3y">3년 · 기본 HK BANK 이율 (10~18%)</option>
+            <option value="web3_3y">3년 · 웹3 디지털 은행 이율 (12~20%, +2%)</option>
+            <option value="base_5y">5년 · 기본 HK BANK 이율 (15~23%)</option>
+            <option value="web3_5y">5년 · 웹3 디지털 은행 이율 (17~25%, +2%)</option>
           </select>
         </div>
       </div>
 
       <div class="result-box">
         <div>
-          <div style="font-size: 13px; color: var(--text-secondary);" id="resultSubLabel">예상 수령액 (선택 기준 반영)</div>
+          <div style="font-size: 13px; color: var(--text-secondary);" id="resultSubLabel">예상 수령액 (선택 구간 중간값 기준)</div>
           <div style="font-size: 28px; font-weight: 800; color: var(--gold-bright); margin-top: 4px;" id="resultOutput">
-            ₩ 10,670,000
+            ₩ 10,750,000
           </div>
           <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;" id="earlyCancelOutput">
             중도 해지(2% 적용) 기준 차감액: ₩ 200,000
@@ -583,7 +635,7 @@
       <summary>📄 이용약관</summary>
       <div class="drawer-body">
         <p><strong>제1조 (목적)</strong> 본 약관은 HK-BANK 및 HKWB 생태계 연계 서비스의 이용 조건, 이용자 권리·의무 및 책임사항을 규정합니다.</p>
-        <p style="margin-top:8px;"><strong>제2조 (이율 및 해지 기준)</strong> 6개월 기준 기본 이율 4.7%와 그보다 +2% 높은 웹3 우대 이율(6.7%)이 적용되며, 중도 해지 시 2% 기준이 반영됩니다.</p>
+        <p style="margin-top:8px;"><strong>제2조 (이율 및 해지 기준)</strong> 기본 HK BANK 이율과 +2% 상향된 웹3 디지털 은행 이율 구간이 적용되며, 중도 해지 시 2% 기준이 반영됩니다.</p>
         <p style="margin-top:8px;"><strong>제3조 (서비스 연계 및 문의)</strong> HKWB(hkwb.world), HK-NEXUS 및 공식 문의(support@hkwb.world) 안내에 따라 서비스를 이용할 수 있습니다.</p>
       </div>
     </details>
@@ -609,100 +661,103 @@
 
   <script>
     const LANGUAGES_60 = [
-      { code: "ko", name: "1. 한국어", tag: "✦ 프라이빗 웹3 디지털 뱅킹 시스템", title: "인류의 자산을 안전하게 잇는 글로벌 금융의 표준", desc: "HKWB 생태계와 연동된 글로벌 디지털 인터넷 뱅크입니다. 금융 예치와 송금을 중심으로 기본 이율 및 +2% 웹3 우대 이율을 제공하며, 투명한 자산 운용을 지원합니다." },
-      { code: "en", name: "2. English", tag: "✦ Private Web3 Digital Banking System", title: "The Standard of Global Finance Connecting Human Assets Safely", desc: "A global digital internet bank linked with the HKWB ecosystem, offering deposit and transfer services with base and +2% Web3 rates." },
-      { code: "ja", name: "3. 日本語", tag: "✦ プライベートWeb3デジタルバンキング", title: "人類の資産を安全に繋ぐグローバル金融のスタンダード", desc: "HKWBエコシステムと連動するデジタルバンキング。金融預け入れと送金を中心に、基本利率と+2%のWeb3優遇利率を提供します。" },
-      { code: "zh-CN", name: "4. 简体中文", tag: "✦ 私人Web3数字银行系统", title: "安全连接人类资产的全球金融新标准", desc: "与HKWB生态联动的全球数字银行，专注于金融存款与转账，提供基础利率及+2% Web3优惠利率。" },
-      { code: "zh-TW", name: "5. 繁體中文", tag: "✦ 私人Web3數位銀行系統", title: "安全連接人類資產的全球金融新標準", desc: "與HKWB生態連動的全球數位銀行，專注於金融存款與轉帳，提供基礎利率及+2% Web3優惠利率。" },
-      { code: "es", name: "6. Español", tag: "✦ Banca Digital Web3 Privada", title: "El Estándar de Finanzas Globales que Conecta Activos Humanos", desc: "Banca digital vinculada a HKWB centrada en depósitos y transferencias con tasa base y Web3 +2%." },
-      { code: "fr", name: "7. Français", tag: "✦ Banque Numérique Web3 Privée", title: "La Référence de la Finance Mondiale Connectant les Actifs", desc: "Banque numérique liée à HKWB axée sur les dépôts et virements avec taux de base et Web3 +2%." },
-      { code: "de", name: "8. Deutsch", tag: "✦ Privates Web3-Digital-Banking", title: "Der Standard Globaler Finanzen für Sichere Vermögenswerte", desc: "Digitales Banking im HKWB-Ökosystem für Einlagen und Überweisungen mit +2% Web3-Zins." },
-      { code: "it", name: "9. Italiano", tag: "✦ Banking Digitale Web3 Privato", title: "Lo Standard della Finanza Globale per gli Asset", desc: "Banca digitale collegata a HKWB con servizi di deposito e trasferimento a tasso base e Web3 +2%." },
-      { code: "pt", name: "10. Português", tag: "✦ Banco Digital Web3 Privado", title: "O Padrão das Finanças Globais Conectando Ativos", desc: "Banco digital integrado ao HKWB focado em depósitos e transferências com taxa base e Web3 +2%." },
-      { code: "ru", name: "11. Русский", tag: "✦ Частный Цифровой Web3-Банкинг", title: "Стандарт Глобальных Финансов для Надёжной Связи Активов", desc: "Цифровой банк в экосистеме HKWB с фокусом на депозиты и переводы под базовый и Web3 (+2%) процент." },
-      { code: "ar", name: "12. العربية", tag: "✦ نظام مصرفي رقمي ويب3 خاص", title: "معيار التمويل العالمي الذي يربط الأصول بأمان", desc: "بنك رقمي مرتبط بـ HKWB يركز على الودائع والتحويلات بفائدة أساسية وويب3 +2%." },
-      { code: "hi", name: "13. हिन्दी", tag: "✦ प्राइवेट Web3 डिजिटल बैंकिंग", title: "मानव संपत्तियों को सुरक्षित जोड़ने वाला वैश्विक वित्त मानक", desc: "HKWB से जुड़ा डिजिटल बैंक, जमा और ट्रांसफर सेवाओं पर बेस और +2% Web3 रेट के साथ।" },
-      { code: "bn", name: "14. বাংলা", tag: "✦ প্রাইভেট Web3 ডিজিটাল ব্যাংকিং", title: "সম্পদকে নিরাপদে যুক্ত করার বৈশ্বিক আর্থিক মানদণ্ড", desc: "HKWB সংযুক্ত ডিজিটাল ব্যাংক, যা জমা ও স্থানান্তরের ক্ষেত্রে বেস এবং +২% Web3 রেট প্রদান করে।" },
-      { code: "ur", name: "15. اردو", tag: "✦ پرائیویٹ Web3 ڈیجیٹل بینکنگ", title: "اثاثوں کو محفوظ جوڑنے والا عالمی مالیاتی معیار", desc: "HKWB نظام سے منسلک ڈیجیٹل بینک، ڈپازٹ اور ٹرانسفر پر بنیادی اور +2% Web3 شرح کے ساتھ۔" },
-      { code: "vi", name: "16. Tiếng Việt", tag: "✦ Ngân Hàng Số Web3 Riêng Tư", title: "Chuẩn Mực Tài Chính Toàn Cầu Kết Nối Tài Sản An Toàn", desc: "Ngân hàng số liên kết HKWB tập trung vào tiền gửi và chuyển tiền với lãi suất cơ bản và Web3 +2%." },
-      { code: "th", name: "17. ไทย", tag: "✦ ระบบธนาคารดิจิทัล Web3 ส่วนตัว", title: "มาตรฐานการเงินระดับโลกที่เชื่อมโยงสินทรัพย์อย่างปลอดภัย", desc: "ธนาคารดิจิทัลที่เชื่อมกับ HKWB เน้นบริการฝากและโอนเงินด้วยดอกเบี้ยฐานและ Web3 +2%" },
-      { code: "id", name: "18. Bahasa Indonesia", tag: "✦ Perbankan Digital Web3 Privat", title: "Standar Keuangan Global yang Menghubungkan Aset dengan Aman", desc: "Bank digital terhubung HKWB yang berfokus pada deposit & transfer dengan bunga dasar dan Web3 +2%." },
-      { code: "ms", name: "19. Bahasa Melayu", tag: "✦ Perbankan Digital Web3 Swasta", title: "Piawaian Kewangan Global Menghubungkan Aset dengan Selamat", desc: "Bank digital berkaitan HKWB fokus pada deposit & pindahan dengan kadar asas dan Web3 +2%." },
-      { code: "tl", name: "20. Tagalog", tag: "✦ Pribadong Web3 Digital Banking", title: "Pamantayan ng Pandaigdigang Pananalapi para sa Ligtas na Ari-arian", desc: "Digital bank na kaakibat ng HKWB na nakatuon sa deposito at transfer gamit ang base rate at +2% Web3 rate." },
-      { code: "tr", name: "21. Türkçe", tag: "✦ Özel Web3 Dijital Bankacılık", title: "Varlıkları Güvenle Buluşturan Küresel Finans Standardı", desc: "HKWB ekosistemine bağlı dijital banka; mevduat ve transfer odaklı temel ve +2% Web3 oranları." },
-      { code: "pl", name: "22. Polski", tag: "✦ Prywatna Bankowość Cyfrowa Web3", title: "Globalny Standard Finansów Łączący Aktywa Bezpiecznie", desc: "Bank cyfrowy powiązany z HKWB koncentrujący się na wpłatach i przelewach ze stopą bazową i Web3 +2%." },
-      { code: "nl", name: "23. Nederlands", tag: "✦ Privé Web3 Digitaal Bankieren", title: "De Standaard voor Wereldwijde Financiën en Activa", desc: "Digitale bank HKWB gericht op deposito's en overboekingen met basisrente en +2% Web3-rente." },
-      { code: "sv", name: "24. Svenska", tag: "✦ Privat Web3 Digitalbank", title: "Global Finansstandard som Kopplar Samman Tillgångar Säkert", desc: "Digital bank kopplad till HKWB med fokus på insättningar och överföringar till basränta och Web3 +2%." },
-      { code: "no", name: "25. Norsk", tag: "✦ Privat Web3 Digitalbank", title: "Global Finansstandard som Kobler Eiendeler Trygt", desc: "Digital bank tilknyttet HKWB med fokus på innskudd og overføringer til basisrente og Web3 +2%." },
-      { code: "da", name: "26. Dansk", tag: "✦ Privat Web3 Digitalbank", title: "Global Finansstandard der Forbinder Aktiver Sikkert", desc: "Digital bank tilknyttet HKWB med fokus på indskud og overførsler til basisrente og Web3 +2%." },
-      { code: "fi", name: "27. Suomi", tag: "✦ Yksityinen Web3 Digitaalipankki", title: "Globaali Rahoitusstandardi Varoille ja Turvallisuudelle", desc: "HKWB-ekosysteemiin liitetty digitaalipankki talletuksille ja siirroille peruskorolla ja +2% Web3-korolla." },
-      { code: "el", name: "28. Ελληνικά", tag: "✦ Ιδιωτική Ψηφιακή Τραπεζική Web3", title: "Πρότυπο Παγκόσμιας Χρηματοδότησης με Ασφάλεια", desc: "Ψηφιακή τράπεζα συνδεδεμένη με το HKWB με εστίαση στις καταθέσεις και τις μεταφορές με βασικό και Web3 +2% επιτόκιο." },
-      { code: "cs", name: "29. Čeština", tag: "✦ Privátní Digitální Bankovnictví Web3", title: "Globální Standard Financí Propojující Aktiva Bezpečně", desc: "Digitální banka propojená s HKWB zaměřená na vklady a převody se základní a Web3 (+2%) sazbou." },
-      { code: "hu", name: "30. Magyar", tag: "✦ Privát Web3 Digitális Bank", title: "Globális Pénzügyi Szabvány az Eszközök Biztonságáért", desc: "HKWB-hez kapcsolt digitális bank betéti és átutalási fókusszal, alapkamat +2% Web3 kamattal." },
-      { code: "ro", name: "31. Română", tag: "✦ Banking Digital Web3 Privat", title: "Standardul Finanțelor Globale pentru Active Sigure", desc: "Bancă digitală conectată la HKWB axată pe depozite și transferuri cu rată de bază și Web3 +2%." },
-      { code: "uk", name: "32. Українська", tag: "✦ Приватний Цифровий Web3-Банкінг", title: "Стандарт Глобальних Фінансів для Надійного Зв’язку Активів", desc: "Цифровий банк в екосистемі HKWB, що спеціалізується на депозитах і переказах під базовий та Web3 (+2%) відсоток." },
-      { code: "bg", name: "33. Български", tag: "✦ Частно Дигитално Web3 Банкиране", title: "Глобален Финансов Стандарт за Сигурност на Активите", desc: "Дигитална банка към HKWB с фокус върху депозити и преводи с базова лихва и лихва Web3 +2%." },
-      { code: "hr", name: "34. Hrvatski", tag: "✦ Privatno Web3 Digitalno Bankarstvo", title: "Globalni Financijski Standard za Sigurno Povezivanje Imovine", desc: "Digitalna banka povezana s HKWB usmjerena na pologe i transfere uz osnovnu stopu i Web3 stopu +2%." },
-      { code: "sl", name: "35. Slovenščina", tag: "✦ Zasebno Web3 Digitalno Bančništvo", title: "Globalni Finančni Standard za Varno Povezovanje Sredstev", desc: "Digitalna banka, povezana s HKWB, osredotočena na depozite in prenose z osnovno mero in mero Web3 +2%." },
-      { code: "sk", name: "36. Slovensky", tag: "✦ Privátne Digitálne Bankovníctvo Web3", title: "Globálny Štandard Financií Prepojený s Aktívami", desc: "Digitálna banka prepojená s HKWB so zameraním na vklady a prevody so základnou a Web3 (+2%) sadzbou." },
-      { code: "lt", name: "37. Lietuvių", tag: "✦ Privati Web3 Skaitmeninė Bankininkystė", title: "Pasaulinis Finansų Standartas Saugiam Turtui", desc: "Skaitmeninis bankas su HKWB, orientuotas į indėlius ir pervedimus su baziniu ir +2% Web3 tarifu." },
-      { code: "lv", name: "38. Latviešu", tag: "✦ Privātā Web3 Digitālā Banka", title: "Globālais Finanšu Standarts Drošiem Aktīviem", desc: "Digitālā banka ar HKWB ar fokusu uz noguldījumiem un pārskaitījumiem ar bāzes likmi un Web3 +2% likmi." },
-      { code: "et", name: "39. Eesti", tag: "✦ Privaatne Web3 Digipank", title: "Globaalne Finantsstandard Varade Turvaliseks Ühendamiseks", desc: "HKWB-ga seotud digipank, mis keskendub hoiustele ja ülekannetele baasmäära ja +2% Web3 määraga." },
-      { code: "he", name: "40. עברית", tag: "✦ בנקאות דיגיטלית Web3 פרטית", title: "הסטנדרט הפיננסי העולמי לחיבור בטוח של נכסים", desc: "בנק דיגיטלי המחובר ל-HKWB המתמקד בהפקדות והעברות בריבית בסיס וריבית Web3 +2%." },
-      { code: "fa", name: "41. فارسی", tag: "✦ بانکداری دیجیتال اختصاصی Web3", title: "استاندارد مالی جهانی برای اتصال امن دارایی ها", desc: "بانک دیجیتال متصل به HKWB با تمرکز بر سپرده و انتقال با نرخ پایه و نرخ Web3 +2%." },
-      { code: "ta", name: "42. தமிழ்", tag: "✦ தனியார் Web3 டிஜிட்டல் வங்கி", title: "சொத்துக்களை பாதுகாப்பாக இணைக்கும் உலகளாவிய நிதித் தரம்", desc: "HKWB உடன் இணைக்கப்பட்ட டிஜிட்டல் வங்கி, வைப்பு மற்றும் பரிமாற்ற சேவைகளுக்கு அடிப்படை மற்றும் +2% Web3 வட்டி." },
-      { code: "te", name: "43. తెలుగు", tag: "✦ ప్రైవేట్ Web3 డిజిటల్ బ్యాంకింగ్", title: "ఆస్తులను సురక్షితంగా కలిపే ప్రపంచ ఆర్థిక ప్రమాణం", desc: "HKWB అనుసంధాన డిజిటల్ బ్యాంక్, డిపాజిట్ మరియు బదిలీ సేవలపై బేస్ రేట్ మరియు +2% Web3 రేట్." },
-      { code: "mr", name: "44. मराठी", tag: "✦ खाजगी Web3 डिजिटल बँकिंग", title: "मालमत्ता सुरक्षित जोडणारे जागतिक आर्थिक मानक", desc: "HKWB शी जोडलेली डिजिटल बँक, ठेव आणि हस्तांतरणावर मूळ दर आणि +2% Web3 दर." },
-      { code: "gu", name: "45. ગુજરાતી", tag: "✦ ખાનગી Web3 ડિજિટલ બેન્કિંગ", title: "સંપત્તિને સુરક્ષિત જોડતું વૈશ્વિક નાણાકીય ધોરણ", desc: "HKWB સાથે જોડાયેલી ડિજિટલ બેંક, ડિપોઝિટ અને ટ્રાન્સફર પર મૂળ દર અને +2% Web3 દર." },
-      { code: "kn", name: "46. ಕನ್ನಡ", tag: "✦ ಖಾಸಗಿ Web3 ಡಿಜಟಲ್ ಬ್ಯಾಂಕಿಂಗ್", title: "ಆಸ್ತಿಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಬೆಸೆಯುವ ಜಾಗತಿಕ ಹಣಕಾಸು ಮಾನದಂಡ", desc: "HKWB ಸಂಪರ್ಕಿತ ಡಿಜಟಲ್ ಬ್ಯಾಂಕ್, ಠೇವಣಿ ಮತ್ತು ವರ್ಗಾವಣೆಗೆ ಮೂಲ ದರ ಮತ್ತು +2% Web3 ದರ." },
-      { code: "ml", name: "47. മലയാളം", tag: "✦ സ്വകാര്യ Web3 ഡിജിറ്റൽ ബാങ്കിംഗ്", title: "ആസ്തികൾ സുരക്ഷിതമായി ബന്ധിപ്പിക്കുന്ന ആഗോള സാമ്പത്തിക നിലവാരം", desc: "HKWB ബന്ധിത ഡിജിറ്റൽ ബാങ്ക്, നിക്ഷേപത്തിനും കൈമാറ്റത്തിനും അടിസ്ഥാന നിരക്കും +2% Web3 നിരക്കും നൽകുന്നു." },
-      { code: "pa", name: "48. ਪੰਜਾਬੀ", tag: "✦ ਪ੍ਰਾਈਵੇਟ Web3 ਡਿਜੀਟਲ ਬੈਂਕਿੰਗ", title: "ਸੰਪਤੀਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਜੋੜਨ ਵਾਲਾ ਵਿਸ਼ਵ ਵਿੱਤੀ ਮਿਆਰ", desc: "HKWB ਨਾਲ ਜੁੜਿਆ ਡਿਜੀਟਲ ਬੈਂਕ, ਜਮ੍ਹਾ ਅਤੇ ਟਰਾਂਸਫਰ ਲਈ ਬੇਸ ਦਰ ਅਤੇ +2% Web3 ਦਰ।" },
-      { code: "si", name: "49. සිංහල", tag: "✦ පෞද්ගලික Web3 ඩිජිටල් බැංකුකරණය", title: "වත්කම් ආරක්ෂිතව සම්බන්ධ කරන ගෝලීය මූල් ය ප් රමිතිය", desc: "HKWB සමඟ සම්බන්ධ ඩිජිටල් බැංකුව, තැන්පතු සහ මාරුවීම් සඳහා මූලික අනුපාතය සහ +2% Web3 අනුපාතය." },
-      { code: "my", name: "50. မြန်မာ", tag: "✦ သီးသန့် Web3 ဒစ်ဂျစ်တယ် ဘဏ်လုပ်ငန်း", title: "ပိုင်ဆိုင်မှုများကို လုံခြုံစွာ ချိတ်ဆက်ပေးသော ကမ္ဘာလုံးဆိုင်ရာ ဘဏ္ဍာရေးစံ", desc: "HKWB နှင့် ချိတ်ဆက်ထားသော ဒစ်ဂျစ်တယ်ဘဏ်၊ အပ်ငွေနှင့် လွှဲပြောင်းမှုအတွက် အခြေခံနှုန်းနှင့် +2% Web3 နှုန်း။" },
-      { code: "km", name: "51. ខ្មែរ", tag: "✦ ធនាគារឌីជីថល Web3 ឯកជន", title: "ស្តង់ដារហិរញ្ញវត្ថុសកលដែលភ្ជាប់ទ្រព្យសកម្មដោយសុវត្ថិភាព", desc: "ធនាគារឌីជីថលភ្ជាប់ HKWB ផ្តោតលើប្រាក់បញ្ញើ និងការផ្ទេរប្រាក់ ជាមួយអត្រាដើម និងអត្រា Web3 +2%។" },
-      { code: "lo", name: "52. ລາວ", tag: "✦ ທະນາຄານດິຈິຕອນ Web3 ສ່ວນຕົວ", title: "ມາດຕະຖານການເງິນໂລກທີ່ເຊື່ອມຕໍ່ຊັບສິນຢ່າງປອດໄພ", desc: "ທະນາຄານດິຈິຕອນເຊື່ອມຕໍ່ HKWB ທີ່ເນັ້ນໃສ່ການຝາກ ແລະ ໂອນເງິນ ດ້ວຍອັດຕາພື້ນຖານ ແລະ ອັດຕາ Web3 +2%." },
-      { code: "ka", name: "53. ქართული", tag: "✦ კერძო Web3 ციფრული ბანკინგი", title: "გლობალური ფინანსური სტანდარტი აქტივების დასაკავშირებლად", desc: "HKWB-სთან დაკავშირებული ციფრული ბანკი, რომელიც ფოკუსირებულია დეპოზიტებსა და გადარიცხვებზე საბაზო და +2% Web3 განაკვეთით." },
-      { code: "hy", name: "54. Հայերեն", tag: "✦ Անձնական Web3 Թվային Բանկինգ", title: "Համաշխարհային Ֆինանսական Ստանդարտ Ակտիվների Ապահով Կապի Համար", desc: "HKWB-ին կապակցված թվային բանկ՝ կենտրոնացած ավանդների և փոխանցումների վրա՝ բազային դրույքով և +2% Web3 դրույքով:" },
-      { code: "az", name: "55. Azərbaycan", tag: "✦ Özəl Web3 Rəqəmsal Bankçılıq", title: "Aktivləri Təhlükəsiz Birləşdirən Qlobal Maliyyə Standartı", desc: "HKWB ilə bağlı rəqəmsal bank; baza dərəcəsi və +2% Web3 dərəcəsi ilə depozit və köçürmələrə yönəlib." },
-      { code: "kk", name: "56. Қазақша", tag: "✦ Жеке Web3 Цифрлық Банкингі", title: "Активтерді Қауіпсіз Байланыстыратын Жаһандық Қаржы Стандарты", desc: "HKWB-мен байланысқан цифрлық банк, салымдар мен аударымдарға базалық мөлшерлеме және +2% Web3 мөлшерлемесімен қызмет көрсетеді." },
-      { code: "uz", name: "57. Oʻzbek", tag: "✦ Shaxsiy Web3 Raqamli Banking", title: "Aktivlarni Xavfsiz Bog‘lovchi Jahon Moliyaviy Standarti", desc: "HKWB bilan bog‘langan raqamli bank, depozit va o‘tkazmalar uchun bazaviy stavka va +2% Web3 stavkasini taklif etadi." },
-      { code: "sw", name: "58. Kiswahili", tag: "✦ Benki ya Kidijitali ya Web3 ya Binafsi", title: "Kiwango cha Fedha Duniani Kinachounganisha Mali kwa Usalama", desc: "Benki ya kidijitali iliyounganishwa na HKWB inayolenga amana na uhamisho kwa kiwango cha msingi na +2% Web3." },
-      { code: "af", name: "59. Afrikaans", tag: "✦ Privaat Web3 Digitale Bankdienste", title: "Wêreldwye Finansiële Standaard vir Veilige Bateverbinding", desc: "Digitale bank gekoppel aan HKWB wat fokus op deposito's en oordragte teen basisrente en +2% Web3-rente." },
-      { code: "zu", name: "60. IsiZulu", tag: "✦ Ibhange Ledijithali le-Web3 Eliyimfihlo", title: "Izinga Lezezimali Lomhlaba Elixhumanisa Impahla Ngokuphepha", desc: "Ibhange ledijithali elixhunywe ku-HKWB eligxile ekufakweni nakukudluliswa kwemali ngesilinganiso esiyisisekelo kanye ne-Web3 +2%." }
+      { code: "ko", name: "1. 한국어", tag: "✦ 프라이빗 웹3 디지털 뱅킹 시스템", title: "인류의 자산을 안전하게 잇는 글로벌 금융의 표준", desc: "HKWB 생태계와 연동된 글로벌 디지털 인터넷 뱅크입니다. 금융 예치와 송금을 중심으로 기본 HK BANK 이율 및 +2% 상향된 웹3 디지털 은행 이율을 비교할 수 있습니다." },
+      { code: "en", name: "2. English", tag: "✦ Private Web3 Digital Banking System", title: "The Standard of Global Finance Connecting Human Assets Safely", desc: "A global digital internet bank linked with the HKWB ecosystem, offering deposit and transfer services with base HK BANK rates and +2% Web3 digital bank rates." },
+      { code: "ja", name: "3. 日本語", tag: "✦ プライベートWeb3デジタルバンキング", title: "人類の資産を安全に繋ぐグローバル金融のスタンダード", desc: "HKWBエコシステムと連動するデジタルバンキング。金融預け入れと送金を中心に、基本HK BANK利率と+2%のWeb3デジタル銀行利率を比較できます。" },
+      { code: "zh-CN", name: "4. 简体中文", tag: "✦ 私人Web3数字银行系统", title: "安全连接人类资产的全球金融新标准", desc: "与HKWB生态联动的全球数字银行，专注于金融存款与转账，提供基础HK BANK利率及+2% Web3数字银行利率。" },
+      { code: "zh-TW", name: "5. 繁體中文", tag: "✦ 私人Web3數位銀行系統", title: "安全連接人類資產的全球金融新標準", desc: "與HKWB生態連動的全球數位銀行，專注於金融存款與轉帳，提供基礎HK BANK利率及+2% Web3數位銀行利率。" },
+      { code: "es", name: "6. Español", tag: "✦ Banca Digital Web3 Privada", title: "El Estándar de Finanzas Globales que Conecta Activos Humanos", desc: "Banca digital vinculada a HKWB centrada en depósitos y transferencias con tasa base HK BANK y tasa Web3 +2%." },
+      { code: "fr", name: "7. Français", tag: "✦ Banque Numérique Web3 Privée", title: "La Référence de la Finance Mondiale Connectant les Actifs", desc: "Banque numérique liée à HKWB axée sur les dépôts et virements avec taux de base HK BANK et taux Web3 +2%." },
+      { code: "de", name: "8. Deutsch", tag: "✦ Privates Web3-Digital-Banking", title: "Der Standard Globaler Finanzen für Sichere Vermögenswerte", desc: "Digitales Banking im HKWB-Ökosystem für Einlagen und Überweisungen mit HK-BANK-Basiszins und +2% Web3-Zins." },
+      { code: "it", name: "9. Italiano", tag: "✦ Banking Digitale Web3 Privato", title: "Lo Standard della Finanza Globale per gli Asset", desc: "Banca digitale collegata a HKWB con servizi di deposito e trasferimento a tasso base HK BANK e Web3 +2%." },
+      { code: "pt", name: "10. Português", tag: "✦ Banco Digital Web3 Privado", title: "O Padrão das Finanças Globais Conectando Ativos", desc: "Banco digital integrado ao HKWB focado em depósitos e transferências com taxa base HK BANK e Web3 +2%." },
+      { code: "ru", name: "11. Русский", tag: "✦ Частный Цифровой Web3-Банкинг", title: "Стандарт Глобальных Финансов для Надёжной Связи Активов", desc: "Цифровой банк в экосистеме HKWB с фокусом на депозиты и переводы по базовой ставке HK BANK и ставке Web3 +2%." },
+      { code: "ar", name: "12. العربية", tag: "✦ نظام مصرفي رقمي ويب3 خاص", title: "معيار التمويل العالمي الذي يربط الأصول بأمان", desc: "بنك رقمي مرتبط بـ HKWB يركز على الودائع والتحويلات بفائدة HK BANK الأساسية وفائدة ويب3 +2%." },
+      { code: "hi", name: "13. हिन्दी", tag: "✦ प्राइवेट Web3 डिजिटल बैंकिंग", title: "मानव संपत्तियों को सुरक्षित जोड़ने वाला वैश्विक वित्त मानक", desc: "HKWB से जुड़ा डिजिटल बैंक, जमा और ट्रांसफर सेवाओं पर HK BANK बेस रेट और +2% Web3 डिजिटल बैंक रेट के साथ।" },
+      { code: "bn", name: "14. বাংলা", tag: "✦ প্রাইভেট Web3 ডিজিটাল ব্যাংকিং", title: "সম্পদকে নিরাপদে যুক্ত করার বৈশ্বিক আর্থিক মানদণ্ড", desc: "HKWB সংযুক্ত ডিজিটাল ব্যাংক, যা জমা ও স্থানান্তরের ক্ষেত্রে HK BANK বেস রেট এবং +২% Web3 ডিজিটাল ব্যাংক রেট প্রদান করে।" },
+      { code: "ur", name: "15. اردو", tag: "✦ پرائیویٹ Web3 ڈیجیٹل بینکنگ", title: "اثاثوں کو محفوظ جوڑنے والا عالمی مالیاتی معیار", desc: "HKWB نظام سے منسلک ڈیجیٹل بینک، ڈپازٹ اور ٹرانسفر پر HK BANK بنیادی اور +2% Web3 ڈیجیٹل بینک شرح کے ساتھ۔" },
+      { code: "vi", name: "16. Tiếng Việt", tag: "✦ Ngân Hàng Số Web3 Riêng Tư", title: "Chuẩn Mực Tài Chính Toàn Cầu Kết Nối Tài Sản An Toàn", desc: "Ngân hàng số liên kết HKWB tập trung vào tiền gửi và chuyển tiền với lãi suất cơ bản HK BANK và lãi suất ngân hàng số Web3 +2%." },
+      { code: "th", name: "17. ไทย", tag: "✦ ระบบธนาคารดิจิทัล Web3 ส่วนตัว", title: "มาตรฐานการเงินระดับโลกที่เชื่อมโยงสินทรัพย์อย่างปลอดภัย", desc: "ธนาคารดิจิทัลที่เชื่อมกับ HKWB เน้นบริการฝากและโอนเงินด้วยดอกเบี้ยฐาน HK BANK และดอกเบี้ยธนาคารดิจิทัล Web3 +2%" },
+      { code: "id", name: "18. Bahasa Indonesia", tag: "✦ Perbankan Digital Web3 Privat", title: "Standar Keuangan Global yang Menghubungkan Aset dengan Aman", desc: "Bank digital terhubung HKWB yang berfokus pada deposit & transfer dengan bunga dasar HK BANK dan bunga bank digital Web3 +2%." },
+      { code: "ms", name: "19. Bahasa Melayu", tag: "✦ Perbankan Digital Web3 Swasta", title: "Piawaian Kewangan Global Menghubungkan Aset dengan Selamat", desc: "Bank digital berkaitan HKWB fokus pada deposit & pindahan dengan kadar asas HK BANK dan kadar bank digital Web3 +2%." },
+      { code: "tl", name: "20. Tagalog", tag: "✦ Pribadong Web3 Digital Banking", title: "Pamantayan ng Pandaigdigang Pananalapi para sa Ligtas na Ari-arian", desc: "Digital bank na kaakibat ng HKWB na nakatuon sa deposito at transfer gamit ang HK BANK base rate at +2% Web3 digital bank rate." },
+      { code: "tr", name: "21. Türkçe", tag: "✦ Özel Web3 Dijital Bankacılık", title: "Varlıkları Güvenle Buluşturan Küresel Finans Standardı", desc: "HKWB ekosistemine bağlı dijital banka; mevduat ve transfer odaklı HK BANK temel oranı ve +2% Web3 dijital banka oranı." },
+      { code: "pl", name: "22. Polski", tag: "✦ Prywatna Bankowość Cyfrowa Web3", title: "Globalny Standard Finansów Łączący Aktywa Bezpiecznie", desc: "Bank cyfrowy powiązany z HKWB koncentrujący się na wpłatach i przelewach ze stopą bazową HK BANK i stopą banku cyfrowego Web3 +2%." },
+      { code: "nl", name: "23. Nederlands", tag: "✦ Privé Web3 Digitaal Bankieren", title: "De Standaard voor Wereldwijde Financiën en Activa", desc: "Digitale bank HKWB gericht op deposito's en overboekingen met HK BANK basisrente en +2% Web3 digitale bankrente." },
+      { code: "sv", name: "24. Svenska", tag: "✦ Privat Web3 Digitalbank", title: "Global Finansstandard som Kopplar Samman Tillgångar Säkert", desc: "Digital bank kopplad till HKWB med fokus på insättningar och överföringar till HK BANK basränta och +2% Web3 digitalbanksränta." },
+      { code: "no", name: "25. Norsk", tag: "✦ Privat Web3 Digitalbank", title: "Global Finansstandard som Kobler Eiendeler Trygt", desc: "Digital bank tilknyttet HKWB med fokus på innskudd og overføringer til HK BANK basisrente og +2% Web3 digitalbanksrente." },
+      { code: "da", name: "26. Dansk", tag: "✦ Privat Web3 Digitalbank", title: "Global Finansstandard der Forbinder Aktiver Sikkert", desc: "Digital bank tilknyttet HKWB med fokus på indskud og overførsler til HK BANK basisrente og +2% Web3 digitalbanksrente." },
+      { code: "fi", name: "27. Suomi", tag: "✦ Yksityinen Web3 Digitaalipankki", title: "Globaali Rahoitusstandardi Varoille ja Turvallisuudelle", desc: "HKWB-ekosysteemiin liitetty digitaalipankki talletuksille ja siirroille HK BANK peruskorolla ja +2% Web3 digitaalipankkikorolla." },
+      { code: "el", name: "28. Ελληνικά", tag: "✦ Ιδιωτική Ψηφιακή Τραπεζική Web3", title: "Πρότυπο Παγκόσμιας Χρηματοδότησης με Ασφάλεια", desc: "Ψηφιακή τράπεζα συνδεδεμένη με το HKWB με εστίαση στις καταθέσεις και τις μεταφορές με βασικό επιτόκιο HK BANK και επιτόκιο ψηφιακής τράπεζας Web3 +2%." },
+      { code: "cs", name: "29. Čeština", tag: "✦ Privátní Digitální Bankovnictví Web3", title: "Globální Standard Financí Propojující Aktiva Bezpečně", desc: "Digitální banka propojená s HKWB zaměřená na vklady a převody se základní sazbou HK BANK a sazbou digitální banky Web3 +2%." },
+      { code: "hu", name: "30. Magyar", tag: "✦ Privát Web3 Digitális Bank", title: "Globális Pénzügyi Szabvány az Eszközök Biztonságáért", desc: "HKWB-hez kapcsolt digitális bank betéti és átutalási fókusszal, HK BANK alapkamattal és +2% Web3 digitális banki kamattal." },
+      { code: "ro", name: "31. Română", tag: "✦ Banking Digital Web3 Privat", title: "Standardul Finanțelor Globale pentru Active Sigure", desc: "Bancă digitală conectată la HKWB axată pe depozite și transferuri cu rată de bază HK BANK și rată bancă digitală Web3 +2%." },
+      { code: "uk", name: "32. Українська", tag: "✦ Приватний Цифровий Web3-Банкінг", title: "Стандарт Глобальних Фінансів для Надійного Зв’язку Активів", desc: "Цифровий банк в екосистемі HKWB, що спеціалізується на депозитах і переказах за базовою ставкою HK BANK та ставкою цифрового банку Web3 +2%." },
+      { code: "bg", name: "33. Български", tag: "✦ Частно Дигитално Web3 Банкиране", title: "Глобален Финансов Стандарт за Сигурност на Активите", desc: "Дигитална банка към HKWB с фокус върху депозити и преводи с базова лихва HK BANK и лихва за дигитална банка Web3 +2%." },
+      { code: "hr", name: "34. Hrvatski", tag: "✦ Privatno Web3 Digitalno Bankarstvo", title: "Globalni Financijski Standard za Sigurno Povezivanje Imovine", desc: "Digitalna banka povezana s HKWB usmjerena na pologe i transfere uz osnovnu stopu HK BANK i stopu digitalne banke Web3 +2%." },
+      { code: "sl", name: "35. Slovenščina", tag: "✦ Zasebno Web3 Digitalno Bančništvo", title: "Globalni Finančni Standard za Varno Povezovanje Sredstev", desc: "Digitalna banka, povezana s HKWB, osredotočena na depozite in prenose z osnovno mero HK BANK in mero digitalne banke Web3 +2%." },
+      { code: "sk", name: "36. Slovensky", tag: "✦ Privátne Digitálne Bankovníctvo Web3", title: "Globálny Štandard Financií Prepojený s Aktívami", desc: "Digitálna banka prepojená s HKWB so zameraním na vklady a prevody so základnou sadzbou HK BANK a sadzbou digitálnej banky Web3 +2%." },
+      { code: "lt", name: "37. Lietuvių", tag: "✦ Privati Web3 Skaitmeninė Bankininkystė", title: "Pasaulinis Finansų Standartas Saugiam Turtui", desc: "Skaitmeninis bankas su HKWB, orientuotas į indėlius ir pervedimus su HK BANK baziniu tarifu ir +2% Web3 skaitmeninio banko tarifu." },
+      { code: "lv", name: "38. Latviešu", tag: "✦ Privātā Web3 Digitālā Banka", title: "Globālais Finanšu Standarts Drošiem Aktīviem", desc: "Digitālā banka ar HKWB ar fokusu uz noguldījumiem un pārskaitījumiem ar HK BANK bāzes likmi un Web3 digitālās bankas +2% likmi." },
+      { code: "et", name: "39. Eesti", tag: "✦ Privaatne Web3 Digipank", title: "Globaalne Finantsstandard Varade Turvaliseks Ühendamiseks", desc: "HKWB-ga seotud digipank, mis keskendub hoiustele ja ülekannetele HK BANK baasmäära ja +2% Web3 digipanga määraga." },
+      { code: "he", name: "40. עברית", tag: "✦ בנקאות דיגיטלית Web3 פרטית", title: "הסטנדרט הפיננסי העולמי לחיבור בטוח של נכסים", desc: "בנק דיגיטלי המחובר ל-HKWB המתמקד בהפקדות והעברות בריבית בסיס של HK BANK וריבית בנק דיגיטלי Web3 +2%." },
+      { code: "fa", name: "41. فارسی", tag: "✦ بانکداری دیجیتال اختصاصی Web3", title: "استاندارد مالی جهانی برای اتصال امن دارایی ها", desc: "بانک دیجیتال متصل به HKWB با تمرکز بر سپرده و انتقال با نرخ پایه HK BANK و نرخ بانک دیجیتال Web3 +2%." },
+      { code: "ta", name: "42. தமிழ்", tag: "✦ தனியார் Web3 டிஜிட்டல் வங்கி", title: "சொத்துக்களை பாதுகாப்பாக இணைக்கும் உலகளாவிய நிதித் தரம்", desc: "HKWB உடன் இணைக்கப்பட்ட டிஜிட்டல் வங்கி, வைப்பு மற்றும் பரிமாற்ற சேவைகளுக்கு HK BANK அடிப்படை வட்டி மற்றும் +2% Web3 டிஜிட்டல் வங்கி வட்டி." },
+      { code: "te", name: "43. తెలుగు", tag: "✦ ప్రైవేట్ Web3 డిజిటల్ బ్యాంకింగ్", title: "ఆస్తులను సురక్షితంగా కలిపే ప్రపంచ ఆర్థిక ప్రమాణం", desc: "HKWB అనుసంధాన డిజిటల్ బ్యాంక్, డిపాజిట్ మరియు బదిలీ సేవలపై HK BANK బేస్ రేట్ మరియు +2% Web3 డిజిటల్ బ్యాంక్ రేట్." },
+      { code: "mr", name: "44. मराठी", tag: "✦ खाजगी Web3 डिजिटल बँकिंग", title: "मालमत्ता सुरक्षित जोडणारे जागतिक आर्थिक मानक", desc: "HKWB शी जोडलेली डिजिटल बँक, ठेव आणि हस्तांतरणावर HK BANK मूळ दर आणि +2% Web3 डिजिटल बँक दर." },
+      { code: "gu", name: "45. ગુજરાતી", tag: "✦ ખાનગી Web3 ડિજિટલ બેન્કિંગ", title: "સંપત્તિને સુરક્ષિત જોડતું વૈશ્વિક નાણાકીય ધોરણ", desc: "HKWB સાથે જોડાયેલી ડિજિટલ બેંક, ડિપોઝિટ અને ટ્રાન્સફર પર HK BANK મૂળ દર અને +2% Web3 ડિજિટલ બેંક દર." },
+      { code: "kn", name: "46. ಕನ್ನಡ", tag: "✦ ಖಾಸಗಿ Web3 ಡಿಜಿಟಲ್ ಬ್ಯಾಂಕಿಂಗ್", title: "ಆಸ್ತಿಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಬೆಸೆಯುವ ಜಾಗತಿಕ ಹಣಕಾಸು ಮಾನದಂಡ", desc: "HKWB ಸಂಪರ್ಕಿತ ಡಿಜಿಟಲ್ ಬ್ಯಾಂಕ್, ಠೇವಣಿ ಮತ್ತು ವರ್ಗಾವಣೆಗೆ HK BANK ಮೂಲ ದರ ಮತ್ತು +2% Web3 ಡಿಜಿಟಲ್ ಬ್ಯಾಂಕ್ ದರ." },
+      { code: "ml", name: "47. മലയാളം", tag: "✦ സ്വകാര്യ Web3 ഡിജിറ്റൽ ബാങ്കിംഗ്", title: "ആസ്തികൾ സുരക്ഷിതമായി ബന്ധിപ്പിക്കുന്ന ആഗോള സാമ്പത്തിക നിലവാരം", desc: "HKWB ബന്ധിത ഡിജിറ്റൽ ബാങ്ക്, നിക്ഷേപത്തിനും കൈമാറ്റത്തിനും HK BANK അടിസ്ഥാന നിരക്കും +2% Web3 ഡിജിറ്റൽ ബാങ്ക് നിരക്കും നൽകുന്നു." },
+      { code: "pa", name: "48. ਪੰਜਾਬੀ", tag: "✦ ਪ੍ਰਾਈਵੇਟ Web3 ਡਿਜੀਟਲ ਬੈਂਕਿੰਗ", title: "ਸੰਪਤੀਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਜੋੜਨ ਵਾਲਾ ਵਿਸ਼ਵ ਵਿੱਤੀ ਮਿਆਰ", desc: "HKWB ਨਾਲ ਜੁੜਿਆ ਡਿਜੀਟਲ ਬੈਂਕ, ਜਮ੍ਹਾ ਅਤੇ ਟਰਾਂਸਫਰ ਲਈ HK BANK ਬੇਸ ਦਰ ਅਤੇ +2% Web3 ਡਿਜੀਟਲ ਬੈਂਕ ਦਰ।" },
+      { code: "si", name: "49. සිංහල", tag: "✦ පෞද්ගලික Web3 ඩිජිටල් බැංකුකරණය", title: "වත්කම් ආරක්ෂිතව සම්බන්ධ කරන ගෝලීය මූල් ය ප් රමිතිය", desc: "HKWB සමඟ සම්බන්ධ ඩිජිටල් බැංකුව, තැන්පතු සහ මාරුවීම් සඳහා HK BANK මූලික අනුපාතය සහ +2% Web3 ඩිජිටල් බැංකු අනුපාතය." },
+      { code: "my", name: "50. မြန်မာ", tag: "✦ သီးသန့် Web3 ဒစ်ဂျစ်တယ် ဘဏ်လုပ်ငန်း", title: "ပိုင်ဆိုင်မှုများကို လုံခြုံစွာ ချိတ်ဆက်ပေးသော ကမ္ဘာလုံးဆိုင်ရာ ဘဏ္ဍာရေးစံ", desc: "HKWB နှင့် ချိတ်ဆက်ထားသော ဒစ်ဂျစ်တယ်ဘဏ်၊ အပ်ငွေနှင့် လွှဲပြောင်းမှုအတွက် HK BANK အခြေခံနှုန်းနှင့် +2% Web3 ဒစ်ဂျစ်တယ်ဘဏ် နှုန်း။" },
+      { code: "km", name: "51. ខ្មែរ", tag: "✦ ធនាគារឌីជីថល Web3 ឯកជន", title: "ស្តង់ដារហិរញ្ញវត្ថុសកលដែលភ្ជាប់ទ្រព្យសកម្មដោយសុវត្ថិភាព", desc: "ធនាគារឌីជីថលភ្ជាប់ HKWB ផ្តោតលើប្រាក់បញ្ញើ និងការផ្ទេរប្រាក់ ជាមួយអត្រាដើម HK BANK និងអត្រាធនាគារឌីជីថល Web3 +2%។" },
+      { code: "lo", name: "52. ລາວ", tag: "✦ ທະນາຄານດິຈິຕອນ Web3 ສ່ວນຕົວ", title: "ມາດຕະຖານການເງິນໂລກທີ່ເຊື່ອມຕໍ່ຊັບສິນຢ່າງປອດໄພ", desc: "ທະນາຄານດິຈິຕອນເຊື່ອມຕໍ່ HKWB ທີ່ເນັ້ນໃສ່ການຝາກ ແລະ ໂອນເງິນ ດ້ວຍອັດຕາພື້ນຖານ HK BANK ແລະ ອັດຕາທະນາຄານດິຈິຕອນ Web3 +2%." },
+      { code: "ka", name: "53. ქართული", tag: "✦ კერძო Web3 ციფრული ბანკინგი", title: "გლობალური ფინანსური სტანდარტი აქტივების დასაკავშირებლად", desc: "HKWB-სთან დაკავშირებული ციფრული ბანკი, რომელიც ფოკუსირებულია დეპოზიტებსა და გადარიცხვებზე HK BANK-ის საბაზო და +2% Web3 ციფრული ბანკის განაკვეთით." },
+      { code: "hy", name: "54. Հայերեն", tag: "✦ Անձնական Web3 Թվային Բանկինգ", title: "Համաշխարհային Ֆինանսական Ստանդարտ Ակտիվների Ապահով Կապի Համար", desc: "HKWB-ին կապակցված թվային բանկ՝ կենտրոնացած ավանդների և փոխանցումների վրա՝ HK BANK բազային դրույքով և +2% Web3 թվային բանկի դրույքով:" },
+      { code: "az", name: "55. Azərbaycan", tag: "✦ Özəl Web3 Rəqəmsal Bankçılıq", title: "Aktivləri Təhlükəsiz Birləşdirən Qlobal Maliyyə Standartı", desc: "HKWB ilə bağlı rəqəmsal bank; HK BANK baza dərəcəsi və +2% Web3 rəqəmsal bank dərəcəsi ilə depozit və köçürmələrə yönəlib." },
+      { code: "kk", name: "56. Қазақша", tag: "✦ Жеке Web3 Цифрлық Банкингі", title: "Активтерді Қауіпсіз Байланыстыратын Жаһандық Қаржы Стандарты", desc: "HKWB-мен байланысқан цифрлық банк, салымдар мен аударымдарға HK BANK базалық мөлшерлеме және +2% Web3 цифрлық банкі мөлшерлемесімен қызмет көрсетеді." },
+      { code: "uz", name: "57. Oʻzbek", tag: "✦ Shaxsiy Web3 Raqamli Banking", title: "Aktivlarni Xavfsiz Bog‘lovchi Jahon Moliyaviy Standarti", desc: "HKWB bilan bog‘langan raqamli bank, depozit va o‘tkazmalar uchun HK BANK bazaviy stavka va +2% Web3 raqamli bank stavkasini taklif etadi." },
+      { code: "sw", name: "58. Kiswahili", tag: "✦ Benki ya Kidijitali ya Web3 ya Binafsi", title: "Kiwango cha Fedha Duniani Kinachounganisha Mali kwa Usalama", desc: "Benki ya kidijitali iliyounganishwa na HKWB inayolenga amana na uhamisho kwa kiwango cha msingi cha HK BANK na +2% Web3 benki ya kidijitali." },
+      { code: "af", name: "59. Afrikaans", tag: "✦ Privaat Web3 Digitale Bankdienste", title: "Wêreldwye Finansiële Standaard vir Veilige Bateverbinding", desc: "Digitale bank gekoppel aan HKWB wat fokus op deposito's en oordragte teen HK BANK basisrente en +2% Web3 digitale bankrente." },
+      { code: "zu", name: "60. IsiZulu", tag: "✦ Ibhange Ledijithali le-Web3 Eliyimfihlo", title: "Izinga Lezezimali Lomhlaba Elixhumanisa Impahla Ngokuphepha", desc: "Ibhange ledijithali elixhunywe ku-HKWB eligxile ekufakweni nakukudluliswa kwemali ngesilinganiso esiyisisekelo se-HK BANK kanye ne-Web3 digital bank +2%." }
     ];
 
     const FAQ_20 = [
       "Q1. HK-BANK는 어떤 서비스인가요? — HKWB 생태계와 연계된 글로벌 디지털 뱅킹 플랫폼입니다.",
       "Q2. 예치 및 송금 서비스는 어떻게 이용하나요? — 메인 화면의 '금융 예치' 및 '웹3 Instant 송금' 카드를 통해 즉시 이용할 수 있습니다.",
-      "Q3. 기본 이율과 +2% 웹3 우대 이율의 차이는 무엇인가요? — 예치 기간별 기본 이율(예: 6개월 4.7%)에 웹3 디지털 뱅킹 연동 시 +2%가 더해진 우대 이율(예: 6.7%)이 적용됩니다.",
-      "Q4. 중도 해지 기준은 어떻게 되나요? — 중도 해지 시 약정된 2% 기준이 반영됩니다.",
-      "Q5. 추천인 코드는 무엇인가요? — 기본 추천인 코드는 ljw2358 입니다.",
-      "Q6. 공식 문의 이메일은 무엇인가요? — support@hkwb.world 입니다.",
-      "Q7. 60개국어 선택기는 어디에 있나요? — 상단 내비게이션 바 오른쪽에서 60개국어를 실시간으로 선택할 수 있습니다.",
-      "Q8. 유튜브와 틱톡 채널은 어떻게 연결되나요? — 본문 공식 미디어 채널 카드에서 @Hyekong2026 링크로 이동합니다.",
-      "Q9. HK-NEXUS와 HKWB로도 바로 갈 수 있나요? — 히어로 버튼 및 서비스 카드에서 즉시 이동할 수 있습니다.",
-      "Q10. 백서 150선은 어디에서 보나요? — 우측 상단 삼선(≡) 메뉴 안 'HKWB 백서 150선'에서 확인할 수 있습니다.",
-      "Q11. FAQ 20선도 삼선 메뉴에 있나요? — 네, 삼선(≡) 메뉴 안 'HKWB FAQ 20선'에 정리되어 있습니다.",
-      "Q12. 이용약관과 개인정보 처리방침은 어디에 있나요? — 삼선(≡) 메뉴 안 별도 섹션에서 확인할 수 있습니다.",
-      "Q13. AML / KYC 안내도 포함되어 있나요? — 네, 삼선(≡) 메뉴 안 'AML / KYC' 섹션에 포함되어 있습니다.",
-      "Q14. 예치 금액을 바꾸면 예상 수령액도 즉시 바뀌나요? — 네, 입력창과 기간 선택을 바꾸면 실시간으로 다시 계산됩니다.",
-      "Q15. ASI 삐니(PINI)는 어떤 역할을 하나요? — 1:1 금융 컨설팅을 통해 기간별 이율과 재투자 기준을 안내합니다.",
-      "Q16. HK-NEXUS 스마트 글래스 주요 특징은 무엇인가요? — 30g 무게 목표, 4개 모델, 3인칭 촬영 기능을 안내합니다.",
+      "Q3. 기본 HK BANK 이율과 +2% 상향된 웹3 디지털 은행 이율의 차이는 무엇인가요? — 기본 이율 구간에 웹3 디지털 은행 연동 시 +2%가 상향 적용됩니다.",
+      "Q4. 6개월 기준 이율은 어떻게 되나요? — 기본 HK BANK 이율은 4~7%, 웹3 디지털 은행 이율은 6~9%입니다.",
+      "Q5. 1년~5년 구간 이율도 포함되어 있나요? — 네, 1년(기본 6~10% / 웹3 8~12%), 2년(8~14% / 10~16%), 3년(10~18% / 12~20%), 5년(15~23% / 17~25%)이 반영되어 있습니다.",
+      "Q6. 중도 해지 기준은 어떻게 되나요? — 중도 해지 시 2% 기준이 적용됩니다.",
+      "Q7. 추천인 코드는 무엇인가요? — 기본 추천인 코드는 ljw2358 입니다.",
+      "Q8. 공식 문의 이메일은 무엇인가요? — support@hkwb.world 입니다.",
+      "Q9. 60개국어 선택기는 어디에 있나요? — 상단 내비게이션 바 오른쪽에서 60개국어를 실시간으로 선택할 수 있습니다.",
+      "Q10. 유튜브와 틱톡 채널은 어떻게 연결되나요? — 본문 공식 미디어 채널 카드에서 @Hyekong2026 링크로 이동합니다.",
+      "Q11. HK-NEXUS와 HKWB로도 바로 갈 수 있나요? — 히어로 버튼에서 즉시 이동할 수 있습니다.",
+      "Q12. 백서 150선은 어디에서 보나요? — 우측 상단 삼선(≡) 메뉴 안 'HKWB 백서 150선'에서 확인할 수 있습니다.",
+      "Q13. FAQ 20선도 삼선 메뉴에 있나요? — 네, 삼선(≡) 메뉴 안 'HKWB FAQ 20선'에 정리되어 있습니다.",
+      "Q14. 이용약관과 개인정보 처리방침은 어디에 있나요? — 삼선(≡) 메뉴 안 별도 섹션에서 확인할 수 있습니다.",
+      "Q15. AML / KYC 안내도 포함되어 있나요? — 네, 삼선(≡) 메뉴 안 'AML / KYC' 섹션에 포함되어 있습니다.",
+      "Q16. 예치 금액을 바꾸면 예상 수령액도 즉시 바뀌나요? — 네, 입력창과 기간 선택을 바꾸면 실시간으로 다시 계산됩니다.",
       "Q17. 순이익 배분 원칙은 어떻게 되나요? — UBI 30% · 경영비 30% · HK 홀딩스 30% 기준이 반영됩니다.",
       "Q18. 배당 즉시 재투자는 무엇인가요? — 발생 배당을 즉시 재투자하는 운용 원칙입니다.",
-      "Q19. 이용 시 모바일화면과 PC 화면 모두 호환되나요? — 네, 반응형 레이아웃으로 구성되어 PC와 모바일 모두에서 최적화됩니다.",
+      "Q19. PC와 모바일 화면 모두 열리나요? — 네, 반응형 레이아웃으로 구성되어 PC와 모바일 모두에서 볼 수 있습니다.",
       "Q20. 추가 수정 및 문의는 어디로 하나요? — support@hkwb.world 를 통해 상시 접수 및 안내를 받을 수 있습니다."
     ];
 
+    // 각 구간 중간값 기준 (6개월 기본 5.5% / 웹3 7.5%, 1년 기본 8.0% / 웹3 10.0%, 2년 기본 11.0% / 웹3 13.0%, 3년 기본 14.0% / 웹3 16.0%, 5년 기본 19.0% / 웹3 21.0%)
     const RATE_OPTIONS = {
-      "base_6m": { rate: 0.047, earlyFee: 0.02 },
-      "web3_6m": { rate: 0.067, earlyFee: 0.02 },
-      "base_1y": { rate: 0.052, earlyFee: 0.02 },
-      "web3_1y": { rate: 0.072, earlyFee: 0.02 },
-      "base_2y": { rate: 0.057, earlyFee: 0.02 },
-      "web3_2y": { rate: 0.077, earlyFee: 0.02 },
-      "base_3y": { rate: 0.062, earlyFee: 0.02 },
-      "web3_3y": { rate: 0.082, earlyFee: 0.02 }
+      "base_6m": { rate: 0.055, earlyFee: 0.02 },
+      "web3_6m": { rate: 0.075, earlyFee: 0.02 },
+      "base_1y": { rate: 0.080, earlyFee: 0.02 },
+      "web3_1y": { rate: 0.100, earlyFee: 0.02 },
+      "base_2y": { rate: 0.110, earlyFee: 0.02 },
+      "web3_2y": { rate: 0.130, earlyFee: 0.02 },
+      "base_3y": { rate: 0.140, earlyFee: 0.02 },
+      "web3_3y": { rate: 0.160, earlyFee: 0.02 },
+      "base_5y": { rate: 0.190, earlyFee: 0.02 },
+      "web3_5y": { rate: 0.210, earlyFee: 0.02 }
     };
 
     function initLanguages() {
