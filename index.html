@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK-BANK | 혜공 총괄 회장 디지털 뱅킹</title>
+  <title>HK-BANK | 디지털 뱅크</title>
   <style>
     :root {
-      --bg-dark: #060a13;
+      --bg-dark: #050912;
       --bg-card: #10192b;
       --bg-card-2: #17243e;
       --gold: #ffd15c;
       --gold-deep: #f59e0b;
-      --gold-soft: rgba(255, 209, 92, 0.18);
       --cyan: #38bdf8;
       --blue-btn: #2563eb;
       --green: #22c55e;
@@ -30,7 +29,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top, #17294d 0%, var(--bg-dark) 58%);
+      background: radial-gradient(circle at top, #172b52 0%, var(--bg-dark) 60%);
       color: var(--text-main);
       line-height: 1.55;
       min-height: 100vh;
@@ -45,7 +44,7 @@
       font-family: inherit;
     }
 
-    /* Header: Left Menu & Title, Right 60-Language Selector */
+    /* Centered Compact Header: Hamburger Left, HK-BANK + Language + Email Grouped Together */
     header.top-header {
       position: sticky;
       top: 0;
@@ -53,28 +52,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background: rgba(6, 10, 19, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 209, 92, 0.28);
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      min-width: 0;
+      padding: 12px 16px;
+      background: rgba(5, 9, 18, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 209, 92, 0.32);
     }
 
     .hamburger-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 209, 92, 0.5);
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 209, 92, 0.55);
       background: linear-gradient(135deg, #1e293b, #0f172a);
       color: var(--gold);
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -83,52 +75,51 @@
       flex-shrink: 0;
     }
 
-    .brand-title-wrap {
+    .header-center-cluster {
+      flex: 1;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
       min-width: 0;
     }
 
     .brand-title {
-      font-size: 19px;
+      font-size: 21px;
       font-weight: 900;
       color: var(--gold);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
     }
 
     .lang-select {
-      padding: 9px 11px;
-      border-radius: 11px;
+      padding: 8px 10px;
+      border-radius: 10px;
       border: 1.5px solid var(--gold);
       background: #13223f;
       color: #ffffff;
       font-size: 12px;
       font-weight: 700;
-      max-width: 175px;
+      max-width: 155px;
       cursor: pointer;
+    }
+
+    .header-email {
+      font-size: 12px;
+      color: #e2e8f0;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .header-spacer {
+      width: 42px;
+      flex-shrink: 0;
     }
 
     /* Main Container */
     .container {
-      max-width: 1120px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 18px 16px 36px;
       display: flex;
@@ -136,12 +127,23 @@
       gap: 18px;
     }
 
+    .motto-banner {
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.2), rgba(245, 158, 11, 0.22), rgba(37, 99, 235, 0.2));
+      border: 1px solid rgba(255, 209, 92, 0.4);
+      font-size: 14px;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
     .card {
-      background: linear-gradient(160deg, rgba(23, 36, 62, 0.95), rgba(13, 21, 38, 0.98));
+      background: linear-gradient(160deg, rgba(23, 36, 62, 0.96), rgba(13, 21, 38, 0.99));
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
     }
 
     .section-head {
@@ -195,7 +197,7 @@
     }
 
     .stat-box {
-      background: rgba(6, 10, 19, 0.72);
+      background: rgba(6, 10, 19, 0.75);
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 12px;
       padding: 14px;
@@ -209,7 +211,7 @@
     }
 
     .stat-value {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       color: var(--gold);
     }
@@ -220,11 +222,89 @@
       margin-top: 4px;
     }
 
-    /* High-Contrast Buttons & Inputs */
+    /* 6 Distributed Banking Nodes (송금·입금·출금·예치·적금·대출) */
+    .six-nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .six-node-btn {
+      padding: 15px 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(145deg, #1b2d52, #10192b);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .six-node-btn:nth-child(even) {
+      border-color: rgba(255, 209, 92, 0.6);
+    }
+
+    .six-node-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(145deg, #274073, #16233d);
+    }
+
+    .six-node-btn.active {
+      background: linear-gradient(135deg, #ffd15c, #f59e0b);
+      color: #090d16;
+      border-color: #ffffff;
+    }
+
+    /* Pattern Lock */
+    .pattern-panel {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(6, 10, 19, 0.92);
+      border: 1.5px solid var(--gold);
+      display: none;
+    }
+
+    .pattern-panel.open {
+      display: block;
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      gap: 14px;
+      justify-content: center;
+      margin: 14px auto;
+    }
+
+    .pattern-dot {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.65);
+      background: #131f38;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pattern-dot.selected {
+      background: linear-gradient(135deg, #ffd15c, #f59e0b);
+      color: #090d16;
+      border-color: #ffffff;
+    }
+
+    /* Buttons & Inputs */
     .btn {
-      padding: 11px 15px;
+      padding: 11px 14px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
@@ -279,103 +359,6 @@
       font-size: 13px;
     }
 
-    /* 10 Distributed Nodes with Distinct Vivid Accent Colors */
-    .nodes-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .node-btn {
-      padding: 14px 10px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      background: linear-gradient(145deg, #1b2a4a, #10192b);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .node-btn:nth-child(odd) {
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.15);
-    }
-
-    .node-btn:nth-child(even) {
-      border-color: rgba(255, 209, 92, 0.55);
-      box-shadow: inset 0 0 0 1px rgba(255, 209, 92, 0.15);
-    }
-
-    .node-btn:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(145deg, #263b66, #16233d);
-    }
-
-    .node-btn.active {
-      background: linear-gradient(135deg, #ffd15c, #f59e0b);
-      color: #090d16;
-      border-color: #ffffff;
-    }
-
-    /* Pattern Lock */
-    .pattern-panel {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 14px;
-      background: rgba(6, 10, 19, 0.9);
-      border: 1.5px solid var(--gold);
-      display: none;
-    }
-
-    .pattern-panel.open {
-      display: block;
-    }
-
-    .pattern-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 68px);
-      gap: 14px;
-      justify-content: center;
-      margin: 14px auto;
-    }
-
-    .pattern-dot {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: 2px solid rgba(56, 189, 248, 0.6);
-      background: #131f38;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pattern-dot.selected {
-      background: linear-gradient(135deg, #ffd15c, #f59e0b);
-      color: #090d16;
-      border-color: #ffffff;
-    }
-
-    /* Check Card */
-    .global-card {
-      background: linear-gradient(130deg, #1d3563 0%, #0f172a 55%, #5c3c09 100%);
-      border: 1.5px solid var(--gold);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 175px;
-    }
-
-    /* Live Status Log */
     .live-log {
       margin-top: 10px;
       padding: 11px 13px;
@@ -393,7 +376,7 @@
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 12px;
       padding: 12px;
-      max-height: 220px;
+      max-height: 210px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -421,7 +404,7 @@
       align-self: flex-end;
     }
 
-    /* Drawer / Hamburger Menu */
+    /* Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -509,7 +492,7 @@
       margin-bottom: 3px;
     }
 
-    /* Bottom Footer: High-Visibility HK-BANK, HKWB, HK-NEXUS Buttons/Cards */
+    /* Bottom Footer: Vivid HK-BANK, HKWB, HK-NEXUS Cards */
     footer.ecosystem-footer {
       margin-top: 8px;
       background: #04070e;
@@ -518,7 +501,7 @@
     }
 
     .footer-inner {
-      max-width: 1120px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -604,32 +587,57 @@
       color: #ffffff;
     }
 
-    @media (max-width: 820px) {
-      .nodes-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    @media (max-width: 900px) {
+      .six-nodes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .grid-3, .grid-2, .ecosystem-links {
         grid-template-columns: 1fr;
       }
     }
+
+    @media (max-width: 600px) {
+      .header-spacer {
+        display: none;
+      }
+      .header-center-cluster {
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .brand-title {
+        font-size: 18px;
+      }
+      .header-email {
+        width: 100%;
+        font-size: 11px;
+        color: #cbd5e1;
+      }
+      .six-nodes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
   </style>
 </head>
 <body>
-  <!-- Top Header: Left Menu & Title, Right 60-Language Selector -->
+  <!-- Header: Left Menu, Center Grouped [HK-BANK + Language + Email] -->
   <header class="top-header">
-    <div class="header-left">
-      <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="메뉴 열기">☰</button>
-      <div class="brand-title-wrap">
-        <div class="brand-title" id="uiTitle">HK-BANK</div>
-        <div class="brand-sub" id="uiSubtitle">혜공 총괄 회장 · 추천인 ljw2358 · support@hkwb.world</div>
-      </div>
-    </div>
-    <div class="header-right">
+    <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="메뉴 열기">☰</button>
+
+    <div class="header-center-cluster">
+      <span class="brand-title" id="uiTitle">HK-BANK</span>
       <select id="langSelect" class="lang-select" aria-label="언어 선택"></select>
+      <span class="header-email">support@hkwb.world</span>
     </div>
+
+    <div class="header-spacer"></div>
   </header>
 
   <main class="container">
+    <!-- Motto Banner -->
+    <div class="motto-banner" id="uiMotto">
+      차곡차곡 쌓이는 즐거움, 더 커지는 당신의 자산 · 추천인 ljw2358
+    </div>
+
     <!-- 1. Assets, Deposits, Savings & Real-Time Interest -->
     <section class="card" id="secAssets">
       <div class="section-head">
@@ -640,7 +648,7 @@
         <div class="stat-box">
           <div class="stat-label" id="uiTotalAssetLabel">총 보유 자산 (KRW 환산 기준)</div>
           <div class="stat-value" id="totalBalanceDisplay">₩12,450,000</div>
-          <div class="stat-sub" id="uiTotalAssetSub">예치·적금·지갑 통합 잔액 (테스트 원화 1,000원 이체 가능)</div>
+          <div class="stat-sub" id="uiTotalAssetSub">예치·적금·지갑 통합 잔액 (1,000원 이체 테스트 지원)</div>
         </div>
         <div class="stat-box">
           <div class="stat-label" id="uiDepositSavingsLabel">예금 / 적금 계좌</div>
@@ -655,21 +663,21 @@
       </div>
     </section>
 
-    <!-- 2. 10 Distributed Network Nodes + Pattern Lock -->
-    <section class="card" id="secNodes">
+    <!-- 2. 6 Distributed Banking Nodes (송금·입금·출금·예치·적금·대출) + Pattern Lock -->
+    <section class="card" id="secSixNodes">
       <div class="section-head">
-        <h2 class="section-title" id="uiNodesHeading">10대 분산 연동망 & 패턴 보안 실행</h2>
-        <span class="badge-green" id="uiNodeHint">항목 클릭 시 패턴 잠금 및 실행 상태 표시</span>
+        <h2 class="section-title" id="uiSixNodesHeading">6대 분산 연동망 (송금 · 입금 · 출금 · 예치 · 적금 · 대출)</h2>
+        <span class="badge-green" id="uiNodeHint">항목 선택 시 패턴 잠금 및 실행 상태 표시</span>
       </div>
-      <div class="nodes-grid" id="nodesGrid"></div>
+      <div class="six-nodes-grid" id="sixNodesGrid"></div>
 
       <!-- Pattern Lock Panel -->
       <div class="pattern-panel" id="patternPanel">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <div>
-            <strong id="patternTargetLabel" style="color:var(--gold);">선택 항목: -</strong>
+            <strong id="patternTargetLabel" style="color:var(--gold);">선택 연동망: -</strong>
             <div style="font-size:12px; color:var(--text-sub);" id="patternGuideText">
-              패턴 점 3개 이상을 순서대로 눌러 잠금을 해제하면 즉시 실행이 시작됩니다.
+              계정 등록·보안 확인 시 패턴 점 3개 이상을 순서대로 눌러 실행하세요.
             </div>
           </div>
           <button type="button" class="btn btn-outline" id="closePatternBtn">닫기</button>
@@ -681,7 +689,7 @@
           <button type="button" class="btn btn-gold" id="confirmPatternBtn">패턴 인증 및 실행</button>
           <button type="button" class="btn btn-blue" id="resetPatternBtn">패턴 초기화</button>
         </div>
-        <div class="live-log" id="nodeExecutionLog">대기 중: 분산 연동 항목을 선택하고 패턴을 입력하세요.</div>
+        <div class="live-log" id="nodeExecutionLog">대기 중: 6대 분산 연동망 중 하나를 선택하고 패턴을 입력하세요.</div>
       </div>
     </section>
 
@@ -706,17 +714,17 @@
         </div>
       </div>
 
-      <!-- Global Check Card (Account-linked Check Card) -->
+      <!-- Account-Linked Check Card -->
       <div class="card" id="secCard">
         <div class="section-head">
           <h2 class="section-title" id="uiCardHeading">계좌 연동 체크카드</h2>
-          <span class="badge-green" id="uiCardBadge">별도 발급 신청 불필요 · 계좌 직결</span>
+          <span class="badge-green" id="uiCardBadge">계좌 직결 · 신용카드 아님</span>
         </div>
-        <div class="global-card">
+        <div style="background: linear-gradient(130deg, #1d3563 0%, #0f172a 55%, #5c3c09 100%); border: 1.5px solid var(--gold); border-radius: 16px; padding: 18px; min-height: 170px; display:flex; flex-direction:column; justify-content:space-between;">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:12px; color:var(--gold); font-weight:800;">HK-BANK MULTI-CURRENCY CHECK</span>
-              <span style="font-size:11.5px; color:#ffffff; font-weight:700;">KRW · USD · PI</span>
+              <span style="font-size:12px; color:var(--gold); font-weight:800;">HK-BANK CHECK CARD</span>
+              <span style="font-size:11.5px; color:#ffffff; font-weight:700;">KRW · PI</span>
             </div>
             <div style="font-size:19px; letter-spacing:2px; font-weight:900; margin-top:16px; color:#ffffff;">
               4532 •••• •••• 2358
@@ -730,7 +738,7 @@
             <button type="button" class="btn btn-gold" id="toggleCardFreezeBtn">카드 사용 중 (일시정지/해제)</button>
           </div>
         </div>
-        <div class="live-log" id="cardStatusLog">계좌 잔액과 직접 연동되는 체크카드입니다. 신용카드 신규 발급 상품이 아닙니다.</div>
+        <div class="live-log" id="cardStatusLog">계좌 잔액과 직접 연동되는 체크카드입니다. 별도 신용카드 발급 상품이 아닙니다.</div>
       </div>
     </section>
 
@@ -743,7 +751,7 @@
           <span class="badge-green" id="kycBadge">인증 상태: 활성</span>
         </div>
         <p id="uiKycDesc" style="font-size:12.5px; color:var(--text-sub); margin-bottom:12px;">
-          정면·좌·우·상·하·근접 6단계 안면 스캔 및 실명 확인 절차를 단계별로 실행합니다.
+          최초 계정 본인 확인 또는 고보안 인증 시 6단계 안면 스캔(정면·좌·우·상·하·근접)을 진행합니다.
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-green" id="startKycBtn">6단계 안면 인증 시작</button>
@@ -761,38 +769,38 @@
         <div class="stat-box" style="margin-bottom:10px;">
           <div class="stat-label" id="uiNiceLabel">실시간 NICE 신용 점수 / 일 이체 한도</div>
           <div class="stat-value" id="niceScoreDisplay">965점 · 일 한도 ₩100,000,000</div>
-          <div class="stat-sub" id="uiNiceSub">개인사업자(개인기업) 및 계좌 거래 이력 기반 한도 산정</div>
+          <div class="stat-sub" id="uiNiceSub">개인기업 및 계좌 거래 이력 기반 한도 산정</div>
         </div>
         <button type="button" class="btn btn-purple" id="runNiceEvalBtn">NICE 신용 한도 평가 실행</button>
         <div class="live-log" id="niceStatusLog">NICE 신용 한도 평가 준비 완료. 버튼을 눌러 최신 한도를 조회하세요.</div>
       </div>
     </section>
 
-    <!-- 5. Customer Center AI 삐니 (Placed above deposit/bottom sections) -->
+    <!-- 5. Customer Center AI 삐니 -->
     <section class="card" id="secAiPinni">
       <div class="section-head">
         <h2 class="section-title" id="uiPinniHeading">고객센터 AI 삐니</h2>
         <span class="badge-gold" id="uiPinniBadge">24시간 즉시 응답</span>
       </div>
       <div class="chat-box" id="pinniChatBox">
-        <div class="chat-msg ai" id="pinniWelcomeMsg">
-          안녕하세요, 혜공 형님! 고객센터 AI <strong>삐니</strong>입니다. 예금·적금 이율, 1,000원 송금 테스트, KYC 6단계 인증, NICE 한도, HKWB·HK-NEXUS 연동 등 무엇이든 물어보세요.
+        <div class="chat-msg ai">
+          안녕하세요! 고객센터 AI <strong>삐니</strong>입니다. 송금·입금·출금·예치·적금·대출 6대 연동망, 예·적금 이율, 1,000원 송금 테스트, KYC 6단계 인증, NICE 965점 한도 확인 등 무엇이든 물어보세요.
         </div>
       </div>
       <div style="display:flex; gap:8px;">
-        <input type="text" id="pinniInput" class="input-field" placeholder="삐니에게 질문하기 (예: 이율, 송금, KYC, 한도)" />
+        <input type="text" id="pinniInput" class="input-field" placeholder="삐니에게 질문하기 (예: 6대 연동망, 이율, 송금, KYC, 한도)" />
         <button type="button" class="btn btn-gold" id="sendPinniBtn">전송</button>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Footer: HK-BANK, HKWB, HK-NEXUS placed at the very bottom with vivid colors -->
+  <!-- Bottom Footer: High-Visibility HK-BANK, HKWB, HK-NEXUS Cards -->
   <footer class="ecosystem-footer" id="bottomEcosystemFooter">
     <div class="footer-inner">
       <div class="ecosystem-links">
         <a href="#secAssets" class="eco-card bank">
           <div class="eco-title">HK-BANK</div>
-          <div class="eco-desc" id="uiEcoBankDesc">ljw2358.github.io/HK-BANK · 예금·적금·송금·체크카드·KYC·NICE</div>
+          <div class="eco-desc" id="uiEcoBankDesc">ljw2358.github.io/HK-BANK · 송금·입금·출금·예치·적금·대출</div>
         </a>
         <a href="https://hkwb.world" target="_blank" rel="noopener noreferrer" class="eco-card hkwb">
           <div class="eco-title">HKWB (hkwb.world)</div>
@@ -805,8 +813,8 @@
       </div>
 
       <div class="social-row">
-        <div id="uiFooterMeta">
-          <strong>HK-BANK</strong> · 총괄 회장 혜공 · 추천인 <code>ljw2358</code> · 문의: <code>support@hkwb.world</code>
+        <div>
+          <strong>HK-BANK</strong> · 추천인 <code>ljw2358</code> · 문의: <code>support@hkwb.world</code>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-pill yt">YouTube</a>
@@ -838,13 +846,13 @@
   </aside>
 
   <script>
-    // 1. 60 Languages (Starting with 한국어) + 60-Language Translation Dictionary
+    // 1. 60 Languages (Starting with 한국어)
     const LANGUAGES_60 = [
       { code: "ko", label: "한국어 (Korean)" },
       { code: "en", label: "English" },
       { code: "ja", label: "日本語 (Japanese)" },
-      { code: "zh-CN", label: "中文简体 (Simplified Chinese)" },
-      { code: "zh-TW", label: "中文繁體 (Traditional Chinese)" },
+      { code: "zh-CN", label: "中文简体" },
+      { code: "zh-TW", label: "中文繁體" },
       { code: "es", label: "Español" },
       { code: "fr", label: "Français" },
       { code: "de", label: "Deutsch" },
@@ -854,7 +862,7 @@
       { code: "ar", label: "العربية" },
       { code: "hi", label: "हिन्दी" },
       { code: "vi", label: "Tiếng Việt" },
-      { code: "th", label: "ไทย (Thai)" },
+      { code: "th", label: "ไทย" },
       { code: "id", label: "Bahasa Indonesia" },
       { code: "ms", label: "Bahasa Melayu" },
       { code: "tr", label: "Türkçe" },
@@ -904,18 +912,18 @@
 
     const CORE_LOCALES = {
       ko: {
-        subPrefix: "혜공 총괄 회장 · 추천인 ljw2358 · support@hkwb.world",
+        motto: "차곡차곡 쌓이는 즐거움, 더 커지는 당신의 자산 · 추천인 ljw2358",
         assetHeading: "개인 자산 · 예금 · 적금 · 실시간 이자",
         interestBadge: "6개월 4~7% · 5년 15~23% · 중도해지 2%",
         totalAssetLabel: "총 보유 자산 (KRW 환산 기준)",
-        totalAssetSub: "예치·적금·지갑 통합 잔액 (테스트 원화 1,000원 이체 가능)",
+        totalAssetSub: "예치·적금·지갑 통합 잔액 (1,000원 이체 테스트 지원)",
         depositSavingsLabel: "예금 / 적금 계좌",
         hkwbRateSub: "HKWB 웹3 디지털 은행은 HK-BANK 대비 +2%p 상향 적용",
         realtimeInterestLabel: "실시간 누적 이자",
         profitSplitInfo: "순이익 30% HK홀딩스 · 30% 기본소득(UBI) 적립",
-        nodesHeading: "10대 분산 연동망 & 패턴 보안 실행",
-        nodeHint: "항목 클릭 시 패턴 잠금 및 실행 상태 표시",
-        patternGuide: "패턴 점 3개 이상을 순서대로 눌러 잠금을 해제하면 즉시 실행이 시작됩니다.",
+        sixNodesHeading: "6대 분산 연동망 (송금 · 입금 · 출금 · 예치 · 적금 · 대출)",
+        nodeHint: "항목 선택 시 패턴 잠금 및 실행 상태 표시",
+        patternGuide: "계정 등록·보안 확인 시 패턴 점 3개 이상을 순서대로 눌러 실행하세요.",
         confirmPattern: "패턴 인증 및 실행",
         resetPattern: "패턴 초기화",
         closeBtn: "닫기",
@@ -927,30 +935,30 @@
         pwPh: "이체 비밀번호 입력 (테스트: 1234)",
         execRemit: "출금 / 송금 실행",
         cardHeading: "계좌 연동 체크카드",
-        cardBadge: "별도 발급 신청 불필요 · 계좌 직결",
+        cardBadge: "계좌 직결 · 신용카드 아님",
         cardActiveBtn: "카드 사용 중 (일시정지/해제)",
         cardFrozenBtn: "일시정지 됨 (해제하기)",
         kycHeading: "KYC 실명·안면 신원 인증 (6단계)",
-        kycDesc: "정면·좌·우·상·하·근접 6단계 안면 스캔 및 실명 확인 절차를 단계별로 실행합니다.",
+        kycDesc: "최초 계정 본인 확인 또는 고보안 인증 시 6단계 안면 스캔(정면·좌·우·상·하·근접)을 진행합니다.",
         startKyc: "6단계 안면 인증 시작",
         resetKyc: "상태 초기화",
         niceHeading: "NICE 신용 정보 및 한도 평가",
         niceBadge: "965점 · 최우수",
         niceLabel: "실시간 NICE 신용 점수 / 일 이체 한도",
-        niceSub: "개인사업자(개인기업) 및 계좌 거래 이력 기반 한도 산정",
+        niceSub: "개인기업 및 계좌 거래 이력 기반 한도 산정",
         runNice: "NICE 신용 한도 평가 실행",
         pinniHeading: "고객센터 AI 삐니",
         pinniBadge: "24시간 즉시 응답",
-        pinniPh: "삐니에게 질문하기 (예: 이율, 송금, KYC, 한도)",
+        pinniPh: "삐니에게 질문하기 (예: 6대 연동망, 이율, 송금, KYC, 한도)",
         sendBtn: "전송",
-        ecoBankDesc: "ljw2358.github.io/HK-BANK · 예금·적금·송금·체크카드·KYC·NICE",
+        ecoBankDesc: "ljw2358.github.io/HK-BANK · 송금·입금·출금·예치·적금·대출",
         ecoHkwbDesc: "웹3 디지털 은행 · HK-BANK 이율 대비 +2%p 상향 적용",
         ecoNexusDesc: "ljw2358.github.io/hk-nexus · 라인업: 넥서스, 해온, 라온, 누리온",
         drawerTitle: "HK-BANK 전체 메뉴",
         drawerSub: "FAQ(20) · 백서(50) · 약관/AML · 고객지원"
       },
       en: {
-        subPrefix: "Chairman Hyekong · Ref ljw2358 · support@hkwb.world",
+        motto: "Steady Growth, Bigger Assets · Referral ljw2358",
         assetHeading: "Assets · Deposits · Savings · Live Yield",
         interestBadge: "6M 4–7% · 5Y 15–23% · Early Exit 2%",
         totalAssetLabel: "Total Balance (KRW Equivalent)",
@@ -959,9 +967,9 @@
         hkwbRateSub: "HKWB Web3 Digital Bank adds +2%p over HK-BANK rates",
         realtimeInterestLabel: "Real-Time Accrued Interest",
         profitSplitInfo: "30% Net Profit to HK Holdings · 30% to UBI Reserve",
-        nodesHeading: "10 Distributed Nodes & Pattern Lock Execution",
-        nodeHint: "Click a node to unlock pattern & run live status",
-        patternGuide: "Select 3+ pattern dots in order and run verification.",
+        sixNodesHeading: "6 Distributed Banking Networks (Transfer · Deposit · Withdraw · Escrow · Savings · Loan)",
+        nodeHint: "Select an item for pattern lock & live status",
+        patternGuide: "Select 3+ pattern dots in order to verify and run.",
         confirmPattern: "Verify Pattern & Run",
         resetPattern: "Reset Pattern",
         closeBtn: "Close",
@@ -977,7 +985,7 @@
         cardActiveBtn: "Card Active (Freeze / Unfreeze)",
         cardFrozenBtn: "Card Frozen (Unfreeze)",
         kycHeading: "KYC Identity & 6-Step Face Verification",
-        kycDesc: "Run 6-step face scan (front, left, right, up, down, close-up) & ID match.",
+        kycDesc: "Run 6-step face scan (front, left, right, up, down, close-up) for initial ID or high-security check.",
         startKyc: "Start 6-Step Face Scan",
         resetKyc: "Reset Status",
         niceHeading: "NICE Credit Score & Limit Evaluation",
@@ -987,701 +995,13 @@
         runNice: "Run NICE Limit Evaluation",
         pinniHeading: "Customer Center AI Pinni",
         pinniBadge: "24/7 Instant Support",
-        pinniPh: "Ask Pinni (rates, transfer, KYC, NICE limit)",
+        pinniPh: "Ask Pinni (6 networks, rates, transfer, KYC, limit)",
         sendBtn: "Send",
-        ecoBankDesc: "ljw2358.github.io/HK-BANK · Deposits, Savings, Transfer, Check Card, KYC, NICE",
+        ecoBankDesc: "ljw2358.github.io/HK-BANK · Transfer, Deposit, Withdraw, Escrow, Savings, Loan",
         ecoHkwbDesc: "Web3 Digital Bank · +2%p higher yield than HK-BANK",
         ecoNexusDesc: "ljw2358.github.io/hk-nexus · Lineup: Nexus, Haeon, Raon, Nurion",
         drawerTitle: "HK-BANK Full Menu",
         drawerSub: "FAQ(20) · Whitepaper(50) · Terms/AML · Support"
-      },
-      ja: {
-        subPrefix: "ヘゴン総括会長 · 紹介 ljw2358 · support@hkwb.world",
-        assetHeading: "個人資産 · 預金 · 積立 · リアルタイム利息",
-        interestBadge: "6ヶ月 4〜7% · 5年 15〜23% · 中途解約 2%",
-        totalAssetLabel: "総保有資産 (KRW換算)",
-        totalAssetSub: "預金・積立・ウォレット統合残高 (1,000ウォンテスト対応)",
-        depositSavingsLabel: "預金 / 積立口座",
-        hkwbRateSub: "HKWB Web3デジタル銀行はHK-BANK比 +2%p 上乗せ",
-        realtimeInterestLabel: "リアルタイム累計利息",
-        profitSplitInfo: "純利益30% HKホールディングス · 30% ベーシックインカム(UBI)",
-        nodesHeading: "10大分散連携網 & パターンロック実行",
-        nodeHint: "項目クリックでパターン認証と実行状態を表示",
-        patternGuide: "パターン点を3つ以上順に選択して実行してください。",
-        confirmPattern: "パターン認証して実行",
-        resetPattern: "パターン初期化",
-        closeBtn: "閉じる",
-        remitHeading: "送金 · 振込 (パスワード確認あり)",
-        remitBadge: "実行状況をリアルタイム表示",
-        recipientPh: "受取人氏名",
-        refPh: "参照 / メモ",
-        amountPh: "金額 (KRW)",
-        pwPh: "送金パスワード (テスト: 1234)",
-        execRemit: "出金 / 送金を実行",
-        cardHeading: "口座連動チェックカード",
-        cardBadge: "口座直結 · クレジット新規発行ではありません",
-        cardActiveBtn: "カード利用中 (一時停止/解除)",
-        cardFrozenBtn: "一時停止中 (解除する)",
-        kycHeading: "KYC 実名・顔認証 (6段階)",
-        kycDesc: "正面・左右・上下・近接の6段階顔スキャンと本人確認を実行します。",
-        startKyc: "6段階顔認証を開始",
-        resetKyc: "状態リセット",
-        niceHeading: "NICE 信用情報および限度評価",
-        niceBadge: "965点 · 最優秀",
-        niceLabel: "リアルタイムNICE信用スコア / 1日送金限度",
-        niceSub: "個人事業主および取引履歴に基づく限度評価",
-        runNice: "NICE信用限度評価を実行",
-        pinniHeading: "カスタマーセンター AI ピニ",
-        pinniBadge: "24時間即時応答",
-        pinniPh: "ピニに質問する (金利, 送金, KYC, 限度)",
-        sendBtn: "送信",
-        ecoBankDesc: "ljw2358.github.io/HK-BANK · 預金・積立・送金・チェックカード・KYC・NICE",
-        ecoHkwbDesc: "Web3デジタル銀行 · HK-BANK金利比 +2%p 上乗せ",
-        ecoNexusDesc: "ljw2358.github.io/hk-nexus · ラインナップ: ネクサス, ヘオン, ラオン, ヌリオン",
-        drawerTitle: "HK-BANK 全体メニュー",
-        drawerSub: "FAQ(20) · 白書(50) · 約款/AML · サポート"
-      },
-      "zh-CN": {
-        subPrefix: "惠公总括会长 · 推荐人 ljw2358 · support@hkwb.world",
-        assetHeading: "个人资产 · 存款 · 定期 · 实时利息",
-        interestBadge: "6个月 4~7% · 5年 15~23% · 提前解约 2%",
-        totalAssetLabel: "总资产 (折合 KRW)",
-        totalAssetSub: "存款、定期与钱包综合余额（支持1,000韩元转账测试）",
-        depositSavingsLabel: "存款 / 定期账户",
-        hkwbRateSub: "HKWB Web3数字银行较HK-BANK利率上调 +2%p",
-        realtimeInterestLabel: "实时累计利息",
-        profitSplitInfo: "净利润30%归HK控股 · 30%归基本收入(UBI)",
-        nodesHeading: "十大分布式联动网络与图案安全执行",
-        nodeHint: "点击项目显示图案锁与执行状态",
-        patternGuide: "按顺序选择至少3个图案点后执行验证。",
-        confirmPattern: "验证图案并执行",
-        resetPattern: "重置图案",
-        closeBtn: "关闭",
-        remitHeading: "汇款 · 转账（含密码确认）",
-        remitBadge: "实时显示执行状态",
-        recipientPh: "收款人姓名",
-        refPh: "参考 / 备注",
-        amountPh: "金额 (KRW)",
-        pwPh: "转账密码（测试: 1234）",
-        execRemit: "执行出金 / 转账",
-        cardHeading: "账户联动借记卡",
-        cardBadge: "直连账户余额 · 非信用卡发卡",
-        cardActiveBtn: "卡片使用中（暂停/恢复）",
-        cardFrozenBtn: "已暂停（点击恢复）",
-        kycHeading: "KYC 实名与6步人脸身份认证",
-        kycDesc: "按步骤执行正、左、右、上、下、近景6步人脸扫描与实名核验。",
-        startKyc: "开始6步人脸认证",
-        resetKyc: "重置状态",
-        niceHeading: "NICE 信用信息与额度评估",
-        niceBadge: "965分 · 极优",
-        niceLabel: "实时NICE信用分 / 日转账限额",
-        niceSub: "基于个体工商户及账户交易记录评估额度",
-        runNice: "执行NICE信用额度评估",
-        pinniHeading: "客服中心 AI 彬妮",
-        pinniBadge: "24小时即时回复",
-        pinniPh: "向彬妮提问（利率、转账、KYC、额度）",
-        sendBtn: "发送",
-        ecoBankDesc: "ljw2358.github.io/HK-BANK · 存款、定期、转账、借记卡、KYC、NICE",
-        ecoHkwbDesc: "Web3数字银行 · 利率较HK-BANK高 +2%p",
-        ecoNexusDesc: "ljw2358.github.io/hk-nexus · 机型：Nexus、海温、罗温、努里温",
-        drawerTitle: "HK-BANK 完整菜单",
-        drawerSub: "常见问题(20) · 白皮书(50) · 条款/AML · 客服"
-      },
-      "zh-TW": {
-        subPrefix: "惠公總括會長 · 推薦人 ljw2358 · support@hkwb.world",
-        assetHeading: "個人資產 · 存款 · 定期 · 即時利息",
-        interestBadge: "6個月 4~7% · 5年 15~23% · 提前解約 2%",
-        totalAssetLabel: "總資產 (折合 KRW)",
-        totalAssetSub: "存款、定期與錢包綜合餘額（支援1,000韓元轉帳測試）",
-        depositSavingsLabel: "存款 / 定期帳戶",
-        hkwbRateSub: "HKWB Web3數位銀行較HK-BANK利率上調 +2%p",
-        realtimeInterestLabel: "即時累計利息",
-        profitSplitInfo: "淨利30%歸HK控股 · 30%歸基本收入(UBI)",
-        nodesHeading: "十大分散式連動網路與圖案安全執行",
-        nodeHint: "點擊項目顯示圖案鎖與執行狀態",
-        patternGuide: "依序選擇至少3個圖案點後執行驗證。",
-        confirmPattern: "驗證圖案並執行",
-        resetPattern: "重設圖案",
-        closeBtn: "關閉",
-        remitHeading: "匯款 · 轉帳（含密碼確認）",
-        remitBadge: "即時顯示執行狀態",
-        recipientPh: "收款人姓名",
-        refPh: "參考 / 備註",
-        amountPh: "金額 (KRW)",
-        pwPh: "轉帳密碼（測試: 1234）",
-        execRemit: "執行出金 / 轉帳",
-        cardHeading: "帳戶連動簽帳金融卡",
-        cardBadge: "直連帳戶餘額 · 非信用卡發卡",
-        cardActiveBtn: "卡片使用中（暫停/恢復）",
-        cardFrozenBtn: "已暫停（點擊恢復）",
-        kycHeading: "KYC 實名與6步人臉身分認證",
-        kycDesc: "依步驟執行正、左、右、上、下、近景6步人臉掃描與實名核驗。",
-        startKyc: "開始6步人臉認證",
-        resetKyc: "重設狀態",
-        niceHeading: "NICE 信用資訊與額度評估",
-        niceBadge: "965分 · 極優",
-        niceLabel: "即時NICE信用分數 / 日轉帳限額",
-        niceSub: "基於個人企業及帳戶交易紀錄評估額度",
-        runNice: "執行NICE信用額度評估",
-        pinniHeading: "客服中心 AI 彬妮",
-        pinniBadge: "24小時即時回覆",
-        pinniPh: "向彬妮提問（利率、轉帳、KYC、額度）",
-        sendBtn: "傳送",
-        ecoBankDesc: "ljw2358.github.io/HK-BANK · 存款、定期、轉帳、簽帳卡、KYC、NICE",
-        ecoHkwbDesc: "Web3數位銀行 · 利率較HK-BANK高 +2%p",
-        ecoNexusDesc: "ljw2358.github.io/hk-nexus · 機型：Nexus、海溫、羅溫、努里溫",
-        drawerTitle: "HK-BANK 完整選單",
-        drawerSub: "常見問題(20) · 白皮書(50) · 條款/AML · 客服"
-      },
-      es: {
-        assetHeading: "Activos · Depósitos · Ahorros · Rendimiento",
-        nodesHeading: "10 Nodos Distribuidos y Bloqueo por Patrón",
-        remitHeading: "Remesas y Transferencias (Con Contraseña)",
-        cardHeading: "Tarjeta Débito Vinculada a Cuenta",
-        kycHeading: "KYC Identidad y Verificación Facial (6 Pasos)",
-        niceHeading: "Crédito NICE y Evaluación de Límite",
-        pinniHeading: "Centro de Atención AI Pinni",
-        sendBtn: "Enviar"
-      },
-      fr: {
-        assetHeading: "Actifs · Dépôts · Épargne · Intérêts",
-        nodesHeading: "10 Nœuds Distribués & Verrouillage par Motif",
-        remitHeading: "Virements & Transferts (Mot de Passe Requis)",
-        cardHeading: "Carte de Débit Liée au Compte",
-        kycHeading: "KYC Identité & Vérification Faciale (6 Étapes)",
-        niceHeading: "Crédit NICE & Évaluation du Plafond",
-        pinniHeading: "Centre Client AI Pinni",
-        sendBtn: "Envoyer"
-      },
-      de: {
-        assetHeading: "Vermögen · Einlagen · Sparen · Zinsen",
-        nodesHeading: "10 Verteilte Knoten & Mustersperre",
-        remitHeading: "Überweisungen (Mit Passwortbestätigung)",
-        cardHeading: "Kontogebundene Debitkarte",
-        kycHeading: "KYC Identität & 6-Stufen-Gesichtsscan",
-        niceHeading: "NICE Bonität & Limitprüfung",
-        pinniHeading: "Kundencenter AI Pinni",
-        sendBtn: "Senden"
-      },
-      it: {
-        assetHeading: "Patrimonio · Depositi · Risparmi · Interessi",
-        nodesHeading: "10 Nodi Distribuiti e Blocco a Sequenza",
-        remitHeading: "Bonifici e Trasferimenti (Con Password)",
-        cardHeading: "Carta di Debito Collegata al Conto",
-        kycHeading: "KYC Identità e Scansione Facciale (6 Fasi)",
-        niceHeading: "Credito NICE e Valutazione Limite",
-        pinniHeading: "Assistenza AI Pinni",
-        sendBtn: "Invia"
-      },
-      pt: {
-        assetHeading: "Ativos · Depósitos · Poupança · Rendimentos",
-        nodesHeading: "10 Nós Distribuídos e Padrão de Segurança",
-        remitHeading: "Transferências e Remessas (Com Senha)",
-        cardHeading: "Cartão de Débito Vinculado à Conta",
-        kycHeading: "KYC Identidade e Verificação Facial (6 Etapas)",
-        niceHeading: "Crédito NICE e Avaliação de Limite",
-        pinniHeading: "Central AI Pinni",
-        sendBtn: "Enviar"
-      },
-      ru: {
-        assetHeading: "Активы · Вклады · Накопления · Доходность",
-        nodesHeading: "10 Распределённых Узлов и Графический Ключ",
-        remitHeading: "Переводы и Платежи (Проверка Пароля)",
-        cardHeading: "Дебетовая Карта к Счёту",
-        kycHeading: "KYC Личность и Проверка Лица (6 Шагов)",
-        niceHeading: "Кредит NICE и Оценка Лимита",
-        pinniHeading: "Поддержка AI Пинни",
-        sendBtn: "Отправить"
-      },
-      ar: {
-        assetHeading: "الأصول · الودائع · المدخرات · العائد الفوري",
-        nodesHeading: "10 عقد موزعة وقفل النمط الأمني",
-        remitHeading: "التحويلات المالية (تأكيد كلمة المرور)",
-        cardHeading: "بطاقة خصم مرتبطة بالحساب",
-        kycHeading: "KYC الهوية والتحقق بالوجه (6 مراحل)",
-        niceHeading: "ائتمان NICE وتقييم الحد اليومي",
-        pinniHeading: "مركز خدمة العملاء AI بيني",
-        sendBtn: "إرسال"
-      },
-      hi: {
-        assetHeading: "संपत्ति · जमा · बचत · लाइव ब्याज",
-        nodesHeading: "10 वितरित नोड्स और पैटर्न सुरक्षा",
-        remitHeading: "स्थानांतरण और प्रेषण (पासवर्ड सहित)",
-        cardHeading: "खाता-संबद्ध डेबिट कार्ड",
-        kycHeading: "KYC पहचान और 6-चरण चेहरा सत्यापन",
-        niceHeading: "NICE क्रेडिट और सीमा मूल्यांकन",
-        pinniHeading: "ग्राहक केंद्र AI पिन्नी",
-        sendBtn: "भेजें"
-      },
-      vi: {
-        assetHeading: "Tài Sản · Tiền Gửi · Tiết Kiệm · Lãi Suất",
-        nodesHeading: "10 Nút Phân Tán & Khóa Mẫu Bảo Mật",
-        remitHeading: "Chuyển Khoản (Xác Nhận Mật Khẩu)",
-        cardHeading: "Thẻ Ghi Nợ Liên Kết Tài Khoản",
-        kycHeading: "KYC Danh Tính & Xác Thực Khuôn Mặt (6 Bước)",
-        niceHeading: "Tín Dụng NICE & Đánh Giá Hạn Mức",
-        pinniHeading: "Tổng Đài AI Pinni",
-        sendBtn: "Gửi"
-      },
-      th: {
-        assetHeading: "สินทรัพย์ · เงินฝาก · ออมทรัพย์ · ดอกเบี้ยสด",
-        nodesHeading: "10 โหนดกระจายและรหัสแพทเทิร์น",
-        remitHeading: "โอนเงิน (ยืนยันรหัสผ่าน)",
-        cardHeading: "บัตรเดบิตผูกบัญชี",
-        kycHeading: "KYC ยืนยันตัวตนและสแกนใบหน้า 6 ขั้นตอน",
-        niceHeading: "เครดิต NICE และประเมินวงเงิน",
-        pinniHeading: "ศูนย์บริการ AI ปินนี่",
-        sendBtn: "ส่ง"
-      },
-      id: {
-        assetHeading: "Aset · Deposito · Tabungan · Bunga Real-Time",
-        nodesHeading: "10 Node Terdistribusi & Kunci Pola",
-        remitHeading: "Transfer & Kirim Dana (Dengan Kata Sandi)",
-        cardHeading: "Kartu Debit Terhubung Akun",
-        kycHeading: "KYC Identitas & Verifikasi Wajah 6 Tahap",
-        niceHeading: "Kredit NICE & Evaluasi Limit",
-        pinniHeading: "Pusat Bantuan AI Pinni",
-        sendBtn: "Kirim"
-      },
-      ms: {
-        assetHeading: "Aset · Deposit · Simpanan · Faedah Langsung",
-        nodesHeading: "10 Nod Teragih & Corak Keselamatan",
-        remitHeading: "Pemindahan Dana (Pengesahan Kata Laluan)",
-        cardHeading: "Kad Debit Terhubung Akaun",
-        kycHeading: "KYC Identiti & Imbasan Wajah 6 Langkah",
-        niceHeading: "Kredit NICE & Penilaian Had",
-        pinniHeading: "Pusat Khidmat AI Pinni",
-        sendBtn: "Hantar"
-      },
-      tr: {
-        assetHeading: "Varlıklar · Mevduat · Birikim · Canlı Faiz",
-        nodesHeading: "10 Dağıtık Düğüm ve Desen Kilidi",
-        remitHeading: "Havale ve Transfer (Şifre Doğrulamalı)",
-        cardHeading: "Hesaba Bağlı Banka Kartı",
-        kycHeading: "KYC Kimlik ve 6 Adımlı Yüz Doğrulama",
-        niceHeading: "NICE Kredi ve Limit Değerlendirme",
-        pinniHeading: "Müşteri Merkezi AI Pinni",
-        sendBtn: "Gönder"
-      },
-      nl: {
-        assetHeading: "Bezittingen · Deposito's · Sparen · Rente",
-        nodesHeading: "10 Gedistribueerde Nodes & Patroonslot",
-        remitHeading: "Overboeking (Met Wachtwoordbevestiging)",
-        cardHeading: "Betaalpas Gekoppeld aan Rekening",
-        kycHeading: "KYC Identiteit & 6-Staps Gezichtscontrole",
-        niceHeading: "NICE Krediet & Limietbeoordeling",
-        pinniHeading: "Klantenservice AI Pinni",
-        sendBtn: "Verzenden"
-      },
-      pl: {
-        assetHeading: "Aktywa · Lokaty · Oszczędności · Odsetki",
-        nodesHeading: "10 Węzłów Rozproszonych i Wzór Blokady",
-        remitHeading: "Przelewy (Z Potwierdzeniem Hasła)",
-        cardHeading: "Karta Debetowa Powiązana z Kontem",
-        kycHeading: "KYC Tożsamość i Skan Twarzy (6 Kroków)",
-        niceHeading: "Kredyt NICE i Ocena Limitu",
-        pinniHeading: "Centrum Klienta AI Pinni",
-        sendBtn: "Wyślij"
-      },
-      uk: {
-        assetHeading: "Активи · Депозити · Заощадження · Відсотки",
-        nodesHeading: "10 Розподілених Вузлів і Графічний Пароль",
-        remitHeading: "Перекази (З Підтвердженням Пароля)",
-        cardHeading: "Дебетова Картка до Рахунку",
-        kycHeading: "KYC Особа та Перевірка Обличчя (6 Кроків)",
-        niceHeading: "Кредит NICE та Оцінка Ліміту",
-        pinniHeading: "Підтримка AI Пінні",
-        sendBtn: "Надіслати"
-      },
-      cs: {
-        assetHeading: "Aktiva · Vklady · Úspory · Úroky",
-        nodesHeading: "10 Distribuovaných Uzlů a Vzor Zámku",
-        remitHeading: "Platby a Převody (S Heslem)",
-        cardHeading: "Debetní Karta Propojená s Účtem",
-        kycHeading: "KYC Identita a 6krokové Ověření Tváře",
-        niceHeading: "Úvěr NICE a Vyhodnocení Limitu",
-        pinniHeading: "Zákaznické Centrum AI Pinni",
-        sendBtn: "Odeslat"
-      },
-      sv: {
-        assetHeading: "Tillgångar · Depositioner · Sparkonto · Ränta",
-        nodesHeading: "10 Distribuerade Noder & Mönsterlås",
-        remitHeading: "Överföringar (Med Lösenord)",
-        cardHeading: "Kontokopplat Betalkort",
-        kycHeading: "KYC Identitet & 6-Stegs Ansiktskontroll",
-        niceHeading: "NICE Kredit & Gränsbedömning",
-        pinniHeading: "Kundtjänst AI Pinni",
-        sendBtn: "Skicka"
-      },
-      no: {
-        assetHeading: "Eiendeler · Innskudd · Sparing · Rente",
-        nodesHeading: "10 Distribuerte Noder & Mønsterlås",
-        remitHeading: "Overføring (Med Passord)",
-        cardHeading: "Debetkort Koblet til Konto",
-        kycHeading: "KYC Identitet & 6-Trinns Ansiktssjekk",
-        niceHeading: "NICE Kreditt & Grensevurdering",
-        pinniHeading: "Kundesenter AI Pinni",
-        sendBtn: "Send"
-      },
-      da: {
-        assetHeading: "Aktiver · Indlån · Opsparing · Rente",
-        nodesHeading: "10 Distribuerede Noder & Mønsterlås",
-        remitHeading: "Overførsel (Med Adgangskode)",
-        cardHeading: "Debetkort Knyttet til Konto",
-        kycHeading: "KYC Identitet & 6-Trins Ansigtstjek",
-        niceHeading: "NICE Kredit & Grænsevurdering",
-        pinniHeading: "Kundecenter AI Pinni",
-        sendBtn: "Send"
-      },
-      fi: {
-        assetHeading: "Varat · Talletukset · Säästöt · Korko",
-        nodesHeading: "10 Hajautettua Solmua & Kuviolukitus",
-        remitHeading: "Tilisiirrot (Salasanavahvistus)",
-        cardHeading: "Tiliin Sidottu Pankkikortti",
-        kycHeading: "KYC Henkilöllisyys & 6-Vaiheinen Kasvontarkistus",
-        niceHeading: "NICE Luotto & Raja-arviointi",
-        pinniHeading: "Asiakaspalvelu AI Pinni",
-        sendBtn: "Lähetä"
-      },
-      el: {
-        assetHeading: "Στοιχεία Ενεργητικού · Καταθέσεις · Αποταμίευση",
-        nodesHeading: "10 Κατανεμημένοι Κόμβοι & Μοτίβο Ασφαλείας",
-        remitHeading: "Μεταφορές Χρημάτων (Με Κωδικό)",
-        cardHeading: "Χρεωστική Κάρτα Συνδεδεμένη με Λογαριασμό",
-        kycHeading: "KYC Ταυτότητα & Σάρωση Προσώπου (6 Βήματα)",
-        niceHeading: "Πιστοληπτική Βαθμολογία NICE & Όριο",
-        pinniHeading: "Κέντρο Εξυπηρέτησης AI Pinni",
-        sendBtn: "Αποστολή"
-      },
-      he: {
-        assetHeading: "נכסים · פיקדונות · חיסכון · ריבית בזמן אמת",
-        nodesHeading: "10 צמתים מבוזרים ונעילת תבנית",
-        remitHeading: "העברות כספים (כולל אימות סיסמה)",
-        cardHeading: "כרטיס חיוב מחובר לחשבון",
-        kycHeading: "KYC זהות וזיהוי פנים ב-6 שלבים",
-        niceHeading: "דירוג אשראי NICE והערכת מסגרת",
-        pinniHeading: "מרכז שירות AI פיני",
-        sendBtn: "שלח"
-      },
-      ro: {
-        assetHeading: "Active · Depozite · Economii · Dobânzi",
-        nodesHeading: "10 Noduri Distribuite și Blocare Model",
-        remitHeading: "Transferuri (Cu Confirmare Parolă)",
-        cardHeading: "Card de Debit Conectat la Cont",
-        kycHeading: "KYC Identitate și Scanare Facială (6 Pași)",
-        niceHeading: "Credit NICE și Evaluare Limită",
-        pinniHeading: "Centru Clienți AI Pinni",
-        sendBtn: "Trimite"
-      },
-      hu: {
-        assetHeading: "Eszközök · Betétek · Megtakarítás · Kamat",
-        nodesHeading: "10 Elosztott Csomópont és Mintazár",
-        remitHeading: "Átutalás (Jelszó Ellenőrzéssel)",
-        cardHeading: "Számlához Kapcsolt Betéti Kártya",
-        kycHeading: "KYC Azonosítás és 6 Lépéses Arcellenőrzés",
-        niceHeading: "NICE Hitel és Limit Értékelés",
-        pinniHeading: "Ügyfélszolgálat AI Pinni",
-        sendBtn: "Küldés"
-      },
-      sk: {
-        assetHeading: "Aktíva · Vklady · Úspory · Úroky",
-        nodesHeading: "10 Distribuovaných Uzlov a Vzor Zámku",
-        remitHeading: "Prevody (S Potvrdením Hesla)",
-        cardHeading: "Debetná Karta Prepojená s Účtom",
-        kycHeading: "KYC Identita a 6-Krokové Overenie Tváre",
-        niceHeading: "Úver NICE a Vyhodnotenie Limitu",
-        pinniHeading: "Zákaznícke Centrum AI Pinni",
-        sendBtn: "Odoslať"
-      },
-      hr: {
-        assetHeading: "Imovina · Depoziti · Štednja · Kamate",
-        nodesHeading: "10 Distribuiranih Čvorova i Uzorak",
-        remitHeading: "Prijenosi (Uz Lozinku)",
-        cardHeading: "Debitna Kartica Povezana s Računom",
-        kycHeading: "KYC Identitet i Provjera Lica (6 Koraka)",
-        niceHeading: "NICE Kredit i Procjena Limita",
-        pinniHeading: "Korisnička Podrška AI Pinni",
-        sendBtn: "Pošalji"
-      },
-      bg: {
-        assetHeading: "Активи · Депозити · Спестявания · Лихви",
-        nodesHeading: "10 Разпределени Възла и Шаблон за Сигурност",
-        remitHeading: "Преводи (С Потвърждение на Парола)",
-        cardHeading: "Дебитна Карта Към Сметка",
-        kycHeading: "KYC Самоличност и Лицево Разпознаване (6 Стъпки)",
-        niceHeading: "Кредит NICE и Оценка на Лимит",
-        pinniHeading: "Център за Клиенти AI Пини",
-        sendBtn: "Изпрати"
-      },
-      sr: {
-        assetHeading: "Имовина · Депозити · Штедња · Камате",
-        nodesHeading: "10 Дистрибуираних Чворова и Шаблон",
-        remitHeading: "Преноси (Уз Лозинку)",
-        cardHeading: "Дебитна Картица Повезана са Рачуном",
-        kycHeading: "KYC Идентитет и Провера Лица (6 Корака)",
-        niceHeading: "NICE Кредит и Процена Лимита",
-        pinniHeading: "Кориснички Центар AI Пини",
-        sendBtn: "Пошаљи"
-      },
-      lt: {
-        assetHeading: "Turtas · Indėliai · Santaupos · Palūkanos",
-        nodesHeading: "10 Paskirstytų Mazgų ir Šablonas",
-        remitHeading: "Pervedimai (Su Slaptažodžiu)",
-        cardHeading: "Debeto Kortelė Susieta su Sąskaita",
-        kycHeading: "KYC Tapatybė ir 6 Žingsnių Veido Patikra",
-        niceHeading: "NICE Kreditas ir Limito Vertinimas",
-        pinniHeading: "Klientų Centras AI Pinni",
-        sendBtn: "Siųsti"
-      },
-      lv: {
-        assetHeading: "Aktīvi · Noguldījumi · Uzkrājumi · Procenti",
-        nodesHeading: "10 Sadalīti Mezgli un Raksta Bloķēšana",
-        remitHeading: "Pārskaitījumi (Ar Paroli)",
-        cardHeading: "Debetkarte Piesaistīta Kontam",
-        kycHeading: "KYC Identitāte un 6 Soļu Sejas Pārbaude",
-        niceHeading: "NICE Kredīts un Limita Novērtējums",
-        pinniHeading: "Klientu Centrs AI Pinni",
-        sendBtn: "Sūtīt"
-      },
-      et: {
-        assetHeading: "Varad · Hoiused · Säästud · Intress",
-        nodesHeading: "10 Hajutatud Sõlme ja Mustrilukk",
-        remitHeading: "Ülekanded (Paroolikinnitusega)",
-        cardHeading: "Kontoga Seotud Deebetkaart",
-        kycHeading: "KYC Isikusamasus ja 6-Etapiline Näotuvastus",
-        niceHeading: "NICE Krediit ja Limiidi Hindamine",
-        pinniHeading: "Klienditugi AI Pinni",
-        sendBtn: "Saada"
-      },
-      tl: {
-        assetHeading: "Mga Ari-arian · Deposito · Ipon · Interes",
-        nodesHeading: "10 Distributed Nodes at Pattern Lock",
-        remitHeading: "Pagpapadala ng Pera (May Password)",
-        cardHeading: "Debit Card na Nakakonekta sa Account",
-        kycHeading: "KYC Pagkakakilanlan at 6-Hakbang na Face Scan",
-        niceHeading: "NICE Credit at Pagsusuri ng Limit",
-        pinniHeading: "Customer Center AI Pinni",
-        sendBtn: "Ipadala"
-      },
-      bn: {
-        assetHeading: "সম্পদ · আমানত · সঞ্চয় · লাইভ সুদ",
-        nodesHeading: "১০ ডিস্ট্রিবিউটেড নোড ও প্যাটার্ন লক",
-        remitHeading: "টাকা পাঠানো (পাসওয়ার্ডসহ)",
-        cardHeading: "অ্যাকাউন্ট-সংযুক্ত ডেবিট কার্ড",
-        kycHeading: "KYC পরিচয় ও ৬-ধাপ ফেস ভেরিফিকেশন",
-        niceHeading: "NICE ক্রেডিট ও লিমিট যাচাই",
-        pinniHeading: "কাস্টমার সেন্টার AI পিন্নি",
-        sendBtn: "পাঠান"
-      },
-      ur: {
-        assetHeading: "اثاثے · ڈپازٹس · بچت · لائیو سود",
-        nodesHeading: "10 ڈسٹری بیوٹڈ نوڈز اور پیٹرن لاک",
-        remitHeading: "رقم کی منتقلی (پاس ورڈ کے ساتھ)",
-        cardHeading: "اکاؤنٹ سے منسلک ڈیبٹ کارڈ",
-        kycHeading: "KYC شناخت اور 6 مرحلہ چہرہ تصدیق",
-        niceHeading: "NICE کریڈٹ اور حد کا جائزہ",
-        pinniHeading: "کسٹمر سینٹر AI پنی",
-        sendBtn: "بھیجیں"
-      },
-      fa: {
-        assetHeading: "دارایی ها · سپرده · پس انداز · سود لحظه ای",
-        nodesHeading: "۱۰ گره توزیع شده و قفل الگو",
-        remitHeading: "انتقال وجه (همراه با رمز عبور)",
-        cardHeading: "کارت نقدی متصل به حساب",
-        kycHeading: "KYC هویت و تشخیص چهره ۶ مرحله ای",
-        niceHeading: "اعتبار NICE و ارزیابی سقف",
-        pinniHeading: "مرکز پشتیبانی AI پینی",
-        sendBtn: "ارسال"
-      },
-      sw: {
-        assetHeading: "Mali · Amana · Akiba · Riba Hai",
-        nodesHeading: "Node 10 Zilizosambazwa na Muundo wa Usalama",
-        remitHeading: "Uhamisho wa Fedha (Na Nenosiri)",
-        cardHeading: "Kadi ya Malipo Iliyounganishwa na Akaunti",
-        kycHeading: "KYC Utambulisho na Ukaguzi wa Uso Hatua 6",
-        niceHeading: "Mkopo wa NICE na Tathmini ya Kikomo",
-        pinniHeading: "Kituo cha Wateja AI Pinni",
-        sendBtn: "Tuma"
-      },
-      af: {
-        assetHeading: "Bates · Deposito's · Spaargeld · Rente",
-        nodesHeading: "10 Verspreide Nodes & Patroonslot",
-        remitHeading: "Oorplasings (Met Wagwoord)",
-        cardHeading: "Debietkaart Gekoppel aan Rekening",
-        kycHeading: "KYC Identiteit & 6-Stap Gesigskandering",
-        niceHeading: "NICE Krediet & Limietevaluering",
-        pinniHeading: "Kliëntesentrum AI Pinni",
-        sendBtn: "Stuur"
-      },
-      ca: {
-        assetHeading: "Actius · Dipòsits · Estalvis · Interessos",
-        nodesHeading: "10 Nodes Distribuïts i Bloqueig per Patró",
-        remitHeading: "Transferències (Amb Contrasenya)",
-        cardHeading: "Targeta de Dèbit Vinculada al Compte",
-        kycHeading: "KYC Identitat i Verificació Facial (6 Passos)",
-        niceHeading: "Crèdit NICE i Avaluació de Límit",
-        pinniHeading: "Centre d'Atenció AI Pinni",
-        sendBtn: "Envia"
-      },
-      gl: {
-        assetHeading: "Activos · Depósitos · Aforros · Xuros",
-        nodesHeading: "10 Nos Distribuídos e Patrón de Seguridade",
-        remitHeading: "Transferencias (Con Contrasinal)",
-        cardHeading: "Tarxeta de Débito Vinculada á Conta",
-        kycHeading: "KYC Identidade e Verificación Facial (6 Pasos)",
-        niceHeading: "Crédito NICE e Avaliación de Límite",
-        pinniHeading: "Centro de Clientes AI Pinni",
-        sendBtn: "Enviar"
-      },
-      eu: {
-        assetHeading: "Aktiboak · Gordailuak · Aurrezkiak · Interesak",
-        nodesHeading: "10 Nodo Banatu eta Eredu Blokeoa",
-        remitHeading: "Transferentziak (Pasahitzarekin)",
-        cardHeading: "Kontura Lotutako Zordun Txartela",
-        kycHeading: "KYC Nortasuna eta 6 Urratseko Aurpegi Egiaztapena",
-        niceHeading: "NICE Kreditua eta Muga Ebaluazioa",
-        pinniHeading: "Bezero Zentrua AI Pinni",
-        sendBtn: "Bidali"
-      },
-      zu: {
-        assetHeading: "Impahla · Idiphozithi · Ukulondoloza · Inzalo",
-        nodesHeading: "Ama-Node Ayishumi Nokuvikela Kwephethini",
-        remitHeading: "Ukudlulisa Imali (Nephasiwedi)",
-        cardHeading: "Ikhadi Lokuhoxisa Elixhunywe Ku-Akhawunti",
-        kycHeading: "KYC Ubuwena Nokuqinisekiswa Kobuso Kwezinyathelo Ezi-6",
-        niceHeading: "Isikweletu Se-NICE Nokuhlola Umkhawulo",
-        pinniHeading: "Isikhungo Samakhasimende AI Pinni",
-        sendBtn: "Thumela"
-      },
-      am: {
-        assetHeading: "ንብረቶች · ተቀማጭ · ቁጠባ · ቀጥታ ወለድ",
-        nodesHeading: "10 የተከፋፈሉ ኖዶች እና የንድፍ መቆለፊያ",
-        remitHeading: "የገንዘብ ዝውውር (በይለፍ ቃል)",
-        cardHeading: "ከመለያ ጋር የተገናኘ ዴቢት ካርድ",
-        kycHeading: "KYC ማንነት እና 6-ደረጃ የፊት ማረጋገጫ",
-        niceHeading: "NICE ክሬዲት እና የገደብ ግምገማ",
-        pinniHeading: "የደንበኞች ማዕከል AI ፒኒ",
-        sendBtn: "ላክ"
-      },
-      ne: {
-        assetHeading: "सम्पत्ति · निक्षेप · बचत · प्रत्यक्ष ब्याज",
-        nodesHeading: "१० वितरित नोड र ढाँचा लक",
-        remitHeading: "रकम स्थानान्तरण (पासवर्डसहित)",
-        cardHeading: "खातासँग जोडिएको डेबिट कार्ड",
-        kycHeading: "KYC पहिचान र ६-चरण अनुहार प्रमाणीकरण",
-        niceHeading: "NICE क्रेडिट र सीमा मूल्याङ्कन",
-        pinniHeading: "ग्राहक केन्द्र AI पिन्नी",
-        sendBtn: "पठाउनुहोस्"
-      },
-      si: {
-        assetHeading: "වත්කම් · තැන්පතු · ඉතිරිකිරීම් · සජීවී පොලිය",
-        nodesHeading: "බෙදා හරින ලද නෝඩ් 10 සහ රටා අගුල",
-        remitHeading: "මුදල් මාරු කිරීම් (මුරපදය සමඟ)",
-        cardHeading: "ගිණුමට සම්බන්ධ ඩෙබිට් කාඩ්පත",
-        kycHeading: "KYC අනන් යතාව සහ පියවර 6 මුහුණු සත් යාපනය",
-        niceHeading: "NICE ණය සහ සීමා තක්සේරුව",
-        pinniHeading: "පාරිභෝගික මධ් යස්ථානය AI පින්නි",
-        sendBtn: "යවන්න"
-      },
-      km: {
-        assetHeading: "ទ្រព្យសកម្ម · ប្រាក់បញ្ញើ · សន្សំ · ការប្រាក់ផ្ទាល់",
-        nodesHeading: "ថ្នាំងចែកចាយ ១០ និងសោលំនាំ",
-        remitHeading: "ផ្ទេរប្រាក់ (មានពាក្យសម្ងាត់)",
-        cardHeading: "កាតឥណពន្ធភ្ជាប់គណនី",
-        kycHeading: "KYC អត្តសញ្ញាណ និងផ្ទៀងផ្ទាត់មុខ ៦ ជំហាន",
-        niceHeading: "ឥណទាន NICE និងវាយតម្លៃកម្រិត",
-        pinniHeading: "មជ្ឈមណ្ឌលអតិថិជន AI Pinni",
-        sendBtn: "ផ្ញើ"
-      },
-      lo: {
-        assetHeading: "ຊັບສິນ · ເງິນຝາກ · ເງິນຝາກປະຢັດ · ດອກເບ້ຍສົດ",
-        nodesHeading: "10 ໂໜດກະຈາຍ & ລະຫັດຮູບແບບ",
-        remitHeading: "ໂອນເງິນ (ຢືນຢັນລະຫັດຜ່ານ)",
-        cardHeading: "ບັດເດບິດເຊື່ອມຕໍ່ບັນຊີ",
-        kycHeading: "KYC ຕົວຕົນ ແລະ ກວດສອບໃບໜ້າ 6 ຂັ້ນຕອນ",
-        niceHeading: "ເຄຣດິດ NICE ແລະ ປະເມີນວົງເງິນ",
-        pinniHeading: "ສູນບໍລິການ AI ປິນນີ",
-        sendBtn: "ສົ່ງ"
-      },
-      my: {
-        assetHeading: "ပိုင်ဆိုင်မှုများ · အပ်ငွေ · စုငွေ · တိုက်ရိုက်အတိုး",
-        nodesHeading: "ဖြန့်ဝေထားသော Node ၁၀ ခု နှင့် Pattern Lock",
-        remitHeading: "ငွေလွှဲခြင်း (စကားဝှက်ပါဝင်သည်)",
-        cardHeading: "အကောင့်ချိတ်ဆက် ဒက်ဘစ်ကတ်",
-        kycHeading: "KYC အထောက်အထား နှင့် ၆-ဆင့် မျက်နှာစစ်ဆေးမှု",
-        niceHeading: "NICE ခရက်ဒစ် နှင့် ကန့်သတ်ချက်သုံးသပ်ချက်",
-        pinniHeading: "ဝန်ဆောင်မှုစင်တာ AI Pinni",
-        sendBtn: "ပို့ရန်"
-      },
-      mn: {
-        assetHeading: "Хөрөнгө · Хадгаламж · Хуримтлал · Шууд хүү",
-        nodesHeading: "10 Тархсан Зангилаа ба Хээн Түгжээ",
-        remitHeading: "Мөнгөн Гуйвуулга (Нууц Үгтэй)",
-        cardHeading: "Данстай Холбогдсон Дебит Карт",
-        kycHeading: "KYC Баталгаажуулалт ба 6 Алхамт Нүүр Шалгалт",
-        niceHeading: "NICE Зээл ба Хязгаарын Үнэлгээ",
-        pinniHeading: "Хэрэглэгчийн Төв AI Пинни",
-        sendBtn: "Илгээх"
-      },
-      kk: {
-        assetHeading: "Активтер · Салымдар · Жинақ · Пайыз",
-        nodesHeading: "10 Бөлінген Түйін және Үлгі Құлпы",
-        remitHeading: "Ақша Аудару (Құпия Сөзбен)",
-        cardHeading: "Шотқа Байланысты Дебет Карта",
-        kycHeading: "KYC Тұлғаны Растау және 6 Сатылы Бет Тексеру",
-        niceHeading: "NICE Несие және Лимит Бағалауы",
-        pinniHeading: "Қолдау Орталығы AI Пинни",
-        sendBtn: "Жіберу"
-      },
-      uz: {
-        assetHeading: "Aktivlar · Omonatlar · Jamg'arma · Foiz",
-        nodesHeading: "10 Taqsimlangan Tugun va Naqsh Qulfi",
-        remitHeading: "Pul O'tkazish (Parol Bilan)",
-        cardHeading: "Hisobga Ulangan Debet Karta",
-        kycHeading: "KYC Shaxsni Tasdiqlash va 6 Bosqichli Yuz Tekshiruvi",
-        niceHeading: "NICE Kredit va Limit Baholash",
-        pinniHeading: "Mijozlar Markazi AI Pinni",
-        sendBtn: "Yuborish"
-      },
-      az: {
-        assetHeading: "Aktivlər · Əmanətlər · Yığım · Faiz",
-        nodesHeading: "10 Paylanmış Düyün və Nümunə Kilidi",
-        remitHeading: "Pul Köçürmələri (Şifrə ilə)",
-        cardHeading: "Hesaba Bağlı Debet Kart",
-        kycHeading: "KYC Şəxsiyyət və 6 Addımlı Üz Yoxlaması",
-        niceHeading: "NICE Kredit və Limit Qiymətləndirməsi",
-        pinniHeading: "Müştəri Mərkəzi AI Pinni",
-        sendBtn: "Göndər"
-      },
-      ka: {
-        assetHeading: "აქტივები · ანაბრები · დანაზოგი · პროცენტი",
-        nodesHeading: "10 განაწილებული კვანძი და ნიმუშის საკეტი",
-        remitHeading: "გადარიცხვები (პაროლით)",
-        cardHeading: "ანგარიშზე მიბმული სადებეტო ბარათი",
-        kycHeading: "KYC იდენტობა და სახის 6-ეტაპიანი შემოწმება",
-        niceHeading: "NICE კრედიტი და ლიმიტის შეფასება",
-        pinniHeading: "მომხმარებელთა ცენტრი AI პინნი",
-        sendBtn: "გაგზავნა"
-      },
-      hy: {
-        assetHeading: "Ակտիվներ · Ավանդներ · Խնայողություն · Տոկոս",
-        nodesHeading: "10 Բաշխված Հանգույց և Նախշի Կողպեք",
-        remitHeading: "Փոխանցումներ (Գաղտնաբառով)",
-        cardHeading: "Հաշվին Կապակցված Դեբետային Քարտ",
-        kycHeading: "KYC Ինքնություն և Դեմքի 6-Քայլ Ստուգում",
-        niceHeading: "NICE Վարկ և Սահմանաչափի Գնահատում",
-        pinniHeading: "Հաճախորդների Կենտրոն AI Փիննի",
-        sendBtn: "Ուղարկել"
-      },
-      is: {
-        assetHeading: "Eignir · Innlán · Sparnaður · Vextir",
-        nodesHeading: "10 Dreifðir Hnútar og Mynsturlás",
-        remitHeading: "Millifærslur (Með Lykilorði)",
-        cardHeading: "Debetkort Tengt Reikningi",
-        kycHeading: "KYC Auðkenni og 6 Þrepa Andlitsskönnun",
-        niceHeading: "NICE Lánstraust og Takmarkamat",
-        pinniHeading: "Þjónustuver AI Pinni",
-        sendBtn: "Senda"
       }
     };
 
@@ -1689,8 +1009,7 @@
     LANGUAGES_60.forEach((item) => {
       I18N_60[item.code] = {
         ...CORE_LOCALES.en,
-        ...(CORE_LOCALES[item.code] || {}),
-        langLabel: item.label
+        ...(CORE_LOCALES[item.code] || {})
       };
     });
 
@@ -1711,7 +1030,7 @@
       const t = I18N_60[currentLang];
       document.documentElement.lang = currentLang;
 
-      document.getElementById("uiSubtitle").textContent = `[${t.langLabel}] ${t.subPrefix}`;
+      document.getElementById("uiMotto").textContent = t.motto;
       document.getElementById("uiAssetHeading").textContent = t.assetHeading;
       document.getElementById("uiInterestBadge").textContent = t.interestBadge;
       document.getElementById("uiTotalAssetLabel").textContent = t.totalAssetLabel;
@@ -1720,7 +1039,7 @@
       document.getElementById("uiHkwbRateSub").textContent = t.hkwbRateSub;
       document.getElementById("uiRealtimeInterestLabel").textContent = t.realtimeInterestLabel;
       document.getElementById("uiProfitSplitInfo").textContent = t.profitSplitInfo;
-      document.getElementById("uiNodesHeading").textContent = t.nodesHeading;
+      document.getElementById("uiSixNodesHeading").textContent = t.sixNodesHeading;
       document.getElementById("uiNodeHint").textContent = t.nodeHint;
       document.getElementById("patternGuideText").textContent = t.patternGuide;
       document.getElementById("confirmPatternBtn").textContent = t.confirmPattern;
@@ -1758,7 +1077,7 @@
 
     langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
 
-    // 2. Real-time Interest Accrual
+    // 2. Real-Time Interest Accrual
     let accruedInterest = 0;
     const interestEl = document.getElementById("realtimeInterestDisplay");
     setInterval(() => {
@@ -1766,37 +1085,33 @@
       interestEl.textContent = `+₩${accruedInterest.toFixed(4)}`;
     }, 1000);
 
-    // 3. 10 Distributed Network Nodes + Pattern Lock
-    const TEN_NODES = [
-      "지갑연결", "송금", "결재", "예치", "보상",
-      "기본소득", "스왑", "DEX스왑", "LP스테이킹", "PI수량"
-    ];
-
-    const nodesGrid = document.getElementById("nodesGrid");
+    // 3. 6 Distributed Banking Nodes (송금·입금·출금·예치·적금·대출) + Pattern Lock
+    const SIX_BANKING_NODES = ["송금", "입금", "출금", "예치", "적금", "대출"];
+    const sixNodesGrid = document.getElementById("sixNodesGrid");
     const patternPanel = document.getElementById("patternPanel");
     const patternGrid = document.getElementById("patternGrid");
     const patternTargetLabel = document.getElementById("patternTargetLabel");
     const nodeExecutionLog = document.getElementById("nodeExecutionLog");
 
-    let activeNodeName = null;
+    let activeNode = null;
     let selectedPattern = [];
 
-    TEN_NODES.forEach((nodeName) => {
+    SIX_BANKING_NODES.forEach((nodeName) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "node-btn";
+      btn.className = "six-node-btn";
       btn.textContent = nodeName;
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".node-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".six-node-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        activeNodeName = nodeName;
+        activeNode = nodeName;
         selectedPattern = [];
         renderPatternDots();
-        patternTargetLabel.textContent = `선택 항목: ${nodeName} (패턴 잠금 해제 후 실행)`;
-        nodeExecutionLog.textContent = `[${nodeName}] 선택됨 — 아래 패턴 점 3개 이상을 선택한 뒤 [패턴 인증 및 실행]을 누르세요.`;
+        patternTargetLabel.textContent = `선택 연동망: ${nodeName} (패턴 잠금 해제 후 실행)`;
+        nodeExecutionLog.textContent = `[${nodeName}] 연동망 선택됨 — 패턴 점 3개 이상을 누르고 [패턴 인증 및 실행]을 선택하세요.`;
         patternPanel.classList.add("open");
       });
-      nodesGrid.appendChild(btn);
+      sixNodesGrid.appendChild(btn);
     });
 
     function renderPatternDots() {
@@ -1830,8 +1145,8 @@
     });
 
     document.getElementById("confirmPatternBtn").addEventListener("click", () => {
-      if (!activeNodeName) {
-        nodeExecutionLog.textContent = "먼저 10대 분산 연동 항목 중 하나를 선택해 주세요.";
+      if (!activeNode) {
+        nodeExecutionLog.textContent = "먼저 6대 분산 연동망(송금·입금·출금·예치·적금·대출) 중 하나를 선택하세요.";
         return;
       }
       if (selectedPattern.length < 3) {
@@ -1839,10 +1154,10 @@
         return;
       }
       const seq = selectedPattern.join(" → ");
-      nodeExecutionLog.textContent = `[실행 중] '${activeNodeName}' 패턴(${seq}) 검증 완료...`;
+      nodeExecutionLog.textContent = `[실행 중] '${activeNode}' 분산 연동망 패턴(${seq}) 검증 중...`;
       setTimeout(() => {
-        nodeExecutionLog.textContent = `[실행 완료] '${activeNodeName}' 분산 연동 작업이 정상 처리되었습니다. (패턴: ${seq})`;
-      }, 700);
+        nodeExecutionLog.textContent = `[실행 완료] '${activeNode}' 분산 연동망 작업이 정상 처리되었습니다. (패턴: ${seq})`;
+      }, 650);
     });
 
     // 4. Remittance (1,000 KRW Test + Password Prompt)
@@ -1871,7 +1186,7 @@
         return;
       }
       if (!pw) {
-        remitStatusLog.textContent = "비밀번호 입력이 필요합니다. 이체 비밀번호를 입력해 주세요.";
+        remitStatusLog.textContent = "이체 비밀번호 입력이 필요합니다. 비밀번호를 입력 후 다시 실행하세요.";
         return;
       }
       if (amt > totalBalance) {
@@ -1885,7 +1200,7 @@
         totalBalanceDisplay.textContent = `₩${totalBalance.toLocaleString()}`;
         document.getElementById("remitPassword").value = "";
         remitStatusLog.textContent =
-          `[실행 완료] ${name}님께 ₩${amt.toLocaleString()} 이체 완료 (참조: ${ref}) · 현재 총 잔액: ₩${totalBalance.toLocaleString()}`;
+          `[실행 완료] ${name}님께 ₩${amt.toLocaleString()} 이체 완료 (참조: ${ref}) · 현재 잔액: ₩${totalBalance.toLocaleString()}`;
       }, 650);
     });
 
@@ -1899,7 +1214,7 @@
         cardStatusLog.textContent = "체크카드가 일시정지되었습니다. 계좌 출금은 계속 가능합니다.";
       } else {
         e.target.textContent = t.cardActiveBtn;
-        cardStatusLog.textContent = "체크카드가 정상 사용 상태로 전환되었습니다. 별도 카드 발급이 아닌 계좌 직결 체크카드입니다.";
+        cardStatusLog.textContent = "체크카드가 정상 사용 상태로 전환되었습니다. 계좌 직결 체크카드입니다.";
       }
     });
 
@@ -1937,7 +1252,7 @@
     document.getElementById("resetKycBtn").addEventListener("click", () => {
       if (kycTimer) clearInterval(kycTimer);
       kycBadge.textContent = "인증 상태: 활성";
-      kycStatusLog.textContent = "KYC 인증 상태가 초기화되었습니다. 언제든 다시 시작할 수 있습니다.";
+      kycStatusLog.textContent = "KYC 인증 상태가 초기화되었습니다.";
     });
 
     // 7. NICE Credit & Limit Evaluation
@@ -1945,11 +1260,11 @@
     const niceScoreDisplay = document.getElementById("niceScoreDisplay");
 
     document.getElementById("runNiceEvalBtn").addEventListener("click", () => {
-      niceStatusLog.textContent = "[실행 중] NICE 신용평가 정보 및 계좌 한도 산정 조회 중...";
+      niceStatusLog.textContent = "[실행 중] NICE 신용평가 정보 및 계좌 한도 조회 중...";
       setTimeout(() => {
         niceScoreDisplay.textContent = "965점 · 일 한도 ₩100,000,000 (최우수)";
         niceStatusLog.textContent =
-          "[조회 완료] NICE 신용점수 965점 확인됨 · 1회/1일 한도 정상 적용 (사업자 구분: 개인기업).";
+          "[조회 완료] NICE 신용점수 965점 확인됨 · 개인기업 및 계좌 기준 한도 정상 반영.";
       }, 650);
     });
 
@@ -1967,23 +1282,23 @@
       pinniChatBox.appendChild(userDiv);
 
       let answer =
-        "삐니가 확인했습니다! 예금·적금 이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%, 중도해지 2%), 1,000원 테스트 송금, KYC 6단계 안면인증, NICE 965점 한도 확인 모두 바로 이용하실 수 있습니다.";
+        "삐니가 안내해 드립니다! 6대 분산 연동망(송금·입금·출금·예치·적금·대출), 1,000원 이체 테스트, KYC 6단계 안면인증, NICE 965점 한도 확인, HKWB(+2%p) 및 HK-NEXUS 연동까지 모두 확인하실 수 있습니다.";
 
-      if (q.includes("이율") || q.includes("예금") || q.includes("적금")) {
+      if (q.includes("6대") || q.includes("연동") || q.includes("대출") || q.includes("예치") || q.includes("적금")) {
+        answer =
+          "6대 분산 연동망은 송금, 입금, 출금, 예치, 적금, 대출로 구성되며, 선택 후 패턴 잠금을 해제해 실행 상태를 바로 확인하실 수 있습니다.";
+      } else if (q.includes("이율") || q.includes("이자")) {
         answer =
           "HK-BANK 기준 예·적금 이율은 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%, 중도해지 2%이며, HKWB(hkwb.world)는 기본 +2%p 상향 적용됩니다.";
       } else if (q.includes("송금") || q.includes("1000") || q.includes("1,000") || q.includes("비밀번호")) {
         answer =
           "송금 섹션에서 1,000원 버튼을 누른 뒤 비밀번호를 입력하고 [출금 / 송금 실행]을 누르시면 즉시 실행 상태와 잔액 변동이 표시됩니다.";
-      } else if (q.includes("kyc") || q.includes("안면") || q.includes("신원")) {
+      } else if (q.includes("kyc") || q.includes("안면") || q.includes("사진")) {
         answer =
-          "KYC 실명·안면 신원 인증은 [6단계 안면 인증 시작]을 누르면 1단계부터 6단계까지 순차적으로 진행 상태가 안내됩니다.";
+          "KYC 6단계 안면 인증은 최초 계정 본인 확인 또는 고보안 인증 시 1단계부터 6단계까지 순차적으로 진행됩니다.";
       } else if (q.includes("nice") || q.includes("신용") || q.includes("한도")) {
         answer =
-          "NICE 신용 정보는 965점 기준으로 연동되어 있으며, [NICE 신용 한도 평가 실행] 버튼으로 최신 한도 결과를 바로 확인하실 수 있습니다.";
-      } else if (q.includes("넥서스") || q.includes("hkwb") || q.includes("링크")) {
-        answer =
-          "페이지 최하단 푸터에 HK-BANK, HKWB(hkwb.world), HK-NEXUS(ljw2358.github.io/hk-nexus · 넥서스, 해온, 라온, 누리온)가 배치되어 있습니다.";
+          "NICE 신용 점수는 965점 기준으로 연동되어 있으며, [NICE 신용 한도 평가 실행] 버튼으로 최신 한도를 확인하실 수 있습니다.";
       }
 
       const aiDiv = document.createElement("div");
@@ -2020,43 +1335,42 @@
     backdrop.addEventListener("click", closeDrawer);
 
     const FAQ_20 = [
-      ["Q1. HK-BANK의 기본 예·적금 이율은 어떻게 되나요?", "6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%이며 중도해지 이자는 2%입니다."],
-      ["Q2. HKWB(hkwb.world)와 이율 차이가 있나요?", "HKWB 웹3 디지털 은행은 HK-BANK 이율보다 2%p 상향 적용됩니다."],
-      ["Q3. 순이익 배분 구조는 어떻게 되나요?", "순이익의 30%는 HK홀딩스, 30%는 기본소득(UBI) 재원으로 배분됩니다."],
-      ["Q4. 추천인 코드는 무엇인가요?", "추천인 코드는 ljw2358입니다."],
-      ["Q5. 1,000원 송금 테스트는 어떻게 하나요?", "송금 섹션에서 1,000원 입력 후 비밀번호를 넣고 출금/송금 실행을 누르세요."],
-      ["Q6. 송금 시 비밀번호가 필요한가요?", "보안 확인을 위해 비밀번호 입력 후 이체가 처리됩니다."],
-      ["Q7. 체크카드는 신용카드 발급인가요?", "별도 신용카드 발급이 아닌 계좌 잔액과 연동되는 체크카드 기능입니다."],
-      ["Q8. 10대 분산 연동망에는 어떤 항목이 있나요?", "지갑연결, 송금, 결재, 예치, 보상, 기본소득, 스왑, DEX스왑, LP스테이킹, PI수량입니다."],
-      ["Q9. 분산 연동 항목을 누르면 어떻게 동작하나요?", "패턴 잠금 패널이 열리며 패턴 입력 후 실행 상태가 표시됩니다."],
-      ["Q10. KYC 실명·안면 인증은 몇 단계인가요?", "총 6단계 안면 인식 및 실명 확인 절차로 구성되어 있습니다."],
-      ["Q11. NICE 신용 정보는 어떻게 확인하나요?", "NICE 신용 정보 및 한도 평가 섹션에서 실시간 점수와 한도를 조회할 수 있습니다."],
+      ["Q1. 6대 분산 연동망은 무엇으로 구성되나요?", "송금, 입금, 출금, 예치, 적금, 대출 6대 핵심 금융 연동망으로 구성됩니다."],
+      ["Q2. 패턴 잠금은 언제 사용하나요?", "연동망 선택 및 보안 인증이 필요한 실행 단계에서 패턴을 입력해 잠금을 해제합니다."],
+      ["Q3. 안면 사진(KYC 6단계)은 언제 찍나요?", "최초 계정 등록해 본인 확인을 마칠 때나 고보안 인증이 필요한 단계에서 진행합니다."],
+      ["Q4. 예·적금 기본 이율은 어떻게 되나요?", "6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%이며 중도해지 이자는 2%입니다."],
+      ["Q5. HKWB(hkwb.world)와 이율 차이가 있나요?", "HKWB 웹3 디지털 은행은 HK-BANK 이율보다 2%p 상향 적용됩니다."],
+      ["Q6. 순이익 배분 비율은 어떻게 되나요?", "순이익의 30%는 HK홀딩스, 30%는 기본소득(UBI) 재원으로 배분됩니다."],
+      ["Q7. 추천인 코드는 무엇인가요?", "추천인 코드는 ljw2358입니다."],
+      ["Q8. 1,000원 송금 테스트는 어떻게 하나요?", "송금 섹션에서 1,000원 선택 후 비밀번호를 입력하고 출금/송금 실행을 누르세요."],
+      ["Q9. 송금 시 비밀번호가 필요한가요?", "보안 검증을 위해 비밀번호 입력 후 이체가 처리됩니다."],
+      ["Q10. 체크카드는 신용카드 발급인가요?", "별도 신용카드 발급이 아닌 계좌 잔액과 연동되는 체크카드입니다."],
+      ["Q11. NICE 신용 정보는 어떻게 확인하나요?", "NICE 신용 정보 및 한도 평가 섹션에서 965점 기준 한도를 조회할 수 있습니다."],
       ["Q12. 고객센터 AI 이름은 무엇인가요?", "고객센터 AI 이름은 '삐니'입니다."],
-      ["Q13. 지원 언어는 몇 개국어인가요?", "한국어를 포함해 총 60개 언어를 선택할 수 있습니다."],
+      ["Q13. 지원 언어는 몇 개국어인가요?", "한국어를 포함해 총 60개 언어를 지원합니다."],
       ["Q14. HK-NEXUS는 어디서 볼 수 있나요?", "최하단 푸터 및 ljw2358.github.io/hk-nexus에서 확인할 수 있습니다."],
       ["Q15. HK-NEXUS 모델 라인업은 무엇인가요?", "넥서스, 해온, 라온, 누리온 4개 모델 라인업으로 구성됩니다."],
       ["Q16. HK-NEXUS 주요 목표 사양은 무엇인가요?", "30g 이하 경량, 36시간 배터리, 1TB 메모리, 독립 통화, 헬스케어, 렌즈 변색 등을 목표로 합니다."],
       ["Q17. A/S는 어디서 지원하나요?", "기존 SK, LG, KT 대리점 연계 A/S를 활용합니다."],
       ["Q18. 공식 문의 이메일은 무엇인가요?", "support@hkwb.world로 문의하실 수 있습니다."],
       ["Q19. YouTube와 TikTok 채널도 연결되나요?", "하단 푸터와 메뉴에서 YouTube 및 TikTok 링크를 제공합니다."],
-      ["Q20. HK 사회재단이나 HK-ROSES 항목이 있나요?", "해당 항목들은 제외되고 현재 구조로 정리되었습니다."]
+      ["Q20. 제외된 항목이 있나요?", "HK 사회재단 및 HK-ROSES 항목은 제외되었습니다."]
     ];
 
     const WHITEPAPER_50 = Array.from({ length: 50 }, (_, i) => {
       const num = i + 1;
       const topics = [
-        "1. 생태계 비전 & 총괄 구조",
-        "2. 예·적금 금리 & 웹3 이율 상향",
-        "3. 순이익 30% 홀딩스 · 30% 기본소득(UBI)",
-        "4. 10대 분산 연동망 & 패턴 보안",
-        "5. 송금·결재·체크카드 운용",
-        "6. KYC 6단계 & NICE 신용 한도",
+        "1. 디지털 뱅크 비전 & 모토",
+        "2. 6대 분산 연동망(송금·입금·출금·예치·적금·대출)",
+        "3. 예·적금 이율 & HKWB +2%p 상향",
+        "4. 순이익 30% 홀딩스 · 30% 기본소득(UBI)",
+        "5. 패턴 보안·KYC 6단계·NICE 965점 한도",
+        "6. 계좌 연동 체크카드 & 이체 검증",
         "7. HK-NEXUS 스마트 글래스 & 글로벌 확장"
       ];
-      const topic = topics[i % topics.length];
       return [
-        `백서 #${num} (${topic})`,
-        `항목 ${num}: HK-BANK 및 HKWB·HK-NEXUS 연계 운용 기준과 사용자 보호·투명성 원칙을 명시합니다.`
+        `이용백서 #${num} (${topics[i % topics.length]})`,
+        `항목 ${num}: HK-BANK 및 HKWB·HK-NEXUS 연계 서비스의 운영 기준과 이용자 보호 원칙을 규정합니다.`
       ];
     });
 
@@ -2069,7 +1383,7 @@
         drawerBody.innerHTML = `<div style="margin-bottom:10px; color:var(--gold); font-weight:700;">자주 묻는 질문 (총 20개)</div>` +
           FAQ_20.map(([q, a]) => `<div class="drawer-item"><strong>${q}</strong><div>${a}</div></div>`).join("");
       } else if (tabName === "whitepaper") {
-        drawerBody.innerHTML = `<div style="margin-bottom:10px; color:var(--gold); font-weight:700;">이용백서 (7대 주제 · 총 50개 항목)</div>` +
+        drawerBody.innerHTML = `<div style="margin-bottom:10px; color:var(--gold); font-weight:700;">이용백서 (총 50개 항목)</div>` +
           WHITEPAPER_50.map(([t, d]) => `<div class="drawer-item"><strong>${t}</strong><div>${d}</div></div>`).join("");
       } else if (tabName === "terms") {
         drawerBody.innerHTML = `
@@ -2083,7 +1397,7 @@
           </div>
           <div class="drawer-item">
             <strong>3. 자금세탁방지(AML) 및 KYC 정책</strong>
-            <div>이상 거래 탐지, 고액/반복 이체 모니터링, 신원 확인 절차 및 국제 규제 기준(MiCA·CLARITY 및 각국 규정 준수 방향)에 따라 AML/KYC 검증을 수행합니다.</div>
+            <div>이상 거래 탐지, 고액/반복 이체 모니터링, 신원 확인 절차 및 국제 규제 기준에 따라 AML/KYC 검증을 수행합니다.</div>
           </div>
         `;
       } else if (tabName === "support") {
@@ -2108,4 +1422,3 @@
   </script>
 </body>
 </html>
-
