@@ -6,17 +6,20 @@
   <title>HK-BANK | 혜공 총괄 회장 디지털 뱅킹</title>
   <style>
     :root {
-      --bg-dark: #070b14;
-      --bg-card: #101828;
-      --bg-card-2: #162138;
-      --gold: #f5c451;
-      --gold-soft: rgba(245, 196, 81, 0.16);
+      --bg-dark: #060a13;
+      --bg-card: #10192b;
+      --bg-card-2: #17243e;
+      --gold: #ffd15c;
+      --gold-deep: #f59e0b;
+      --gold-soft: rgba(255, 209, 92, 0.18);
       --cyan: #38bdf8;
+      --blue-btn: #2563eb;
       --green: #22c55e;
-      --red: #f43f5e;
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --border: rgba(148, 163, 184, 0.18);
+      --green-btn: #16a34a;
+      --purple-btn: #7c3aed;
+      --text-main: #ffffff;
+      --text-sub: #cbd5e1;
+      --border: rgba(148, 163, 184, 0.25);
     }
 
     * {
@@ -27,9 +30,9 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top, #13203b 0%, var(--bg-dark) 55%);
+      background: radial-gradient(circle at top, #17294d 0%, var(--bg-dark) 58%);
       color: var(--text-main);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
     }
 
@@ -42,7 +45,7 @@
       font-family: inherit;
     }
 
-    /* Header */
+    /* Header: Left Menu & Title, Right 60-Language Selector */
     header.top-header {
       position: sticky;
       top: 0;
@@ -52,9 +55,9 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 16px;
-      background: rgba(7, 11, 20, 0.92);
+      background: rgba(6, 10, 19, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 209, 92, 0.28);
     }
 
     .header-left {
@@ -65,14 +68,14 @@
     }
 
     .hamburger-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 209, 92, 0.5);
+      background: linear-gradient(135deg, #1e293b, #0f172a);
       color: var(--gold);
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 21px;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -87,17 +90,17 @@
     }
 
     .brand-title {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 19px;
+      font-weight: 900;
       color: var(--gold);
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-sub);
       white-space: nowrap;
       overflow: hidden;
@@ -112,33 +115,33 @@
     }
 
     .lang-select {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(245, 196, 81, 0.45);
-      background: var(--bg-card-2);
-      color: var(--text-main);
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1.5px solid var(--gold);
+      background: #13223f;
+      color: #ffffff;
       font-size: 12px;
-      font-weight: 600;
-      max-width: 170px;
+      font-weight: 700;
+      max-width: 175px;
       cursor: pointer;
     }
 
-    /* Container */
+    /* Main Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 18px 16px 48px;
+      padding: 18px 16px 36px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
     .card {
-      background: linear-gradient(160deg, rgba(22, 33, 56, 0.92), rgba(16, 24, 40, 0.95));
+      background: linear-gradient(160deg, rgba(23, 36, 62, 0.95), rgba(13, 21, 38, 0.98));
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
     }
 
     .section-head {
@@ -152,34 +155,33 @@
 
     .section-title {
       font-size: 17px;
-      font-weight: 700;
-      color: var(--text-main);
+      font-weight: 800;
+      color: #ffffff;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .badge-gold {
-      background: var(--gold-soft);
+      background: rgba(245, 158, 11, 0.22);
       color: var(--gold);
-      border: 1px solid rgba(245, 196, 81, 0.4);
-      padding: 3px 9px;
+      border: 1px solid rgba(255, 209, 92, 0.55);
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .badge-green {
-      background: rgba(34, 197, 94, 0.15);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 3px 9px;
+      background: rgba(34, 197, 94, 0.22);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    /* Grid layouts */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -193,8 +195,8 @@
     }
 
     .stat-box {
-      background: rgba(7, 11, 20, 0.65);
-      border: 1px solid var(--border);
+      background: rgba(6, 10, 19, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 12px;
       padding: 14px;
     }
@@ -203,33 +205,38 @@
       font-size: 12px;
       color: var(--text-sub);
       margin-bottom: 4px;
+      font-weight: 600;
     }
 
     .stat-value {
       font-size: 20px;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--gold);
     }
 
     .stat-sub {
-      font-size: 11px;
-      color: var(--text-sub);
+      font-size: 11.5px;
+      color: #cbd5e1;
       margin-top: 4px;
     }
 
-    /* Buttons & Inputs */
+    /* High-Contrast Buttons & Inputs */
     .btn {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid transparent;
+      padding: 11px 15px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+    }
+
+    .btn:hover {
+      filter: brightness(1.08);
     }
 
     .btn:active {
@@ -237,32 +244,42 @@
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #f5c451, #e09f1f);
+      background: linear-gradient(135deg, #ffd15c, #f59e0b);
       color: #090d16;
     }
 
-    .btn-outline {
-      background: rgba(15, 23, 42, 0.7);
-      border-color: var(--border);
-      color: var(--text-main);
+    .btn-blue {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
     }
 
     .btn-green {
-      background: linear-gradient(135deg, #22c55e, #15803d);
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #06130a;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #1e293b;
+      border-color: rgba(255, 209, 92, 0.45);
       color: #ffffff;
     }
 
     .input-field {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(7, 11, 20, 0.8);
-      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(6, 10, 19, 0.88);
+      color: #ffffff;
       font-size: 13px;
     }
 
-    /* 10 Distributed Nodes (5x2 on desktop) */
+    /* 10 Distributed Nodes with Distinct Vivid Accent Colors */
     .nodes-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -272,25 +289,35 @@
     .node-btn {
       padding: 14px 10px;
       border-radius: 12px;
-      border: 1px solid rgba(245, 196, 81, 0.32);
-      background: rgba(7, 11, 20, 0.75);
-      color: var(--text-main);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(145deg, #1b2a4a, #10192b);
+      color: #ffffff;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       text-align: center;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
+    .node-btn:nth-child(odd) {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.15);
+    }
+
+    .node-btn:nth-child(even) {
+      border-color: rgba(255, 209, 92, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(255, 209, 92, 0.15);
+    }
+
     .node-btn:hover {
-      border-color: var(--gold);
-      background: rgba(245, 196, 81, 0.12);
+      transform: translateY(-2px);
+      background: linear-gradient(145deg, #263b66, #16233d);
     }
 
     .node-btn.active {
-      background: rgba(245, 196, 81, 0.22);
-      border-color: var(--gold);
-      color: var(--gold);
+      background: linear-gradient(135deg, #ffd15c, #f59e0b);
+      color: #090d16;
+      border-color: #ffffff;
     }
 
     /* Pattern Lock */
@@ -298,8 +325,8 @@
       margin-top: 14px;
       padding: 16px;
       border-radius: 14px;
-      background: rgba(7, 11, 20, 0.85);
-      border: 1px solid rgba(245, 196, 81, 0.45);
+      background: rgba(6, 10, 19, 0.9);
+      border: 1.5px solid var(--gold);
       display: none;
     }
 
@@ -319,11 +346,11 @@
       width: 68px;
       height: 68px;
       border-radius: 50%;
-      border: 2px solid var(--border);
-      background: #111827;
-      color: var(--text-main);
-      font-size: 14px;
-      font-weight: 700;
+      border: 2px solid rgba(56, 189, 248, 0.6);
+      background: #131f38;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -331,15 +358,15 @@
     }
 
     .pattern-dot.selected {
-      background: var(--gold);
+      background: linear-gradient(135deg, #ffd15c, #f59e0b);
       color: #090d16;
-      border-color: #fff3c4;
+      border-color: #ffffff;
     }
 
     /* Check Card */
     .global-card {
-      background: linear-gradient(130deg, #1d2b4f 0%, #0f172a 55%, #3b2a08 100%);
-      border: 1px solid rgba(245, 196, 81, 0.55);
+      background: linear-gradient(130deg, #1d3563 0%, #0f172a 55%, #5c3c09 100%);
+      border: 1.5px solid var(--gold);
       border-radius: 16px;
       padding: 18px;
       display: flex;
@@ -348,22 +375,22 @@
       min-height: 175px;
     }
 
-    /* Status / Progress Box */
+    /* Live Status Log */
     .live-log {
       margin-top: 10px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 10px;
-      background: rgba(7, 11, 20, 0.9);
-      border-left: 3px solid var(--gold);
-      font-size: 12px;
-      color: #e2e8f0;
-      min-height: 40px;
+      background: rgba(6, 10, 19, 0.95);
+      border-left: 4px solid var(--gold);
+      font-size: 12.5px;
+      color: #f8fafc;
+      min-height: 42px;
     }
 
     /* Customer Center AI 삐니 */
     .chat-box {
-      background: rgba(7, 11, 20, 0.78);
-      border: 1px solid var(--border);
+      background: rgba(6, 10, 19, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 12px;
       padding: 12px;
       max-height: 220px;
@@ -375,21 +402,22 @@
     }
 
     .chat-msg {
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       font-size: 12.5px;
       max-width: 88%;
+      color: #ffffff;
     }
 
     .chat-msg.ai {
-      background: rgba(245, 196, 81, 0.14);
-      border: 1px solid rgba(245, 196, 81, 0.3);
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(255, 209, 92, 0.45);
       align-self: flex-start;
     }
 
     .chat-msg.user {
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(37, 99, 235, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.55);
       align-self: flex-end;
     }
 
@@ -397,7 +425,7 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(0, 0, 0, 0.72);
       z-index: 80;
       display: none;
     }
@@ -412,8 +440,8 @@
       left: 0;
       width: min(460px, 92vw);
       height: 100vh;
-      background: #0b1120;
-      border-right: 1px solid rgba(245, 196, 81, 0.35);
+      background: #0a1120;
+      border-right: 1.5px solid var(--gold);
       z-index: 90;
       transform: translateX(-100%);
       transition: transform 0.24s ease;
@@ -439,24 +467,24 @@
       gap: 6px;
       padding: 10px 14px;
       border-bottom: 1px solid var(--border);
-      background: rgba(16, 24, 40, 0.7);
+      background: rgba(16, 24, 40, 0.85);
     }
 
     .drawer-tab-btn {
-      padding: 6px 10px;
+      padding: 7px 11px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-sub);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #162238;
+      color: #e2e8f0;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .drawer-tab-btn.active {
-      background: var(--gold);
+      background: linear-gradient(135deg, #ffd15c, #f59e0b);
       color: #090d16;
-      border-color: var(--gold);
+      border-color: #ffffff;
     }
 
     .drawer-body {
@@ -464,13 +492,14 @@
       overflow-y: auto;
       flex: 1;
       font-size: 12.5px;
+      color: #f1f5f9;
     }
 
     .drawer-item {
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(16, 24, 40, 0.85);
-      border: 1px solid var(--border);
+      background: rgba(20, 32, 54, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
       margin-bottom: 8px;
     }
 
@@ -480,12 +509,12 @@
       margin-bottom: 3px;
     }
 
-    /* Footer with HK-BANK, HKWB, HK-NEXUS at the very bottom */
+    /* Bottom Footer: High-Visibility HK-BANK, HKWB, HK-NEXUS Buttons/Cards */
     footer.ecosystem-footer {
-      margin-top: 12px;
-      background: #050811;
-      border-top: 1px solid rgba(245, 196, 81, 0.35);
-      padding: 24px 16px 36px;
+      margin-top: 8px;
+      background: #04070e;
+      border-top: 2px solid rgba(255, 209, 92, 0.5);
+      padding: 24px 16px 40px;
     }
 
     .footer-inner {
@@ -503,28 +532,46 @@
     }
 
     .eco-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(245, 196, 81, 0.35);
-      border-radius: 12px;
-      padding: 14px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      border-radius: 14px;
+      padding: 16px;
+      font-weight: 800;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     .eco-card:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.08);
+    }
+
+    .eco-card.bank {
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      border-color: #60a5fa;
+    }
+
+    .eco-card.hkwb {
+      background: linear-gradient(135deg, #b45309, #1e1b4b);
       border-color: var(--gold);
-      transform: translateY(-2px);
+    }
+
+    .eco-card.nexus {
+      background: linear-gradient(135deg, #0f766e, #0f172a);
+      border-color: #2dd4bf;
     }
 
     .eco-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 4px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
     }
 
     .eco-desc {
-      font-size: 11.5px;
-      color: var(--text-sub);
+      font-size: 12px;
+      color: #f1f5f9;
+      font-weight: 600;
     }
 
     .social-row {
@@ -532,9 +579,29 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+    }
+
+    .social-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
       font-size: 12px;
-      color: var(--text-sub);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .social-pill.yt {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .social-pill.tt {
+      background: #0284c7;
+      color: #ffffff;
     }
 
     @media (max-width: 820px) {
@@ -582,7 +649,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-label" id="uiRealtimeInterestLabel">실시간 누적 이자</div>
-          <div class="stat-value" id="realtimeInterestDisplay" style="color: #4ade80;">+₩0.0000</div>
+          <div class="stat-value" id="realtimeInterestDisplay" style="color: #86efac;">+₩0.0000</div>
           <div class="stat-sub" id="uiProfitSplitInfo">순이익 30% HK홀딩스 · 30% 기본소득(UBI) 적립</div>
         </div>
       </div>
@@ -612,7 +679,7 @@
 
         <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
           <button type="button" class="btn btn-gold" id="confirmPatternBtn">패턴 인증 및 실행</button>
-          <button type="button" class="btn btn-outline" id="resetPatternBtn">패턴 초기화</button>
+          <button type="button" class="btn btn-blue" id="resetPatternBtn">패턴 초기화</button>
         </div>
         <div class="live-log" id="nodeExecutionLog">대기 중: 분산 연동 항목을 선택하고 패턴을 입력하세요.</div>
       </div>
@@ -631,7 +698,7 @@
           <input type="text" id="remitReference" class="input-field" placeholder="참조 / 메모 (예: 테스트 이체)" />
           <div style="display:flex; gap:8px;">
             <input type="number" id="remitAmount" class="input-field" value="1000" min="1" placeholder="금액 (KRW)" />
-            <button type="button" class="btn btn-outline" id="fill1000Btn">1,000원</button>
+            <button type="button" class="btn btn-blue" id="fill1000Btn">1,000원</button>
           </div>
           <input type="password" id="remitPassword" class="input-field" placeholder="이체 비밀번호 입력 (테스트: 1234)" />
           <button type="button" class="btn btn-gold" id="executeRemitBtn">출금 / 송금 실행</button>
@@ -648,17 +715,17 @@
         <div class="global-card">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:12px; color:var(--gold); font-weight:700;">HK-BANK MULTI-CURRENCY CHECK</span>
-              <span style="font-size:11px; color:#cbd5e1;">KRW · USD · PI</span>
+              <span style="font-size:12px; color:var(--gold); font-weight:800;">HK-BANK MULTI-CURRENCY CHECK</span>
+              <span style="font-size:11.5px; color:#ffffff; font-weight:700;">KRW · USD · PI</span>
             </div>
-            <div style="font-size:18px; letter-spacing:2px; font-weight:800; margin-top:16px;">
+            <div style="font-size:19px; letter-spacing:2px; font-weight:900; margin-top:16px; color:#ffffff;">
               4532 •••• •••• 2358
             </div>
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:18px; gap:8px; flex-wrap:wrap;">
             <div>
               <div style="font-size:10px; color:var(--text-sub);">HOLDER / REF</div>
-              <div style="font-size:13px; font-weight:700;">LEE JAEWAN · ljw2358</div>
+              <div style="font-size:13px; font-weight:800; color:#ffffff;">LEE JAEWAN · ljw2358</div>
             </div>
             <button type="button" class="btn btn-gold" id="toggleCardFreezeBtn">카드 사용 중 (일시정지/해제)</button>
           </div>
@@ -680,7 +747,7 @@
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-green" id="startKycBtn">6단계 안면 인증 시작</button>
-          <button type="button" class="btn btn-outline" id="resetKycBtn">상태 초기화</button>
+          <button type="button" class="btn btn-blue" id="resetKycBtn">상태 초기화</button>
         </div>
         <div class="live-log" id="kycStatusLog">KYC 실명·안면 인증 대기 중입니다. 버튼을 눌러 6단계 스캔을 진행하세요.</div>
       </div>
@@ -696,7 +763,7 @@
           <div class="stat-value" id="niceScoreDisplay">965점 · 일 한도 ₩100,000,000</div>
           <div class="stat-sub" id="uiNiceSub">개인사업자(개인기업) 및 계좌 거래 이력 기반 한도 산정</div>
         </div>
-        <button type="button" class="btn btn-gold" id="runNiceEvalBtn">NICE 신용 한도 평가 실행</button>
+        <button type="button" class="btn btn-purple" id="runNiceEvalBtn">NICE 신용 한도 평가 실행</button>
         <div class="live-log" id="niceStatusLog">NICE 신용 한도 평가 준비 완료. 버튼을 눌러 최신 한도를 조회하세요.</div>
       </div>
     </section>
@@ -719,19 +786,19 @@
     </section>
   </main>
 
-  <!-- Bottom Footer: HK-BANK, HKWB, HK-NEXUS moved to the bottom -->
+  <!-- Bottom Footer: HK-BANK, HKWB, HK-NEXUS placed at the very bottom with vivid colors -->
   <footer class="ecosystem-footer" id="bottomEcosystemFooter">
     <div class="footer-inner">
       <div class="ecosystem-links">
-        <a href="#secAssets" class="eco-card">
+        <a href="#secAssets" class="eco-card bank">
           <div class="eco-title">HK-BANK</div>
           <div class="eco-desc" id="uiEcoBankDesc">ljw2358.github.io/HK-BANK · 예금·적금·송금·체크카드·KYC·NICE</div>
         </a>
-        <a href="https://hkwb.world" target="_blank" rel="noopener noreferrer" class="eco-card">
+        <a href="https://hkwb.world" target="_blank" rel="noopener noreferrer" class="eco-card hkwb">
           <div class="eco-title">HKWB (hkwb.world)</div>
           <div class="eco-desc" id="uiEcoHkwbDesc">웹3 디지털 은행 · HK-BANK 이율 대비 +2%p 상향 적용</div>
         </a>
-        <a href="https://ljw2358.github.io/hk-nexus" target="_blank" rel="noopener noreferrer" class="eco-card">
+        <a href="https://ljw2358.github.io/hk-nexus" target="_blank" rel="noopener noreferrer" class="eco-card nexus">
           <div class="eco-title">HK-NEXUS</div>
           <div class="eco-desc" id="uiEcoNexusDesc">ljw2358.github.io/hk-nexus · 라인업: 넥서스, 해온, 라온, 누리온</div>
         </a>
@@ -741,9 +808,9 @@
         <div id="uiFooterMeta">
           <strong>HK-BANK</strong> · 총괄 회장 혜공 · 추천인 <code>ljw2358</code> · 문의: <code>support@hkwb.world</code>
         </div>
-        <div style="display:flex; gap:12px;">
-          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" style="color:var(--gold); font-weight:700;">YouTube</a>
-          <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" style="color:var(--cyan); font-weight:700;">TikTok</a>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-pill yt">YouTube</a>
+          <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-pill tt">TikTok</a>
         </div>
       </div>
     </div>
@@ -771,7 +838,7 @@
   </aside>
 
   <script>
-    // 1. 60 Languages (Starting with 한국어) + 60-Language Full Translation Dictionary
+    // 1. 60 Languages (Starting with 한국어) + 60-Language Translation Dictionary
     const LANGUAGES_60 = [
       { code: "ko", label: "한국어 (Korean)" },
       { code: "en", label: "English" },
@@ -2041,3 +2108,4 @@
   </script>
 </body>
 </html>
+
