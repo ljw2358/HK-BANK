@@ -130,6 +130,7 @@
       cursor: pointer;
     }
 
+    /* 삼선 햄버거 드로어: 백서 50선 + FAQ 20선 + 4가지 추가 메뉴 */
     .hk-drawer {
       display: none;
       max-width: 1080px;
@@ -143,9 +144,16 @@
       display: block;
     }
 
+    .hk-drawer-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
     .hk-drawer-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 8px;
     }
 
@@ -156,9 +164,15 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 8px 11px;
+      padding: 9px 11px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    .hk-drawer-grid a.primary-menu {
+      border-color: var(--gold-border);
+      color: var(--gold);
+      background: rgba(255, 190, 46, 0.08);
     }
 
     .hk-drawer-grid a:hover {
@@ -331,13 +345,79 @@
       word-break: break-all;
     }
 
-    .hk-transfer-pattern-box {
+    .hk-hidden-pattern-wrap {
       margin: 12px 0 14px;
-      padding: 16px;
+      padding: 14px;
       background: #111827;
       border: 1.5px solid var(--gold-border);
       border-radius: 14px;
+    }
+
+    .hk-pattern-lead-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .hk-pattern-lead-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .hk-pattern-reveal-btn {
+      background: var(--gold);
+      color: #090d16;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hk-pattern-drawer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       text-align: center;
+    }
+
+    .hk-pattern-drawer.open {
+      display: block;
+    }
+
+    .hk-round-badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hk-round-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #1a2336;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .hk-round-pill.active {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: rgba(255, 190, 46, 0.14);
+    }
+
+    .hk-round-pill.done {
+      color: var(--green);
+      border-color: var(--green);
+      background: rgba(52, 211, 153, 0.14);
     }
 
     .hk-pattern-header {
@@ -349,7 +429,7 @@
     }
 
     .hk-pattern-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--gold);
     }
@@ -370,18 +450,11 @@
       color: var(--gold);
     }
 
-    .hk-pattern-guide {
-      margin: 0 0 12px;
-      font-size: 12.5px;
-      color: var(--text-sub);
-      text-align: start;
-    }
-
     .hk-pattern-pad-wrap {
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 8px;
+      padding: 6px;
     }
 
     #transferPatternCanvas {
@@ -674,14 +747,16 @@
       </div>
     </div>
 
+    <!-- 삼선 햄버거 메뉴: 백서 50선 · FAQ 20선 + 4가지 메뉴 -->
     <nav class="hk-drawer" id="hkDrawer">
+      <div class="hk-drawer-label" data-i18n="drawer_label">삼선 메뉴 · 백서 50선 · FAQ 20선 & 추가 4항목</div>
       <div class="hk-drawer-grid">
-        <a href="#bankingSection" data-i18n="nav_banking">6대 뱅킹 & UBI/보상</a>
-        <a href="#transferSection" data-i18n="nav_transfer">입금·송금·출금 6점 패턴</a>
-        <a href="#faceSection" data-i18n="nav_face">안면 6단계 & 신분증 확인</a>
-        <a href="#pinniSection" data-i18n="nav_pinni">고객센터 AI 삐니</a>
-        <a href="#docsSection" data-i18n="nav_docs">백서·FAQ·약관</a>
-        <a href="#trinitySection" data-i18n="nav_trinity">HKWB · HK-BANK · HK-NEXUS</a>
+        <a href="#accWhitepaper" class="primary-menu" data-open-acc="accWhitepaper" data-i18n="menu_wp50">백서 50선</a>
+        <a href="#accFaq20" class="primary-menu" data-open-acc="accFaq20" data-i18n="menu_faq20">FAQ 20선</a>
+        <a href="#accTerms" data-open-acc="accTerms" data-i18n="menu_extra_1">① 이용약관</a>
+        <a href="#accTerms" data-open-acc="accTerms" data-i18n="menu_extra_2">② 개인정보 처리방침</a>
+        <a href="#accTerms" data-open-acc="accTerms" data-i18n="menu_extra_3">③ AML/KYC</a>
+        <a href="#trinitySection" data-i18n="menu_extra_4">④ HKWB·HK-BANK·HK-NEXUS</a>
       </div>
     </nav>
   </header>
@@ -689,7 +764,7 @@
   <main class="hk-main">
     <section class="hk-banner">
       <h1 data-i18n="banner_title">기회가 모두에게 흐르는 열린 금융 HK-BANK</h1>
-      <p id="bannerSubText">추천인 코드: ljw2358 · 60개국어 전체 변환, 6점 이상 패턴 그리기, 여유 있는 6단계 안면·신분증 인증</p>
+      <p id="bannerSubText">추천인 코드: ljw2358 · 60개국어 전체 변환, 숨김 2회 패턴 그리기, 여유 있는 6단계 안면·신분증 인증</p>
     </section>
 
     <section class="hk-assets-grid">
@@ -766,23 +841,40 @@
 
     <section class="hk-section" id="transferSection">
       <div class="hk-section-title">
-        <span data-i18n="transfer_section_title">입금·송금·출금 6점 패턴 그리기 인증</span>
+        <span data-i18n="transfer_section_title">입금·송금·출금 보안 패턴 (글자 아래 숨김 · 2회 확인)</span>
         <span id="balanceView" style="font-size: 14px; color: var(--gold);">잔액: 1,000,000 원</span>
       </div>
 
       <form onsubmit="return handleTransferSubmit();">
-        <div class="hk-transfer-pattern-box" id="transferPatternSection">
-          <div class="hk-pattern-header">
-            <span class="hk-pattern-title" data-i18n="pattern_title">보안 패턴 그리기 (3×3 · 최소 6개 점 연결)</span>
-            <button type="button" class="hk-pattern-reset-btn" id="resetTransferPatternBtn" data-i18n="pattern_reset">패턴 초기화</button>
+        <div class="hk-hidden-pattern-wrap" id="transferPatternSection">
+          <div class="hk-pattern-lead-line">
+            <span class="hk-pattern-lead-text" data-i18n="pattern_lead_text">
+              숫자 비밀번호 없이 점을 6개 이상 이어 두 번(1차·2차) 확인하세요.
+            </span>
+            <button type="button" class="hk-pattern-reveal-btn" id="togglePatternDrawerBtn" data-i18n="pattern_open_btn">
+              패턴 그리기 열기
+            </button>
           </div>
-          <p class="hk-pattern-guide" data-i18n="pattern_guide">숫자 비밀번호 없이 점을 최소 6개 이상 이어 패턴을 그려주세요.</p>
-          <div class="hk-pattern-pad-wrap">
-            <canvas id="transferPatternCanvas" width="260" height="260"></canvas>
-          </div>
-          <div class="hk-pattern-status" id="transferPatternStatus">
-            <span class="status-dot"></span>
-            <span id="transferPatternStatusText">패턴 입력 대기 중 (최소 6개 점 연결)</span>
+
+          <div class="hk-pattern-drawer" id="patternDrawer">
+            <div class="hk-round-badge-row">
+              <span class="hk-round-pill active" id="roundBadge1" data-i18n="round_1_badge">1차 패턴 확인</span>
+              <span class="hk-round-pill" id="roundBadge2" data-i18n="round_2_badge">2차 패턴 확인</span>
+            </div>
+
+            <div class="hk-pattern-header">
+              <span class="hk-pattern-title" id="patternRoundTitle">1차 패턴 그리기 (3×3 · 최소 6개 점 연결)</span>
+              <button type="button" class="hk-pattern-reset-btn" id="resetTransferPatternBtn" data-i18n="pattern_reset">처음부터 다시</button>
+            </div>
+
+            <div class="hk-pattern-pad-wrap">
+              <canvas id="transferPatternCanvas" width="260" height="260"></canvas>
+            </div>
+
+            <div class="hk-pattern-status" id="transferPatternStatus">
+              <span class="status-dot"></span>
+              <span id="transferPatternStatusText">1차 패턴을 6개 이상 점으로 그려주세요.</span>
+            </div>
           </div>
         </div>
 
@@ -830,7 +922,7 @@
       </div>
       <div class="hk-pinni-box">
         <p id="pinniReply" style="font-size: 14px; color: var(--text-main); margin-bottom: 12px;">
-          안녕하세요, 혜공 형님! 삐니입니다. 6점 패턴 그리기, UBI와 보상, 안면 6단계와 신분증 확인이나 입금·송금·출금 안내가 필요하시면 편하게 말씀해 주세요.
+          안녕하세요, 혜공 형님! 삐니입니다. 삼선 메뉴의 백서 50선과 FAQ 20선 및 4가지 항목, 글자 아래 숨긴 2회 패턴 그리기, UBI·보상, 6단계 안면·신분증 인증을 편하게 이용해 보세요.
         </p>
         <div class="hk-form-row" style="grid-template-columns: 1fr auto;">
           <input type="text" class="hk-input" id="pinniInput" data-i18n-placeholder="ph_pinni" placeholder="삐니에게 문의할 내용을 입력하세요" />
@@ -846,23 +938,23 @@
 
     <section class="hk-section" id="docsSection">
       <div class="hk-section-title">
-        <span data-i18n="docs_section_title">이용 백서 · FAQ · 약관 및 정책</span>
+        <span data-i18n="docs_section_title">백서 50선 · FAQ 20선 · 약관 및 정책</span>
       </div>
 
-      <details class="hk-acc">
-        <summary data-i18n="acc_whitepaper">HK-BANK & HKWB 이용 백서 (50개 핵심 항목 요약)</summary>
+      <details class="hk-acc" id="accWhitepaper">
+        <summary data-i18n="acc_whitepaper">백서 50선 (HK-BANK & HKWB 핵심 50개 항목)</summary>
         <div class="hk-acc-body" id="whitepaperItemsContainer"></div>
       </details>
 
-      <details class="hk-acc">
-        <summary data-i18n="acc_faq">자주 묻는 질문 FAQ (20개 문항)</summary>
+      <details class="hk-acc" id="accFaq20">
+        <summary data-i18n="acc_faq">FAQ 20선 (자주 묻는 질문 20개 문항)</summary>
         <div class="hk-acc-body" id="faqItemsContainer"></div>
       </details>
 
-      <details class="hk-acc">
+      <details class="hk-acc" id="accTerms">
         <summary data-i18n="acc_terms">이용약관 · 개인정보 처리방침 · AML/KYC</summary>
         <div class="hk-acc-body">
-          <p data-i18n="terms_body_1">1. 이용약관: 추천인 코드 ljw2358 기반 개방형 금융 서비스로, 입금·송금·출금 등 주요 거래는 3×3 패턴 6개 이상 점 연결과 본인 인증을 따릅니다.</p>
+          <p data-i18n="terms_body_1">1. 이용약관: 추천인 코드 ljw2358 기반 개방형 금융 서비스로, 입금·송금·출금 등 주요 거래는 3×3 패턴 6개 이상 점 연결 2회 확인과 본인 인증을 따릅니다.</p>
           <p data-i18n="terms_body_2">2. 개인정보 처리방침: 안면 인식 6단계 및 신분증·운전면허증 확인은 암호 없이 신분증 인증 절차를 포함하며, 단계별 준비 시간을 제공합니다.</p>
           <p data-i18n="terms_body_3">3. AML/KYC 및 수익 구조: 자금세탁방지(AML) 기준을 준수하며, 순이익의 30%는 HK홀딩스, 30%는 UBI 풀에 배분됩니다.</p>
         </div>
@@ -953,13 +1045,14 @@
     const CORE_PACKS = {
       ko: {
         banner_title: "기회가 모두에게 흐르는 열린 금융 HK-BANK",
-        banner_sub: "추천인 코드: ljw2358 · 60개국어 전체 변환, 6점 이상 패턴 그리기, 여유 있는 6단계 안면·신분증 인증",
-        nav_banking: "6대 뱅킹 & UBI/보상",
-        nav_transfer: "입금·송금·출금 6점 패턴",
-        nav_face: "안면 6단계 & 신분증 확인",
-        nav_pinni: "고객센터 AI 삐니",
-        nav_docs: "백서·FAQ·약관",
-        nav_trinity: "HKWB · HK-BANK · HK-NEXUS",
+        banner_sub: "추천인 코드: ljw2358 · 60개국어 전체 변환, 숨김 2회 패턴 그리기, 여유 있는 6단계 안면·신분증 인증",
+        drawer_label: "삼선 메뉴 · 백서 50선 · FAQ 20선 & 추가 4항목",
+        menu_wp50: "백서 50선",
+        menu_faq20: "FAQ 20선",
+        menu_extra_1: "① 이용약관",
+        menu_extra_2: "② 개인정보 처리방침",
+        menu_extra_3: "③ AML/KYC",
+        menu_extra_4: "④ HKWB·HK-BANK·HK-NEXUS",
         asset_credit_label: "통합 신용 자산",
         asset_pi_label: "파이코인 연동 자산",
         asset_interest_label: "실시간 누적 이자",
@@ -974,9 +1067,9 @@
         ubi_line_label: "UBI · 보편적 기본소득 풀 (순이익 30% 연동)",
         reward_line_label: "보상 · 추천인 ljw2358 & 활동 리워드 적립",
         action_desc: {
-          deposit: "입금 안내: 계좌 및 지갑으로 자금을 입금하며, 6점 패턴 인증과 연동됩니다.",
-          remit: "송금 안내: 받는 분 또는 지갑 주소를 입력하고 3×3 패턴 6점 이상 연결 시 송금됩니다.",
-          withdraw: "출금 안내: 출금 가능 한도와 6점 보안 패턴 검증을 거쳐 출금됩니다.",
+          deposit: "입금 안내: 계좌 및 지갑으로 자금을 입금하며, 2회 패턴 인증과 연동됩니다.",
+          remit: "송금 안내: 받는 분 또는 지갑 주소를 입력하고 6점 이상 패턴을 2회 확인 후 송금됩니다.",
+          withdraw: "출금 안내: 출금 가능 한도와 2회 보안 패턴 검증을 거쳐 출금됩니다.",
           timedeposit: "정기예금 안내: HK-BANK 6개월 4~7% ~ 5년 15~23%, HKWB는 전 구간 +2%p 적용됩니다.",
           savings: "정기적금 안내: 적립식 저축 상품으로 기간별 금리와 중도 해지 2% 규칙이 적용됩니다.",
           loan: "대출 안내: 신용·자산 기준에 따른 한도 조회 및 상환 조건을 확인합니다."
@@ -989,15 +1082,23 @@
         profit_split_note: "순이익 배분: HK홀딩스 30% · UBI 30%",
         balance_prefix: "잔액",
         currency_unit: "원",
-        transfer_section_title: "입금·송금·출금 6점 패턴 그리기 인증",
-        pattern_title: "보안 패턴 그리기 (3×3 · 최소 6개 점 연결)",
-        pattern_reset: "패턴 초기화",
-        pattern_guide: "숫자 비밀번호 없이 점을 최소 6개 이상 이어 패턴을 그려주세요.",
-        pattern_idle: "패턴 입력 대기 중 (최소 6개 점 연결)",
+        transfer_section_title: "입금·송금·출금 보안 패턴 (글자 아래 숨김 · 2회 확인)",
+        pattern_lead_text: "숫자 비밀번호 없이 점을 6개 이상 이어 두 번(1차·2차) 확인하세요.",
+        pattern_open_btn: "패턴 그리기 열기",
+        pattern_close_btn: "패턴 그리기 숨기기",
+        round_1_badge: "1차 패턴 확인",
+        round_2_badge: "2차 패턴 확인",
+        pattern_round_1_title: "1차 패턴 그리기 (3×3 · 최소 6개 점 연결)",
+        pattern_round_2_title: "2차 패턴 재확인 (1차와 같은 패턴 · 최소 6개 점)",
+        pattern_reset: "처음부터 다시",
+        pattern_round_1_idle: "1차 패턴을 6개 이상 점으로 그려주세요.",
+        pattern_round_2_idle: "기억하신 1차 패턴을 한 번 더 똑같이 그려주세요.",
         pattern_drawing: "패턴을 그리는 중... (최소 6개 점 연결)",
-        pattern_verified: (n) => `보안 패턴 확인 완료 (${n}개 점 연결됨 · 6점 이상 통과)`,
+        pattern_round_1_done: (n) => `1차 패턴(${n}개 점) 등록 완료! 이제 2차로 한 번 더 그려주세요.`,
+        pattern_round_2_done: (n) => `2차 패턴(${n}개 점) 일치 확인 완료! 거래를 실행할 수 있습니다.`,
+        pattern_mismatch: "1차 패턴과 다릅니다. 기억하신 1차 패턴과 같게 다시 그려주세요.",
         pattern_short: "최소 6개 이상의 점을 이어주세요. 다시 그려주세요.",
-        pattern_reset_msg: "패턴이 초기화되었습니다. 6개 이상 점으로 새 패턴을 그려주세요.",
+        pattern_reset_msg: "1차·2차 패턴이 초기화되었습니다. 1차 패턴부터 다시 그려주세요.",
         ph_recipient: "받는 분 또는 지갑 주소 입력",
         ph_amount: "금액 입력 (예: 1000)",
         btn_submit_transfer: "입금·송금·출금 실행",
@@ -1016,79 +1117,44 @@
         face_done_guide: "여유 있는 준비 시간과 신분증 확인까지 모두 완료되었습니다.",
         face_done_timer: "완료됨",
         face_steps: [
-          {
-            chip: "1단계: 정면 보기",
-            guide: "정면을 편하게 바라보며 자세를 맞춰주세요.",
-            prep: 4,
-            scan: 7,
-            voiceStart: "준비되셨으면 시작합니다. 먼저 정면을 보세요."
-          },
-          {
-            chip: "2단계: 오른쪽 돌리기",
-            guide: "고개를 천천히 오른쪽으로 돌려주세요.",
-            prep: 4,
-            scan: 7,
-            voiceStart: "이제 오른쪽으로 돌려주세요."
-          },
-          {
-            chip: "3단계: 왼쪽 돌리기",
-            guide: "고개를 천천히 왼쪽으로 돌려주세요.",
-            prep: 4,
-            scan: 7,
-            voiceStart: "이제 왼쪽으로 돌려주세요."
-          },
-          {
-            chip: "4단계: 얼굴 올리기·내리기",
-            guide: "얼굴을 천천히 살짝 올렸다가 내리면서 확인해 주세요.",
-            prep: 5,
-            scan: 8,
-            voiceStart: "얼굴을 살짝 올렸다가 내리세요."
-          },
-          {
-            chip: "5단계: 신분증·운전면허증 확인",
-            guide: "암호 절차 없이 신분증 또는 운전면허증을 화면에 맞춰 보여주세요.",
-            prep: 5,
-            scan: 8,
-            voiceStart: "신분증과 운전면허증을 화면에 맞춰 확인해 주세요."
-          },
-          {
-            chip: "6단계: 미소 지어 주세요",
-            guide: "마지막 단계입니다. 부드럽게 미소 지어 주세요.",
-            prep: 4,
-            scan: 7,
-            voiceStart: "마지막 단계입니다. 부드럽게 미소 지어 주세요."
-          }
+          { chip: "1단계: 정면 보기", guide: "정면을 편하게 바라보며 자세를 맞춰주세요.", prep: 4, scan: 7, voiceStart: "준비되셨으면 시작합니다. 먼저 정면을 보세요." },
+          { chip: "2단계: 오른쪽 돌리기", guide: "고개를 천천히 오른쪽으로 돌려주세요.", prep: 4, scan: 7, voiceStart: "이제 오른쪽으로 돌려주세요." },
+          { chip: "3단계: 왼쪽 돌리기", guide: "고개를 천천히 왼쪽으로 돌려주세요.", prep: 4, scan: 7, voiceStart: "이제 왼쪽으로 돌려주세요." },
+          { chip: "4단계: 얼굴 올리기·내리기", guide: "얼굴을 천천히 살짝 올렸다가 내리면서 확인해 주세요.", prep: 5, scan: 8, voiceStart: "얼굴을 살짝 올렸다가 내리세요." },
+          { chip: "5단계: 신분증·운전면허증 확인", guide: "암호 절차 없이 신분증 또는 운전면허증을 화면에 맞춰 보여주세요.", prep: 5, scan: 8, voiceStart: "신분증과 운전면허증을 화면에 맞춰 확인해 주세요." },
+          { chip: "6단계: 미소 지어 주세요", guide: "마지막 단계입니다. 부드럽게 미소 지어 주세요.", prep: 4, scan: 7, voiceStart: "마지막 단계입니다. 부드럽게 미소 지어 주세요." }
         ],
         face_done_voice: "모든 단계와 신분증 확인이 완료되었습니다. 감사합니다.",
         pinni_section_title: "고객센터 AI 삐니",
-        pinni_welcome: "안녕하세요, 혜공 형님! 삐니입니다. 6점 패턴 그리기, UBI와 보상, 안면 6단계와 신분증 확인이나 입금·송금·출금 안내가 필요하시면 편하게 말씀해 주세요.",
+        pinni_welcome: "안녕하세요, 혜공 형님! 삐니입니다. 삼선 메뉴의 백서 50선과 FAQ 20선 및 4가지 항목, 글자 아래 숨긴 2회 패턴 그리기, UBI·보상, 6단계 안면·신분증 인증을 편하게 이용해 보세요.",
         ph_pinni: "삐니에게 문의할 내용을 입력하세요",
         btn_ask_pinni: "삐니에게 묻기",
         pinni_empty: "궁금하신 내용을 입력해 주시면 삐니가 바로 안내해 드릴게요.",
-        pinni_answer: (q) => `"${q}" 관련 안내입니다. 입금·송금·출금은 3×3 패턴 6점 이상 연결 후 가능하며, 안면 인식 6단계는 준비 시간을 두고 여성 음성 안내와 신분증 확인을 함께 진행합니다.`,
-        docs_section_title: "이용 백서 · FAQ · 약관 및 정책",
-        acc_whitepaper: "HK-BANK & HKWB 이용 백서 (50개 핵심 항목 요약)",
-        acc_faq: "자주 묻는 질문 FAQ (20개 문항)",
+        pinni_answer: (q) => `"${q}" 관련 안내입니다. 삼선 메뉴에서 백서 50선·FAQ 20선과 4가지 항목을 바로 확인하실 수 있고, 패턴은 6점 이상 2회 확인으로 진행됩니다.`,
+        docs_section_title: "백서 50선 · FAQ 20선 · 약관 및 정책",
+        acc_whitepaper: "백서 50선 (HK-BANK & HKWB 핵심 50개 항목)",
+        acc_faq: "FAQ 20선 (자주 묻는 질문 20개 문항)",
         acc_terms: "이용약관 · 개인정보 처리방침 · AML/KYC",
-        terms_body_1: "1. 이용약관: 추천인 코드 ljw2358 기반 개방형 금융 서비스로, 입금·송금·출금 등 주요 거래는 3×3 패턴 6개 이상 점 연결과 본인 인증을 따릅니다.",
+        terms_body_1: "1. 이용약관: 추천인 코드 ljw2358 기반 개방형 금융 서비스로, 입금·송금·출금 등 주요 거래는 3×3 패턴 6개 이상 점 연결 2회 확인과 본인 인증을 따릅니다.",
         terms_body_2: "2. 개인정보 처리방침: 안면 인식 6단계 및 신분증·운전면허증 확인은 암호 없이 신분증 인증 절차를 포함하며, 단계별 준비 시간을 제공합니다.",
         terms_body_3: "3. AML/KYC 및 수익 구조: 자금세탁방지(AML) 기준을 준수하며, 순이익의 30%는 HK홀딩스, 30%는 UBI 풀에 배분됩니다.",
         trinity_section_title: "HKWB · HK-BANK · HK-NEXUS",
         footer_copy: "© HK-BANK · ljw2358",
         footer_email_label: "문의 메일:",
-        alert_need_pattern: "보안 패턴(최소 6개 이상 점 연결)을 먼저 그려주세요.",
+        alert_need_pattern: "패턴 그리기를 열고 6개 이상 점으로 1차·2차 확인을 모두 마쳐주세요.",
         alert_need_amount: "금액을 1원 이상 입력해 주세요.",
-        alert_transfer_done: (rec, amt) => `${rec} 대상 ${amt} 처리가 6점 패턴 인증 후 완료되었습니다.`
+        alert_transfer_done: (rec, amt) => `${rec} 대상 ${amt} 처리가 2회 패턴 확인 후 완료되었습니다.`
       },
       en: {
         banner_title: "Open Finance HK-BANK Where Opportunity Flows to All",
-        banner_sub: "Referral: ljw2358 · 60-language engine, 6+ dot pattern lock, paced 6-step face & ID check",
-        nav_banking: "6 Banking & UBI/Reward",
-        nav_transfer: "6-Dot Transfer Pattern",
-        nav_face: "6-Step Face & ID Check",
-        nav_pinni: "Support AI Pinni",
-        nav_docs: "Whitepaper · FAQ · Terms",
-        nav_trinity: "HKWB · HK-BANK · HK-NEXUS",
+        banner_sub: "Referral: ljw2358 · 60-language engine, hidden 2-step 6+ dot pattern, paced 6-step face & ID check",
+        drawer_label: "Hamburger Menu · 50 Whitepaper · 20 FAQ & 4 More",
+        menu_wp50: "50 Whitepaper",
+        menu_faq20: "20 FAQ",
+        menu_extra_1: "① Terms of Service",
+        menu_extra_2: "② Privacy Policy",
+        menu_extra_3: "③ AML/KYC",
+        menu_extra_4: "④ HKWB·HK-BANK·HK-NEXUS",
         asset_credit_label: "Unified Credit Asset",
         asset_pi_label: "Pi-Linked Asset",
         asset_interest_label: "Live Accrued Interest",
@@ -1103,9 +1169,9 @@
         ubi_line_label: "UBI · Universal Basic Income Pool (30% Net Profit)",
         reward_line_label: "Reward · Referral ljw2358 & Activity Rewards",
         action_desc: {
-          deposit: "Deposit: Fund account/wallet secured by 6+ dot pattern verification.",
-          remit: "Remit: Enter recipient/wallet address and link 6+ pattern dots to send.",
-          withdraw: "Withdraw: Withdraw funds after limit check and 6+ dot pattern check.",
+          deposit: "Deposit: Fund account/wallet after 2-step 6+ dot pattern confirmation.",
+          remit: "Remit: Enter recipient/wallet and confirm 6+ dot pattern twice to send.",
+          withdraw: "Withdraw: Withdraw funds after limit check and 2-step pattern verification.",
           timedeposit: "Time Deposit: HK-BANK 6M 4–7% up to 5Y 15–23%; HKWB adds +2%p.",
           savings: "Installment Savings: Periodic savings with a 2% early termination rate.",
           loan: "Loan: Check credit and asset-backed limits and repayment schedule."
@@ -1118,15 +1184,23 @@
         profit_split_note: "Net profit split: HK Holdings 30% · UBI 30%",
         balance_prefix: "Balance",
         currency_unit: "KRW",
-        transfer_section_title: "Deposit / Remit / Withdraw 6-Dot Pattern Verification",
-        pattern_title: "Security Pattern Pad (3×3 · Connect 6+ Dots)",
-        pattern_reset: "Reset Pattern",
-        pattern_guide: "Draw a pattern connecting at least 6 dots without numeric PINs.",
-        pattern_idle: "Waiting for pattern (connect at least 6 dots)",
-        pattern_drawing: "Drawing pattern... (connect at least 6 dots)",
-        pattern_verified: (n) => `Security pattern verified (${n} dots linked · 6+ dots)`,
+        transfer_section_title: "Transfer Security Pattern (Hidden Under Text · 2 Confirmations)",
+        pattern_lead_text: "Link 6+ dots without numeric PINs and confirm twice (1st & 2nd).",
+        pattern_open_btn: "Open Pattern Pad",
+        pattern_close_btn: "Hide Pattern Pad",
+        round_1_badge: "1st Pattern Check",
+        round_2_badge: "2nd Pattern Check",
+        pattern_round_1_title: "1st Pattern Draw (3×3 · Connect 6+ Dots)",
+        pattern_round_2_title: "2nd Pattern Confirm (Match 1st · 6+ Dots)",
+        pattern_reset: "Reset Both",
+        pattern_round_1_idle: "Draw 1st pattern connecting at least 6 dots.",
+        pattern_round_2_idle: "Draw the same 1st pattern once more to confirm.",
+        pattern_drawing: "Drawing pattern... (connect 6+ dots)",
+        pattern_round_1_done: (n) => `1st pattern (${n} dots) saved. Draw the same pattern for 2nd check.`,
+        pattern_round_2_done: (n) => `2nd pattern (${n} dots) matched. Ready to execute.`,
+        pattern_mismatch: "Does not match 1st pattern. Draw your 1st pattern again.",
         pattern_short: "Connect at least 6 dots and try again.",
-        pattern_reset_msg: "Pattern cleared. Draw a pattern with 6+ dots.",
+        pattern_reset_msg: "Pattern reset. Start from 1st pattern.",
         ph_recipient: "Enter recipient or wallet address",
         ph_amount: "Enter amount (e.g. 1000)",
         btn_submit_transfer: "Execute Deposit / Remit / Withdraw",
@@ -1154,24 +1228,24 @@
         ],
         face_done_voice: "All steps and ID verification are complete.",
         pinni_section_title: "Customer Support AI Pinni",
-        pinni_welcome: "Hello! I am Pinni. Ask me anytime about 6-dot pattern, UBI and rewards, 6-step face & ID verification, or transfers.",
+        pinni_welcome: "Hello! I am Pinni. Ask me anytime about the 50 Whitepaper, 20 FAQ, 2-step hidden pattern, UBI and rewards, or 6-step face & ID check.",
         ph_pinni: "Ask Pinni a question",
         btn_ask_pinni: "Ask Pinni",
         pinni_empty: "Type a question so Pinni can assist you.",
-        pinni_answer: (q) => `Regarding "${q}": transfers require a 6+ dot pattern, and 6-step verification runs with prep time, voice guidance, and ID check.`,
-        docs_section_title: "Whitepaper · FAQ · Terms & Policies",
-        acc_whitepaper: "HK-BANK & HKWB Whitepaper (50 Key Items)",
-        acc_faq: "Frequently Asked Questions FAQ (20 Q&As)",
+        pinni_answer: (q) => `Regarding "${q}": open the hidden pattern drawer to confirm a 6+ dot pattern twice, and complete 6-step face & ID verification with prep time and voice guidance.`,
+        docs_section_title: "50 Whitepaper · 20 FAQ · Terms & Policies",
+        acc_whitepaper: "50 Whitepaper Items (HK-BANK & HKWB)",
+        acc_faq: "20 Frequently Asked Questions (FAQ)",
         acc_terms: "Terms of Service · Privacy Policy · AML/KYC",
-        terms_body_1: "1. Terms: Open finance under ljw2358 requiring 6+ dot pattern verification on transactions.",
+        terms_body_1: "1. Terms: Open finance under ljw2358 requiring two-time 6+ dot pattern confirmation on transactions.",
         terms_body_2: "2. Privacy: 6-step face and ID verification includes prep intervals without extra password prompts.",
         terms_body_3: "3. AML & Allocation: Follows AML/KYC controls with 30% to HK Holdings and 30% to UBI.",
         trinity_section_title: "HKWB · HK-BANK · HK-NEXUS",
         footer_copy: "© HK-BANK · ljw2358",
         footer_email_label: "Support Email:",
-        alert_need_pattern: "Please draw a pattern connecting at least 6 dots first.",
+        alert_need_pattern: "Please open the pattern pad and complete both 1st and 2nd 6+ dot confirmations.",
         alert_need_amount: "Please enter an amount of at least 1.",
-        alert_transfer_done: (rec, amt) => `${amt} to ${rec} completed after 6+ dot pattern verification.`
+        alert_transfer_done: (rec, amt) => `${amt} to ${rec} completed after 2-step pattern confirmation.`
       }
     };
 
@@ -1195,13 +1269,13 @@
 
     for (let i = 1; i <= 50; i++) {
       const div = document.createElement("div");
-      div.textContent = `WP-${String(i).padStart(2, "0")}. HK-BANK & HKWB 오픈 금융 모듈 #${i} (ljw2358 / UBI & 보상 / 6점 패턴·6단계 안면·신분증 규격)`;
+      div.textContent = `백서 ${String(i).padStart(2, "0")}선. HK-BANK & HKWB 오픈 금융 항목 #${i} (ljw2358 / UBI & 보상 / 숨김 2회 패턴·6단계 안면·신분증 규격)`;
       wpContainer.appendChild(div);
     }
 
     for (let q = 1; q <= 20; q++) {
       const div = document.createElement("div");
-      div.textContent = `Q${q}. HK-BANK 서비스 #${q} 안내: 3×3 패턴 6점 연결, 준비 시간 포함 6단계 안면·신분증 인증, HKWB +2%p 이율 정책이 적용됩니다.`;
+      div.textContent = `FAQ ${q}선. HK-BANK 질문 #${q}: 3×3 패턴 6점 연결 2회 확인, 준비 시간 포함 6단계 안면·신분증 인증, HKWB +2%p 이율 정책이 적용됩니다.`;
       faqContainer.appendChild(div);
     }
 
@@ -1290,8 +1364,26 @@
 
     langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
 
+    const drawerEl = document.getElementById("hkDrawer");
     document.getElementById("menuToggleBtn").addEventListener("click", () => {
-      document.getElementById("hkDrawer").classList.toggle("open");
+      drawerEl.classList.toggle("open");
+    });
+
+    document.querySelectorAll("#hkDrawer a[data-open-acc]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const accId = link.getAttribute("data-open-acc");
+        const targetAcc = document.getElementById(accId);
+        if (targetAcc && targetAcc.tagName === "DETAILS") {
+          targetAcc.open = true;
+        }
+        drawerEl.classList.remove("open");
+      });
+    });
+
+    document.querySelectorAll("#hkDrawer a:not([data-open-acc])").forEach((link) => {
+      link.addEventListener("click", () => {
+        drawerEl.classList.remove("open");
+      });
     });
 
     document.querySelectorAll("#bankingTabs .hk-tab-btn").forEach((btn) => {
@@ -1304,12 +1396,17 @@
       });
     });
 
-    (function initTransferPatternLock() {
+    (function initHiddenTwoStepPattern() {
+      const revealBtn = document.getElementById("togglePatternDrawerBtn");
+      const drawer = document.getElementById("patternDrawer");
       const canvas = document.getElementById("transferPatternCanvas");
       const resetBtn = document.getElementById("resetTransferPatternBtn");
       const statusBox = document.getElementById("transferPatternStatus");
       const statusText = document.getElementById("transferPatternStatusText");
-      if (!canvas) return;
+      const roundTitle = document.getElementById("patternRoundTitle");
+      const badge1 = document.getElementById("roundBadge1");
+      const badge2 = document.getElementById("roundBadge2");
+      if (!canvas || !revealBtn || !drawer) return;
 
       const MIN_DOTS = 6;
       const ctx = canvas.getContext("2d");
@@ -1326,19 +1423,54 @@
         }
       }
 
+      let isDrawerOpen = false;
+      let round = 1;
+      let firstPattern = null;
       let selected = [];
       let isDrawing = false;
       let pointerPos = null;
-      let isPatternVerified = false;
-      let statusMode = "idle";
+      let statusMode = "r1_idle";
+      let lastDotCount = 0;
+
+      function syncToggleButtonText() {
+        const pack = getPack(currentLang);
+        revealBtn.textContent = isDrawerOpen ? pack.pattern_close_btn : pack.pattern_open_btn;
+      }
+
+      function syncRoundUI() {
+        const pack = getPack(currentLang);
+        badge1.classList.remove("active", "done");
+        badge2.classList.remove("active", "done");
+        if (round === 1) {
+          badge1.classList.add("active");
+          roundTitle.textContent = pack.pattern_round_1_title;
+        } else if (round === 2) {
+          badge1.classList.add("done");
+          badge2.classList.add("active");
+          roundTitle.textContent = pack.pattern_round_2_title;
+        } else {
+          badge1.classList.add("done");
+          badge2.classList.add("done");
+          roundTitle.textContent = pack.pattern_round_2_title;
+        }
+      }
 
       function refreshLocale() {
         const pack = getPack(currentLang);
+        syncToggleButtonText();
+        syncRoundUI();
         statusBox.classList.remove("verified", "error");
-        if (statusMode === "verified") {
+
+        if (statusMode === "r1_done") {
           statusBox.classList.add("verified");
-          statusText.textContent = pack.pattern_verified(selected.length);
-        } else if (statusMode === "error") {
+          statusText.textContent = pack.pattern_round_1_done(lastDotCount);
+        } else if (statusMode === "r2_done") {
+          statusBox.classList.add("verified");
+          statusText.textContent = pack.pattern_round_2_done(lastDotCount);
+        } else if (statusMode === "mismatch") {
+          statusBox.classList.add("error");
+          statusText.textContent = pack.pattern_mismatch;
+        } else if (statusMode === "short") {
           statusBox.classList.add("error");
           statusText.textContent = pack.pattern_short;
         } else if (statusMode === "drawing") {
@@ -1346,25 +1478,44 @@
         } else if (statusMode === "reset") {
           statusText.textContent = pack.pattern_reset_msg;
         } else {
-          statusText.textContent = pack.pattern_idle;
+          statusText.textContent = round === 2 ? pack.pattern_round_2_idle : pack.pattern_round_1_idle;
         }
       }
 
+      function resetAllRounds(showResetMsg) {
+        round = 1;
+        firstPattern = null;
+        selected = [];
+        isDrawing = false;
+        pointerPos = null;
+        lastDotCount = 0;
+        statusMode = showResetMsg ? "reset" : "r1_idle";
+        refreshLocale();
+        render();
+      }
+
       window.HK_TRANSFER_AUTH = {
-        isVerified: () => isPatternVerified && selected.length >= MIN_DOTS,
-        getPatternSequence: () => [...selected],
-        reset: resetPattern,
+        isVerified: () => round === 3 && Array.isArray(firstPattern) && firstPattern.length >= MIN_DOTS,
+        getPatternSequence: () => (firstPattern ? [...firstPattern] : []),
+        reset: () => resetAllRounds(false),
         refreshLocale
       };
 
+      revealBtn.addEventListener("click", () => {
+        isDrawerOpen = !isDrawerOpen;
+        drawer.classList.toggle("open", isDrawerOpen);
+        syncToggleButtonText();
+      });
+
       function render() {
         ctx.clearRect(0, 0, SIZE, SIZE);
+        const isDone = round === 3;
         if (selected.length > 0) {
           ctx.save();
           ctx.lineWidth = 4.5;
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
-          ctx.strokeStyle = isPatternVerified ? "#34d399" : "#ffbe2e";
+          ctx.strokeStyle = isDone ? "#34d399" : "#ffbe2e";
           ctx.beginPath();
           selected.forEach((idx, i) => {
             const pt = nodes[idx];
@@ -1382,18 +1533,18 @@
           ctx.beginPath();
           ctx.arc(node.x, node.y, active ? 16 : 12, 0, Math.PI * 2);
           ctx.fillStyle = active
-            ? (isPatternVerified ? "rgba(52, 211, 153, 0.22)" : "rgba(255, 190, 46, 0.22)")
+            ? (isDone ? "rgba(52, 211, 153, 0.22)" : "rgba(255, 190, 46, 0.22)")
             : "rgba(148, 163, 184, 0.14)";
           ctx.fill();
           ctx.lineWidth = 2;
           ctx.strokeStyle = active
-            ? (isPatternVerified ? "#34d399" : "#ffbe2e")
+            ? (isDone ? "#34d399" : "#ffbe2e")
             : "rgba(203, 213, 225, 0.45)";
           ctx.stroke();
 
           ctx.beginPath();
           ctx.arc(node.x, node.y, active ? 6 : 4.5, 0, Math.PI * 2);
-          ctx.fillStyle = active ? (isPatternVerified ? "#34d399" : "#ffbe2e") : "#e2e8f0";
+          ctx.fillStyle = active ? (isDone ? "#34d399" : "#ffbe2e") : "#e2e8f0";
           ctx.fill();
           ctx.restore();
         });
@@ -1417,9 +1568,12 @@
 
       function startDraw(e) {
         e.preventDefault();
+        if (round === 3) {
+          round = 1;
+          firstPattern = null;
+        }
         canvas.setPointerCapture(e.pointerId);
         selected = [];
-        isPatternVerified = false;
         isDrawing = true;
         pointerPos = getCanvasCoords(e);
         hitTest(pointerPos);
@@ -1441,26 +1595,32 @@
         e.preventDefault();
         isDrawing = false;
         pointerPos = null;
-        if (selected.length >= MIN_DOTS) {
-          isPatternVerified = true;
-          statusMode = "verified";
-        } else if (selected.length > 0) {
-          isPatternVerified = false;
-          statusMode = "error";
-        } else {
-          isPatternVerified = false;
-          statusMode = "idle";
-        }
-        refreshLocale();
-        render();
-      }
+        lastDotCount = selected.length;
 
-      function resetPattern() {
-        selected = [];
-        isDrawing = false;
-        pointerPos = null;
-        isPatternVerified = false;
-        statusMode = "reset";
+        if (selected.length < MIN_DOTS) {
+          statusMode = selected.length > 0 ? "short" : (round === 2 ? "r2_idle" : "r1_idle");
+          refreshLocale();
+          render();
+          return;
+        }
+
+        if (round === 1) {
+          firstPattern = [...selected];
+          round = 2;
+          statusMode = "r1_done";
+        } else if (round === 2) {
+          const same =
+            Array.isArray(firstPattern) &&
+            firstPattern.length === selected.length &&
+            firstPattern.every((v, idx) => v === selected[idx]);
+          if (same) {
+            round = 3;
+            statusMode = "r2_done";
+          } else {
+            statusMode = "mismatch";
+          }
+        }
+
         refreshLocale();
         render();
       }
@@ -1469,7 +1629,8 @@
       canvas.addEventListener("pointermove", moveDraw);
       canvas.addEventListener("pointerup", endDraw);
       canvas.addEventListener("pointercancel", endDraw);
-      if (resetBtn) resetBtn.addEventListener("click", resetPattern);
+      if (resetBtn) resetBtn.addEventListener("click", () => resetAllRounds(true));
+
       refreshLocale();
       render();
     })();
