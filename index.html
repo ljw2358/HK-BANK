@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HK-BANK | 기회가 모두에게 흐르는 열린 금융</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1728'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffbe2e' font-family='sans-serif' font-size='26' font-weight='900'%3EHK%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-main: #060911;
@@ -130,54 +131,131 @@
       cursor: pointer;
     }
 
-    /* 삼선 햄버거 드로어: 백서 50선 + FAQ 20선 + 4가지 추가 메뉴 */
-    .hk-drawer {
+    /* 삼선 햄버거 옆 공간 활용 사이드 패널 */
+    .hk-side-backdrop {
       display: none;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 14px 16px 18px;
-      border-top: 1px solid var(--border);
-      background: #0a1120;
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: rgba(2, 5, 12, 0.56);
     }
 
-    .hk-drawer.open {
+    .hk-side-backdrop.open {
       display: block;
     }
 
-    .hk-drawer-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 8px;
+    .hk-side-panel {
+      position: fixed;
+      top: 64px;
+      left: 16px;
+      width: min(390px, calc(100vw - 32px));
+      max-height: calc(100vh - 84px);
+      overflow-y: auto;
+      z-index: 80;
+      display: none;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold-border);
+      background: #0b1324;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68);
     }
 
-    .hk-drawer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    .hk-side-panel.open {
+      display: block;
+    }
+
+    .hk-side-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hk-side-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .hk-side-close {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hk-side-nav {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
     }
 
-    .hk-drawer-grid a {
-      display: block;
-      text-decoration: none;
-      color: var(--text-sub);
+    .hk-side-item-btn {
+      width: 100%;
+      text-align: left;
       background: var(--bg-card);
+      color: var(--text-main);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 9px 11px;
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 13px;
       font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .hk-drawer-grid a.primary-menu {
+    .hk-side-item-btn.gold {
       border-color: var(--gold-border);
       color: var(--gold);
-      background: rgba(255, 190, 46, 0.08);
+      background: rgba(255, 190, 46, 0.09);
     }
 
-    .hk-drawer-grid a:hover {
+    .hk-side-item-btn:hover {
       border-color: var(--gold);
       color: var(--gold);
+    }
+
+    .hk-side-sub-list {
+      display: none;
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #070c17;
+      border: 1px solid var(--border);
+      max-height: 240px;
+      overflow-y: auto;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .hk-side-sub-list.open {
+      display: grid;
+      gap: 5px;
+    }
+
+    .hk-side-policy-box {
+      display: none;
+      margin-top: 6px;
+      padding: 11px;
+      border-radius: 10px;
+      background: #070c17;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    .hk-side-policy-box.open {
+      display: grid;
+      gap: 6px;
     }
 
     .hk-main {
@@ -649,29 +727,6 @@
       color: var(--gold);
     }
 
-    details.hk-acc {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-
-    details.hk-acc summary {
-      cursor: pointer;
-      font-weight: 800;
-      color: var(--gold);
-      font-size: 14px;
-    }
-
-    .hk-acc-body {
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--text-sub);
-      display: grid;
-      gap: 6px;
-    }
-
     .hk-trinity-links {
       display: flex;
       flex-wrap: wrap;
@@ -746,20 +801,61 @@
         <select class="hk-lang-select" id="langSelect" aria-label="Language Selector"></select>
       </div>
     </div>
-
-    <!-- 삼선 햄버거 메뉴: 백서 50선 · FAQ 20선 + 4가지 메뉴 -->
-    <nav class="hk-drawer" id="hkDrawer">
-      <div class="hk-drawer-label" data-i18n="drawer_label">삼선 메뉴 · 백서 50선 · FAQ 20선 & 추가 4항목</div>
-      <div class="hk-drawer-grid">
-        <a href="#accWhitepaper" class="primary-menu" data-open-acc="accWhitepaper" data-i18n="menu_wp50">백서 50선</a>
-        <a href="#accFaq20" class="primary-menu" data-open-acc="accFaq20" data-i18n="menu_faq20">FAQ 20선</a>
-        <a href="#accTerms" data-open-acc="accTerms" data-i18n="menu_extra_1">① 이용약관</a>
-        <a href="#accTerms" data-open-acc="accTerms" data-i18n="menu_extra_2">② 개인정보 처리방침</a>
-        <a href="#accTerms" data-open-acc="accTerms" data-i18n="menu_extra_3">③ AML/KYC</a>
-        <a href="#trinitySection" data-i18n="menu_extra_4">④ HKWB·HK-BANK·HK-NEXUS</a>
-      </div>
-    </nav>
   </header>
+
+  <div class="hk-side-backdrop" id="sideBackdrop"></div>
+
+  <!-- 삼선 햄버거 옆 공간 패널: 백서 50선 · FAQ 20선 · 약관/방침/AML + 4가지 메뉴 -->
+  <aside class="hk-side-panel" id="hkSidePanel" aria-label="Side Menu">
+    <div class="hk-side-header">
+      <span class="hk-side-title" data-i18n="side_menu_title">삼선 메뉴 · 백서50선 · FAQ20선 & 4항목</span>
+      <button type="button" class="hk-side-close" id="closeSidePanelBtn" data-i18n="side_close">닫기</button>
+    </div>
+
+    <div class="hk-side-nav">
+      <div>
+        <button type="button" class="hk-side-item-btn gold" id="sideWp50Btn">
+          <span data-i18n="menu_wp50">백서 50선</span>
+          <span>▼</span>
+        </button>
+        <div class="hk-side-sub-list" id="sideWp50List"></div>
+      </div>
+
+      <div>
+        <button type="button" class="hk-side-item-btn gold" id="sideFaq20Btn">
+          <span data-i18n="menu_faq20">FAQ 20선</span>
+          <span>▼</span>
+        </button>
+        <div class="hk-side-sub-list" id="sideFaq20List"></div>
+      </div>
+
+      <div>
+        <button type="button" class="hk-side-item-btn" id="sideTermsBtn" data-i18n="menu_extra_1">① 이용약관</button>
+        <div class="hk-side-policy-box" id="sideTermsBox">
+          <p data-i18n="terms_p1">제1조 (목적) HK-BANK, HKWB(hkwb.world), HK-NEXUS 서비스의 입금·송금·출금·예금·적금·대출·UBI·보상 이용 조건과 ljw2358 기준을 정합니다.</p>
+          <p data-i18n="terms_p2">제2조 (인증) 3×3 패턴 6개 이상 점 연결 2회 확인과 준비 시간 포함 6단계 안면·신분증/운전면허증 확인(신분증 단계 별도 암호 없음)을 따릅니다.</p>
+          <p data-i18n="terms_p3">제3조 (금리 및 수익) 정기예금 6개월 4~7% ~ 5년 15~23%(HKWB +2%p), 중도 해지 2%이며, 순이익의 30%는 HK홀딩스, 30%는 UBI 풀에 배분됩니다.</p>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" class="hk-side-item-btn" id="sidePrivacyBtn" data-i18n="menu_extra_2">② 개인정보 처리방침</button>
+        <div class="hk-side-policy-box" id="sidePrivacyBox">
+          <p data-i18n="privacy_p1">제1조 (수집 및 목적) 거래 보안, 2회 패턴 검증, UBI·보상 산정, 6단계 안면·신분증 확인 및 삐니 상담을 위해 필요한 범위만 처리합니다.</p>
+          <p data-i18n="privacy_p2">제2조 (보관 및 파기) 법정 및 서비스 목적 기간 보관 후 복구 불가능한 방식으로 파기하며, 문의는 support@hkwb.world로 받습니다.</p>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" class="hk-side-item-btn" id="sideAmlBtn" data-i18n="menu_extra_3">③ AML/KYC</button>
+        <div class="hk-side-policy-box" id="sideAmlBox">
+          <p data-i18n="aml_p1">제1조 (AML/KYC 및 지갑 기록) 자금세탁방지 실명·신분증 확인과 이상 거래 감시를 수행하며, UBI·저수지 지갑 거래 기록을 안전하게 관리합니다.</p>
+        </div>
+      </div>
+
+      <button type="button" class="hk-side-item-btn" data-jump="#trinitySection" data-i18n="menu_extra_4">④ HKWB·HK-BANK·HK-NEXUS</button>
+    </div>
+  </aside>
 
   <main class="hk-main">
     <section class="hk-banner">
@@ -922,7 +1018,7 @@
       </div>
       <div class="hk-pinni-box">
         <p id="pinniReply" style="font-size: 14px; color: var(--text-main); margin-bottom: 12px;">
-          안녕하세요, 혜공 형님! 삐니입니다. 삼선 메뉴의 백서 50선과 FAQ 20선 및 4가지 항목, 글자 아래 숨긴 2회 패턴 그리기, UBI·보상, 6단계 안면·신분증 인증을 편하게 이용해 보세요.
+          안녕하세요, 혜공 형님! 삐니입니다. 삼선 메뉴 옆 패널에서 백서 50선·FAQ 20선·약관·방침·AML과 4항목을 확인하실 수 있고, 본문은 깔끔하게 유지됩니다.
         </p>
         <div class="hk-form-row" style="grid-template-columns: 1fr auto;">
           <input type="text" class="hk-input" id="pinniInput" data-i18n-placeholder="ph_pinni" placeholder="삐니에게 문의할 내용을 입력하세요" />
@@ -934,31 +1030,6 @@
           <a class="hk-channel-link" href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener noreferrer">♪ TikTok (@hyekong2026)</a>
         </div>
       </div>
-    </section>
-
-    <section class="hk-section" id="docsSection">
-      <div class="hk-section-title">
-        <span data-i18n="docs_section_title">백서 50선 · FAQ 20선 · 약관 및 정책</span>
-      </div>
-
-      <details class="hk-acc" id="accWhitepaper">
-        <summary data-i18n="acc_whitepaper">백서 50선 (HK-BANK & HKWB 핵심 50개 항목)</summary>
-        <div class="hk-acc-body" id="whitepaperItemsContainer"></div>
-      </details>
-
-      <details class="hk-acc" id="accFaq20">
-        <summary data-i18n="acc_faq">FAQ 20선 (자주 묻는 질문 20개 문항)</summary>
-        <div class="hk-acc-body" id="faqItemsContainer"></div>
-      </details>
-
-      <details class="hk-acc" id="accTerms">
-        <summary data-i18n="acc_terms">이용약관 · 개인정보 처리방침 · AML/KYC</summary>
-        <div class="hk-acc-body">
-          <p data-i18n="terms_body_1">1. 이용약관: 추천인 코드 ljw2358 기반 개방형 금융 서비스로, 입금·송금·출금 등 주요 거래는 3×3 패턴 6개 이상 점 연결 2회 확인과 본인 인증을 따릅니다.</p>
-          <p data-i18n="terms_body_2">2. 개인정보 처리방침: 안면 인식 6단계 및 신분증·운전면허증 확인은 암호 없이 신분증 인증 절차를 포함하며, 단계별 준비 시간을 제공합니다.</p>
-          <p data-i18n="terms_body_3">3. AML/KYC 및 수익 구조: 자금세탁방지(AML) 기준을 준수하며, 순이익의 30%는 HK홀딩스, 30%는 UBI 풀에 배분됩니다.</p>
-        </div>
-      </details>
     </section>
 
     <section class="hk-section" id="trinitySection">
@@ -1046,13 +1117,20 @@
       ko: {
         banner_title: "기회가 모두에게 흐르는 열린 금융 HK-BANK",
         banner_sub: "추천인 코드: ljw2358 · 60개국어 전체 변환, 숨김 2회 패턴 그리기, 여유 있는 6단계 안면·신분증 인증",
-        drawer_label: "삼선 메뉴 · 백서 50선 · FAQ 20선 & 추가 4항목",
+        side_menu_title: "삼선 메뉴 · 백서50선 · FAQ20선 & 4항목",
+        side_close: "닫기",
         menu_wp50: "백서 50선",
         menu_faq20: "FAQ 20선",
         menu_extra_1: "① 이용약관",
         menu_extra_2: "② 개인정보 처리방침",
         menu_extra_3: "③ AML/KYC",
         menu_extra_4: "④ HKWB·HK-BANK·HK-NEXUS",
+        terms_p1: "제1조 (목적) HK-BANK, HKWB(hkwb.world), HK-NEXUS 서비스의 입금·송금·출금·예금·적금·대출·UBI·보상 이용 조건과 ljw2358 기준을 정합니다.",
+        terms_p2: "제2조 (인증) 3×3 패턴 6개 이상 점 연결 2회 확인과 준비 시간 포함 6단계 안면·신분증/운전면허증 확인(신분증 단계 별도 암호 없음)을 따릅니다.",
+        terms_p3: "제3조 (금리 및 수익) 정기예금 6개월 4~7% ~ 5년 15~23%(HKWB +2%p), 중도 해지 2%이며, 순이익의 30%는 HK홀딩스, 30%는 UBI 풀에 배분됩니다.",
+        privacy_p1: "제1조 (수집 및 목적) 거래 보안, 2회 패턴 검증, UBI·보상 산정, 6단계 안면·신분증 확인 및 삐니 상담을 위해 필요한 범위만 처리합니다.",
+        privacy_p2: "제2조 (보관 및 파기) 법정 및 서비스 목적 기간 보관 후 복구 불가능한 방식으로 파기하며, 문의는 support@hkwb.world로 받습니다.",
+        aml_p1: "제1조 (AML/KYC 및 지갑 기록) 자금세탁방지 실명·신분증 확인과 이상 거래 감시를 수행하며, UBI·저수지 지갑 거래 기록을 안전하게 관리합니다.",
         asset_credit_label: "통합 신용 자산",
         asset_pi_label: "파이코인 연동 자산",
         asset_interest_label: "실시간 누적 이자",
@@ -1126,18 +1204,11 @@
         ],
         face_done_voice: "모든 단계와 신분증 확인이 완료되었습니다. 감사합니다.",
         pinni_section_title: "고객센터 AI 삐니",
-        pinni_welcome: "안녕하세요, 혜공 형님! 삐니입니다. 삼선 메뉴의 백서 50선과 FAQ 20선 및 4가지 항목, 글자 아래 숨긴 2회 패턴 그리기, UBI·보상, 6단계 안면·신분증 인증을 편하게 이용해 보세요.",
+        pinni_welcome: "안녕하세요, 혜공 형님! 삐니입니다. 삼선 메뉴 옆 패널에서 백서 50선·FAQ 20선·약관·방침·AML과 4항목을 확인하실 수 있고, 본문은 깔끔하게 유지됩니다.",
         ph_pinni: "삐니에게 문의할 내용을 입력하세요",
         btn_ask_pinni: "삐니에게 묻기",
         pinni_empty: "궁금하신 내용을 입력해 주시면 삐니가 바로 안내해 드릴게요.",
-        pinni_answer: (q) => `"${q}" 관련 안내입니다. 삼선 메뉴에서 백서 50선·FAQ 20선과 4가지 항목을 바로 확인하실 수 있고, 패턴은 6점 이상 2회 확인으로 진행됩니다.`,
-        docs_section_title: "백서 50선 · FAQ 20선 · 약관 및 정책",
-        acc_whitepaper: "백서 50선 (HK-BANK & HKWB 핵심 50개 항목)",
-        acc_faq: "FAQ 20선 (자주 묻는 질문 20개 문항)",
-        acc_terms: "이용약관 · 개인정보 처리방침 · AML/KYC",
-        terms_body_1: "1. 이용약관: 추천인 코드 ljw2358 기반 개방형 금융 서비스로, 입금·송금·출금 등 주요 거래는 3×3 패턴 6개 이상 점 연결 2회 확인과 본인 인증을 따릅니다.",
-        terms_body_2: "2. 개인정보 처리방침: 안면 인식 6단계 및 신분증·운전면허증 확인은 암호 없이 신분증 인증 절차를 포함하며, 단계별 준비 시간을 제공합니다.",
-        terms_body_3: "3. AML/KYC 및 수익 구조: 자금세탁방지(AML) 기준을 준수하며, 순이익의 30%는 HK홀딩스, 30%는 UBI 풀에 배분됩니다.",
+        pinni_answer: (q) => `"${q}" 관련 안내입니다. 삼선 메뉴 옆 패널에서 백서 50선·FAQ 20선·약관·방침·AML과 4항목을 열 수 있으며, 본문은 군더더기 없이 유지됩니다.`,
         trinity_section_title: "HKWB · HK-BANK · HK-NEXUS",
         footer_copy: "© HK-BANK · ljw2358",
         footer_email_label: "문의 메일:",
@@ -1148,13 +1219,20 @@
       en: {
         banner_title: "Open Finance HK-BANK Where Opportunity Flows to All",
         banner_sub: "Referral: ljw2358 · 60-language engine, hidden 2-step 6+ dot pattern, paced 6-step face & ID check",
-        drawer_label: "Hamburger Menu · 50 Whitepaper · 20 FAQ & 4 More",
-        menu_wp50: "50 Whitepaper",
-        menu_faq20: "20 FAQ",
+        side_menu_title: "Side Menu · 50 Whitepaper · 20 FAQ & 4 More",
+        side_close: "Close",
+        menu_wp50: "Whitepaper Top 50",
+        menu_faq20: "FAQ Top 20",
         menu_extra_1: "① Terms of Service",
         menu_extra_2: "② Privacy Policy",
         menu_extra_3: "③ AML/KYC",
         menu_extra_4: "④ HKWB·HK-BANK·HK-NEXUS",
+        terms_p1: "Art. 1 (Scope): Governs HK-BANK, HKWB (hkwb.world), and HK-NEXUS deposits, remittances, withdrawals, deposits, savings, loans, UBI, and rewards under ljw2358.",
+        terms_p2: "Art. 2 (Auth): Requires 2-step 6+ dot pattern drawing and 6-step face & ID/driver's license check with prep time and no extra password prompt.",
+        terms_p3: "Art. 3 (Rates & Split): HK-BANK 6M 4–7% to 5Y 15–23% (HKWB +2%p), 2% early termination, with 30% net profit to HK Holdings and 30% to UBI.",
+        privacy_p1: "Art. 1 (Purpose): Processes data strictly for transaction security, 2-step pattern checks, UBI/rewards, 6-step face & ID verification, and Pinni support.",
+        privacy_p2: "Art. 2 (Retention): Stored only as required, securely deleted thereafter; contact support@hkwb.world.",
+        aml_p1: "Art. 1 (AML/KYC): Enforces identity verification, transaction monitoring, and secure wallet record management.",
         asset_credit_label: "Unified Credit Asset",
         asset_pi_label: "Pi-Linked Asset",
         asset_interest_label: "Live Accrued Interest",
@@ -1228,18 +1306,11 @@
         ],
         face_done_voice: "All steps and ID verification are complete.",
         pinni_section_title: "Customer Support AI Pinni",
-        pinni_welcome: "Hello! I am Pinni. Ask me anytime about the 50 Whitepaper, 20 FAQ, 2-step hidden pattern, UBI and rewards, or 6-step face & ID check.",
+        pinni_welcome: "Hello! I am Pinni. Use the side menu for 50 Whitepaper, 20 FAQ, Terms, Privacy, AML, and 4 items while keeping the main body clean.",
         ph_pinni: "Ask Pinni a question",
         btn_ask_pinni: "Ask Pinni",
         pinni_empty: "Type a question so Pinni can assist you.",
-        pinni_answer: (q) => `Regarding "${q}": open the hidden pattern drawer to confirm a 6+ dot pattern twice, and complete 6-step face & ID verification with prep time and voice guidance.`,
-        docs_section_title: "50 Whitepaper · 20 FAQ · Terms & Policies",
-        acc_whitepaper: "50 Whitepaper Items (HK-BANK & HKWB)",
-        acc_faq: "20 Frequently Asked Questions (FAQ)",
-        acc_terms: "Terms of Service · Privacy Policy · AML/KYC",
-        terms_body_1: "1. Terms: Open finance under ljw2358 requiring two-time 6+ dot pattern confirmation on transactions.",
-        terms_body_2: "2. Privacy: 6-step face and ID verification includes prep intervals without extra password prompts.",
-        terms_body_3: "3. AML & Allocation: Follows AML/KYC controls with 30% to HK Holdings and 30% to UBI.",
+        pinni_answer: (q) => `Regarding "${q}": open the side menu for 50 Whitepaper, 20 FAQ, Terms, Privacy, AML, and 4 items.`,
         trinity_section_title: "HKWB · HK-BANK · HK-NEXUS",
         footer_copy: "© HK-BANK · ljw2358",
         footer_email_label: "Support Email:",
@@ -1264,19 +1335,19 @@
       };
     }
 
-    const wpContainer = document.getElementById("whitepaperItemsContainer");
-    const faqContainer = document.getElementById("faqItemsContainer");
+    const sideWp50List = document.getElementById("sideWp50List");
+    const sideFaq20List = document.getElementById("sideFaq20List");
 
     for (let i = 1; i <= 50; i++) {
       const div = document.createElement("div");
-      div.textContent = `백서 ${String(i).padStart(2, "0")}선. HK-BANK & HKWB 오픈 금융 항목 #${i} (ljw2358 / UBI & 보상 / 숨김 2회 패턴·6단계 안면·신분증 규격)`;
-      wpContainer.appendChild(div);
+      div.textContent = `백서 ${String(i).padStart(2, "0")}선 · HK-BANK & HKWB 핵심 항목 #${i} (ljw2358)`;
+      sideWp50List.appendChild(div);
     }
 
     for (let q = 1; q <= 20; q++) {
       const div = document.createElement("div");
-      div.textContent = `FAQ ${q}선. HK-BANK 질문 #${q}: 3×3 패턴 6점 연결 2회 확인, 준비 시간 포함 6단계 안면·신분증 인증, HKWB +2%p 이율 정책이 적용됩니다.`;
-      faqContainer.appendChild(div);
+      div.textContent = `FAQ ${q}선 · HK-BANK 문항 #${q} (6점 2회 패턴 · 6단계 안면/신분증 · +2%p)`;
+      sideFaq20List.appendChild(div);
     }
 
     const langSelect = document.getElementById("langSelect");
@@ -1364,25 +1435,53 @@
 
     langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
 
-    const drawerEl = document.getElementById("hkDrawer");
+    const sidePanel = document.getElementById("hkSidePanel");
+    const sideBackdrop = document.getElementById("sideBackdrop");
+
+    function openSidePanel() {
+      sidePanel.classList.add("open");
+      sideBackdrop.classList.add("open");
+    }
+
+    function closeSidePanel() {
+      sidePanel.classList.remove("open");
+      sideBackdrop.classList.remove("open");
+    }
+
     document.getElementById("menuToggleBtn").addEventListener("click", () => {
-      drawerEl.classList.toggle("open");
+      if (sidePanel.classList.contains("open")) closeSidePanel();
+      else openSidePanel();
     });
 
-    document.querySelectorAll("#hkDrawer a[data-open-acc]").forEach((link) => {
-      link.addEventListener("click", () => {
-        const accId = link.getAttribute("data-open-acc");
-        const targetAcc = document.getElementById(accId);
-        if (targetAcc && targetAcc.tagName === "DETAILS") {
-          targetAcc.open = true;
-        }
-        drawerEl.classList.remove("open");
-      });
+    document.getElementById("closeSidePanelBtn").addEventListener("click", closeSidePanel);
+    sideBackdrop.addEventListener("click", closeSidePanel);
+
+    document.getElementById("sideWp50Btn").addEventListener("click", () => {
+      sideWp50List.classList.toggle("open");
     });
 
-    document.querySelectorAll("#hkDrawer a:not([data-open-acc])").forEach((link) => {
-      link.addEventListener("click", () => {
-        drawerEl.classList.remove("open");
+    document.getElementById("sideFaq20Btn").addEventListener("click", () => {
+      sideFaq20List.classList.toggle("open");
+    });
+
+    document.getElementById("sideTermsBtn").addEventListener("click", () => {
+      document.getElementById("sideTermsBox").classList.toggle("open");
+    });
+
+    document.getElementById("sidePrivacyBtn").addEventListener("click", () => {
+      document.getElementById("sidePrivacyBox").classList.toggle("open");
+    });
+
+    document.getElementById("sideAmlBtn").addEventListener("click", () => {
+      document.getElementById("sideAmlBox").classList.toggle("open");
+    });
+
+    document.querySelectorAll("#hkSidePanel button[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selector = btn.getAttribute("data-jump");
+        closeSidePanel();
+        const target = document.querySelector(selector);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
       });
     });
 
