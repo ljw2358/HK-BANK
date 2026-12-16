@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HKWB · HK-BANK · HK-NEXUS 통합 단일 index.html</title>
+<title>HK-BANK · 기회가 모두에게 흐르는 열린 금융 HK은행</title>
 <style>
   :root {
     --bg: #070913;
@@ -948,8 +948,8 @@
     <div class="brand">
       <div class="brand-badge">HK</div>
       <div>
-        <div class="brand-title" data-i18n="brandTitle">HKWB · HK-BANK</div>
-        <div class="brand-sub" data-i18n="brandSub">기회가 모두에게 흐르는 열린 금융 HK은행 &amp; Web3 HKWB</div>
+        <div class="brand-title" data-i18n="brandTitle">HK-BANK · HK은행</div>
+        <div class="brand-sub" data-i18n="brandSub">기회가 모두에게 흐르는 열린 금융 HK은행</div>
       </div>
     </div>
 
@@ -981,21 +981,21 @@
     <div>
       <div class="tag-row">
         <span class="tag gold">기회가 모두에게 흐르는 열린 금융 HK은행</span>
-        <span class="tag">6대 뱅킹 서비스</span>
+        <span class="tag">6대 핵심 뱅킹</span>
         <span class="tag">5×2 분산 네트워크</span>
-        <span class="tag">예치 +2%p 우대</span>
+        <span class="tag">6단계 음성 안내</span>
       </div>
       <h1 data-i18n="heroTitle">
-        기회가 모두에게 흐르는 <span>열린 금융 &amp; Web3 뱅킹</span>
+        기회가 모두에게 흐르는 <span>열린 금융 HK은행</span>
       </h1>
       <p data-i18n="heroDesc">
-        6대 뱅킹 서비스, 5×2 분산 네트워크(10대 모듈), 6~60개월 예치 계산기(+2%p 우대), 6단계 안면·신분증 음성 안내 인증, 점선 패턴 잠금(초기 2회·이후 1회·분실 5일), ASI 상담원 '삐니', 100선 백서·20선 FAQ를 통합 제공합니다.
+        송금·입금·출금·정기예치·적립식·대출/신용 6대 뱅킹 서비스, 5×2 분산 네트워크(10대 모듈), 예치 이자 계산기(+2%p 우대), 6단계 안면·신분증 맑은 음성 안내, 점선 패턴 잠금(초기 2회·이후 1회·분실 5일), ASI 상담원 '삐니', 백서 100선·FAQ 20선을 통합 제공합니다.
       </p>
       <div class="hero-cta">
         <button class="btn-primary" id="startFaceHeroBtn" type="button" data-i18n="startFaceBtn">
           🎙️ 안면 인식 시작하기
         </button>
-        <a class="btn-secondary" href="#depositPanel" data-i18n="calcCta">
+        <a class="btn-secondary" href="#depositPanel" data-i18n="rateBtn">
           📈 예치 이자 계산하기
         </a>
       </div>
@@ -1003,10 +1003,10 @@
 
     <div class="dash-box">
       <div class="dash-head">
-        <span class="dash-label" data-i18n="dashLabel">자산 &amp; 순이익 배분 현황</span>
+        <span class="dash-label" data-i18n="dashLabel">계좌 &amp; 순이익 배분 현황</span>
         <span class="tag gold">REF: ljw2358</span>
       </div>
-      <div class="dash-val" id="totalAssetVal">128,450.00 HK-WB</div>
+      <div class="dash-val" id="bankBalanceVal">128,450.00 HK-BANK</div>
       <div class="dash-sub">
         UBI: GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X<br />
         RESERVE: GBDZQSKO6I5VH5KUUEXQAQWPBHPEJVISH4N2K2AQERDKQYMPRKLNSVFQ
@@ -1028,11 +1028,11 @@
       </div>
 
       <div class="field-row" style="margin-bottom:0;">
-        <label class="field-label">즉시 송금 / 이체 테스트</label>
+        <label class="field-label">빠른 이체 테스트</label>
         <div style="display:flex; gap:8px;">
-          <input id="transferTo" class="input" type="text" placeholder="수신자 (예: ljw2358)" />
-          <input id="transferAmt" class="input" type="number" min="1" value="1000" style="max-width:110px;" />
-          <button class="btn-pill btn-gold" id="sendBtn" type="button">전송</button>
+          <input id="quickTo" class="input" type="text" placeholder="수신자 (예: ljw2358)" />
+          <input id="quickAmt" class="input" type="number" min="1" value="1000" style="max-width:110px;" />
+          <button class="btn-pill btn-gold" id="quickSendBtn" type="button">이체</button>
         </div>
       </div>
     </div>
@@ -1041,23 +1041,23 @@
   <!-- 6 Core Banking Services -->
   <div class="sec-head">
     <h2 class="sec-title" data-i18n="svc6Title">6대 뱅킹 서비스</h2>
-    <span class="sec-desc">전용 로고와 고유 컬러 · 클릭 시 점선 패턴 잠금으로 연결</span>
+    <span class="sec-desc" data-i18n="svc6Desc">전용 로고와 고유 컬러 · 실행 시 점선 패턴 잠금으로 연결</span>
   </div>
   <section class="banking-6-grid" id="banking6Grid"></section>
 
   <!-- ASI Agent Pinni Between Core Banking and Deposit -->
   <div class="sec-head">
     <h2 class="sec-title" data-i18n="pinniTitle">🤖 ASI 고객지원 상담원 '삐니'</h2>
-    <span class="sec-desc">6대 뱅킹 · 5×2 네트워크 · 예치 +2%p · 6단계 음성 인증 · 패턴 분실 5일 재발급</span>
+    <span class="sec-desc">6대 뱅킹 · 5×2 네트워크 · 예치 +2%p · NICE 신용 한도 · 패턴 분실 5일 재발급</span>
   </div>
   <section class="panel" id="pinniPanel">
     <div class="chat-box" id="chatBox">
       <div class="msg bot">
-        안녕하세요, 혜공 형님! ASI 상담원 <b>삐니</b>입니다. 6대 뱅킹, 5×2 분산 네트워크, 예치(+2%p 우대), 6단계 안면·신분증 음성 인증, 점선 패턴 잠금(초기 2회·이후 1회·분실 5일), 백서 100선·FAQ 20선을 도와드립니다.
+        안녕하세요, 혜공 형님! <b>기회가 모두에게 흐르는 열린 금융 HK은행</b> 상담원 <b>삐니</b>입니다. 6대 뱅킹, 5×2 분산 네트워크, 예치(+2%p 우대), NICE 신용 한도 안내, 6단계 안면·신분증 음성 인증, 점선 패턴 잠금(초기 2회·이후 1회·분실 5일)을 도와드립니다.
       </div>
     </div>
     <form class="chat-form" id="chatForm">
-      <input id="chatInput" class="input" type="text" placeholder="예: 6대 뱅킹 / 5×2 네트워크 / 예치 이율 / 패턴 분실 5일" required />
+      <input id="chatInput" class="input" type="text" placeholder="예: 6대 뱅킹 / 5×2 네트워크 / 예치 금리 / NICE 신용 / 패턴 분실 5일" required />
       <button class="btn-primary" type="submit">전송</button>
     </form>
   </section>
@@ -1072,7 +1072,7 @@
   <!-- Deposit Calculator + Pattern Accordion + 6-Step Voice Face/ID -->
   <div class="sec-head">
     <h2 class="sec-title">예치 이자 계산기 · 6단계 음성 인증 · 점선 패턴 잠금</h2>
-    <span class="sec-desc">안면 인식 시작하기 버튼을 누르면 맑은 음성 안내가 재생됩니다.</span>
+    <span class="sec-desc">HKWB Web3 예치는 HK-BANK 기본 금리 대비 +2%p 우대 적용</span>
   </div>
 
   <section class="two-col">
@@ -1082,8 +1082,8 @@
         <div class="panel-sub">6~60개월 예치 시 HK-BANK 기본 금리에 +2%p Web3 우대 금리를 적용합니다. 중도해지 시 2% 수수료 규칙이 적용됩니다.</div>
 
         <div class="field-row">
-          <label class="field-label" for="depAmount">예치 원금</label>
-          <input id="depAmount" class="input" type="number" min="100" step="100" value="10000" />
+          <label class="field-label" for="depAmt">예치 원금</label>
+          <input id="depAmt" class="input" type="number" min="100" step="100" value="10000" />
         </div>
 
         <div class="field-row">
@@ -1125,7 +1125,7 @@
     </div>
 
     <div class="panel" id="facePanel">
-      <div class="panel-title">6단계 안면 인식 &amp; 신분증 인증 (맑은 음성 지원)</div>
+      <div class="panel-title">6단계 안면 인식 &amp; 신분증 인증 (맑은 음성 안내)</div>
       <div class="panel-sub">안면 인식 시작하기 버튼을 누르면 맑은 음성 안내가 재생되며, 각 포즈 3초 유지 및 운전면허증 우선·주민등록증 차선 안내를 제공합니다.</div>
 
       <div class="voice-bar">
@@ -1201,9 +1201,9 @@
 
 <!-- Hamburger Drawer -->
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="drawer" id="drawer" aria-label="Drawer Menu">
+<aside class="drawer" id="drawer" aria-label="HK-BANK Drawer">
   <div class="drawer-head">
-    <div style="font-weight:800; font-size:16px; color:var(--gold);">HK 메뉴 · 백서 100선 · FAQ 20선</div>
+    <div style="font-weight:800; font-size:16px; color:var(--gold);">HK-BANK 메뉴</div>
     <button class="btn-pill" id="closeDrawerBtn" type="button">✕ 닫기</button>
   </div>
 
@@ -1238,9 +1238,9 @@
       <span>▾</span>
     </button>
     <div class="acc-body" style="font-size:12px; color:var(--muted);">
-      <p style="margin-bottom:8px;"><b style="color:var(--gold-2);">이용약관:</b> 열린 금융 및 Web3 뱅킹 이용 기준과 중도해지(2%) 규정을 안내합니다.</p>
-      <p style="margin-bottom:8px;"><b style="color:var(--gold-2);">개인정보처리방침:</b> 안면·신분증 인증 및 패턴 정보 보호 정책을 따르며 문의는 support@hkwb.world로 접수합니다.</p>
-      <p><b style="color:var(--gold-2);">AML 정책:</b> 자금세탁방지(AML) 및 이상 거래 모니터링 기준에 따라 본인 확인 절차를 준수합니다.</p>
+      <p style="margin-bottom:8px;"><b style="color:var(--gold-2);">이용약관:</b> 기회가 모두에게 흐르는 열린 금융 HK은행 서비스 이용 권리·의무 및 중도해지(2%) 기준을 안내합니다.</p>
+      <p style="margin-bottom:8px;"><b style="color:var(--gold-2);">개인정보처리방침:</b> 안면·신분증 인증 및 패턴 정보는 본인 확인 목적 외 무단 활용을 제한하며 문의는 support@hkwb.world로 접수합니다.</p>
+      <p><b style="color:var(--gold-2);">AML 정책:</b> 자금세탁방지(AML) 및 이상 거래 모니터링 기준에 따라 신분증·본인 확인 절차를 준수합니다.</p>
     </div>
   </div>
 </aside>
@@ -1253,7 +1253,7 @@
     <button class="btn-pill" id="closeNexusBtn" type="button">✕ 닫기</button>
   </div>
   <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-    외부 경로에서 404가 발생하더라도 HKWB 및 HK-BANK와 즉시 이어지도록 안전 링크를 제공합니다.
+    외부 경로에서 404가 발생하더라도 HK-BANK 및 HKWB와 즉시 이어지도록 안전 링크를 제공합니다.
   </p>
   <a class="eco-link" href="https://lzw2358.github.io/hk-nexus" target="_blank" rel="noopener">
     <span>👓 HK-NEXUS 외부 링크 열기 (lzw2358.github.io/hk-nexus)</span><span>↗</span>
@@ -1335,27 +1335,29 @@
 
   const I18N_UI = {
     ko: {
-      brandTitle: "HKWB · HK-BANK",
-      brandSub: "기회가 모두에게 흐르는 열린 금융 HK은행 & Web3 HKWB",
+      brandTitle: "HK-BANK · HK은행",
+      brandSub: "기회가 모두에게 흐르는 열린 금융 HK은행",
       patternBtn: "✦ 패턴 잠금",
-      heroTitle: "기회가 모두에게 흐르는 <span>열린 금융 &amp; Web3 뱅킹</span>",
-      heroDesc: "6대 뱅킹 서비스, 5×2 분산 네트워크(10대 모듈), 6~60개월 예치 계산기(+2%p 우대), 6단계 안면·신분증 음성 안내 인증, 점선 패턴 잠금(초기 2회·이후 1회·분실 5일), ASI 상담원 '삐니', 100선 백서·20선 FAQ를 통합 제공합니다.",
+      heroTitle: "기회가 모두에게 흐르는 <span>열린 금융 HK은행</span>",
+      heroDesc: "송금·입금·출금·정기예치·적립식·대출/신용 6대 뱅킹 서비스, 5×2 분산 네트워크(10대 모듈), 예치 이자 계산기(+2%p 우대), 6단계 안면·신분증 맑은 음성 안내, 점선 패턴 잠금(초기 2회·이후 1회·분실 5일), ASI 상담원 '삐니', 백서 100선·FAQ 20선을 통합 제공합니다.",
       startFaceBtn: "🎙️ 안면 인식 시작하기",
-      calcCta: "📈 예치 이자 계산하기",
-      dashLabel: "자산 & 순이익 배분 현황",
+      rateBtn: "📈 예치 이자 계산하기",
+      dashLabel: "계좌 & 순이익 배분 현황",
       svc6Title: "6대 뱅킹 서비스",
+      svc6Desc: "전용 로고와 고유 컬러 · 실행 시 점선 패턴 잠금으로 연결",
       pinniTitle: "🤖 ASI 고객지원 상담원 '삐니'"
     },
     en: {
-      brandTitle: "HKWB · HK-BANK",
+      brandTitle: "HK-BANK",
       brandSub: "Open Finance Where Opportunity Flows to All",
       patternBtn: "✦ Pattern Lock",
-      heroTitle: "Open Finance Where Opportunity Flows to All — <span>HKWB &amp; HK-BANK</span>",
-      heroDesc: "6 core banking services, 5×2 distributed network, 6–60 month deposit calculator (+2%p boost), 6-step voice face & ID check, dot-pattern lock, Pinni ASI, 100-point whitepaper & 20 FAQs.",
+      heroTitle: "Open Finance Where Opportunity Flows to All — <span>HK-BANK</span>",
+      heroDesc: "6 core banking actions, 5×2 distributed network, deposit interest calculator (+2%p boost), 6-step clear voice face & ID verification, dot-pattern lock, ASI agent Pinni, 100-item whitepaper & 20 FAQs.",
       startFaceBtn: "🎙️ Start Face Recognition",
-      calcCta: "📈 Calculate Deposit Yield",
-      dashLabel: "Assets & Net Profit Allocation",
+      rateBtn: "📈 Calculate Deposit Interest",
+      dashLabel: "Account & Net Profit Allocation",
       svc6Title: "6 Core Banking Services",
+      svc6Desc: "Distinct logos and colors · Opens dot-pattern lock on execution",
       pinniTitle: "🤖 ASI Support Agent Pinni"
     }
   };
@@ -1396,11 +1398,11 @@
   });
 
   const BANKING_6 = [
-    { mark: "송", name: "송금", sub: "글로벌·국내 즉시 송금", color: "#f6c453", dark: true },
-    { mark: "입", name: "입금", sub: "준비금 및 멀티자산 입금", color: "#10b981", dark: true },
+    { mark: "송", name: "송금", sub: "계좌·지갑 즉시 이체", color: "#f6c453", dark: true },
+    { mark: "입", name: "입금", sub: "예금 및 준비금 입금", color: "#10b981", dark: true },
     { mark: "출", name: "출금", sub: "실시간 출금 및 정산", color: "#22d3ee", dark: true },
-    { mark: "예", name: "정기예치", sub: "6~60개월 +2%p 우대 이율", color: "#8b5cf6", dark: false },
-    { mark: "적", name: "적립식", sub: "꾸준한 적립 및 UBI 연계", color: "#ec4899", dark: false },
+    { mark: "예", name: "정기예치", sub: "6~60개월 기본 금리(HKWB +2%p)", color: "#8b5cf6", dark: false },
+    { mark: "적", name: "적립식", sub: "정기 적립 및 기본소득 연계", color: "#ec4899", dark: false },
     { mark: "대", name: "대출·신용", sub: "NICE 신용 한도 안내", color: "#f97316", dark: true }
   ];
 
@@ -1422,7 +1424,7 @@
   window.triggerBankingAction = function (name) {
     document.getElementById("accPattern").classList.add("open");
     document.getElementById("accPattern").scrollIntoView({ behavior: "smooth" });
-    showToast(`[${name}] 실행을 위해 점선 패턴 잠금으로 이동했습니다.`);
+    showToast(`[${name}] 실행을 위해 점선 패턴 인증을 진행해 주세요.`);
   };
 
   const MODULES_10 = [
@@ -1533,7 +1535,7 @@
     activePose = 0;
     renderPoses();
     await ensureCam();
-    speakClear("안면 인식 서비스를 시작합니다. 1단계 정면 3초부터 맑은 음성으로 안내해 드립니다. 카메라 정면을 바라봐 주세요.");
+    speakClear("HK은행 안면 인식 서비스를 시작합니다. 1단계 정면 3초부터 맑은 음성으로 안내해 드립니다. 카메라 정면을 바라봐 주세요.");
     showToast("🎙️ 안면 인식 맑은 음성 안내 시작");
   }
 
@@ -1552,7 +1554,7 @@
     donePoses.add(activePose);
     if (donePoses.size === POSES_6.length) {
       renderPoses();
-      speakClear("6단계 안면 인식 및 신분증 인증이 모두 완료되었습니다.");
+      speakClear("6단계 안면 인식 및 신분증 인증이 완료되었습니다.");
       showToast("✅ 6단계 인증 완료!");
       return;
     }
@@ -1565,7 +1567,7 @@
     donePoses.clear();
     activePose = 0;
     renderPoses();
-    speakClear("안면 인식 단계가 초기화되었습니다.");
+    speakClear("6단계 인증이 초기화되었습니다.");
   });
 
   const canvas = document.getElementById("patternCanvas");
@@ -1697,37 +1699,36 @@
 
   const RATES = { 6: 4.0, 12: 4.5, 24: 5.0, 36: 5.5, 48: 6.0, 60: 6.5 };
 
-  function calcDeposit() {
-    const amt = Math.max(0, Number(document.getElementById("depAmount").value || 0));
+  function calcBank() {
+    const amt = Math.max(0, Number(document.getElementById("depAmt").value || 0));
     const m = Number(document.getElementById("depMonths").value || 12);
     const base = RATES[m] || 4.5;
     const hkwb = (base + 2.0).toFixed(1);
     const interest = amt * (Number(hkwb) / 100) * (m / 12);
     const earlyPenalty = amt * 0.02;
-
     document.getElementById("calcResult").innerHTML = `
       <div><b>HK-BANK 기본:</b> 연 ${base.toFixed(1)}% → <b>HKWB 우대(+2%p):</b> <span style="color:var(--gold); font-weight:800;">연 ${hkwb}%</span></div>
-      <div style="margin-top:4px;"><b>${m}개월 예상 이자:</b> +${interest.toLocaleString(undefined, { maximumFractionDigits: 2 })} HK-WB</div>
-      <div style="margin-top:4px;"><b>만기 예상 수령액:</b> <span style="color:#34d399; font-weight:800;">${(amt + interest).toLocaleString(undefined, { maximumFractionDigits: 2 })} HK-WB</span></div>
+      <div style="margin-top:4px;"><b>${m}개월 예상 이자:</b> +${interest.toLocaleString(undefined, { maximumFractionDigits: 2 })} HK-BANK</div>
+      <div style="margin-top:4px;"><b>만기 예상 수령액:</b> <span style="color:#34d399; font-weight:800;">${(amt + interest).toLocaleString(undefined, { maximumFractionDigits: 2 })} HK-BANK</span></div>
       <div style="margin-top:6px; font-size:11px; color:var(--muted);">※ 중도해지 시 2% 수수료 기준 참고액: ${earlyPenalty.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
     `;
   }
 
-  document.getElementById("depAmount").addEventListener("input", calcDeposit);
-  document.getElementById("depMonths").addEventListener("change", calcDeposit);
+  document.getElementById("depAmt").addEventListener("input", calcBank);
+  document.getElementById("depMonths").addEventListener("change", calcBank);
 
   let bal = 128450;
-  document.getElementById("sendBtn").addEventListener("click", () => {
-    const to = document.getElementById("transferTo").value.trim() || "ljw2358";
-    const amt = Math.max(1, Number(document.getElementById("transferAmt").value || 1000));
+  document.getElementById("quickSendBtn").addEventListener("click", () => {
+    const to = document.getElementById("quickTo").value.trim() || "ljw2358";
+    const amt = Math.max(1, Number(document.getElementById("quickAmt").value || 1000));
     if (amt > bal) {
       showToast("잔액이 부족합니다.");
       return;
     }
     bal -= amt;
-    document.getElementById("totalAssetVal").textContent =
-      `${bal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} HK-WB`;
-    showToast(`💸 ${to} 님께 ${amt.toLocaleString()} 전송 완료`);
+    document.getElementById("bankBalanceVal").textContent =
+      `${bal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} HK-BANK`;
+    showToast(`💸 ${to} 님께 ${amt.toLocaleString()} 이체 완료`);
   });
 
   const chatBox = document.getElementById("chatBox");
@@ -1744,11 +1745,12 @@
 
   function answerPinni(q) {
     const s = q.toLowerCase();
-    if (s.includes("6대") || s.includes("뱅킹")) return "6대 뱅킹은 송금·입금·출금·정기예치(+2%p)·적립식·대출/신용이며 실행 시 점선 패턴 인증으로 연결됩니다.";
+    if (s.includes("6대") || s.includes("뱅킹")) return "6대 뱅킹은 송금·입금·출금·정기예치·적립식·대출/신용이며 실행 시 점선 패턴 인증으로 연결됩니다.";
     if (s.includes("5×2") || s.includes("5x2") || s.includes("네트워크")) return "5×2 분산 네트워크는 지갑 연결·송금·결제·예치·리워드·기본소득(UBI)·스왑·DEX 스왑·LP 스테이킹·Pi 수량 10대 모듈로 구성됩니다.";
     if (s.includes("금리") || s.includes("예치")) return "6~60개월 예치 시 HK-BANK 기본 금리에 +2%p 우대 금리가 적용되며, 중도해지 시 2% 수수료 규칙이 적용됩니다.";
+    if (s.includes("nice") || s.includes("신용")) return "대출·신용 서비스는 NICE 신용 기준 및 이용 이력을 바탕으로 한도 안내를 지원합니다.";
     if (s.includes("패턴") || s.includes("5일")) return "점선 패턴은 최초 2회 등록, 이후 1회 해제(완료 후 자동 초기화), 분실 시 5일 재발급 절차를 따릅니다.";
-    return "삐니가 확인했습니다. 6대 뱅킹, 5×2 네트워크, 예치 +2%p, 6단계 음성 인증, 패턴 분실 5일 재발급, 백서 100선·FAQ 20선을 물어보세요.";
+    return "삐니가 안내해 드립니다. 6대 뱅킹, 5×2 네트워크, 예치 +2%p, NICE 신용 한도, 6단계 음성 인증, 패턴 분실 5일 재발급을 물어보세요.";
   }
 
   chatForm.addEventListener("submit", (e) => {
@@ -1837,9 +1839,10 @@
   renderNetworkGrid();
   renderPoses();
   drawDots(null);
-  calcDeposit();
+  calcBank();
   renderArchive();
 })();
 </script>
 </body>
 </html>
+
