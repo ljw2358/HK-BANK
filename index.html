@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB.WORLD — 글로벌 디지털 뱅크 & HK 그룹 통합 플랫폼</title>
+  <title>HKWB · HK-BANK · 파이넥서스 통합 플랫폼</title>
   <style>
     :root {
       --bg-main: #070913;
-      --bg-panel: #0f1426;
-      --bg-card: #151c33;
-      --bg-card-soft: #1b2442;
-      --border: rgba(255, 255, 255, 0.11);
-      --border-gold: rgba(246, 196, 83, 0.45);
+      --bg-panel: #0e1426;
+      --bg-card: #141c34;
+      --bg-card-hover: #1b2646;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-gold: rgba(246, 196, 83, 0.5);
       --text-main: #f4f6fb;
-      --text-sub: #a9b4d0;
+      --text-sub: #aab5d1;
       --gold: #f6c453;
       --gold-soft: rgba(246, 196, 83, 0.16);
       --purple: #8b5cf6;
-      --purple-soft: rgba(139, 92, 246, 0.18);
+      --purple-soft: rgba(139, 92, 246, 0.2);
       --cyan: #22d3ee;
       --green: #22c55e;
       --danger: #ef4444;
@@ -54,7 +54,6 @@
       color: var(--text-main);
     }
 
-    /* 상단 네비게이션 바 */
     .topbar {
       position: sticky;
       top: 0;
@@ -64,7 +63,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px 16px;
-      background: rgba(7, 9, 19, 0.88);
+      background: rgba(7, 9, 19, 0.9);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -86,18 +85,18 @@
       border: 1px solid var(--border);
       background: var(--bg-card);
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
       transition: 0.2s ease;
     }
 
     .icon-btn:hover {
       border-color: var(--gold);
-      background: var(--bg-card-soft);
+      background: var(--bg-card-hover);
     }
 
     .brand-title {
-      font-weight: 800;
+      font-weight: 900;
       font-size: 1.05rem;
       letter-spacing: 0.3px;
       background: linear-gradient(90deg, #fff5d6, var(--gold), #c4b5fd);
@@ -131,11 +130,10 @@
       background: rgba(34, 211, 238, 0.12);
       color: var(--cyan);
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    /* 좌측 햄버거 드로어 */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -151,8 +149,8 @@
     .drawer {
       position: fixed;
       top: 0;
-      left: -390px;
-      width: min(92vw, 370px);
+      left: -400px;
+      width: min(92vw, 380px);
       height: 100vh;
       background: var(--bg-panel);
       border-right: 1px solid var(--border-gold);
@@ -187,7 +185,7 @@
     .drawer-summary {
       list-style: none;
       padding: 13px 14px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.94rem;
       cursor: pointer;
       display: flex;
@@ -224,7 +222,6 @@
       margin-bottom: 2px;
     }
 
-    /* 메인 컨테이너 */
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -241,12 +238,12 @@
       border: 1px solid var(--border-gold);
       background: linear-gradient(90deg, rgba(139, 92, 246, 0.16), rgba(246, 196, 83, 0.18), rgba(139, 92, 246, 0.16));
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #ffe8a3;
     }
 
     .hero-card {
-      background: linear-gradient(135deg, rgba(21, 28, 51, 0.96), rgba(34, 24, 66, 0.92));
+      background: linear-gradient(135deg, rgba(20, 28, 52, 0.96), rgba(34, 24, 66, 0.92));
       border: 1px solid var(--border-gold);
       border-radius: 22px;
       padding: 24px 20px;
@@ -264,9 +261,9 @@
 
     .digital-bank-badge {
       display: inline-block;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 900;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       background: linear-gradient(90deg, #ffffff, var(--gold), #a78bfa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -310,7 +307,6 @@
       margin-top: 4px;
     }
 
-    /* 좌측 HKWB · 우측 파이넥서스(HK-NEXUS) 2열 */
     .split-platforms {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -338,12 +334,12 @@
 
     .platform-box.left-hkwb {
       border-color: var(--border-gold);
-      background: linear-gradient(155deg, rgba(246, 196, 83, 0.13), rgba(21, 28, 51, 0.96));
+      background: linear-gradient(155deg, rgba(246, 196, 83, 0.14), rgba(20, 28, 52, 0.96));
     }
 
     .platform-box.right-nexus {
       border-color: rgba(139, 92, 246, 0.45);
-      background: linear-gradient(155deg, rgba(139, 92, 246, 0.15), rgba(21, 28, 51, 0.96));
+      background: linear-gradient(155deg, rgba(139, 92, 246, 0.16), rgba(20, 28, 52, 0.96));
     }
 
     .platform-box:hover {
@@ -354,7 +350,7 @@
     .platform-tag {
       display: inline-block;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
@@ -400,7 +396,7 @@
       padding: 10px 15px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg-card-soft);
+      background: var(--bg-card-hover);
       color: var(--text-main);
       font-weight: 700;
       font-size: 0.88rem;
@@ -411,12 +407,12 @@
       border-color: var(--gold);
     }
 
-    /* 금리표 직상단 고객센터 ASI 삐니 + 유튜브/틱톡 한 줄 배치 */
+    /* 금리표 직상단: 고객센터 ASI 삐니 + 유튜브 줄 + 틱톡 줄 (별도 줄로 분리) */
     .above-rate-stack {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .cs-pinni-bar {
@@ -431,10 +427,9 @@
       background: linear-gradient(90deg, rgba(139, 92, 246, 0.18), rgba(246, 196, 83, 0.14));
     }
 
-    .social-row-single-line {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+    .social-row-line {
+      display: block;
+      width: 100%;
     }
 
     .social-link-btn {
@@ -442,10 +437,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg-card-soft);
+      background: var(--bg-card-hover);
       font-weight: 800;
       font-size: 0.92rem;
       transition: 0.2s ease;
@@ -456,7 +452,6 @@
       background: rgba(246, 196, 83, 0.14);
     }
 
-    /* 일반 섹션 카드 */
     .section-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -480,7 +475,6 @@
       margin-bottom: 14px;
     }
 
-    /* 금리표 테이블 */
     .table-wrap {
       overflow-x: auto;
       border-radius: 12px;
@@ -503,7 +497,7 @@
     th {
       background: rgba(255, 255, 255, 0.04);
       color: var(--gold);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     tr:last-child td {
@@ -515,7 +509,6 @@
       font-weight: 800;
     }
 
-    /* 6대 뱅킹 기능 (2x3) */
     .banking-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -545,7 +538,7 @@
 
     .bank-tile:hover {
       border-color: var(--gold);
-      background: var(--bg-card-soft);
+      background: var(--bg-card-hover);
     }
 
     .bank-tile h3 {
@@ -559,7 +552,6 @@
       color: var(--text-sub);
     }
 
-    /* 10대 분산 네트워크 (5x2) */
     .net-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -586,7 +578,6 @@
       margin-bottom: 3px;
     }
 
-    /* 간소화 본인인증 (얼굴 사진 + 신분증 사진만) & 패턴락 */
     .two-col {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -633,7 +624,6 @@
       cursor: crosshair;
     }
 
-    /* 삐니 챗봇 */
     .chat-box {
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -679,7 +669,6 @@
       background: var(--bg-main);
     }
 
-    /* 하단 메모 3종: HKWB / HK뱅크 / HK넥서스 */
     .bottom-memo-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -718,7 +707,6 @@
       resize: vertical;
     }
 
-    /* 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -769,25 +757,13 @@
       margin-bottom: 6px;
       font-size: 1rem;
     }
-
-    .status-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: rgba(34, 197, 94, 0.16);
-      color: var(--green);
-      margin-top: 6px;
-    }
   </style>
 </head>
 <body>
 
-  <!-- 상단 바 -->
   <header class="topbar">
     <div class="topbar-left">
-      <button class="icon-btn" id="openDrawerBtn" aria-label="메뉴 열기">☰ 메뉴</button>
+      <button class="icon-btn" id="openDrawerBtn" type="button" aria-label="메뉴 열기">☰ 메뉴</button>
       <span class="brand-title">HKWB.WORLD</span>
     </div>
     <div class="topbar-right">
@@ -796,7 +772,6 @@
     </div>
   </header>
 
-  <!-- 좌측 햄버거 드로어 (백서 100선·50선, FAQ 20선, 이용약관, 개인정보처리방침, AML, 디지털 자산법) -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-head">
@@ -804,12 +779,12 @@
         <strong style="color: var(--gold); font-size: 1rem;">HKWB 통합 규정 & 문서함</strong>
         <div style="font-size: 0.78rem; color: var(--text-sub);">추천인: ljw2358 · support@hkwb.world</div>
       </div>
-      <button class="icon-btn" id="closeDrawerBtn">✕</button>
+      <button class="icon-btn" id="closeDrawerBtn" type="button">✕</button>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 8px;">
-      <button class="btn-secondary" onclick="openPlatformModal('hkwb'); closeDrawer();">좌측 · HKWB 전체 내용 보기</button>
-      <button class="btn-secondary" onclick="openPlatformModal('nexus'); closeDrawer();">우측 · 파이넥서스(HK-NEXUS) 전체 보기</button>
+      <button class="btn-secondary" type="button" onclick="openPlatformModal('hkwb'); closeDrawer();">좌측 · HKWB 전체 내용 보기</button>
+      <button class="btn-secondary" type="button" onclick="openPlatformModal('nexus'); closeDrawer();">우측 · 파이넥서스 전체 보기</button>
       <a class="btn-secondary" href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener">HK-BANK 열기</a>
     </div>
 
@@ -824,7 +799,7 @@
     </details>
 
     <details class="drawer-section">
-      <summary class="drawer-summary">⚖️ AML & 글로벌 디지털 자산법 (MiCA·CLARITY)</summary>
+      <summary class="drawer-summary">⚖️ AML & 디지털 자산법 (MiCA · CLARITY)</summary>
       <div class="drawer-body" id="amlLawContent"></div>
     </details>
 
@@ -844,29 +819,27 @@
     </details>
   </aside>
 
-  <!-- 메인 콘텐츠 -->
   <main class="container">
-    <div class="motto-banner" id="mottoBanner">
+    <div class="motto-banner">
       차곡차곡 쌓이는 즐거움, 더 커지는 당신의 자산 — 기회가 모두에게 흐르는 열린 금융 HK 그룹
     </div>
 
-    <!-- 자산 대시보드 & 디지털 뱅크 -->
     <section class="hero-card">
       <div class="hero-top">
         <div>
           <span class="digital-bank-badge">HKWB · HK DIGITAL BANK</span>
           <p class="hero-sub">
-            순이익의 <strong>30% 기본소득(UBI)</strong> 환원 · <strong>30% HK홀딩스 및 국경없는의사회 등 인도주의 기부</strong> · MiCA & CLARITY 디지털 자산 준수
+            순이익 <strong>30% 기본소득(UBI)</strong> 환원 · <strong>30% HK홀딩스 및 국경없는의사회 등 인도주의 기부</strong> · MiCA · CLARITY · 디지털 자산법 준수
           </p>
         </div>
-        <button class="btn-primary" onclick="speakCurrentSummary()">🎙️ 현재 화면 음성 통역 읽기</button>
+        <button class="btn-primary" type="button" onclick="speakCurrentSummary()">🎙️ 쓰루투쓰루 음성 통역</button>
       </div>
 
       <div class="asset-grid">
         <div class="stat-box">
           <div class="stat-label">총 통합 자산 (KRW 환산)</div>
           <div class="stat-value">₩ 128,450,000</div>
-          <div class="stat-note">HKWB 예치 + HK-BANK 계좌 + Pi 유동성</div>
+          <div class="stat-note">HKWB 예치 + HK-BANK 계좌 + 디지털 자산</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">누적 기본소득(UBI) 배당</div>
@@ -886,14 +859,14 @@
       </div>
     </section>
 
-    <!-- 좌측 HKWB · 우측 파이넥서스(HK-NEXUS) -->
+    <!-- 좌측 HKWB · 우측 파이넥서스 -->
     <section class="split-platforms" aria-label="좌측 HKWB 우측 파이넥서스">
       <div class="platform-box left-hkwb" onclick="openPlatformModal('hkwb')">
         <div>
           <span class="platform-tag">좌측 · WEB3 DIGITAL BANK</span>
           <h2>HKWB (전체 내용 보기)</h2>
           <p>
-            누르면 HKWB의 10대 분산 네트워크, HK-BANK 대비 +2%p 예치 금리, UBI 분배 구조, MiCA·CLARITY 법적 프레임워크, 백서 100선·규정 요약까지 전체 내용을 한눈에 엽니다.
+            누르면 HKWB의 10대 분산 네트워크, HK-BANK 대비 +2%p 예치 금리, UBI 30%·기부 30% 구조, MiCA·CLARITY·디지털 자산법 준수, 백서·규정 전체 내용을 엽니다.
           </p>
         </div>
         <button class="btn-primary" type="button" onclick="event.stopPropagation(); openPlatformModal('hkwb');">
@@ -906,41 +879,44 @@
           <span class="platform-tag" style="color: #c4b5fd;">우측 · SMART GLASSES PHONE</span>
           <h2>파이넥서스 (HK-NEXUS 전체 보기)</h2>
           <p>
-            30g 미만 초경량 안경폰, 태양광 충전 36시간 배터리, 다초점·변색 렌즈, 혈액 기반 건강 체크, 1TB 저장공간, 1인칭·3인칭 촬영, Pi 결제 10% 할인 및 SK·LG·KT A/S 전체 사양을 엽니다.
+            30g 미만 초경량 안경폰, 태양광 충전 36시간 배터리, 다초점·변색 렌즈, 혈액 기반 건강 체크, 1TB 저장공간, 1인칭·3인칭 촬영, 결제 혜택 및 SK·LG·KT A/S 전체 사양을 엽니다.
           </p>
         </div>
         <button class="btn-secondary" type="button" onclick="event.stopPropagation(); openPlatformModal('nexus');">
-          파이넥서스(HK-NEXUS) 전체 내용 열기 →
+          파이넥서스 전체 내용 열기 →
         </button>
       </div>
     </section>
 
-    <!-- 금리표 섹션 (금리표 바로 위에 고객센터 ASI 삐니 + 유튜브/틱톡 한 줄 나란히 배치) -->
+    <!-- 금리표 직상단: 고객센터 ASI 삐니 + 유튜브 줄 + 틱톡 줄 (별도 줄) -->
     <section class="section-card" id="ratesSection">
       <div class="above-rate-stack">
         <div class="cs-pinni-bar">
           <div>
-            <strong style="color: var(--gold); font-size: 1rem;">🎧 고객센터 ASI 삐니 (24시간 다국어·음성 상담)</strong>
+            <strong style="color: var(--gold); font-size: 1rem;">🎧 고객센터 ASI 삐니 (24시간 다국어·음성 통역 상담)</strong>
             <div style="font-size: 0.84rem; color: var(--text-sub);">
-              실시간 입출금·예치 금리·규제·통역 안내 · 문의: support@hkwb.world
+              금리·계좌·규제·파이넥서스 문의 · support@hkwb.world
             </div>
           </div>
           <button class="btn-primary" type="button" onclick="focusPinniChat()">ASI 삐니 상담 열기</button>
         </div>
 
-        <div class="social-row-single-line">
+        <div class="social-row-line">
           <a class="social-link-btn" href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener">
             ▶ 유튜브 (@Hyekong2026)
           </a>
+        </div>
+
+        <div class="social-row-line">
           <a class="social-link-btn" href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener">
             ♪ 틱톡 (@Hyekong2026)
           </a>
         </div>
       </div>
 
-      <h2 class="section-title">💹 기간별 예치 금리표 (HK-BANK 기준 + HKWB +2%p 우대)</h2>
+      <h2 class="section-title">💹 기간별 예치 금리표 (6 · 12 · 24 · 36개월)</h2>
       <p class="section-desc">
-        6개월·1년·2년·3년·5년 예치 기간별 연이율을 비교합니다. HKWB는 HK-BANK 기본 이율 대비 +2%p 우대 이율이 적용되며, 중도 해지 시 약정 이율 대신 중도해지 기준이 적용됩니다.
+        HK-BANK 기본 이율과 HKWB +2%p 우대 이율입니다. 약정 기간 만기 전 중도 해지 시에는 약정 이율이 아닌 중도해지 기준이 적용됩니다.
       </p>
       <div class="table-wrap">
         <table>
@@ -960,53 +936,44 @@
               <td>연 1.20% (경과 일수 비례)</td>
             </tr>
             <tr>
-              <td><strong>1년</strong></td>
+              <td><strong>12개월</strong></td>
               <td>연 4.10%</td>
               <td class="rate-highlight">연 6.10%</td>
               <td>연 1.50% (경과 일수 비례)</td>
             </tr>
             <tr>
-              <td><strong>2년</strong></td>
+              <td><strong>24개월</strong></td>
               <td>연 4.80%</td>
               <td class="rate-highlight">연 6.80%</td>
               <td>연 1.80% (경과 일수 비례)</td>
             </tr>
             <tr>
-              <td><strong>3년</strong></td>
+              <td><strong>36개월</strong></td>
               <td>연 5.50%</td>
               <td class="rate-highlight">연 7.50%</td>
               <td>연 2.00% (경과 일수 비례)</td>
-            </tr>
-            <tr>
-              <td><strong>5년</strong></td>
-              <td>연 6.50%</td>
-              <td class="rate-highlight">연 8.50%</td>
-              <td>연 2.40% (경과 일수 비례)</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 6대 뱅킹 기능 -->
     <section class="section-card">
       <h2 class="section-title">🏦 HK-BANK & HKWB 6대 핵심 금융 기능</h2>
       <p class="section-desc">송금, 입금, 출금, 예치, 적금, 대출 기능을 선택해 상세 거래 흐름과 수수료·한도 안내를 확인하세요.</p>
       <div class="banking-grid" id="bankingGrid"></div>
     </section>
 
-    <!-- 10대 분산 네트워크 (5x2) -->
     <section class="section-card">
       <h2 class="section-title">🌐 HKWB 10대 분산 네트워크 모듈 (5×2)</h2>
-      <p class="section-desc">자산 검증, UBI 분배, 다국어 통역, 규제 컴플라이언스, 유동성 라우팅을 담당하는 10개 코어 모듈입니다.</p>
+      <p class="section-desc">자산 검증, UBI 분배, 다국어 통역, 규제 컴플라이언스, 유동성 라우팅을 담당하는 10개 모듈입니다.</p>
       <div class="net-grid" id="networkGrid"></div>
     </section>
 
-    <!-- 간소화 본인인증 (얼굴 사진 + 신분증 사진만) & 패턴락 -->
     <section class="section-card">
       <h2 class="section-title">🪪 본인인증 (얼굴 사진 · 신분증 사진) & 패턴락</h2>
       <p class="section-desc">
-        복잡한 안면 인식 절차를 제외하고 <strong>얼굴 사진</strong>과 <strong>신분증 사진</strong>만 촬영·업로드하는 간소화 인증과 2회 등록·1회 해제 방식의 도트 패턴락을 제공합니다.
+        안면 인식 절차 없이 <strong>얼굴 사진</strong>과 <strong>신분증 사진</strong>만 촬영·업로드하는 간소화 인증과 2회 등록·1회 해제 방식의 도트 패턴락을 제공합니다.
       </p>
       <div class="two-col">
         <div>
@@ -1019,7 +986,7 @@
 
           <div class="photo-upload-box">
             <strong style="color: var(--gold);">2) 신분증 사진 촬영 / 업로드</strong>
-            <p style="font-size: 0.8rem; color: var(--text-sub); margin-top: 2px;">주민등록증·운전면허증·여권 사진 1장을 선택해 주세요.</p>
+            <p style="font-size: 0.8rem; color: var(--text-sub); margin-top: 2px;">신분증 사진 1장을 선택해 주세요.</p>
             <input type="file" accept="image/*" capture="environment" id="idPhotoInput" style="margin-top: 8px; width: 100%;" />
             <img id="idPreview" class="photo-preview" alt="신분증 사진 미리보기" />
           </div>
@@ -1043,7 +1010,6 @@
       </div>
     </section>
 
-    <!-- ASI 삐니 대화 & 쓰루투쓰루 통역 -->
     <section class="section-card" id="pinniSection">
       <h2 class="section-title">🤖 ASI 삐니 상담 & 쓰루투쓰루 다국어 통역</h2>
       <p class="section-desc">
@@ -1051,7 +1017,7 @@
       </p>
       <div class="chat-box" id="chatBox">
         <div class="msg bot">
-          안녕하세요, 혜공 형님! 저는 ASI 삐니입니다. HKWB, HK-BANK, 파이넥서스(HK-NEXUS), 금리, MiCA·CLARITY 규정, UBI 분배까지 무엇이든 물어보세요.
+          안녕하세요, 혜공 형님! 저는 ASI 삐니입니다. HKWB, HK-BANK, 파이넥서스, 6·12·24·36개월 예치 금리, MiCA·CLARITY·디지털 자산법, UBI 분배까지 무엇이든 물어보세요.
         </div>
       </div>
       <form class="chat-form" id="chatForm">
@@ -1060,11 +1026,10 @@
       </form>
     </section>
 
-    <!-- 화면 하단 메모: HKWB / HK뱅크 / HK넥서스 -->
     <section class="section-card" id="bottomMemoSection">
       <h2 class="section-title">📝 하단 메모 — HKWB · HK뱅크 · HK넥서스</h2>
       <p class="section-desc">
-        HKWB, HK뱅크, HK넥서스 세 가지 메모를 각각 작성하고 브라우저에 자동 저장할 수 있습니다.
+        HKWB, HK뱅크, HK넥서스 세 가지 메모를 각각 작성하고 저장할 수 있습니다.
       </p>
       <div class="bottom-memo-grid">
         <div class="memo-card">
@@ -1087,19 +1052,17 @@
     </section>
   </main>
 
-  <!-- 상세 내용 모달 (좌측 HKWB / 우측 파이넥서스 / 6대 뱅킹 기능) -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal-card">
       <div class="modal-head">
         <h3 id="modalTitle" style="color: var(--gold); font-size: 1.2rem;">상세 내용</h3>
-        <button class="icon-btn" id="closeModalBtn">✕ 닫기</button>
+        <button class="icon-btn" id="closeModalBtn" type="button">✕ 닫기</button>
       </div>
       <div id="modalBody"></div>
     </div>
   </div>
 
   <script>
-    /* 1. 60개 언어 목록 구성 */
     const LANGUAGES_60 = [
       ["ko", "한국어 (Korean)"], ["en", "English (영어)"], ["ja", "日本語 (Japanese)"], ["zh-CN", "简体中文 (Chinese Simplified)"],
       ["zh-TW", "繁體中文 (Chinese Traditional)"], ["es", "Español (Spanish)"], ["fr", "Français (French)"], ["de", "Deutsch (German)"],
@@ -1150,55 +1113,53 @@
       speakText(`선택된 언어는 ${chosen} 입니다. 쓰루투쓰루 통역 모드가 준비되었습니다.`);
     });
 
-    /* 2. 웅장한 이용약관, 개인정보처리방침, AML & 글로벌 디지털 자산법 */
     document.getElementById("termsContent").innerHTML = `
-      <div class="doc-item"><strong>제1조 (플랫폼의 숭고한 설립 목적과 통합 정체성)</strong>HKWB.WORLD 및 HK 그룹 통합 금융·스마트웨어 생태계는 자본과 기술의 혜택이 소수에게 편중되지 않고 전 인류에게 고르게 흐르는 열린 금융 질서를 구현하기 위해 설립되었습니다. 본 약관은 HKWB 웹3 디지털 뱅크, HK-BANK 인터넷 뱅킹, HK-NEXUS 스마트글래스폰 연동 서비스 및 관련 온·오프라인 연계 서비스의 이용 조건과 권리·의무를 장엄하고 명확히 규정합니다.</div>
+      <div class="doc-item"><strong>제1조 (플랫폼의 숭고한 설립 목적과 통합 정체성)</strong>HKWB.WORLD 및 HK 그룹 통합 금융·스마트웨어 생태계는 자본과 기술의 혜택이 소수에게 편중되지 않고 전 인류에게 고르게 흐르는 열린 금융 질서를 구현하기 위해 설립되었습니다. 본 약관은 HKWB 웹3 디지털 뱅크, HK-BANK 인터넷 뱅킹, 파이넥서스 스마트글래스폰 연동 서비스 및 관련 온·오프라인 연계 서비스의 이용 조건과 권리·의무를 장엄하고 명확히 규정합니다.</div>
       <div class="doc-item"><strong>제2조 (순이익 배분 헌장 — 30% 기본소득 UBI 및 30% HK홀딩스·인도주의 기금)</strong>플랫폼 운영에서 발생하는 순이익은 정관 및 생태계 헌장에 따라 30%를 보편적 기본소득(UBI) 재원으로 적립·분배하며, 30%를 HK홀딩스의 전략적 인수·지배구조 강화 및 국경없는의사회 등 국제 인도주의 구호 기관 지원에 우선 배정하는 공익·성장 이중 구조를 지향합니다.</div>
-      <div class="doc-item"><strong>제3조 (예치 상품, 우대 금리 및 중도 해지 원칙)</strong>이용자는 6개월·1년·2년·3년·5년 단위의 예치 상품을 선택할 수 있으며, HKWB 상품에는 HK-BANK 기본 금리 대비 +2%p 우대 기준이 적용됩니다. 약정 만기 이전 중도 해지 시에는 약정 우대 이율이 아닌 중도해지 기준이 적용되며, 모든 수수료와 정산 기준은 거래 실행 전 명확히 고지됩니다.</div>
-      <div class="doc-item"><strong>제4조 (보안 인증, 추천 체계 및 이용자 보호)</strong>이용자는 얼굴 사진 및 신분증 사진을 통한 본인인증과 도트 패턴락 인증을 성실히 관리해야 하며, 추천인 코드(ljw2358) 및 계정 자격증명을 타인에게 대여·양도할 수 없습니다. 시스템 점검·네트워크 장애·법령 개정 시 사전 또는 사후 고지를 통해 신속히 조치합니다.</div>
+      <div class="doc-item"><strong>제3조 (예치 상품, 우대 금리 및 중도 해지 원칙)</strong>이용자는 6·12·24·36개월 예치 상품을 선택할 수 있으며, HKWB 상품에는 HK-BANK 기본 금리 대비 +2%p 우대 기준이 적용됩니다. 약정 만기 이전 중도 해지 시에는 약정 우대 이율이 아닌 중도해지 기준이 적용됩니다.</div>
+      <div class="doc-item"><strong>제4조 (보안 인증, 추천 체계 및 이용자 보호)</strong>이용자는 얼굴 사진 및 신분증 사진을 통한 본인인증과 도트 패턴락 인증을 성실히 관리해야 하며, 추천인 코드(ljw2358) 및 계정 자격증명을 타인에게 대여·양도할 수 없습니다.</div>
     `;
 
     document.getElementById("privacyContent").innerHTML = `
-      <div class="doc-item"><strong>제1조 (개인정보 수집 항목 및 간소화 원칙)</strong>HKWB는 과도한 생체 인식이나 불필요한 추적을 배제하고, 서비스 제공과 법적 본인확인을 위해 필요한 최소 정보만을 수집합니다. 본인인증 단계에서는 복잡한 안면 인식 알고리즘 대신 이용자가 직접 선택한 얼굴 사진과 신분증 사진, 그리고 선택적 패턴락 설정 정보를 처리합니다.</div>
-      <div class="doc-item"><strong>제2조 (이용 목적 및 보유·파기 기준)</strong>수집된 정보는 계좌·지갑 개설, 송금·입금·출금 처리, 이상금융거래 방지, 법령상 거래 기록 보관 및 고객지원(support@hkwb.world) 응대 목적으로만 이용합니다. 법정 보존 기간이 경과하거나 수집 목적이 달성된 정보는 복구 불가능한 방식으로 안전하게 파기합니다.</div>
-      <div class="doc-item"><strong>제3조 (다국어 통역 및 제3자 제공 제한)</strong>다국어 번역 및 쓰루투쓰루 통역 요청 시 입력된 텍스트는 응답 생성 및 음성 안내 목적 범위 내에서만 처리되며, 법령에 따른 적법한 절차나 이용자 동의 없이 무단으로 외부에 판매·제공하지 않습니다.</div>
+      <div class="doc-item"><strong>제1조 (개인정보 수집 항목 및 간소화 원칙)</strong>HKWB는 과도한 생체 인식이나 불필요한 추적을 배제하고, 서비스 제공과 법적 본인확인을 위해 필요한 최소 정보만을 수집합니다. 본인인증 단계에서는 별도 안면 인식 절차 없이 이용자가 선택한 얼굴 사진과 신분증 사진, 그리고 패턴락 설정 정보를 처리합니다.</div>
+      <div class="doc-item"><strong>제2조 (이용 목적 및 보유·파기 기준)</strong>수집된 정보는 계좌·지갑 개설, 송금·입금·출금 처리, 이상금융거래 방지, 법령상 거래 기록 보관 및 고객지원(support@hkwb.world) 응대 목적으로만 이용합니다.</div>
+      <div class="doc-item"><strong>제3조 (다국어 통역 및 제3자 제공 제한)</strong>다국어 번역 및 쓰루투쓰루 통역 요청 시 입력된 텍스트는 응답 생성 및 음성 안내 목적 범위 내에서만 처리되며, 법령상 적법한 절차나 이용자 동의 없이 외부에 제공하지 않습니다.</div>
     `;
 
     document.getElementById("amlLawContent").innerHTML = `
-      <div class="doc-item"><strong>1. 자금세탁방지(AML) 및 테러자금조달방지(CFT) 의무</strong>HKWB 및 HK-BANK는 고액·반복 거래 모니터링, 의심거래보고(STR) 기준 준수, 제재 대상 리스트 대조, 출처 확인 절차를 통해 불법 자금 세탁과 금융 범죄를 엄격히 차단합니다.</div>
-      <div class="doc-item"><strong>2. EU MiCA (Markets in Crypto-Assets) 정합성</strong>유럽연합 디지털 자산 규제 프레임워크(MiCA)의 핵심 원칙인 발행자·서비스 제공자 투명성, 준비자산 분리 보관, 이해상충 방지, 이용자 자산 보호 공시 기준을 설계 원칙에 반영하여 글로벌 규제 심사에 대응합니다.</div>
-      <div class="doc-item"><strong>3. 미국 CLARITY Act 및 각국 디지털 자산법 준수</strong>디지털 상품·결제 수단·수탁 구조의 기능적 구분을 중시하는 미국 CLARITY Act 방향성과 대한민국 및 각 관할 국가의 가상자산·전자금융·은행 관련 법령을 존중하며, 관할 당국의 인허가·등록 요건 및 현지 컴플라이언스 기준을 단계적으로 충족합니다.</div>
+      <div class="doc-item"><strong>1. 자금세탁방지(AML) 및 테러자금조달방지(CFT) 의무</strong>HKWB 및 HK-BANK는 거래 모니터링, 의심거래보고(STR) 기준 준수, 제재 리스트 대조, 출처 확인 절차를 통해 불법 자금 세탁과 금융 범죄를 엄격히 차단합니다.</div>
+      <div class="doc-item"><strong>2. EU MiCA 및 미국 CLARITY Act 정합성</strong>유럽연합 디지털 자산 규제 기준(MiCA)의 투명성·준비자산 보호 원칙과 미국 CLARITY Act의 기능적 규제 구분 방향성, 각국 디지털 자산법을 반영하여 글로벌 규제 통과 및 준수 체계를 갖춥니다.</div>
+      <div class="doc-item"><strong>3. 각국 디지털 자산법 준수</strong>대한민국 및 각 관할 국가의 가상자산·전자금융·은행 관련 디지털 자산법을 준수하며, 관할 당국의 심사 및 등록 기준에 맞춰 운영합니다.</div>
     `;
 
-    /* 3. 실질적인 내용이 담긴 HKWB 백서 100선, HK-BANK 백서 50선, FAQ 20선 */
     const wp100List = document.getElementById("whitepaper100Content");
+    const wp100Topics = [
+      ["열린 금융 비전", "금융 소외 계층도 국경과 언어 장벽 없이 자산 형성과 결제에 참여하는 포용적 디지털 뱅크 구조"],
+      ["30% UBI 배당 엔진", "플랫폼 순이익의 30%를 기본소득 풀로 적립해 참여자 기준에 따라 투명하게 분배하는 모델"],
+      ["30% 홀딩스·구호 기금", "순이익 30%를 HK홀딩스 전략 투자와 국경없는의사회 등 인도주의 긴급 구호에 연계하는 구조"],
+      ["MiCA·CLARITY·디지털 자산법", "글로벌 디지털 자산 규제 기준과 각국 법령에 부합하는 투명한 운영 및 자산 보호 설계"],
+      ["+2%p 예치 금리 설계", "HK-BANK 기본 금리 대비 +2%p 우대 금리를 적용해 장기 예치 참여자에게 실질 혜택을 주는 구조"],
+      ["60개 언어 쓰루투쓰루 통역", "60개 국어 UI 전환과 음성(TTS) 통역을 결합해 언어 장벽 없이 이용하게 하는 체계"],
+      ["5×2 분산 네트워크", "검증·정산·유동성·보안·UBI·통역·규제·연동·복구·감사 기능을 10개 노드로 분담하는 구조"],
+      ["간소화 사진 인증", "안면 인식 대신 얼굴 사진과 신분증 사진 촬영만으로 본인확인을 진행하는 방식"],
+      ["도트 패턴락 보안", "최초 2회 연속 그리기로 등록하고 이후 1회 그리기로 잠금을 해제하는 직관적 잠금 체계"],
+      ["파이넥서스 연계", "초경량 스마트글래스폰과 결합된 차세대 인터페이스 및 결제·건강·기록 생태계"]
+    ];
     for (let i = 1; i <= 100; i++) {
-      const topics = [
-        ["열린 금융 비전", "금융 소외 계층도 국경과 언어 장벽 없이 자산 형성과 결제에 참여하는 포용적 디지털 뱅크 구조"],
-        ["30% UBI 배당 엔진", "플랫폼 순이익의 30%를 기본소득 풀로 적립해 참여자 기준에 따라 투명하게 분배하는 모델"],
-        ["30% 홀딩스·구호 기금", "순이익 30%를 HK홀딩스 전략 투자와 국경없는의사회 등 인도주의 긴급 구호에 연계하는 구조"],
-        ["MiCA 준비금 원칙", "유럽 MiCA 기준에 맞춰 이용자 예치·준비 자산의 분리 관리와 공시 투명성을 확보하는 설계"],
-        ["CLARITY 법적 정합성", "디지털 자산의 기능과 거버넌스 구조를 명확히 구분해 글로벌 규제 심사 통과를 준비하는 프레임워크"],
-        ["+2%p 예치 금리 설계", "HK-BANK 기본 금리 대비 2%p 높은 이율을 제공해 장기 예치 참여자에게 실질 수익을 돌려주는 구조"],
-        ["60개 언어 쓰루투쓰루 통역", "60개 국어 UI 전환과 음성(TTS) 통역을 결합해 언어 장벽 없이 금융·고객지원을 이용하게 하는 체계"],
-        ["5×2 분산 네트워크", "검증·정산·유동성·보안·UBI·통역·규제·연동·복구·감사 기능을 10개 노드로 분담하는 아키텍처"],
-        ["간소화 사진 인증", "안면 인식 대신 얼굴 사진과 신분증 사진 촬영만으로 본인확인을 진행해 접근성과 속도를 높인 방식"],
-        ["도트 패턴락 보안", "최초 2회 연속 그리기로 등록하고 이후 1회 그리기로 잠금을 해제하는 직관적 기기 잠금 체계"]
-      ];
-      const [title, desc] = topics[(i - 1) % topics.length];
+      const [title, desc] = wp100Topics[(i - 1) % wp100Topics.length];
       const div = document.createElement("div");
       div.className = "doc-item";
-      div.innerHTML = `<strong>백서 ${i}선 · ${title}</strong>${desc} (제${i}장 실무 적용 기준 및 리스크 통제 조항 포함)`;
+      div.innerHTML = `<strong>백서 ${i}선 · ${title}</strong>${desc} (제${i}항 실무 적용 기준 및 내부통제 조항 포함)`;
       wp100List.appendChild(div);
     }
 
     const wp50List = document.getElementById("whitepaper50Content");
     const bank50Topics = [
-      ["6대 뱅킹 코어", "송금, 입금, 출금, 예치, 적금, 대출을 하나의 통합 계좌 UX로 연결한 핵심 뱅킹 구조"],
-      ["기간별 예치 금리표", "6개월(5.40%), 1년(6.10%), 2년(6.80%), 3년(7.50%), 5년(8.50%) 우대 금리 및 중도 해지 기준"],
+      ["6대 뱅킹 코어", "송금, 입금, 출금, 예치, 적금, 대출을 하나의 통합 계좌 흐름으로 연결한 핵심 구조"],
+      ["6·12·24·36개월 예치 금리표", "기간별 기본 금리와 HKWB +2%p 우대 금리 및 중도 해지 기준 안내"],
       ["투명 수수료 체계", "송금·입출금·상환별 수수료율을 사전에 명확히 고지해 예기치 못한 비용 차감을 방지하는 기준"],
       ["거래 내역 & 상세 원장", "일시, 상대 계좌, 금액, 수수료, 잔액, 상태 값을 한눈에 조회하는 이중 검증 거래 원장"],
-      ["신용평가 연계(KCB·NICE)", "정기 입출금 및 성실 상환 이력을 반영해 합리적인 대출 한도와 금리 산정을 지원하는 구조"]
+      ["신용평가 연계", "정기 입출금 및 성실 상환 이력을 반영해 합리적인 대출 한도와 금리 산정을 지원하는 구조"]
     ];
     for (let i = 1; i <= 50; i++) {
       const [title, desc] = bank50Topics[(i - 1) % bank50Topics.length];
@@ -1210,16 +1171,14 @@
 
     const faq20List = document.getElementById("faq20Content");
     const faqs = [
-      ["Q1. HKWB와 HK-BANK의 가장 큰 차이는 무엇인가요?", "HK-BANK는 전통적 인터넷 뱅킹 6대 기능과 금리 체계를 제공하고, HKWB는 이에 +2%p 우대 금리와 10대 분산 네트워크, UBI·기부 모델, 60개 언어 통역을 결합한 웹3 디지털 뱅크입니다."],
-      ["Q2. 순이익 30% UBI와 30% 기부는 어떻게 운영되나요?", "플랫폼 순이익 발생 시 30%는 기본소득(UBI) 분배 재원으로, 30%는 HK홀딩스 및 국경없는의사회 등 인도주의 기금으로 배분되도록 설계되어 있습니다."],
-      ["Q3. 예치 기간별 금리와 중도 해지 기준은 어떻게 되나요?", "HKWB 기준 6개월 5.40%, 1년 6.10%, 2년 6.80%, 3년 7.50%, 5년 8.50%이며, 중도 해지 시에는 약정 이율이 아닌 중도해지 기준이 적용됩니다."],
-      ["Q4. 본인인증에 안면 인식이 필요한가요?", "아니요. 안면 인식 절차 없이 얼굴 사진과 신분증 사진만 업로드·촬영하는 간소화 인증 방식으로 구성했습니다."],
-      ["Q5. 패턴락은 몇 번 그리나요?", "최초 설정 시 2회 연속으로 패턴을 그려 등록하고, 이후 잠금 해제 시에는 1회 패턴 그리기로 해제합니다."],
-      ["Q6. MiCA와 CLARITY 법안은 어떻게 반영되었나요?", "준비자산 투명성·이용자 보호를 중시하는 EU MiCA 원칙과 기능별 규제 명확화를 다루는 미국 CLARITY Act 기준을 정책 및 구조에 반영했습니다."],
-      ["Q7. 파이넥서스(HK-NEXUS)는 어떤 기기인가요?", "30g 미만 목표 무게, 태양광 충전 36시간 배터리, 다초점·변색 렌즈, 혈액 기반 건강 체크, 1TB 저장공간, 1인칭·3인칭 촬영, Pi 결제 10% 할인 및 SK·LG·KT A/S를 지원하는 스마트글래스폰입니다."],
-      ["Q8. 화면에서 HKWB와 파이넥서스는 어디에 있나요?", "메인 화면 중앙에 좌측에는 HKWB 전체 내용을 여는 박스, 우측에는 파이넥서스(HK-NEXUS) 전체 내용을 여는 박스가 배치되어 있습니다."],
-      ["Q9. 유튜브와 틱톡은 어디에 배치되어 있나요?", "금리표 바로 위 고객센터 ASI 삐니 영역 아래에 유튜브와 틱톡 버튼이 한 줄에 나란히 배치되어 있습니다."],
-      ["Q10. 하단 메모는 어떻게 쓰나요?", "화면 하단에서 HKWB, HK뱅크, HK넥서스 세 가지 메모를 각각 작성하고 저장 버튼으로 즉시 보관할 수 있습니다."]
+      ["Q1. HKWB와 HK-BANK의 차이는 무엇인가요?", "HK-BANK는 인터넷 뱅킹 6대 기능과 기본 금리 체계를 제공하고, HKWB는 +2%p 우대 금리와 10대 분산 네트워크, UBI 30%·기부 30% 구조, 60개 언어 통역을 결합한 웹3 디지털 뱅크입니다."],
+      ["Q2. 6·12·24·36개월 예치 금리는 어떻게 되나요?", "HKWB 기준 6개월 5.40%, 12개월 6.10%, 24개월 6.80%, 36개월 7.50%이며, 중도 해지 시에는 중도해지 기준이 적용됩니다."],
+      ["Q3. 본인인증에 안면 인식이 있나요?", "없습니다. 얼굴 사진과 신분증 사진만 촬영·업로드하는 간소화 인증 방식으로 구성했습니다."],
+      ["Q4. 패턴락은 몇 번 그리나요?", "최초 2회 연속 그리기로 등록하고, 이후 잠금 해제 시에는 1회 그리기로 해제합니다."],
+      ["Q5. MiCA와 CLARITY, 디지털 자산법은 어떻게 반영되었나요?", "EU MiCA의 투명성·준비자산 보호 원칙과 미국 CLARITY Act의 기능적 규제 구분 방향성, 각국 디지털 자산법 준수 기준을 약관과 정책에 반영했습니다."],
+      ["Q6. 파이넥서스는 어떤 기기인가요?", "30g 미만 무게, 태양광 충전 36시간 배터리, 다초점·변색 렌즈, 혈액 기반 건강 체크, 1TB 저장공간, 1인칭·3인칭 촬영, SK·LG·KT A/S를 지원하는 스마트글래스폰입니다."],
+      ["Q7. 유튜브와 틱톡은 어떻게 배치되어 있나요?", "금리표 바로 위 고객센터 ASI 삐니 아래에 유튜브와 틱톡이 각각 별도 줄로 나뉘어 배치되어 있습니다."],
+      ["Q8. 하단 메모는 어떻게 쓰나요?", "화면 하단에서 HKWB, HK뱅크, HK넥서스 세 가지 메모를 각각 작성하고 저장할 수 있습니다."]
     ];
     for (let i = 1; i <= 20; i++) {
       const [q, a] = faqs[(i - 1) % faqs.length];
@@ -1229,14 +1188,13 @@
       faq20List.appendChild(div);
     }
 
-    /* 4. 6대 뱅킹 기능 & 10대 분산 네트워크 렌더링 */
     const bankingFeatures = [
-      { id: "transfer", name: "1. 송금", summary: "국내·글로벌 계좌 및 지갑 즉시 송금, 상대방 계좌 확인 및 수수료 사전 안내" },
+      { id: "transfer", name: "1. 송금", summary: "국내·글로벌 계좌 및 지갑 즉시 송금, 상대 계좌 확인 및 수수료 사전 안내" },
       { id: "deposit_in", name: "2. 입금", summary: "전용 입금 계좌·가상계좌·연계 자산 입금 및 실시간 입금 내역 반영" },
       { id: "withdraw", name: "3. 출금", summary: "출금 한도·수수료 확인 후 안전 출금 및 거래 상세 영수증 발급" },
-      { id: "term_deposit", name: "4. 예치", summary: "6개월~5년 예치 상품 가입 및 HKWB +2%p 우대 이율 적용(중도해지 기준 별도)" },
+      { id: "term_deposit", name: "4. 예치", summary: "6·12·24·36개월 예치 상품 가입 및 HKWB +2%p 우대 이율 적용(중도해지 기준 별도)" },
       { id: "installment", name: "5. 적금", summary: "매월 적립식 저축 플랜 및 만기 목표 달성 리워드 추적" },
-      { id: "loan", name: "6. 대출", summary: "KCB·NICE 신용평가 기반 한도 조회, 상환 일정 시뮬레이션 및 투명한 이자 안내" }
+      { id: "loan", name: "6. 대출", summary: "신용평가 기반 한도 조회, 상환 일정 시뮬레이션 및 투명한 이자 안내" }
     ];
 
     const bankingGrid = document.getElementById("bankingGrid");
@@ -1252,13 +1210,13 @@
       ["01. 자산원장", "잔액·거래내역 무결성"],
       ["02. UBI엔진", "순이익 30% 기본소득 배분"],
       ["03. 기부·홀딩스", "순이익 30% 공익·인수 연계"],
-      ["04. 금리엔진", "6개월~5년 우대금리 연산"],
-      ["05. 규제준수", "MiCA·CLARITY·AML 점검"],
+      ["04. 금리엔진", "6·12·24·36개월 우대금리 연산"],
+      ["05. 규제준수", "MiCA·CLARITY·AML·자산법"],
       ["06. 통역·TTS", "60개 언어 쓰루투쓰루 통역"],
       ["07. 사진인증", "얼굴·신분증 사진 검증"],
       ["08. 패턴보안", "2회 등록·1회 해제 잠금"],
       ["09. 삐니ASI", "24시간 지능형 상담 라우팅"],
-      ["10. 넥서스브릿지", "HK-NEXUS 기기·결제 연동"]
+      ["10. 넥서스브릿지", "파이넥서스 기기·결제 연동"]
     ];
     const networkGrid = document.getElementById("networkGrid");
     netNodes.forEach(([title, desc]) => {
@@ -1268,7 +1226,6 @@
       networkGrid.appendChild(div);
     });
 
-    /* 5. 좌측 HKWB / 우측 파이넥서스(HK-NEXUS) 전체 내용 모달 */
     const modal = document.getElementById("detailModal");
     const modalTitle = document.getElementById("modalTitle");
     const modalBody = document.getElementById("modalBody");
@@ -1283,18 +1240,18 @@
           </div>
           <div class="detail-block">
             <h4>2. 예치 금리 (+2%p 우대) & 중도 해지 규칙</h4>
-            <p>HK-BANK 기준 금리에 +2%p 우대 금리가 적용됩니다: 6개월 5.40%, 1년 6.10%, 2년 6.80%, 3년 7.50%, 5년 8.50%. 약정 전 중도 해지 시에는 약정 이율이 아닌 중도해지 기준이 적용됩니다.</p>
+            <p>HK-BANK 기준 금리에 +2%p 우대 금리가 적용됩니다: 6개월 5.40%, 12개월 6.10%, 24개월 6.80%, 36개월 7.50%. 약정 전 중도 해지 시에는 약정 이율이 아닌 중도해지 기준이 적용됩니다.</p>
           </div>
           <div class="detail-block">
             <h4>3. 10대 분산 네트워크 & 60개 언어 쓰루투쓰루 통역</h4>
             <p>자산원장, UBI엔진, 기부·홀딩스, 금리엔진, 규제준수, 통역·TTS, 사진인증, 패턴보안, 삐니ASI, 넥서스브릿지 10개 모듈이 60개 언어 텍스트·음성 통역과 함께 작동합니다.</p>
           </div>
           <div class="detail-block">
-            <h4>4. 규제 프레임워크 (MiCA · CLARITY · AML) & 인증</h4>
-            <p>EU MiCA, 미국 CLARITY Act, AML 규정을 반영했으며, 본인인증은 안면 인식 없이 <strong>얼굴 사진</strong>과 <strong>신분증 사진</strong>만 사용하고 잠금은 <strong>2회 등록·1회 해제 패턴락</strong>을 적용합니다.</p>
+            <h4>4. 규제 프레임워크 (MiCA · CLARITY · 디지털 자산법 · AML) & 인증</h4>
+            <p>EU MiCA, 미국 CLARITY Act, 각국 디지털 자산법, AML 규정을 반영했으며, 본인인증은 안면 인식 없이 <strong>얼굴 사진</strong>과 <strong>신분증 사진</strong>만 사용하고 잠금은 <strong>2회 등록·1회 해제 패턴락</strong>을 적용합니다.</p>
           </div>
         `;
-        speakText("HKWB 전체 내용을 열었습니다. 순이익 30퍼센트 UBI, 30퍼센트 홀딩스와 인도주의 기부, 플러스 2퍼센트포인트 우대 금리, MiCA와 CLARITY 규제가 포함되어 있습니다.");
+        speakText("HKWB 전체 내용을 열었습니다. 순이익 30퍼센트 UBI, 30퍼센트 홀딩스와 인도주의 기부, 플러스 2퍼센트포인트 우대 금리, MiCA와 CLARITY와 디지털 자산법 규제가 포함되어 있습니다.");
       } else {
         modalTitle.textContent = "파이넥서스 (HK-NEXUS) — 스마트글래스폰 전체 사양";
         modalBody.innerHTML = `
@@ -1311,11 +1268,11 @@
             <p>고용량 <strong>1TB 메모리</strong>를 탑재해 시선 기준 <strong>1인칭 촬영</strong>과 시점 확장 <strong>3인칭 영상 촬영</strong> 및 백그라운드 기록을 넉넉하게 저장합니다.</p>
           </div>
           <div class="detail-block">
-            <h4>4. Pi 결제 10% 할인 & SK·LG·KT A/S 지원</h4>
-            <p>파이넥서스 연계 결제 시 <strong>Pi 결제 10% 할인</strong> 혜택을 제공하며, <strong>SK·LG·KT 통신사 매장 A/S</strong> 연계 및 기본·해온·라온·누리온 모델 라인업으로 사용자 편의성을 높입니다.</p>
+            <h4>4. SK·LG·KT A/S 지원 및 모델 라인업</h4>
+            <p><strong>SK·LG·KT 통신사 매장 A/S</strong> 연계 및 기본·해온·라온·누리온 모델 라인업으로 사용자 편의성을 높입니다.</p>
           </div>
         `;
-        speakText("파이넥서스 HK 넥서스 전체 내용을 열었습니다. 30그램 미만 무게, 태양광 충전 36시간 배터리, 다초점 변색 렌즈, 혈액 기반 건강 체크, 1테라바이트 저장공간, 1인칭과 3인칭 촬영, Pi 결제 10퍼센트 할인, SK LG KT 에이에스 내용을 담고 있습니다.");
+        speakText("파이넥서스 전체 내용을 열었습니다. 30그램 미만 무게, 태양광 충전 36시간 배터리, 다초점 변색 렌즈, 혈액 기반 건강 체크, 1테라바이트 저장공간, 1인칭과 3인칭 촬영, SK LG KT 에이에스 내용을 담고 있습니다.");
       }
       modal.classList.add("open");
     }
@@ -1329,7 +1286,7 @@
         </div>
         <div class="detail-block">
           <h4>거래 내역 · 상세 내역 · 수수료 · 계좌 표시 원칙</h4>
-          <p>모든 거래는 거래 일시, 상대방 계좌/지갑 정보, 원금 및 수수료 내역, 거래 후 잔액, 처리 상태가 상세 내역에 기록됩니다. 예치 선택 시 6개월~5년 금리와 중도해지 기준이 명확히 안내됩니다.</p>
+          <p>모든 거래는 거래 일시, 상대방 계좌/지갑 정보, 원금 및 수수료 내역, 거래 후 잔액, 처리 상태가 상세 내역에 기록됩니다. 예치 선택 시 6·12·24·36개월 금리와 중도해지 기준이 명확히 안내됩니다.</p>
         </div>
       `;
       modal.classList.add("open");
@@ -1338,7 +1295,6 @@
     document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("open");
     modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
 
-    /* 6. 드로어 제어 */
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("drawerBackdrop");
     function closeDrawer() {
@@ -1352,7 +1308,6 @@
     document.getElementById("closeDrawerBtn").onclick = closeDrawer;
     backdrop.onclick = closeDrawer;
 
-    /* 7. 얼굴 사진 & 신분증 사진 업로드 (안면 인식 없음) */
     function bindPhotoPreview(inputId, imgId) {
       const input = document.getElementById(inputId);
       const img = document.getElementById(imgId);
@@ -1384,7 +1339,6 @@
       speakText("얼굴 사진과 신분증 사진 인증 접수가 완료되었습니다.");
     }
 
-    /* 8. 도트 패턴락 (최초 2회 등록 -> 이후 1회 해제) */
     const canvas = document.getElementById("patternCanvas");
     const ctx = canvas.getContext("2d");
     const dots = [];
@@ -1396,7 +1350,7 @@
 
     let drawing = false;
     let currentSeq = [];
-    let mode = "register1"; // register1 -> register2 -> unlock
+    let mode = "register1";
     let firstPattern = null;
     let savedPattern = null;
 
@@ -1528,7 +1482,6 @@
     window.addEventListener("touchend", handleEnd);
     drawPatternBoard();
 
-    /* 9. ASI 삐니 챗봇 */
     function focusPinniChat() {
       document.getElementById("pinniSection").scrollIntoView({ behavior: "smooth" });
       setTimeout(() => document.getElementById("chatInput").focus(), 350);
@@ -1546,11 +1499,11 @@
       uMsg.textContent = text;
       chatBox.appendChild(uMsg);
 
-      let reply = "혜공 형님, HKWB와 HK-BANK는 순이익 30% UBI, 30% 홀딩스·구호 기부, +2%p 우대 예치 금리, MiCA·CLARITY 규제 정합성을 갖추고 있습니다. 파이넥서스(HK-NEXUS)와 하단 메모도 바로 확인하실 수 있습니다.";
+      let reply = "혜공 형님, HKWB와 HK-BANK는 순이익 30% UBI, 30% 홀딩스·구호 기부, +2%p 우대 예치 금리, MiCA·CLARITY·디지털 자산법 준수를 갖추고 있습니다. 파이넥서스와 하단 메모도 바로 확인하실 수 있습니다.";
       if (text.includes("금리") || text.includes("예치")) {
-        reply = "예치 우대 금리는 6개월 5.40%, 1년 6.10%, 2년 6.80%, 3년 7.50%, 5년 8.50%이며, 중도 해지 시 중도해지 기준이 적용됩니다.";
+        reply = "예치 우대 금리는 6개월 5.40%, 12개월 6.10%, 24개월 6.80%, 36개월 7.50%이며, 중도 해지 시 중도해지 기준이 적용됩니다.";
       } else if (text.includes("넥서스") || text.includes("안경")) {
-        reply = "파이넥서스(HK-NEXUS)는 30g 미만 무게, 태양광 충전 36시간 배터리, 다초점·변색 렌즈, 혈액 기반 건강 체크, 1TB 저장공간, 1인칭·3인칭 촬영, Pi 결제 10% 할인 및 SK·LG·KT A/S를 지원합니다.";
+        reply = "파이넥서스는 30g 미만 무게, 태양광 충전 36시간 배터리, 다초점·변색 렌즈, 혈액 기반 건강 체크, 1TB 저장공간, 1인칭·3인칭 촬영, SK·LG·KT A/S를 지원합니다.";
       }
 
       const bMsg = document.createElement("div");
@@ -1562,7 +1515,6 @@
       speakText(reply);
     });
 
-    /* 10. 하단 메모 3종 (HKWB / HK뱅크 / HK넥서스) */
     const memoKeys = ["hkwb", "hkbank", "hknexus"];
     memoKeys.forEach((k) => {
       const saved = localStorage.getItem("hkwb_memo_" + k);
