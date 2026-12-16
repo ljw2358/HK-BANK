@@ -387,7 +387,7 @@
     color: var(--muted);
   }
 
-  /* 6 Core Banking Services (Logo + Distinct Brand Colors) */
+  /* 6 Core Banking Services (Logo + Distinct Colors) */
   .banking-6-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1267,9 +1267,6 @@
 
 <script>
 (function () {
-  /* =========================================================
-     1. 60개 언어 데이터 (상단 "60 language" 문구 없음, 한국어 골드색)
-     ========================================================= */
   const LANGUAGES_60 = [
     { code: "ko", label: "한국어 (Korean)", tts: "ko-KR", isKo: true },
     { code: "en", label: "English", tts: "en-US" },
@@ -1438,9 +1435,6 @@
     showToast(`언어 변경: ${e.target.options[e.target.selectedIndex].text}`);
   });
 
-  /* =========================================================
-     2. 6대 뱅킹 서비스 (전용 로고 + 고유 컬러)
-     ========================================================= */
   const BANKING_6 = [
     { mark: "송", name: "송금", sub: "글로벌·국내 즉시 송금", color: "#f6c453", textDark: true },
     { mark: "입", name: "입금", sub: "준비금 및 멀티자산 입금", color: "#10b981", textDark: true },
@@ -1466,20 +1460,17 @@
     `).join("");
   }
 
-  /* =========================================================
-     3. 5x2 분산 네트워크 10대 모듈
-     ========================================================= */
   const MODULES_10 = [
-    { idx: "01 · R1-C1", name: "HK-UBI 분배 엔진", info: "순이익 30% 글로벌 기본소득 자동 분배", st: "ONLINE · 99.99%" },
-    { idx: "02 · R1-C2", name: "HK홀딩스 재무 노광", info: "순이익 30% 전략 인수 및 구호 기금 지원", st: "ONLINE · ACTIVE" },
-    { idx: "03 · R1-C3", name: "저수지(Reserve) 준비금", info: "온체인·오프체인 담보 및 유동성 완충", st: "VERIFIED · TESTNET" },
-    { idx: "04 · R1-C4", name: "AMM 스왑 & 풀", info: "자동화 마켓메이커 유동성 풀 스테이킹", st: "READY · LIQUIDITY" },
-    { idx: "05 · R1-C5", name: "6단계 생체·신분증 게이트", info: "정면·좌·우·상·하·신분증 음성 검증", st: "VOICE ENABLED" },
-    { idx: "06 · R2-C1", name: "점선 패턴 볼트", info: "2회 등록·1회 해제·분실 5일 재발급 보안", st: "LOCKED · READY" },
-    { idx: "07 · R2-C2", name: "Pi SDK 브릿지", info: "Pi Browser & Next Hackathon 연동 계층", st: "INTEGRATED" },
-    { idx: "08 · R2-C3", name: "MiCA & CLARITY 컴플라이언스", info: "글로벌 디지털자산 규제 정합 모듈", st: "COMPLIANT" },
-    { idx: "09 · R2-C4", name: "ASI 상담원 '삐니' 코어", info: "실시간 금융·인증·백서 안내 엔진", st: "ONLINE · ASI" },
-    { idx: "10 · R2-C5", name: "크로스앱 허브 (BANK/NEXUS)", info: "HK-BANK·HK-NEXUS 안경폰 연동 브릿지", st: "SYNCED" }
+    { idx: "01 · R1-C1", name: "지갑 연결", info: "Pi & Web3 지갑 연결", st: "ONLINE · 99.99%" },
+    { idx: "02 · R1-C2", name: "송금", info: "즉시 계좌·지갑 전송", st: "ONLINE · ACTIVE" },
+    { idx: "03 · R1-C3", name: "결제", info: "가맹점·생태계 결제", st: "VERIFIED · READY" },
+    { idx: "04 · R1-C4", name: "예치", info: "6~60개월 +2%p 우대", st: "READY · +2%p" },
+    { idx: "05 · R1-C5", name: "리워드", info: "참여 및 추천 리워드", st: "ACTIVE · ljw2358" },
+    { idx: "06 · R2-C1", name: "기본소득(UBI)", info: "순이익 30% UBI 풀 연계", st: "ONLINE · 30%" },
+    { idx: "07 · R2-C2", name: "스왑", info: "간편 자산 교환", st: "INTEGRATED" },
+    { idx: "08 · R2-C3", name: "DEX 스왑", info: "분산 거래소 스왑", st: "COMPLIANT" },
+    { idx: "09 · R2-C4", name: "LP 스테이킹", info: "유동성 풀 스테이킹", st: "ONLINE · POOL" },
+    { idx: "10 · R2-C5", name: "Pi 수량", info: "Pi 잔액 및 연동 현황", st: "SYNCED" }
   ];
 
   function renderNetworkGrid() {
@@ -1494,45 +1485,42 @@
     `).join("");
   }
 
-  /* =========================================================
-     4. 6단계 안면 인식 & 신분증 인증 + 맑은 음성 안내 (TTS)
-     ========================================================= */
   const POSES_6 = [
     {
       step: 1,
-      title: "정면 응시",
-      guideKo: "1단계 정면 응시입니다. 카메라 정면을 바라보고 약 3초간 유지해 주세요.",
-      guideEn: "Step 1: Look straight into the camera for about 3 seconds."
+      title: "정면 (3초)",
+      guideKo: "1단계 정면입니다. 카메라 정면을 바라보고 3초간 유지해 주세요.",
+      guideEn: "Step 1: Look straight into the camera for 3 seconds."
     },
     {
       step: 2,
-      title: "좌측 회전",
-      guideKo: "2단계 좌측 회전입니다. 얼굴을 왼쪽으로 약 30도 돌리고 3초간 유지해 주세요.",
-      guideEn: "Step 2: Turn your head left about 30 degrees for 3 seconds."
+      title: "우측 (3초)",
+      guideKo: "2단계 우측입니다. 얼굴을 오른쪽으로 돌리고 3초간 유지해 주세요.",
+      guideEn: "Step 2: Turn your head right for 3 seconds."
     },
     {
       step: 3,
-      title: "우측 회전",
-      guideKo: "3단계 우측 회전입니다. 얼굴을 오른쪽으로 약 30도 돌리고 3초간 유지해 주세요.",
-      guideEn: "Step 3: Turn your head right about 30 degrees for 3 seconds."
+      title: "좌측 (3초)",
+      guideKo: "3단계 좌측입니다. 얼굴을 왼쪽으로 돌리고 3초간 유지해 주세요.",
+      guideEn: "Step 3: Turn your head left for 3 seconds."
     },
     {
       step: 4,
-      title: "상단 시선",
-      guideKo: "4단계 상단 시선입니다. 위쪽을 바라보고 3초간 유지해 주세요.",
+      title: "상단 (3초)",
+      guideKo: "4단계 상단입니다. 위쪽을 바라보고 3초간 유지해 주세요.",
       guideEn: "Step 4: Look upward for 3 seconds."
     },
     {
       step: 5,
-      title: "하단 시선",
-      guideKo: "5단계 하단 시선입니다. 아래쪽을 바라보고 3초간 유지해 주세요.",
+      title: "하단 (3초)",
+      guideKo: "5단계 하단입니다. 아래쪽을 바라보고 3초간 유지해 주세요.",
       guideEn: "Step 5: Look downward for 3 seconds."
     },
     {
       step: 6,
-      title: "신분증 확인",
-      guideKo: "6단계 신분증 확인입니다. 운전면허증 우선, 차선으로 주민등록증을 맞춰 촬영해 주세요.",
-      guideEn: "Step 6: Present your driver's license first, or national ID card as secondary."
+      title: "미소 & 신분증",
+      guideKo: "6단계 미소 및 신분증 확인입니다. 운전면허증 우선, 차선으로 주민등록증을 맞춰 촬영해 주세요.",
+      guideEn: "Step 6: Smile and present your driver's license first, or national ID card as secondary."
     }
   ];
 
@@ -1634,8 +1622,8 @@
     updatePoseUI();
     await openCameraPreview();
     const startMsg = currentLang === "ko"
-      ? "안면 인식 서비스를 시작합니다. 1단계 정면 응시부터 맑은 음성으로 안내해 드립니다. 카메라 정면을 바라봐 주세요."
-      : "Starting face recognition service. Step 1: look straight into the camera.";
+      ? "안면 인식 서비스를 시작합니다. 1단계 정면 3초부터 맑은 음성으로 안내해 드립니다. 카메라 정면을 바라봐 주세요."
+      : "Starting face recognition service. Step 1: look straight into the camera for 3 seconds.";
     speakText(startMsg);
     showToast("🎙️ 안면 인식 서비스가 시작되었습니다 (1/6 단계)");
   }
@@ -1677,9 +1665,6 @@
     speakText("안면 인식 단계가 초기화되었습니다.");
   });
 
-  /* =========================================================
-     5. 점선 패턴 잠금 (초기 2회 · 이후 1회 · 분실 5일)
-     ========================================================= */
   const canvas = document.getElementById("patternCanvas");
   const ctx = canvas.getContext("2d");
   const dots = [];
@@ -1819,9 +1804,6 @@
     showToast("⏳ 패턴 분실 재발급(5일 소요) 안내가 적용되었습니다.");
   });
 
-  /* =========================================================
-     6. 예치 계산기 (+2%p 우대) & 송금 & 삐니 채팅
-     ========================================================= */
   const BASE_RATES = { 6: 4.0, 12: 4.5, 24: 5.0, 36: 5.5, 48: 6.0, 60: 6.5 };
 
   function renderDepositCalc() {
@@ -1882,7 +1864,7 @@
       return "점선 패턴 잠금은 최초 2회 연속 그리기로 설정하고, 이후 잠금 해제는 1회 그리기로 진행되며 완료 후 자동 초기화됩니다. 분실 시 5일 재발급 절차가 적용됩니다.";
     }
     if (s.includes("안면") || s.includes("목소리") || s.includes("음성") || s.includes("6단계")) {
-      return "안면 인식 시작하기 버튼을 누르면 맑은 음성 안내가 재생되고 정면·좌측·우측·상단·하단·신분증(운전면허증 우선·주민등록증 차선) 6단계 인증이 시작됩니다.";
+      return "안면 인식 시작하기 버튼을 누르면 맑은 음성 안내가 재생되고 정면·우측·좌측·상단·하단·미소 및 신분증(운전면허증 우선·주민등록증 차선) 6단계 인증이 시작됩니다.";
     }
     if (s.includes("넥서스") || s.includes("404") || s.includes("뱅크")) {
       return "HK-NEXUS와 HK-BANK 연결 시 404가 발생하지 않도록 안전 허브와 링크를 연결해 두었습니다.";
@@ -1905,9 +1887,6 @@
     }, 160);
   });
 
-  /* =========================================================
-     7. 백서 100선 · FAQ 20선 · 60개국어 · 드로어 · 넥서스 모달
-     ========================================================= */
   const wpTopics = [
     "비전과 사명", "열린 금융 철학", "UBI 30% 배분 모델", "HK홀딩스 전략 인수", "저수지 준비금 구조",
     "5×2 분산 네트워크", "6대 뱅킹 서비스", "6~60개월 예치 우대", "+2%p 금리 산정 원리", "중도해지 2% 수수료 규칙",
@@ -1938,7 +1917,7 @@
     "중도해지 시 규정이 있나요? → 중도해지 시 2% 수수료 규칙이 적용됩니다.",
     "순이익은 어떻게 배분되나요? → 30%는 UBI 기본소득, 30%는 HK홀딩스 인수·재원 및 구호 지원에 활용됩니다.",
     "안면 인식 시작하기 버튼을 누르면 음성이 나오나요? → 네, 맑은 음성 안내와 함께 1~6단계 포즈 인증이 시작됩니다.",
-    "6단계 인증에는 무엇이 포함되나요? → 정면, 좌측, 우측, 상단, 하단 시선과 신분증(운전면허증 우선·주민등록증 차선) 확인 6단계입니다.",
+    "6단계 인증에는 무엇이 포함되나요? → 정면, 우측, 좌측, 상단, 하단(각 3초)과 미소 및 신분증(운전면허증 우선·주민등록증 차선) 확인 6단계입니다.",
     "점선 패턴은 몇 번 그리나요? → 최초 등록 시 2회 연속 그리며, 이후 잠금 해제는 1회 그리기로 진행됩니다.",
     "패턴 인증이 끝나면 어떻게 되나요? → 완료 후 입력 경로가 자동으로 초기화됩니다.",
     "패턴을 분실하면 어떻게 하나요? → 분실 시 5일 재발급 절차를 통해 안전하게 재설정합니다.",
@@ -1987,7 +1966,6 @@
       .join("");
   }
 
-  /* Drawer & Nexus Modal */
   const drawer = document.getElementById("drawer");
   const backdrop = document.getElementById("drawerBackdrop");
   function openDrawer() { drawer.classList.add("open"); backdrop.classList.add("open"); }
@@ -2031,7 +2009,6 @@
     window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
   }
 
-  /* Boot */
   populateLanguages();
   applyLanguage("ko");
   renderBanking6();
@@ -2044,4 +2021,3 @@
 </script>
 </body>
 </html>
-
