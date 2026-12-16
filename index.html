@@ -321,9 +321,10 @@
   }
 
   .dash-sub {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--muted);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
+    word-break: break-all;
   }
 
   .split-grid {
@@ -436,7 +437,6 @@
     place-items: center;
     font-size: 18px;
     font-weight: 900;
-    color: #070913;
     flex-shrink: 0;
   }
 
@@ -993,7 +993,10 @@
         <span class="tag gold">REF: ljw2358</span>
       </div>
       <div class="dash-val" id="totalAssetVal">128,450.00 HK-WB</div>
-      <div class="dash-sub">RESERVE · UBI POOL CONNECTED · support@hkwb.world</div>
+      <div class="dash-sub">
+        UBI: GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X<br />
+        RESERVE: GBDZQSKO6I5VH5KUUEXQAQWPBHPEJVISH4N2K2AQERDKQYMPRKLNSVFQ
+      </div>
 
       <div class="split-grid">
         <div class="split-card">
@@ -1044,7 +1047,7 @@
   <section class="two-col">
     <div class="panel" id="facePanel">
       <div class="panel-title" data-i18n="facePanelTitle">6단계 안면 인식 &amp; 신분증 인증 (음성 지원)</div>
-      <div class="panel-sub" data-i18n="facePanelSub">안면 인식 시작하기 버튼을 누르면 맑은 TTS 음성 안내와 함께 1~6단계 포즈 인증이 시작됩니다.</div>
+      <div class="panel-sub" data-i18n="facePanelSub">안면 인식 시작하기 버튼을 누르면 맑은 TTS 음성 안내와 함께 1~6단계 포즈 인증(운전면허증 우선·주민등록증 차선)이 시작됩니다.</div>
 
       <div class="voice-bar">
         <span class="voice-status" id="voiceStatus">🔊 맑은 음성 안내 준비됨 · 안면 인식 시작하기를 눌러주세요</span>
@@ -1066,7 +1069,7 @@
             '안면 인식 시작하기'를 누르거나 1~6단계 포즈를 선택하세요.
           </div>
           <div style="font-size:12px; color:var(--muted);" id="currentPoseSub">
-            음성 출력이 어려운 환경에서도 화면 안내 및 단계 확인으로 즉시 진행됩니다.
+            신분증 확인은 운전면허증 우선, 주민등록증 차선으로 안내됩니다.
           </div>
         </div>
         <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
@@ -1105,7 +1108,7 @@
       <!-- HKWB / HK-BANK / HK-NEXUS Ecosystem Links -->
       <div class="panel" style="padding:16px;">
         <div class="panel-title" style="margin-bottom:4px;">HKWB · HK-BANK · HK-NEXUS 연결</div>
-        <div class="panel-sub" style="margin-bottom:10px;">HK-BANK 및 HK-NEXUS 연동 시 404 오류가 나지 않도록 안전 연결 및 넥서스 허브를 제공합니다.</div>
+        <div class="panel-sub" style="margin-bottom:10px;">HK-BANK 및 HK-NEXUS 연결 시 404 오류가 나지 않도록 안전 연결 및 넥서스 허브를 제공합니다.</div>
         <div class="eco-bar" style="margin-top:0;">
           <a class="eco-card" href="https://ljw2358.github.io/HKWB" target="_blank" rel="noopener">
             <div>
@@ -1352,7 +1355,7 @@
       secAuth: "6단계 안면·신분증 음성 인증 & 보안 잠금",
       secAuthDesc: "안면 인식 시작하기 버튼을 누르면 맑은 음성 안내가 재생됩니다.",
       facePanelTitle: "6단계 안면 인식 & 신분증 인증 (음성 지원)",
-      facePanelSub: "안면 인식 시작하기 버튼을 누르면 맑은 TTS 음성 안내와 함께 1~6단계 포즈 인증이 시작됩니다.",
+      facePanelSub: "안면 인식 시작하기 버튼을 누르면 맑은 TTS 음성 안내와 함께 1~6단계 포즈 인증(운전면허증 우선·주민등록증 차선)이 시작됩니다.",
       accPatternTitle: "✦ 점선 패턴 잠금 아코디언 (초기 2회 · 이후 1회 · 분실 5일)",
       secFinChat: "예치 시뮬레이터 (+2%p 우대) & ASI 상담원 '삐니'",
       secFinChatDesc: "6~60개월 기간별 수익 계산과 실시간 질의응답",
@@ -1439,12 +1442,12 @@
      2. 6대 뱅킹 서비스 (전용 로고 + 고유 컬러)
      ========================================================= */
   const BANKING_6 = [
-    { mark: "송", name: "즉시 송금", sub: "글로벌·국내 지갑/계좌 전송", color: "#f6c453", textDark: true },
-    { mark: "입", name: "입금 · 수령", sub: "준비금 및 멀티자산 입금", color: "#10b981", textDark: true },
-    { mark: "출", name: "출금 · 정산", sub: "실시간 출금 및 유동성 정산", color: "#22d3ee", textDark: true },
-    { mark: "정", name: "정기 예치 (+2%p)", sub: "6~60개월 우대 이율 적용", color: "#8b5cf6", textDark: false },
-    { mark: "적", name: "적립 · UBI 풀", sub: "지속 적립 및 30% UBI 연계", color: "#ec4899", textDark: false },
-    { mark: "대", name: "신용 · 한도", sub: "투명 신용 한도 및 대출 안내", color: "#f97316", textDark: true }
+    { mark: "송", name: "송금", sub: "글로벌·국내 즉시 송금", color: "#f6c453", textDark: true },
+    { mark: "입", name: "입금", sub: "준비금 및 멀티자산 입금", color: "#10b981", textDark: true },
+    { mark: "출", name: "출금", sub: "실시간 출금 및 정산", color: "#22d3ee", textDark: true },
+    { mark: "예", name: "정기예치", sub: "6~60개월 +2%p 우대 이율", color: "#8b5cf6", textDark: false },
+    { mark: "적", name: "적립식", sub: "꾸준한 적립 및 UBI 연계", color: "#ec4899", textDark: false },
+    { mark: "대", name: "대출·신용", sub: "투명 한도 및 신용 안내", color: "#f97316", textDark: true }
   ];
 
   function renderBanking6() {
@@ -1498,38 +1501,38 @@
     {
       step: 1,
       title: "정면 응시",
-      guideKo: "1단계 정면 응시입니다. 카메라 정면을 바라보고 눈을 한 번 깜빡여 주세요.",
-      guideEn: "Step 1: Look straight into the camera and blink once."
+      guideKo: "1단계 정면 응시입니다. 카메라 정면을 바라보고 약 3초간 유지해 주세요.",
+      guideEn: "Step 1: Look straight into the camera for about 3 seconds."
     },
     {
       step: 2,
       title: "좌측 회전",
-      guideKo: "2단계 좌측 회전입니다. 얼굴을 왼쪽으로 약 30도 돌려 주세요.",
-      guideEn: "Step 2: Turn your head about 30 degrees to the left."
+      guideKo: "2단계 좌측 회전입니다. 얼굴을 왼쪽으로 약 30도 돌리고 3초간 유지해 주세요.",
+      guideEn: "Step 2: Turn your head left about 30 degrees for 3 seconds."
     },
     {
       step: 3,
       title: "우측 회전",
-      guideKo: "3단계 우측 회전입니다. 얼굴을 오른쪽으로 약 30도 돌려 주세요.",
-      guideEn: "Step 3: Turn your head about 30 degrees to the right."
+      guideKo: "3단계 우측 회전입니다. 얼굴을 오른쪽으로 약 30도 돌리고 3초간 유지해 주세요.",
+      guideEn: "Step 3: Turn your head right about 30 degrees for 3 seconds."
     },
     {
       step: 4,
       title: "상단 시선",
-      guideKo: "4단계 상단 시선입니다. 턱을 살짝 낮추고 위쪽을 바라봐 주세요.",
-      guideEn: "Step 4: Lower your chin slightly and look upward."
+      guideKo: "4단계 상단 시선입니다. 위쪽을 바라보고 3초간 유지해 주세요.",
+      guideEn: "Step 4: Look upward for 3 seconds."
     },
     {
       step: 5,
       title: "하단 시선",
-      guideKo: "5단계 하단 시선입니다. 고개를 살짝 들고 아래쪽을 바라봐 주세요.",
-      guideEn: "Step 5: Tilt up slightly and look downward."
+      guideKo: "5단계 하단 시선입니다. 아래쪽을 바라보고 3초간 유지해 주세요.",
+      guideEn: "Step 5: Look downward for 3 seconds."
     },
     {
       step: 6,
       title: "신분증 확인",
-      guideKo: "6단계 신분증 확인입니다. 신분증을 얼굴 옆에 위치시켜 촬영을 완료해 주세요.",
-      guideEn: "Step 6: Hold your ID beside your face to complete verification."
+      guideKo: "6단계 신분증 확인입니다. 운전면허증 우선, 차선으로 주민등록증을 맞춰 촬영해 주세요.",
+      guideEn: "Step 6: Present your driver's license first, or national ID card as secondary."
     }
   ];
 
@@ -1870,7 +1873,7 @@
   function replyPinni(q) {
     const s = q.toLowerCase();
     if (s.includes("6대") || s.includes("뱅킹") || s.includes("로고")) {
-      return "6대 뱅킹 서비스는 즉시 송금, 입금·수령, 출금·정산, 정기 예치(+2%p), 적립·UBI 풀, 신용·한도로 구성되어 있으며 각각 고유 로고와 컬러를 적용했습니다.";
+      return "6대 뱅킹 서비스는 송금, 입금, 출금, 정기예치(+2%p), 적립식, 대출·신용으로 구성되어 있으며 각각 고유 로고와 컬러를 적용했습니다.";
     }
     if (s.includes("이자") || s.includes("예치") || s.includes("금리")) {
       return "HKWB 예치는 6~60개월 기간별로 HK-BANK 기본 금리에 +2%p 우대 이율을 적용하며, 중도해지 시 2% 수수료 규칙이 적용됩니다.";
@@ -1879,7 +1882,7 @@
       return "점선 패턴 잠금은 최초 2회 연속 그리기로 설정하고, 이후 잠금 해제는 1회 그리기로 진행되며 완료 후 자동 초기화됩니다. 분실 시 5일 재발급 절차가 적용됩니다.";
     }
     if (s.includes("안면") || s.includes("목소리") || s.includes("음성") || s.includes("6단계")) {
-      return "안면 인식 시작하기 버튼을 누르면 맑은 음성 안내가 재생되고 정면·좌측·우측·상단·하단·신분증 6단계 포즈 인증이 진행됩니다.";
+      return "안면 인식 시작하기 버튼을 누르면 맑은 음성 안내가 재생되고 정면·좌측·우측·상단·하단·신분증(운전면허증 우선·주민등록증 차선) 6단계 인증이 시작됩니다.";
     }
     if (s.includes("넥서스") || s.includes("404") || s.includes("뱅크")) {
       return "HK-NEXUS와 HK-BANK 연결 시 404가 발생하지 않도록 안전 허브와 링크를 연결해 두었습니다.";
@@ -1930,12 +1933,12 @@
 
   const faqs = [
     "HKWB는 어떤 플랫폼인가요? → 기회가 모두에게 흐르는 열린 Web3 디지털 뱅킹 플랫폼입니다.",
-    "6대 뱅킹 서비스에는 무엇이 있나요? → 즉시 송금, 입금·수령, 출금·정산, 정기 예치(+2%p), 적립·UBI 풀, 신용·한도입니다.",
+    "6대 뱅킹 서비스에는 무엇이 있나요? → 송금, 입금, 출금, 정기예치(+2%p), 적립식, 대출·신용입니다.",
     "예치 이율은 어떻게 되나요? → 6~60개월 기간별로 HK-BANK 기본 금리에 +2%p 우대 이율이 적용됩니다.",
     "중도해지 시 규정이 있나요? → 중도해지 시 2% 수수료 규칙이 적용됩니다.",
     "순이익은 어떻게 배분되나요? → 30%는 UBI 기본소득, 30%는 HK홀딩스 인수·재원 및 구호 지원에 활용됩니다.",
     "안면 인식 시작하기 버튼을 누르면 음성이 나오나요? → 네, 맑은 음성 안내와 함께 1~6단계 포즈 인증이 시작됩니다.",
-    "6단계 인증에는 무엇이 포함되나요? → 정면, 좌측, 우측, 상단, 하단 시선과 신분증 확인 6단계입니다.",
+    "6단계 인증에는 무엇이 포함되나요? → 정면, 좌측, 우측, 상단, 하단 시선과 신분증(운전면허증 우선·주민등록증 차선) 확인 6단계입니다.",
     "점선 패턴은 몇 번 그리나요? → 최초 등록 시 2회 연속 그리며, 이후 잠금 해제는 1회 그리기로 진행됩니다.",
     "패턴 인증이 끝나면 어떻게 되나요? → 완료 후 입력 경로가 자동으로 초기화됩니다.",
     "패턴을 분실하면 어떻게 하나요? → 분실 시 5일 재발급 절차를 통해 안전하게 재설정합니다.",
