@@ -6,16 +6,17 @@
   <title>HK-BANK | 기회가 모두에게 흐르는 열린 금융 HK은행</title>
   <style>
     :root {
-      --bg-dark: #090714;
-      --bg-panel: #140f2b;
-      --bg-card: rgba(26, 19, 58, 0.92);
-      --border-glow: rgba(255, 211, 105, 0.28);
+      --bg-dark: #070512;
+      --bg-panel: #130d2b;
+      --bg-card: rgba(24, 17, 56, 0.9);
+      --border-gold: rgba(255, 211, 105, 0.36);
+      --border-purple: rgba(164, 118, 255, 0.35);
       --gold: #ffd369;
+      --gold-soft: #fff0b8;
       --purple: #9d6bff;
       --cyan: #5ce1e6;
-      --text-main: #f7f5ff;
-      --text-sub: #b8b0d8;
-      --danger: #ff6b8b;
+      --text-main: #f8f6ff;
+      --text-sub: #c0b7e0;
       --success: #53e2a8;
     }
 
@@ -28,12 +29,14 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(157, 107, 255, 0.22), transparent 42%),
-        radial-gradient(circle at 85% 15%, rgba(255, 211, 105, 0.16), transparent 38%),
+        radial-gradient(circle at 12% 8%, rgba(157, 107, 255, 0.28), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(255, 211, 105, 0.2), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(92, 225, 230, 0.12), transparent 48%),
         var(--bg-dark);
       color: var(--text-main);
       line-height: 1.55;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     a {
@@ -41,7 +44,7 @@
       text-decoration: none;
     }
 
-    button, input, select, textarea {
+    button, input, select {
       font-family: inherit;
       color: var(--text-main);
     }
@@ -54,35 +57,38 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      background: rgba(11, 8, 24, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-glow);
+      gap: 14px;
+      padding: 12px 24px;
+      background: rgba(9, 6, 20, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
     }
 
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
+      flex: 0 0 auto;
     }
 
     .hamburger-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border-glow);
-      background: var(--bg-panel);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(145deg, rgba(157, 107, 255, 0.25), rgba(20, 14, 46, 0.95));
       font-size: 20px;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-weight: 800;
-      font-size: 16px;
-      background: linear-gradient(90deg, var(--gold), #fff0b8, var(--cyan));
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft), var(--cyan));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       white-space: nowrap;
@@ -91,205 +97,272 @@
     .top-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 10px;
+      min-width: 0;
+      flex: 0 1 auto;
     }
 
     .lang-select {
-      max-width: 148px;
-      padding: 7px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border-glow);
+      width: 170px;
+      max-width: 42vw;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border-purple);
       background: var(--bg-panel);
       font-size: 12px;
       cursor: pointer;
     }
 
     .mini-btn {
-      padding: 7px 11px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 211, 105, 0.45);
-      background: linear-gradient(135deg, rgba(157, 107, 255, 0.35), rgba(255, 211, 105, 0.2));
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 211, 105, 0.55);
+      background: linear-gradient(135deg, rgba(157, 107, 255, 0.38), rgba(255, 211, 105, 0.22));
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* 메인 컨테이너 */
     .container {
-      max-width: 980px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 28px 24px 72px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 24px;
     }
 
     .hero {
-      padding: 22px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(157, 107, 255, 0.22), rgba(20, 15, 43, 0.95) 55%, rgba(255, 211, 105, 0.14));
-      border: 1px solid var(--border-glow);
+      position: relative;
+      padding: 34px 32px;
+      border-radius: 24px;
+      background:
+        linear-gradient(125deg, rgba(157, 107, 255, 0.28), rgba(19, 13, 43, 0.96) 48%, rgba(255, 211, 105, 0.2));
+      border: 1px solid var(--border-gold);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.5),
+        inset 0 0 36px rgba(157, 107, 255, 0.14);
     }
 
     .hero-badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: rgba(255, 211, 105, 0.16);
-      border: 1px solid rgba(255, 211, 105, 0.4);
+      border: 1px solid rgba(255, 211, 105, 0.45);
       color: var(--gold);
       font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 8px;
+      font-weight: 800;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
-      font-size: 26px;
+      font-size: clamp(28px, 4vw, 44px);
       font-weight: 900;
       letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, var(--gold-soft), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero-slogan {
-      margin-top: 6px;
-      font-size: 15px;
+      margin-top: 8px;
+      font-size: clamp(15px, 2vw, 20px);
       color: var(--cyan);
       font-weight: 700;
     }
 
+    /* 계좌 요약: 데스크톱 3열, 모바일 위 2개 + 아래 1개 */
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      border-radius: 16px;
-      padding: 18px;
+      border: 1px solid var(--border-purple);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
     }
 
     .card-title {
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 19px;
+      font-weight: 900;
       color: var(--gold);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .stat-label {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-sub);
     }
 
     .stat-val {
-      font-size: 20px;
-      font-weight: 800;
-      margin-top: 4px;
+      font-size: 24px;
+      font-weight: 900;
+      margin-top: 6px;
+      color: var(--gold-soft);
     }
 
-    /* 6대 핵심 뱅킹 그리드 */
-    .service-grid {
+    /* 6대 핵심 뱅킹: 데스크톱 한 줄 6열, 모바일 2x3 */
+    .service-edge-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .service-btn {
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(157, 107, 255, 0.35);
-      background: rgba(15, 11, 33, 0.85);
-      text-align: left;
+      padding: 14px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 211, 105, 0.25);
+      background: linear-gradient(160deg, rgba(35, 24, 78, 0.9), rgba(13, 9, 31, 0.95));
+      text-align: center;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .service-btn.active, .service-btn:hover {
       border-color: var(--gold);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 211, 105, 0.22);
     }
 
     .service-btn strong {
       display: block;
       font-size: 14px;
-      color: var(--text-main);
+      font-weight: 800;
+      color: var(--gold-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .service-btn span {
+      display: block;
+      margin-top: 3px;
       font-size: 11px;
       color: var(--text-sub);
     }
 
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .brand-title {
+        font-size: 15px;
+      }
+      .lang-select {
+        width: 118px;
+        font-size: 11px;
+        padding: 7px 6px;
+      }
+      .mini-btn {
+        padding: 7px 9px;
+        font-size: 11px;
+      }
+      .container {
+        padding: 18px 14px 56px;
+        gap: 16px;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .stats-row .card:last-child {
+        grid-column: 1 / -1;
+      }
+      .stat-val {
+        font-size: 18px;
+      }
+      .service-edge-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
     }
 
     .field label {
       display: block;
       font-size: 12px;
       color: var(--text-sub);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      font-weight: 700;
     }
 
     .field input {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(9, 7, 20, 0.8);
-      font-size: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 6, 18, 0.85);
+      font-size: 15px;
     }
 
     .action-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
     }
 
     .btn-primary {
-      padding: 11px 16px;
+      padding: 12px 20px;
       border-radius: 12px;
       border: none;
       background: linear-gradient(135deg, var(--gold), #ffb347);
-      color: #161028;
-      font-weight: 800;
+      color: #150e28;
+      font-weight: 900;
       font-size: 14px;
       cursor: pointer;
     }
 
     .btn-secondary {
-      padding: 11px 16px;
+      padding: 12px 18px;
       border-radius: 12px;
-      border: 1px solid var(--border-glow);
-      background: rgba(157, 107, 255, 0.2);
-      font-weight: 700;
+      border: 1px solid var(--border-gold);
+      background: rgba(157, 107, 255, 0.25);
+      font-weight: 800;
       font-size: 14px;
       cursor: pointer;
     }
 
     .status-box {
-      margin-top: 12px;
-      padding: 12px 14px;
+      margin-top: 14px;
+      padding: 14px 16px;
       border-radius: 12px;
-      background: rgba(9, 7, 20, 0.75);
-      border-left: 3px solid var(--cyan);
+      background: rgba(8, 6, 18, 0.82);
+      border-left: 4px solid var(--cyan);
       font-size: 13px;
       color: var(--text-main);
     }
 
-    /* 넓게 배치된 ASI 고객센터 삐니 */
+    /* 금리 정책 안내 바로 위: 넓게 배치된 ASI 고객센터 삐니 */
     .asi-large-card {
-      padding: 22px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(157, 107, 255, 0.25), rgba(22, 16, 48, 0.96));
-      border: 1px solid rgba(255, 211, 105, 0.45);
+      padding: 28px;
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, rgba(157, 107, 255, 0.26), rgba(20, 14, 46, 0.96) 55%, rgba(255, 211, 105, 0.14));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
 
     .asi-header {
@@ -297,63 +370,64 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .asi-chat-log {
-      max-height: 200px;
+      min-height: 150px;
+      max-height: 240px;
       overflow-y: auto;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(8, 6, 18, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(7, 5, 16, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       font-size: 13px;
     }
 
     .msg-bot {
       align-self: flex-start;
-      background: rgba(157, 107, 255, 0.22);
-      padding: 8px 12px;
-      border-radius: 10px;
+      background: rgba(157, 107, 255, 0.24);
+      padding: 10px 14px;
+      border-radius: 12px;
       max-width: 88%;
     }
 
     .msg-user {
       align-self: flex-end;
       background: rgba(255, 211, 105, 0.22);
-      padding: 8px 12px;
-      border-radius: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
       max-width: 88%;
     }
 
     .asi-input-row {
       display: flex;
-      gap: 8px;
+      gap: 10px;
     }
 
     .asi-input-row input {
       flex: 1;
-      padding: 11px 13px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(9, 7, 20, 0.85);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(8, 6, 18, 0.88);
     }
 
-    /* 유튜브 & 틱톡 한 줄 바 */
+    /* ASI 고객센터 밑 · 금리 정책 위: 유튜브 & 틱톡 한 줄 바 */
     .social-one-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(20, 15, 43, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 14px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      background: rgba(22, 16, 50, 0.92);
+      border: 1px solid rgba(255, 211, 105, 0.28);
       font-size: 13px;
       white-space: nowrap;
       overflow-x: auto;
@@ -368,49 +442,49 @@
 
     .social-links a {
       color: var(--gold);
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    /* 금리 정책 안내 */
+    /* 금리 정책 표 */
     .rate-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 8px;
+      font-size: 14px;
+      margin-top: 12px;
     }
 
     .rate-table th, .rate-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       text-align: left;
     }
 
     .rate-table th {
       color: var(--gold);
+      font-weight: 800;
     }
 
-    /* 생태계 하단 링크 */
     .eco-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
     }
 
     .eco-link {
-      padding: 14px;
-      border-radius: 12px;
-      background: rgba(20, 15, 43, 0.9);
-      border: 1px solid var(--border-glow);
-      font-weight: 700;
-      font-size: 13px;
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(157, 107, 255, 0.18), rgba(20, 14, 46, 0.94));
+      border: 1px solid var(--border-gold);
+      font-weight: 800;
+      font-size: 14px;
       text-align: center;
     }
 
-    /* 햄버거 드로어 */
+    /* 햄버거 메뉴 드로어 */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.68);
       z-index: 60;
       display: none;
     }
@@ -420,12 +494,12 @@
     }
 
     .drawer-panel {
-      width: min(440px, 92vw);
+      width: min(460px, 92vw);
       height: 100%;
-      background: #110c26;
-      border-right: 1px solid var(--border-glow);
+      background: #110b26;
+      border-right: 1px solid var(--border-gold);
       overflow-y: auto;
-      padding: 18px 16px 48px;
+      padding: 20px 18px 54px;
     }
 
     .drawer-head {
@@ -433,21 +507,21 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     details.menu-acc {
-      margin-bottom: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      background: rgba(25, 18, 54, 0.85);
-      padding: 10px 12px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      background: rgba(25, 18, 56, 0.88);
+      padding: 12px 14px;
     }
 
     details.menu-acc summary {
       cursor: pointer;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 14px;
       color: var(--gold);
     }
@@ -456,22 +530,22 @@
       margin-top: 10px;
       font-size: 12px;
       color: var(--text-sub);
-      max-height: 260px;
+      max-height: 280px;
       overflow-y: auto;
     }
 
     .acc-list {
-      padding-left: 16px;
+      padding-left: 18px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     /* 패턴 잠금 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       z-index: 80;
       display: none;
       align-items: center;
@@ -484,28 +558,29 @@
     }
 
     .modal-box {
-      width: min(380px, 100%);
-      background: #150f2e;
+      width: min(390px, 100%);
+      background: #150e2e;
       border: 1px solid var(--gold);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 20px;
+      padding: 22px;
       text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .pattern-grid {
       display: grid;
-      grid-template-columns: repeat(3, 68px);
+      grid-template-columns: repeat(3, 70px);
       gap: 16px;
       justify-content: center;
       margin: 16px auto;
     }
 
     .dot-btn {
-      width: 68px;
-      height: 68px;
+      width: 70px;
+      height: 70px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.28);
-      background: rgba(9, 7, 20, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      background: rgba(8, 6, 18, 0.92);
       font-weight: 800;
       font-size: 15px;
       cursor: pointer;
@@ -515,27 +590,27 @@
     .dot-btn.selected {
       background: linear-gradient(135deg, var(--gold), var(--purple));
       color: #100b20;
-      border-color: #fff;
+      border-color: #ffffff;
     }
 
     .pattern-seq {
       min-height: 22px;
       font-size: 13px;
       color: var(--cyan);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      font-weight: 700;
     }
 
     footer {
       text-align: center;
-      padding: 20px 16px 36px;
+      padding: 22px 16px 40px;
       font-size: 12px;
       color: var(--text-sub);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
   </style>
 </head>
 <body>
-  <!-- 상단 바 -->
   <header class="topbar">
     <div class="brand-left">
       <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="메뉴 열기">☰</button>
@@ -548,14 +623,12 @@
   </header>
 
   <main class="container">
-    <!-- 히어로 배너 -->
     <section class="hero">
-      <div class="hero-badge" data-i18n="badgeText">HK 그룹 · HK홀딩스 오픈 뱅킹</div>
+      <div class="hero-badge" data-i18n="badgeText">HK 그룹 · HK홀딩스 글로벌 오픈 뱅킹</div>
       <h1 data-i18n="heroTitle">HK-BANK</h1>
       <p class="hero-slogan" data-i18n="sloganText">기회가 모두에게 흐르는 열린 금융 HK은행</p>
     </section>
 
-    <!-- 핵심 계좌 및 UBI 현황 -->
     <section class="stats-row">
       <div class="card">
         <div class="stat-label" data-i18n="balanceLabel">보통예금 잔액</div>
@@ -571,14 +644,13 @@
       </div>
     </section>
 
-    <!-- 6대 핵심 뱅킹 서비스 & 실명확인 + 패턴잠금 이체 -->
     <section class="card" id="bankingSection">
       <h2 class="card-title" data-i18n="coreBankingTitle">6대 핵심 뱅킹 서비스 (송금 · 예금 · 출금 · 정기예금 · 적금 · 대출)</h2>
 
-      <div class="service-grid" id="serviceGrid">
+      <div class="service-edge-row" id="serviceGrid">
         <button type="button" class="service-btn active" data-service="remittance">
           <strong data-i18n="srvRemittance">1. 송금/입금</strong>
-          <span data-i18n="srvRemittanceDesc">금액·수취인 입력 후 실명확인·패턴</span>
+          <span data-i18n="srvRemittanceDesc">실명확인·패턴</span>
         </button>
         <button type="button" class="service-btn" data-service="deposit">
           <strong data-i18n="srvDeposit">2. 예금</strong>
@@ -590,15 +662,15 @@
         </button>
         <button type="button" class="service-btn" data-service="timeDeposit">
           <strong data-i18n="srvTimeDeposit">4. 정기예금</strong>
-          <span data-i18n="srvTimeDepositDesc">기간별 기준금리 예치</span>
+          <span data-i18n="srvTimeDepositDesc">기간별 기준금리</span>
         </button>
         <button type="button" class="service-btn" data-service="installment">
           <strong data-i18n="srvInstallment">5. 적금</strong>
-          <span data-i18n="srvInstallmentDesc">정기 적립식 저축</span>
+          <span data-i18n="srvInstallmentDesc">정기 적립 저축</span>
         </button>
         <button type="button" class="service-btn" data-service="loan">
           <strong data-i18n="srvLoan">6. 대출</strong>
-          <span data-i18n="srvLoanDesc">신용·한도 조회 및 신청</span>
+          <span data-i18n="srvLoanDesc">신용·한도 조회</span>
         </button>
       </div>
 
@@ -623,33 +695,32 @@
       </div>
     </section>
 
-    <!-- 금리 정책 안내 바로 위에 넓게 배치된 ASI 고객센터 삐니 -->
     <section class="asi-large-card" id="asiCenter">
       <div class="asi-header">
         <div>
           <h2 class="card-title" style="margin-bottom: 4px;" data-i18n="asiTitle">ASI 고객센터 · 삐니 (24시간 지능형 상담)</h2>
           <p style="font-size: 13px; color: var(--text-sub);" data-i18n="asiSub">
-            송금·패턴·금리·UBI·MiCA/CLARITY 법제·HKWB/HK-NEXUS 연동을 즉시 안내합니다.
+            송금·실명확인·패턴잠금(최초 2회, 이후 1회)·금리표·UBI·MiCA/CLARITY·백서 50선·FAQ 20선을 즉시 안내합니다.
           </p>
         </div>
-        <span style="font-size: 12px; color: var(--success); font-weight: 700;">● ONLINE · support@hkwb.world</span>
+        <span style="font-size: 12px; color: var(--success); font-weight: 800;">● ONLINE · support@hkwb.world</span>
       </div>
 
       <div class="asi-chat-log" id="asiChatLog">
         <div class="msg-bot">
-          안녕하세요, 혜공 형님! HK-BANK ASI 고객센터 <strong>삐니</strong>예요. 1,000원 송금·실명확인·패턴 잠금(최초 2회, 이후 1회)이나 금리·백서·법제 안내가 필요하시면 바로 말씀해 주세요.
+          혜공 형님, 반가워요! HK-BANK ASI 고객센터 <strong>삐니</strong>예요. 1,000원 송금과 실명 확인 후 패턴 잠금(첫 번째 2회 등록, 다음부터 1회 인증)이나 금리표·법제·백서·FAQ 안내가 필요하시면 언제든 말씀해 주세요.
         </div>
       </div>
 
       <div class="asi-input-row">
-        <input type="text" id="asiInput" placeholder="삐니에게 궁금한 점을 입력하세요 (예: 패턴 등록, 금리, 백서, 법제)" />
+        <input type="text" id="asiInput" placeholder="삐니에게 질문하세요 (예: 패턴, 금리표, 백서, FAQ, 법제)" />
         <button type="button" class="btn-primary" id="asiSendBtn" data-i18n="sendBtn">전송</button>
       </div>
     </section>
 
-    <!-- 유튜브 & 틱톡 한 줄 -->
-    <div class="social-one-line" aria-label="공식 영상 채널">
-      <span data-i18n="socialLabel">공식 채널</span>
+    <!-- ASI 고객센터 바로 아래 · 금리 정책 안내 바로 위: 유튜브 & 틱톡 한 줄 바 -->
+    <div class="social-one-line" id="socialChannelBar" aria-label="공식 영상 채널">
+      <span data-i18n="socialLabel">공식 영상 채널</span>
       <div class="social-links">
         <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">YouTube (@Hyekong2026)</a>
         <span>|</span>
@@ -657,31 +728,30 @@
       </div>
     </div>
 
-    <!-- 금리 정책 안내 -->
     <section class="card" id="ratePolicySection">
-      <h2 class="card-title" data-i18n="rateTitle">금리 정책 안내 (HK-BANK 기준금리 &amp; HKWB +2%p 비교)</h2>
+      <h2 class="card-title" data-i18n="rateTitle">기간별 예치 이율 안내 (기본 구상 이율 &amp; +2% 상향 반영 이율)</h2>
       <p style="font-size: 13px; color: var(--text-sub);" data-i18n="rateDesc">
-        HK-BANK는 안정적인 기준금리를 적용하며, Web3 연동 플랫폼 HKWB는 동일 기간 기준 +2%p 우대 이율이 적용됩니다. (중도 해지 시 약정 이율 일부 조정 및 2% 수수료 기준 적용)
+        기간별 기본 구상 이율과 +2% 상향 반영 이율 기준입니다. (중도 해지 2%)
       </p>
       <table class="rate-table">
         <thead>
           <tr>
             <th data-i18n="colPeriod">예치 기간</th>
-            <th data-i18n="colHkBank">HK-BANK 기준금리</th>
-            <th data-i18n="colHkwb">HKWB (+2%p)</th>
+            <th data-i18n="colBaseRate">기본 구상 이율</th>
+            <th data-i18n="colBoostRate">+2% 상향 반영 이율</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>6개월</td><td>연 3.20%</td><td>연 5.20%</td></tr>
-          <tr><td>12개월</td><td>연 3.80%</td><td>연 5.80%</td></tr>
-          <tr><td>24개월</td><td>연 4.30%</td><td>연 6.30%</td></tr>
-          <tr><td>36개월</td><td>연 4.70%</td><td>연 6.70%</td></tr>
-          <tr><td>60개월</td><td>연 5.20%</td><td>연 7.20%</td></tr>
+          <tr><td><strong>6개월</strong></td><td>4% ~ 7%</td><td>6% ~ 9%</td></tr>
+          <tr><td><strong>1년</strong></td><td>6% ~ 10%</td><td>8% ~ 12%</td></tr>
+          <tr><td><strong>2년</strong></td><td>8% ~ 14%</td><td>10% ~ 16%</td></tr>
+          <tr><td><strong>3년</strong></td><td>10% ~ 18%</td><td>12% ~ 20%</td></tr>
+          <tr><td><strong>5년</strong></td><td>15% ~ 23%</td><td>17% ~ 25%</td></tr>
+          <tr><td><strong>중도 해지</strong></td><td>2%</td><td>2%</td></tr>
         </tbody>
       </table>
     </section>
 
-    <!-- 생태계 이동 링크 -->
     <section class="eco-bar" aria-label="생태계 바로가기">
       <a class="eco-link" href="https://hkwb.world" target="_blank" rel="noopener noreferrer">HKWB (hkwb.world)</a>
       <a class="eco-link" href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer">HK-BANK (ljw2358.github.io/HK-BANK)</a>
@@ -689,7 +759,6 @@
     </section>
   </main>
 
-  <!-- 햄버거 메뉴 (백서 50선, FAQ 20선, 약관, 개인정보, AML/KYC, MiCA·CLARITY·각국 디지털법) -->
   <div class="drawer-backdrop" id="drawerBackdrop">
     <aside class="drawer-panel">
       <div class="drawer-head">
@@ -700,18 +769,18 @@
       <details class="menu-acc" open>
         <summary data-i18n="accLegal">이용약관 · 개인정보처리방침 · AML/KYC</summary>
         <div class="acc-body">
-          <p><strong>[이용약관]</strong> HK-BANK는 회원 계좌 개설, 송금, 예·적금, 대출 안내 및 UBI·사회공헌 배분(UBI 30%, HK홀딩스 및 국제구호 30%) 정책을 투명하게 운영합니다. 모든 거래는 실명 확인 및 패턴 잠금 인증을 거쳐 처리됩니다.</p>
-          <p style="margin-top: 8px;"><strong>[개인정보처리방침]</strong> 실명 확인 정보, 거래 내역, 인증 패턴 해시값은 암호화하여 보호하며 법령상 의무 또는 이용자 동의 없이 제3자에게 제공하지 않습니다. 문의: support@hkwb.world</p>
-          <p style="margin-top: 8px;"><strong>[AML / KYC]</strong> 자금세탁방지(AML) 및 고객확인제도(KYC)에 따라 비정상 고액·빈번 거래를 모니터링하며, 신원 확인 및 합법 자금 출처 확인 절차를 준수합니다.</p>
+          <p><strong>[이용약관]</strong> HK-BANK는 송금, 예금, 출금, 정기예금, 적금, 대출 안내 및 UBI(30%)·HK홀딩스 및 국제구호(30%) 배분 정책을 운영합니다. 모든 거래는 실명 확인 및 패턴 인증 후 실행됩니다.</p>
+          <p style="margin-top: 8px;"><strong>[개인정보처리방침]</strong> 실명 확인 정보, 거래 기록, 패턴 인증 정보는 보호 기준에 따라 안전하게 관리하며 동의 없이 외부에 제공하지 않습니다. 문의: support@hkwb.world</p>
+          <p style="margin-top: 8px;"><strong>[AML / KYC]</strong> 자금세탁방지(AML) 및 고객확인제도(KYC)에 따라 신원 확인과 거래 모니터링 절차를 준수합니다.</p>
         </div>
       </details>
 
       <details class="menu-acc">
         <summary data-i18n="accGlobalLaw">유럽 MiCA · 미국 CLARITY Act · 각국 디지털 법제</summary>
         <div class="acc-body">
-          <p><strong>[유럽연합 MiCA]</strong> 암호자산시장법(MiCA) 프레임워크에 부합하는 투명한 공시, 준비금 관리, 이용자 자산 보호 및 컴플라이언스 기준을 지향합니다.</p>
-          <p style="margin-top: 8px;"><strong>[미국 CLARITY Act 등 디지털 자산 법제]</strong> 디지털 자산의 명확한 분류, 커스터디 기준, 시장 건전성 및 소비자 보호 규정을 반영하여 글로벌 호환성을 높입니다.</p>
-          <p style="margin-top: 8px;"><strong>[각국 디지털 법제 대응]</strong> 대한민국·유럽·북미·아시아 주요 관할권의 전자금융·가상자산·데이터 보호 법제에 맞춰 60개국어 현지화 및 정책 업데이트를 지속 반영합니다.</p>
+          <p><strong>[유럽연합 MiCA]</strong> 암호자산시장법(MiCA) 기준의 공시 투명성, 준비금 관리, 이용자 보호 원칙을 반영합니다.</p>
+          <p style="margin-top: 8px;"><strong>[미국 CLARITY Act 등 디지털 자산 법제]</strong> 디지털 자산 규제 명확화 법제와 시장 건전성·커스터디 기준을 반영합니다.</p>
+          <p style="margin-top: 8px;"><strong>[각국 디지털 법제 대응]</strong> 주요 국가별 전자금융·가상자산·데이터 보호 법제에 맞춘 정책과 60개국어 지원을 제공합니다.</p>
         </div>
       </details>
 
@@ -731,10 +800,9 @@
     </aside>
   </div>
 
-  <!-- 패턴 잠금 모달 (최초 2회 등록, 이후 1회 인증) -->
   <div class="modal-backdrop" id="patternModal">
     <div class="modal-box">
-      <h3 style="color: var(--gold); font-size: 17px;" id="patternModalTitle">패턴 인증</h3>
+      <h3 style="color: var(--gold); font-size: 18px;" id="patternModalTitle">패턴 인증</h3>
       <p style="font-size: 12px; color: var(--text-sub); margin-top: 4px;" id="patternModalDesc">
         점을 순서대로 눌러 패턴을 입력하세요.
       </p>
@@ -766,7 +834,6 @@
 
   <script>
     (function () {
-      // 60개국어 목록 (대표 12개국어 UI 번역 + 60개국어 전체 선택 지원)
       const LANGUAGES_60 = [
         { code: "ko", name: "한국어 (Korean)" },
         { code: "en", name: "English (영어)" },
@@ -834,7 +901,7 @@
         ko: {
           brandName: "HK-BANK",
           resetPattern: "패턴초기화",
-          badgeText: "HK 그룹 · HK홀딩스 오픈 뱅킹",
+          badgeText: "HK 그룹 · HK홀딩스 글로벌 오픈 뱅킹",
           heroTitle: "HK-BANK",
           sloganText: "기회가 모두에게 흐르는 열린 금융 HK은행",
           balanceLabel: "보통예금 잔액",
@@ -842,31 +909,31 @@
           ubiLabel: "UBI(30%) & 홀딩스·구호(30%)",
           coreBankingTitle: "6대 핵심 뱅킹 서비스 (송금 · 예금 · 출금 · 정기예금 · 적금 · 대출)",
           srvRemittance: "1. 송금/입금",
-          srvRemittanceDesc: "금액·수취인 입력 후 실명확인·패턴",
+          srvRemittanceDesc: "실명확인·패턴",
           srvDeposit: "2. 예금",
           srvDepositDesc: "자유입출금 예치",
           srvWithdraw: "3. 출금",
           srvWithdrawDesc: "안전 출금 실행",
           srvTimeDeposit: "4. 정기예금",
-          srvTimeDepositDesc: "기간별 기준금리 예치",
+          srvTimeDepositDesc: "기간별 기준금리",
           srvInstallment: "5. 적금",
-          srvInstallmentDesc: "정기 적립식 저축",
+          srvInstallmentDesc: "정기 적립 저축",
           srvLoan: "6. 대출",
-          srvLoanDesc: "신용·한도 조회 및 신청",
+          srvLoanDesc: "신용·한도 조회",
           amountLabel: "금액 (원)",
           recipientLabel: "수취인 / 계좌 메모",
           realNameBtn: "실명 확인",
           executeBtn: "실행 (패턴 인증)",
           defaultStatus: "1,000원을 입력한 뒤 [실명 확인]을 누르고, [실행 (패턴 인증)]을 누르면 패턴 잠금 화면이 열립니다. (최초 2회 등록, 이후 1회 인증)",
           asiTitle: "ASI 고객센터 · 삐니 (24시간 지능형 상담)",
-          asiSub: "송금·패턴·금리·UBI·MiCA/CLARITY 법제·HKWB/HK-NEXUS 연동을 즉시 안내합니다.",
+          asiSub: "송금·실명확인·패턴잠금(최초 2회, 이후 1회)·금리표·UBI·MiCA/CLARITY·백서 50선·FAQ 20선을 즉시 안내합니다.",
           sendBtn: "전송",
-          socialLabel: "공식 채널",
-          rateTitle: "금리 정책 안내 (HK-BANK 기준금리 & HKWB +2%p 비교)",
-          rateDesc: "HK-BANK는 안정적인 기준금리를 적용하며, Web3 연동 플랫폼 HKWB는 동일 기간 기준 +2%p 우대 이율이 적용됩니다. (중도 해지 시 약정 이율 일부 조정 및 2% 수수료 기준 적용)",
+          socialLabel: "공식 영상 채널",
+          rateTitle: "기간별 예치 이율 안내 (기본 구상 이율 & +2% 상향 반영 이율)",
+          rateDesc: "기간별 기본 구상 이율과 +2% 상향 반영 이율 기준입니다. (중도 해지 2%)",
           colPeriod: "예치 기간",
-          colHkBank: "HK-BANK 기준금리",
-          colHkwb: "HKWB (+2%p)",
+          colBaseRate: "기본 구상 이율",
+          colBoostRate: "+2% 상향 반영 이율",
           menuTitle: "HK-BANK 통합 메뉴",
           accLegal: "이용약관 · 개인정보처리방침 · AML/KYC",
           accGlobalLaw: "유럽 MiCA · 미국 CLARITY Act · 각국 디지털 법제",
@@ -876,187 +943,98 @@
         en: {
           brandName: "HK-BANK",
           resetPattern: "Reset Pattern",
-          badgeText: "HK Group · HK Holdings Open Banking",
+          badgeText: "HK Group · HK Holdings Global Open Banking",
           heroTitle: "HK-BANK",
           sloganText: "Open Banking Where Opportunity Flows to Everyone — HK Bank",
           balanceLabel: "Checking Balance",
           savingsLabel: "Savings & Time Deposits",
           ubiLabel: "UBI (30%) & Holdings/Aid (30%)",
           coreBankingTitle: "6 Core Banking Services (Transfer · Deposit · Withdraw · Time · Savings · Loan)",
-          srvRemittance: "1. Transfer / Deposit",
-          srvRemittanceDesc: "Enter amount & recipient, verify name & pattern",
+          srvRemittance: "1. Transfer/Deposit",
+          srvRemittanceDesc: "ID & Pattern",
           srvDeposit: "2. Deposit",
-          srvDepositDesc: "Flexible account deposit",
+          srvDepositDesc: "Flexible deposit",
           srvWithdraw: "3. Withdraw",
-          srvWithdrawDesc: "Secure withdrawal execution",
+          srvWithdrawDesc: "Secure payout",
           srvTimeDeposit: "4. Time Deposit",
-          srvTimeDepositDesc: "Fixed-term base rate deposit",
+          srvTimeDepositDesc: "Base rate term",
           srvInstallment: "5. Installment",
-          srvInstallmentDesc: "Recurring savings plan",
+          srvInstallmentDesc: "Recurring plan",
           srvLoan: "6. Loan",
-          srvLoanDesc: "Credit limit check & application",
+          srvLoanDesc: "Credit limit",
           amountLabel: "Amount (KRW)",
           recipientLabel: "Recipient / Memo",
           realNameBtn: "Verify Real Name",
           executeBtn: "Execute (Pattern Lock)",
-          defaultStatus: "Enter 1,000 KRW, click [Verify Real Name], then [Execute (Pattern Lock)] to open pattern authentication (2 draws on first setup, 1 draw afterward).",
+          defaultStatus: "Enter 1,000 KRW, click [Verify Real Name], then [Execute (Pattern Lock)] to open pattern authentication (2 draws first time, 1 draw thereafter).",
           asiTitle: "ASI Customer Center · Pinni (24/7 AI Concierge)",
-          asiSub: "Instant guidance on transfers, pattern lock, rates, UBI, MiCA/CLARITY laws, and HKWB/HK-NEXUS.",
+          asiSub: "Instant guidance on transfers, pattern lock (2x first, 1x after), rates, UBI, MiCA/CLARITY laws, 50 whitepaper items, and 20 FAQs.",
           sendBtn: "Send",
           socialLabel: "Official Channels",
-          rateTitle: "Interest Rate Policy (HK-BANK Base vs. HKWB +2%p)",
-          rateDesc: "HK-BANK offers steady base rates while HKWB provides +2%p across matching terms (2% early-termination fee rule applies).",
+          rateTitle: "Term Deposit Rate Guide (Base Plan & +2% Boosted Rate)",
+          rateDesc: "Base plan rates and +2% boosted rates by term (early termination: 2%).",
           colPeriod: "Term",
-          colHkBank: "HK-BANK Base",
-          colHkwb: "HKWB (+2%p)",
+          colBaseRate: "Base Rate",
+          colBoostRate: "+2% Boosted Rate",
           menuTitle: "HK-BANK Menu",
           accLegal: "Terms · Privacy Policy · AML/KYC",
           accGlobalLaw: "EU MiCA · US CLARITY Act · Global Digital Laws",
           accWhitepaper: "50 Whitepaper Highlights",
           accFaq: "20 Frequently Asked Questions (FAQ)"
-        },
-        ja: {
-          brandName: "HK-BANK",
-          resetPattern: "パターン初期化",
-          badgeText: "HKグループ · HKホールディングス オープンバンキング",
-          heroTitle: "HK-BANK",
-          sloganText: "機会がすべての人に流れる開かれた金融 HK銀行",
-          balanceLabel: "普通預金残高",
-          savingsLabel: "積立・定期預金合計",
-          ubiLabel: "UBI(30%) & ホールディングス・支援(30%)",
-          coreBankingTitle: "6大コアバンキング（送金・預金・出金・定期預金・積立・ローン）",
-          srvRemittance: "1. 送金/入金",
-          srvRemittanceDesc: "金額・受取人入力後に実名確認・パターン",
-          srvDeposit: "2. 預金",
-          srvDepositDesc: "自由入出金預け入れ",
-          srvWithdraw: "3. 出金",
-          srvWithdrawDesc: "安全な出金実行",
-          srvTimeDeposit: "4. 定期預金",
-          srvTimeDepositDesc: "期間別基準金利",
-          srvInstallment: "5. 積立預金",
-          srvInstallmentDesc: "定期積立貯蓄",
-          srvLoan: "6. ローン",
-          srvLoanDesc: "限度照会・申込",
-          amountLabel: "金額 (KRW)",
-          recipientLabel: "受取人 / メモ",
-          realNameBtn: "実名確認",
-          executeBtn: "実行 (パターン認証)",
-          defaultStatus: "1,000を入力し「実名確認」後、「実行 (パターン認証)」を押すとパターン画面が開きます（初回2回、以降1回）。",
-          asiTitle: "ASIカスタマーセンター · ピーニー（24時間相談）",
-          asiSub: "送金・パターン・金利・UBI・MiCA/CLARITY法制・HKWB/HK-NEXUS連携を案内します。",
-          sendBtn: "送信",
-          socialLabel: "公式チャンネル",
-          rateTitle: "金利ポリシー案内（HK-BANK基準金利 ＆ HKWB +2%p）",
-          rateDesc: "HK-BANKは基準金利を適用し、HKWBは同期間で+2%pが適用されます（中途解約時は2%手数料基準）。",
-          colPeriod: "期間",
-          colHkBank: "HK-BANK基準",
-          colHkwb: "HKWB (+2%p)",
-          menuTitle: "HK-BANK メニュー",
-          accLegal: "利用規約 · プライバシーポリシー · AML/KYC",
-          accGlobalLaw: "EU MiCA · 米国CLARITY法 · 各国デジタル法制",
-          accWhitepaper: "ホワイトペーパー50選",
-          accFaq: "よくある質問 FAQ 20選"
-        },
-        "zh-CN": {
-          brandName: "HK-BANK",
-          resetPattern: "重置图案",
-          badgeText: "HK集团 · HK控股 开放银行",
-          heroTitle: "HK-BANK",
-          sloganText: "让机会流向每个人的开放金融 HK银行",
-          balanceLabel: "活期账户余额",
-          savingsLabel: "定存与储蓄合计",
-          ubiLabel: "UBI(30%) 与 控股/人道援助(30%)",
-          coreBankingTitle: "六大核心银行业务（转账·存款·取款·定期·储蓄·贷款）",
-          srvRemittance: "1. 转账/入金",
-          srvRemittanceDesc: "输入金额与收款人后实名验证与图案",
-          srvDeposit: "2. 存款",
-          srvDepositDesc: "活期资金存入",
-          srvWithdraw: "3. 取款",
-          srvWithdrawDesc: "安全资金取出",
-          srvTimeDeposit: "4. 定期存款",
-          srvTimeDepositDesc: "按期限基准利率",
-          srvInstallment: "5. 零存整取",
-          srvInstallmentDesc: "定期积累储蓄",
-          srvLoan: "6. 贷款",
-          srvLoanDesc: "额度查询与申请",
-          amountLabel: "金额 (韩元)",
-          recipientLabel: "收款人 / 备注",
-          realNameBtn: "实名确认",
-          executeBtn: "执行 (图案验证)",
-          defaultStatus: "输入1,000后点击【实名确认】，再点击【执行 (图案验证)】即可打开图案锁（首次2次，之后1次）。",
-          asiTitle: "ASI客服中心 · 彬妮（24小时智能咨询）",
-          asiSub: "提供转账、图案锁、利率、UBI、MiCA/CLARITY法规及HKWB/HK-NEXUS联动说明。",
-          sendBtn: "发送",
-          socialLabel: "官方频道",
-          rateTitle: "利率政策说明（HK-BANK基准利率 与 HKWB +2%p）",
-          rateDesc: "HK-BANK采用基准利率，HKWB同期限上浮+2%p（提前解约适用2%手续费规则）。",
-          colPeriod: "期限",
-          colHkBank: "HK-BANK基准",
-          colHkwb: "HKWB (+2%p)",
-          menuTitle: "HK-BANK 菜单",
-          accLegal: "服务条款 · 隐私政策 · AML/KYC",
-          accGlobalLaw: "欧盟MiCA · 美国CLARITY法案 · 各国数字法规",
-          accWhitepaper: "白皮书50条",
-          accFaq: "常见问题 FAQ 20条"
         }
       };
 
-      // 백서 50선 생성
       const WHITEPAPER_50 = Array.from({ length: 50 }, (_, idx) => {
         const n = idx + 1;
-        const topics = [
-          "열린 금융 비전과 포용적 접근성",
-          "6대 핵심 뱅킹 아키텍처 설계",
-          "실명 확인 및 점 연결 패턴 인증 구조",
+        const themes = [
+          "열린 금융 비전과 모두의 기회 접근성",
+          "6대 핵심 뱅킹 구조 및 통합 설계",
+          "실명 확인 및 점 연결 패턴 인증 체계",
           "UBI(30%) 자동 분배 모델",
           "HK홀딩스 및 국제구호(30%) 선순환 구조",
-          "HK-BANK 기준금리와 HKWB +2%p 금리 연동",
-          "중도 해지 2% 기준 및 유동성 안정화",
-          "유럽 MiCA 규제 정합성 로드맵",
-          "미국 CLARITY Act 및 디지털 자산 프레임워크",
-          "각국 디지털 법제 및 AML/KYC 준수 체계"
+          "기간별 기본 구상 이율과 +2% 상향 반영 이율",
+          "중도 해지 2% 기준 및 유동성 보호",
+          "유럽 MiCA 규제 프레임워크 정합성",
+          "미국 CLARITY Act 및 디지털 자산 법제",
+          "각국 디지털 법제 및 AML/KYC 준수"
         ];
-        return `제${n}장. ${topics[idx % topics.length]} — 상세 규격 ${n}`;
+        return `제${n}장. ${themes[idx % themes.length]} (${n}/50)`;
       });
 
-      // FAQ 20선 생성
       const FAQ_20 = [
-        "Q1. 송금 시 1,000원 입력 후 어떻게 진행되나요? — 금액과 수취인을 입력하고 [실명 확인]을 누른 뒤 [실행 (패턴 인증)]을 누르세요.",
-        "Q2. 패턴 잠금은 처음과 이후가 어떻게 다른가요? — 최초 설정 시 2번 연속 그리며, 이후에는 1번 그리기로 인증합니다.",
-        "Q3. 패턴을 잊어버렸을 때는 어떻게 하나요? — 상단 [패턴초기화] 버튼으로 초기화 후 재등록할 수 있습니다.",
-        "Q4. 60개국어 번역은 어디서 바꾸나요? — 상단 언어 선택 드롭다운에서 60개국어 중 원하는 언어를 선택하세요.",
-        "Q5. HK-BANK와 HKWB의 이율 차이는 무엇인가요? — HKWB는 HK-BANK 기준금리 대비 +2%p가 적용됩니다.",
-        "Q6. 중도 해지 조건은 어떻게 되나요? — 기간별 약정 조건에 따라 이율이 조정되며 2% 기준이 적용됩니다.",
-        "Q7. UBI와 사회공헌 비율은 얼마인가요? — 순이익 기준 UBI 30%, HK홀딩스 및 구호 30% 배분 구조를 지향합니다.",
-        "Q8. ASI 고객센터 삐니는 어떤 도움을 주나요? — 뱅킹 절차, 패턴 인증, 금리, 법제, 백서·FAQ 안내를 제공합니다.",
-        "Q9. 백서 50선과 FAQ 20선은 어디서 보나요? — 좌측 상단 햄버거 메뉴(☰)에서 확인할 수 있습니다.",
-        "Q10. 유럽 MiCA와 미국 CLARITY Act는 무엇을 다루나요? — 디지털 자산의 투명성, 준비금, 이용자 보호 법제를 다룹니다.",
-        "Q11. AML과 KYC는 왜 필요한가요? — 자금세탁 방지와 실명 기반 건전 금융 거래를 위해 필수적입니다.",
-        "Q12. HK-NEXUS와는 어떻게 연결되나요? — 하단 생태계 링크를 통해 HKWB 및 HK-NEXUS로 이동할 수 있습니다.",
-        "Q13. 공식 YouTube와 TikTok 채널은 무엇인가요? — @Hyekong2026 채널에서 프로젝트 소식을 전합니다.",
-        "Q14. 공식 문의 이메일은 무엇인가요? — support@hkwb.world로 문의하실 수 있습니다.",
-        "Q15. 추천인 코드 규격은 무엇인가요? — ljw2358 식별자를 사용합니다.",
-        "Q16. 모바일과 PC 모두 사용할 수 있나요? — 반응형 레이아웃으로 모바일과 PC 모두 지원합니다.",
-        "Q17. 실명 확인 없이 바로 이체 실행이 되나요? — 실명 확인 단계를 거친 뒤 실행하도록 안내합니다.",
-        "Q18. 패턴을 한 점만 찍어도 되나요? — 오동작 방지를 위해 최소 3개 이상의 점을 연결해야 합니다.",
-        "Q19. 6대 핵심 서비스에는 무엇이 있나요? — 송금/입금, 예금, 출금, 정기예금, 적금, 대출입니다.",
-        "Q20. 각국 디지털 법제 변화에는 어떻게 대응하나요? — 관할권별 규제 업데이트를 반영해 정책과 안내를 갱신합니다."
+        "Q1. 송금 시 1,000원 입력 후 어떻게 진행되나요? — 금액과 수취인을 입력한 뒤 [실명 확인]을 누르고 [실행 (패턴 인증)]을 누르세요.",
+        "Q2. 패턴 잠금은 첫 번째와 다음이 어떻게 다른가요? — 첫 번째 등록은 2번 연속 입력하고, 다음부터는 1번 입력으로 인증합니다.",
+        "Q3. 패턴을 초기화하려면 어떻게 하나요? — 상단 [패턴초기화] 버튼을 누르면 다시 2회 등록 모드로 돌아갑니다.",
+        "Q4. 60개국어 선택은 어디서 하나요? — 상단 언어 드롭다운에서 60개국어 중 선택할 수 있습니다.",
+        "Q5. 핵심 뱅킹은 화면 크기별로 어떻게 배치되나요? — 넓은 화면은 한 줄 6열, 모바일은 2×3 그리드로 표시됩니다.",
+        "Q6. 기간별 기본 구상 이율과 +2% 상향 이율은 어떻게 되나요? — 6개월 4%~7%(6%~9%), 1년 6%~10%(8%~12%), 2년 8%~14%(10%~16%), 3년 10%~18%(12%~20%), 5년 15%~23%(17%~25%)입니다.",
+        "Q7. 중도 해지 이율은 얼마인가요? — 2%입니다.",
+        "Q8. UBI와 홀딩스·구호 비율은 어떻게 되나요? — UBI 30%, HK홀딩스 및 구호 30% 구조를 지향합니다.",
+        "Q9. ASI 고객센터 삐니는 어디에 있나요? — 금리 정책 안내 바로 위에 넓게 배치되어 있습니다.",
+        "Q10. YouTube와 TikTok 채널은 어디에 있나요? — ASI 고객센터 바로 아래 한 줄 바로 배치되어 있으며 @Hyekong2026으로 연결됩니다.",
+        "Q11. 백서 50선은 어디서 보나요? — 좌측 상단 ☰ 메뉴의 '백서 50선'에서 확인할 수 있습니다.",
+        "Q12. FAQ 20선은 어디서 보나요? — 좌측 상단 ☰ 메뉴의 '자주 묻는 질문 FAQ 20선'에서 확인할 수 있습니다.",
+        "Q13. 이용약관과 개인정보처리방침은 어디에 있나요? — ☰ 메뉴 첫 번째 항목에서 볼 수 있습니다.",
+        "Q14. AML/KYC는 어떻게 안내되어 있나요? — ☰ 메뉴의 이용약관·개인정보·AML/KYC 항목에 수록되어 있습니다.",
+        "Q15. 유럽 MiCA와 미국 CLARITY Act 안내는 어디에 있나요? — ☰ 메뉴의 '유럽 MiCA · 미국 CLARITY Act · 각국 디지털 법제' 항목에 있습니다.",
+        "Q16. 각국 디지털 법제 대응은 어떻게 하나요? — 국가별 규제와 다국어 지원을 함께 반영합니다.",
+        "Q17. 실명 확인 없이 바로 실행할 수 있나요? — [실명 확인]을 먼저 누른 뒤 [실행 (패턴 인증)]을 진행합니다.",
+        "Q18. 패턴은 몇 개 이상의 점을 연결해야 하나요? — 최소 3개 이상의 점을 연결해야 합니다.",
+        "Q19. 추천인 식별자와 공식 문의 이메일은 무엇인가요? — 추천인 ljw2358, 문의 support@hkwb.world입니다.",
+        "Q20. HKWB와 HK-NEXUS로 바로 이동할 수 있나요? — 페이지 하단 생태계 링크에서 이동할 수 있습니다."
       ];
 
-      // 상태 관리
       let selectedService = "remittance";
       let realNameVerified = false;
       let balance = 1000000;
       let savings = 2500000;
 
-      // 패턴 상태 (로컬 스토리지 저장)
-      const STORAGE_PATTERN_KEY = "hkb_pattern_v1";
+      const STORAGE_PATTERN_KEY = "hkb_pattern_v2";
       let savedPattern = localStorage.getItem(STORAGE_PATTERN_KEY) || "";
       let patternPhase = savedPattern ? "verify" : "enroll_1";
       let firstEnrollPattern = "";
       let currentDots = [];
 
-      // DOM 참조
       const langSelect = document.getElementById("langSelect");
       const bankingStatus = document.getElementById("bankingStatus");
       const amountInput = document.getElementById("amountInput");
@@ -1083,7 +1061,6 @@
       const asiInput = document.getElementById("asiInput");
       const asiSendBtn = document.getElementById("asiSendBtn");
 
-      // 60개국어 셀렉트 채우기
       LANGUAGES_60.forEach((lang) => {
         const opt = document.createElement("option");
         opt.value = lang.code;
@@ -1101,22 +1078,19 @@
         });
       }
 
-      langSelect.addEventListener("change", (e) => {
-        applyLanguage(e.target.value);
-      });
+      langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
 
-      // 백서 50선 & FAQ 20선 렌더링
       const wpListEl = document.getElementById("whitepaperList");
-      WHITEPAPER_50.forEach((item) => {
+      WHITEPAPER_50.forEach((txt) => {
         const li = document.createElement("li");
-        li.textContent = item;
+        li.textContent = txt;
         wpListEl.appendChild(li);
       });
 
       const faqListEl = document.getElementById("faqList");
-      FAQ_20.forEach((item) => {
+      FAQ_20.forEach((txt) => {
         const li = document.createElement("li");
-        li.textContent = item;
+        li.textContent = txt;
         faqListEl.appendChild(li);
       });
 
@@ -1125,7 +1099,6 @@
         savingsDisplay.textContent = savings.toLocaleString("ko-KR") + "원";
       }
 
-      // 6대 서비스 선택
       document.querySelectorAll(".service-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".service-btn").forEach((b) => b.classList.remove("active"));
@@ -1133,18 +1106,17 @@
           selectedService = btn.getAttribute("data-service");
           realNameVerified = false;
           bankingStatus.textContent =
-            "선택된 서비스: " +
+            "선택됨: " +
             btn.querySelector("strong").textContent +
-            " — 금액을 입력한 뒤 [실명 확인]과 [실행 (패턴 인증)]을 진행하세요.";
+            " — 금액 입력 후 [실명 확인] → [실행 (패턴 인증)] 순서로 진행하세요.";
         });
       });
 
-      // 실명 확인
       realNameBtn.addEventListener("click", () => {
         const amt = Number(amountInput.value || 0);
         const rec = (recipientInput.value || "").trim();
         if (amt <= 0) {
-          bankingStatus.textContent = "올바른 금액(예: 1,000원)을 먼저 입력해 주세요.";
+          bankingStatus.textContent = "1,000원 등 0보다 큰 금액을 입력해 주세요.";
           return;
         }
         if (!rec) {
@@ -1157,10 +1129,9 @@
           rec +
           " · " +
           amt.toLocaleString("ko-KR") +
-          "원). 이제 [실행 (패턴 인증)] 버튼을 눌러 패턴을 입력해 주세요.";
+          "원). 이제 [실행 (패턴 인증)]을 눌러 패턴을 입력하세요.";
       });
 
-      // 패턴 점 선택 헬퍼
       function clearDots() {
         currentDots = [];
         document.querySelectorAll(".dot-btn").forEach((d) => d.classList.remove("selected"));
@@ -1186,12 +1157,12 @@
         if (!savedPattern) {
           patternPhase = "enroll_1";
           firstEnrollPattern = "";
-          patternModalTitle.textContent = "패턴 최초 등록 (1/2회)";
-          patternModalDesc.textContent = "새 패턴을 3개 이상 점으로 연결한 뒤 [패턴 완료]를 누르세요.";
+          patternModalTitle.textContent = "패턴 최초 등록 (1번째 / 총 2회)";
+          patternModalDesc.textContent = "첫 번째 패턴(점 3개 이상)을 연결한 뒤 [패턴 완료]를 누르세요.";
         } else {
           patternPhase = "verify";
           patternModalTitle.textContent = "패턴 인증 (1회)";
-          patternModalDesc.textContent = "등록된 패턴을 연결한 뒤 [패턴 완료]를 누르세요.";
+          patternModalDesc.textContent = "등록된 패턴을 한 번 연결한 뒤 [패턴 완료]를 누르세요.";
         }
         patternModal.classList.add("open");
       }
@@ -1203,11 +1174,10 @@
 
       cancelPatternBtn.addEventListener("click", closePatternModal);
 
-      // 실행 버튼 클릭 -> 패턴 잠금 열기
       executeBtn.addEventListener("click", () => {
         const amt = Number(amountInput.value || 0);
         if (amt <= 0) {
-          bankingStatus.textContent = "실행할 금액(예: 1,000원)을 입력해 주세요.";
+          bankingStatus.textContent = "금액을 먼저 입력해 주세요.";
           return;
         }
         if (!realNameVerified) {
@@ -1217,7 +1187,6 @@
         openPatternModal();
       });
 
-      // 패턴 완료 처리 (최초 2회 등록, 이후 1회 인증)
       confirmDotBtn.addEventListener("click", () => {
         const seq = currentDots.join("-");
         if (currentDots.length < 3) {
@@ -1229,8 +1198,8 @@
           firstEnrollPattern = seq;
           patternPhase = "enroll_2";
           clearDots();
-          patternModalTitle.textContent = "패턴 최초 등록 확인 (2/2회)";
-          patternModalDesc.textContent = "동일한 패턴을 한 번 더 연결해 주세요.";
+          patternModalTitle.textContent = "패턴 최초 등록 확인 (2번째 / 총 2회)";
+          patternModalDesc.textContent = "방금 그린 패턴을 한 번 더 똑같이 연결해 주세요.";
           return;
         }
 
@@ -1239,19 +1208,18 @@
             firstEnrollPattern = "";
             patternPhase = "enroll_1";
             clearDots();
-            patternModalTitle.textContent = "패턴 불일치 · 다시 등록 (1/2회)";
-            patternModalDesc.textContent = "두 번째 패턴이 다릅니다. 처음부터 다시 1회째 패턴을 그려주세요.";
+            patternModalTitle.textContent = "패턴 불일치 · 처음부터 다시 (1번째 / 총 2회)";
+            patternModalDesc.textContent = "두 번째 입력이 다릅니다. 1번째 패턴부터 다시 그려주세요.";
             return;
           }
           localStorage.setItem(STORAGE_PATTERN_KEY, seq);
           savedPattern = seq;
           patternPhase = "verify";
           closePatternModal();
-          finalizeBankingExecution("최초 2회 패턴 등록 및 인증 완료");
+          finalizeAction("최초 2회 패턴 등록 및 인증 완료");
           return;
         }
 
-        // 이후 사용: 1회 인증
         if (seq !== savedPattern) {
           clearDots();
           patternSeqDisplay.textContent = "패턴이 일치하지 않습니다. 다시 시도해 주세요.";
@@ -1259,95 +1227,87 @@
         }
 
         closePatternModal();
-        finalizeBankingExecution("1회 패턴 인증 완료");
+        finalizeAction("1회 패턴 인증 완료");
       });
 
-      function finalizeBankingExecution(authNote) {
+      function finalizeAction(authMsg) {
         const amt = Number(amountInput.value || 0);
         const rec = (recipientInput.value || "").trim() || "지정 계좌";
 
-        if (selectedService === "withdraw" || selectedService === "remittance") {
-          if (balance >= amt) {
-            balance -= amt;
-          }
-        } else if (selectedService === "deposit") {
+        if (selectedService === "remittance" || selectedService === "withdraw") {
+          if (balance >= amt) balance -= amt;
+        } else if (selectedService === "deposit" || selectedService === "loan") {
           balance += amt;
         } else if (selectedService === "timeDeposit" || selectedService === "installment") {
           if (balance >= amt) {
             balance -= amt;
             savings += amt;
           }
-        } else if (selectedService === "loan") {
-          balance += amt;
         }
 
         refreshBalances();
         realNameVerified = false;
         bankingStatus.textContent =
           "[" +
-          authNote +
+          authMsg +
           "] " +
           rec +
-          " 대상 " +
+          " (" +
           amt.toLocaleString("ko-KR") +
-          "원 처리가 완료되었습니다.";
+          "원) 처리가 완료되었습니다. 다음부터는 1회 패턴으로 인증됩니다.";
       }
 
-      // 패턴 초기화
       resetPatternBtn.addEventListener("click", () => {
         localStorage.removeItem(STORAGE_PATTERN_KEY);
         savedPattern = "";
         firstEnrollPattern = "";
         patternPhase = "enroll_1";
         bankingStatus.textContent =
-          "저장된 패턴이 초기화되었습니다. 다음 실행 시 패턴을 2번 연속 등록하게 됩니다.";
+          "패턴이 초기화되었습니다. 다음 실행 시 첫 번째 등록을 위해 패턴을 2번 입력합니다.";
       });
 
-      // 햄버거 메뉴 열기/닫기
       openDrawerBtn.addEventListener("click", () => drawerBackdrop.classList.add("open"));
       closeDrawerBtn.addEventListener("click", () => drawerBackdrop.classList.remove("open"));
       drawerBackdrop.addEventListener("click", (e) => {
-        if (e.target === drawerBackdrop) {
-          drawerBackdrop.classList.remove("open");
-        }
+        if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open");
       });
 
-      // ASI 고객센터 삐니 응답
       function appendMsg(text, isBot) {
-        const div = document.createElement("div");
-        div.className = isBot ? "msg-bot" : "msg-user";
-        div.textContent = text;
-        asiChatLog.appendChild(div);
+        const el = document.createElement("div");
+        el.className = isBot ? "msg-bot" : "msg-user";
+        el.textContent = text;
+        asiChatLog.appendChild(el);
         asiChatLog.scrollTop = asiChatLog.scrollHeight;
       }
 
       function replyPinni(q) {
-        const lower = q.toLowerCase();
-        if (lower.includes("패턴") || lower.includes("1,000") || lower.includes("실명")) {
-          return "금액(예: 1,000원)과 수취인을 입력한 뒤 [실명 확인]을 누르고, [실행 (패턴 인증)]을 누르세요. 최초 등록은 2회, 그다음부터는 1회 패턴으로 실행됩니다.";
+        const t = q.toLowerCase();
+        if (t.includes("패턴") || t.includes("1,000") || t.includes("실명")) {
+          return "1,000원 입력 → [실명 확인] → [실행 (패턴 인증)] 순서로 진행되며, 최초 등록은 2회 연속 입력하고 다음부터는 1회 입력으로 인증합니다.";
         }
-        if (lower.includes("금리") || lower.includes("이율") || lower.includes("hkwb")) {
-          return "HK-BANK는 기간별 기준금리(6개월 3.20%~60개월 5.20%)를 제공하고, HKWB는 +2%p 우대 이율이 적용됩니다.";
+        if (t.includes("금리") || t.includes("이율") || t.includes("비율")) {
+          return "6개월 4%~7%(+2% 6%~9%), 1년 6%~10%(8%~12%), 2년 8%~14%(10%~16%), 3년 10%~18%(12%~20%), 5년 15%~23%(17%~25%), 중도 해지 2% 기준이 반영되어 있어요.";
         }
-        if (lower.includes("백서") || lower.includes("faq") || lower.includes("법") || lower.includes("mica") || lower.includes("clarity")) {
-          return "좌측 상단 ☰ 메뉴에서 이용약관, 개인정보처리방침, AML/KYC, 유럽 MiCA·미국 CLARITY Act·각국 디지털 법제, 백서 50선, FAQ 20선을 모두 확인하실 수 있어요.";
+        if (t.includes("유튜브") || t.includes("틱톡") || t.includes("youtube") || t.includes("tiktok")) {
+          return "ASI 고객센터 바로 아래 한 줄 바에 YouTube (@Hyekong2026)와 TikTok (@Hyekong2026) 링크가 연결되어 있어요.";
         }
-        return "삐니가 안내해 드릴게요! 송금·패턴(최초 2회, 이후 1회), 금리 정책, 백서 50선, FAQ 20선, 또는 support@hkwb.world 문의 사항을 편하게 물어보세요.";
+        if (t.includes("백서") || t.includes("faq") || t.includes("법") || t.includes("mica") || t.includes("clarity")) {
+          return "☰ 메뉴에서 이용약관, 개인정보처리방침, AML/KYC, 유럽 MiCA·미국 CLARITY Act·각국 디지털 법제, 백서 50선, FAQ 20선을 모두 확인하실 수 있어요.";
+        }
+        return "삐니가 바로 도와드릴게요! 송금·패턴(최초 2회, 이후 1회), 기간별 이율표, YouTube·TikTok, 백서 50선, FAQ 20선 중 궁금한 점을 말씀해 주세요.";
       }
 
-      function handleAsiSend() {
+      function sendAsi() {
         const q = (asiInput.value || "").trim();
         if (!q) return;
         appendMsg(q, false);
         asiInput.value = "";
-        setTimeout(() => {
-          appendMsg(replyPinni(q), true);
-        }, 180);
+        setTimeout(() => appendMsg(replyPinni(q), true), 160);
       }
 
-      asiSendBtn.addEventListener("click", handleAsiSend);
+      asiSendBtn.addEventListener("click", sendAsi);
       asiInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") handleAsiSend();
+        if (e.key === "Enter") sendAsi();
       });
 
       refreshBalances();
