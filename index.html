@@ -126,33 +126,47 @@
     .rate-boost { color: #86efac; font-weight: 900; }
     .badge-active { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 800; background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid var(--green); margin-bottom: 8px; }
 
-    /* 하단 줄 분리: 생태계 링크는 위 줄, ASI 삐니 + 유튜브 직통은 아래 전용 줄 */
+    /* 하단 푸터: 생태계 링크 위 줄, ASI 삐니 + 유튜브/틱톡 동일 크기/비율 아래 줄 */
     .footer-bar {
       margin-top: 34px; padding: 18px 20px; border-radius: var(--radius);
       background: rgba(7, 17, 43, 0.92); border: 1px solid var(--line);
       display: flex; flex-direction: column; gap: 12px;
     }
     .footer-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .footer-media-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .social-link { padding: 8px 14px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--gold); text-decoration: none; font-size: 0.83rem; font-weight: 800; }
+    .footer-action-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 10px 14px; border-radius: 14px;
+      background: var(--bg-2); border: 1.5px solid var(--gold); color: var(--gold);
+      text-decoration: none; font-size: 0.88rem; font-weight: 900; cursor: pointer;
+    }
 
+    /* 우측 하단 도크: ASI 삐니 위에 유튜브·틱톡 동일 크기/비율 스택 */
     .dock-stack {
       position: fixed; right: 20px; bottom: 20px; z-index: 60;
-      display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
+      width: 152px; display: flex; flex-direction: column; gap: 8px;
     }
-    html[dir="rtl"] .dock-stack { right: auto; left: 20px; align-items: flex-start; }
+    html[dir="rtl"] .dock-stack { right: auto; left: 20px; }
+    .dock-btn {
+      width: 100%; height: 42px; border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.86rem; text-decoration: none; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
     .asi-fab {
-      padding: 11px 18px; border-radius: 999px; border: 1.5px solid var(--gold);
+      border: 1.5px solid var(--gold);
       background: linear-gradient(135deg, var(--bg-2), var(--blue));
-      color: var(--gold); font-weight: 900; font-size: 0.92rem; cursor: pointer;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      color: var(--gold);
     }
-    .yt-fab {
-      padding: 9px 16px; border-radius: 999px; border: 1.5px solid #ef4444;
-      background: rgba(24, 10, 14, 0.96); color: #fca5a5; text-decoration: none;
-      font-weight: 900; font-size: 0.84rem; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    .dock-social {
+      border: 1.5px solid var(--line);
+      background: rgba(13, 29, 77, 0.96);
+      color: var(--text);
     }
+
     .asi-panel {
-      position: fixed; right: 20px; bottom: 124px; z-index: 65;
+      position: fixed; right: 20px; bottom: 172px; z-index: 65;
       width: min(360px, calc(100vw - 40px)); background: var(--bg-1);
       border: 1.5px solid var(--gold); border-radius: 18px; overflow: hidden; display: none;
     }
@@ -198,6 +212,7 @@
     .proc-item.done { border-color: var(--green); color: #86efac; }
     .modal-foot { padding: 14px 20px; background: var(--bg-2); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
     @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .footer-media-row { grid-template-columns: 1fr; } }
     @media (max-width: 560px) { .stepper { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
@@ -274,17 +289,19 @@
         <a class="social-link" href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener">HK BANK</a>
         <a class="social-link" href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener">HK-NEXUS</a>
         <a class="social-link" href="https://hkwb.world" target="_blank" rel="noopener">hkwb.world</a>
-        <a class="social-link" href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener">TikTok @hyekong2026</a>
       </div>
-      <div class="footer-row">
-        <a class="social-link" href="https://youtube.com/@Hyekong2026" target="_blank" rel="noopener" id="footerYtLink">유튜브 직통 · @Hyekong2026</a>
+      <div class="footer-media-row">
+        <button type="button" id="footerAsiBtn" class="footer-action-btn">ASI 삐니</button>
+        <a class="footer-action-btn" href="https://youtube.com/@Hyekong2026" target="_blank" rel="noopener" id="footerYtBtn">YouTube @Hyekong2026</a>
+        <a class="footer-action-btn" href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener" id="footerTtBtn">TikTok @hyekong2026</a>
       </div>
     </footer>
   </main>
 
   <div class="dock-stack">
-    <button type="button" id="asiFab" class="asi-fab">ASI 삐니</button>
-    <a class="yt-fab" href="https://youtube.com/@Hyekong2026" target="_blank" rel="noopener" id="dockYtLink">유튜브 직통</a>
+    <a class="dock-btn dock-social" href="https://youtube.com/@Hyekong2026" target="_blank" rel="noopener" id="dockYtBtn">YouTube</a>
+    <a class="dock-btn dock-social" href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener" id="dockTtBtn">TikTok</a>
+    <button type="button" id="asiFab" class="dock-btn asi-fab">ASI 삐니</button>
   </div>
   <section id="asiPanel" class="asi-panel" aria-label="ASI Binnie Support">
     <div class="asi-head">
@@ -378,7 +395,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "hkbank_2026_12_24_no_history_60l";
+      const STORAGE_KEY = "hkbank_2026_12_24_final_60l";
       const LANGS_60 = [
         ["ko","한국어"],["en","English"],["ja","日本語"],["zh-CN","简体中文"],["zh-TW","繁體中文"],
         ["ar","العربية"],["he","עברית"],["es","Español"],["fr","Français"],["de","Deutsch"],
@@ -394,7 +411,7 @@
         ["mn","Монгол"],["ne","नेपाली"],["si","සිංහල"],["sk","Slovenčina"],["sr","Српски"]
       ];
 
-      /* 캡처 원본 이율표 */
+      /* 캡처 원본 이율표: 6개월/1년/2년/3년/5년/중도 해지 2% */
       const RATE_ROWS = [
         { key: "6m", base: "4% ~ 7%", boost: "6% ~ 9%" },
         { key: "1y", base: "6% ~ 10%", boost: "8% ~ 12%" },
@@ -421,14 +438,13 @@
         secBtn: "3×3 패턴 등록", balanceLbl: "가용 잔액", policy: "중도 해지 2% · 재발급 대기 5일",
         bankingTitle: "2×3", rateTitle: "기간별 예치 이율 (기본 vs +2% 상향)",
         thTerm: "예치 기간", thBase: "기본 구상 이율", thBoost: "+2% 상향 반영 이율",
-        ytDirect: "유튜브 직통", ytFooter: "유튜브 직통 · @Hyekong2026",
+        asiLbl: "ASI 삐니", ytLbl: "YouTube", ttLbl: "TikTok",
         tabLegal: "법무·규제", tabWp: "백서 50", tabFaq: "FAQ 20", searchPh: "검색...",
         st: ["입력","패턴","검증","완료"], target: "대상", amount: "금액 (KRW)", term: "기간",
         patReg1: "1회차 패턴을 그리세요 (최소 3점)", patReg2: "2회차 확인 패턴을 그리세요",
         patAuth: "등록된 패턴을 1회 그리세요", patMismatch: "불일치 — 다시 그리세요",
         back: "이전", next: "다음", done: "완료", clear: "초기화", edit: "수정",
         proc: ["한도 대사","AML / KYC","원장 반영"], asiTip: "이율(+2%)·3×3 패턴·60개국어 지원",
-        wpGroups: ["01. 비전","02. 이율","03. 보안","04. 생태계","05. 규제"],
         svc: {
           transfer: ["송금","즉시 이체"], deposit_in: ["입금","잔액 반영"], withdraw: ["출금","한도 확인"],
           time_deposit: ["예금","6M~5Y"], installment: ["적금","정기 적립"], loan: ["대출","신용 연계"]
@@ -440,14 +456,13 @@
         secBtn: "3×3 Pattern", balanceLbl: "Balance", policy: "Early Exit 2% · Reissue 5d",
         bankingTitle: "2×3", rateTitle: "Deposit Rates (Base vs +2%)",
         thTerm: "Term", thBase: "Base Rate", thBoost: "+2% Rate",
-        ytDirect: "YouTube Direct", ytFooter: "YouTube Direct · @Hyekong2026",
+        asiLbl: "ASI Binnie", ytLbl: "YouTube", ttLbl: "TikTok",
         tabLegal: "Legal", tabWp: "Whitepaper 50", tabFaq: "FAQ 20", searchPh: "Search...",
         st: ["Input","Pattern","Verify","Done"], target: "Target", amount: "Amount (KRW)", term: "Term",
         patReg1: "Draw pattern #1 (3+ dots)", patReg2: "Confirm pattern #2",
         patAuth: "Draw your pattern", patMismatch: "Mismatch — retry",
         back: "Back", next: "Next", done: "Done", clear: "Clear", edit: "Edit",
         proc: ["Limit Check","AML / KYC","Ledger Sync"], asiTip: "+2% rates · 3×3 pattern · 60L",
-        wpGroups: ["01. Vision","02. Rates","03. Security","04. Ecosystem","05. Compliance"],
         svc: {
           transfer: ["Transfer","Send"], deposit_in: ["Deposit","In"], withdraw: ["Withdraw","Out"],
           time_deposit: ["Deposit","6M–5Y"], installment: ["Savings","Plan"], loan: ["Loan","Credit"]
@@ -455,9 +470,9 @@
       };
 
       const EXTRA_PACKS = {
-        ja: { ...PACK_EN, hero: "開かれた金融 HK BANK", sub: "60言語 · RTL · 2×3", secBtn: "3×3パターン", balanceLbl: "残高", policy: "中途解約2% · 再発行5日", rateTitle: "期間別金利（基準 vs +2%）", thTerm: "期間", thBase: "基準金利", thBoost: "+2%金利", ytDirect: "YouTube直通", tabLegal: "法務", tabWp: "白書50", tabFaq: "FAQ20", st: ["入力","パターン","検証","完了"], back: "戻る", next: "次へ", done: "完了", clear: "消去", edit: "修正" },
-        "zh-CN": { ...PACK_EN, hero: "开放金融 HK BANK", sub: "60语 · RTL · 2×3", secBtn: "3×3图案", balanceLbl: "余额", policy: "提前解约2% · 重发5天", rateTitle: "期限利率（基准 vs +2%）", thTerm: "期限", thBase: "基准利率", thBoost: "+2%利率", ytDirect: "YouTube直达", tabLegal: "合规", tabWp: "白皮书50", tabFaq: "FAQ20", st: ["输入","图案","核验","完成"], back: "上一步", next: "下一步", done: "完成", clear: "清除", edit: "修改" },
-        "zh-TW": { ...PACK_EN, hero: "開放金融 HK BANK", sub: "60語 · RTL · 2×3", secBtn: "3×3圖案", balanceLbl: "餘額", policy: "提前解約2% · 重發5天", rateTitle: "期限利率（基準 vs +2%）", thTerm: "期限", thBase: "基準利率", thBoost: "+2%利率", ytDirect: "YouTube直達", tabLegal: "合規", tabWp: "白皮書50", tabFaq: "FAQ20", st: ["輸入","圖案","核驗","完成"], back: "上一步", next: "下一步", done: "完成", clear: "清除", edit: "修改" },
+        ja: { ...PACK_EN, hero: "開かれた金融 HK BANK", sub: "60言語 · RTL · 2×3", secBtn: "3×3パターン", balanceLbl: "残高", policy: "中途解約2% · 再発行5日", rateTitle: "期間別金利（基準 vs +2%）", thTerm: "期間", thBase: "基準金利", thBoost: "+2%金利", tabLegal: "法務", tabWp: "白書50", tabFaq: "FAQ20", st: ["入力","パターン","検証","完了"], back: "戻る", next: "次へ", done: "完了", clear: "消去", edit: "修正" },
+        "zh-CN": { ...PACK_EN, hero: "开放金融 HK BANK", sub: "60语 · RTL · 2×3", secBtn: "3×3图案", balanceLbl: "余额", policy: "提前解约2% · 重发5天", rateTitle: "期限利率（基准 vs +2%）", thTerm: "期限", thBase: "基准利率", thBoost: "+2%利率", tabLegal: "合规", tabWp: "白皮书50", tabFaq: "FAQ20", st: ["输入","图案","核验","完成"], back: "上一步", next: "下一步", done: "完成", clear: "清除", edit: "修改" },
+        "zh-TW": { ...PACK_EN, hero: "開放金融 HK BANK", sub: "60語 · RTL · 2×3", secBtn: "3×3圖案", balanceLbl: "餘額", policy: "提前解約2% · 重發5天", rateTitle: "期限利率（基準 vs +2%）", thTerm: "期限", thBase: "基準利率", thBoost: "+2%利率", tabLegal: "合規", tabWp: "白皮書50", tabFaq: "FAQ20", st: ["輸入","圖案","核驗","完成"], back: "上一步", next: "下一步", done: "完成", clear: "清除", edit: "修改" },
         ar: { ...PACK_EN, hero: "التمويل المفتوح HK BANK", sub: "60 لغة · RTL · 2×3", secBtn: "نمط 3×3", balanceLbl: "الرصيد", policy: "إنهاء 2% · إعادة 5 أيام", rateTitle: "أسعار الفائدة (+2%)", thTerm: "المدة", thBase: "الأساس", thBoost: "+2%", tabLegal: "قانوني", tabWp: "الورقة 50", tabFaq: "الأسئلة 20", st: ["إدخال","نمط","تحقق","تم"], back: "رجوع", next: "التالي", done: "تم", clear: "مسح", edit: "تعديل" },
         he: { ...PACK_EN, hero: "פיננסים פתוחים HK BANK", sub: "60 שפות · RTL · 2×3", secBtn: "תבנית 3×3", balanceLbl: "יתרה", policy: "יציאה 2% · 5 ימים", rateTitle: "ריביות (+2%)", thTerm: "תקופה", thBase: "בסיס", thBoost: "+2%", tabLegal: "משפטי", tabWp: "מסמך 50", tabFaq: "שאלות 20", st: ["קלט","תבנית","אימות","סיום"], back: "חזור", next: "הבא", done: "סיום", clear: "נקה", edit: "ערוך" },
         fa: { ...PACK_EN, hero: "بانکداری باز HK BANK", sub: "۶۰ زبان · RTL · 2×3", secBtn: "الگوی ۳×۳", balanceLbl: "موجودی", policy: "خروج ۲% · ۵ روز", rateTitle: "نرخ سود (+۲%)", thTerm: "مدت", thBase: "پایه", thBoost: "+۲%", tabLegal: "حقوقی", tabWp: "سند ۵۰", tabFaq: "سوالات ۲۰", st: ["ورود","الگو","تایید","پایان"], back: "قبلی", next: "بعدی", done: "پایان", clear: "پاک", edit: "ویرایش" },
@@ -534,8 +549,8 @@
             "HKWB.world는 웹3 상향 이율과 크로스체인 유동성 경험을 제공하고 HK-BANK는 직관적인 2×3 뱅킹 관문 역할을 수행합니다.",
             "HK-NEXUS 스마트글래스·차세대 디바이스 라인업과 연결되어 현장 시연과 데모 영상(@Hyekong2026)으로 즉시 이어집니다.",
             "ASI 삐니 상담 창구는 우측 하단 도크에서 분리되어 이율, 보안, 다국어 안내를 끊김 없이 지원합니다.",
-            "유튜브 직통 버튼은 하단 별도 줄과 도크에 독립 배치해 링크 과밀로 인한 줄 깨짐을 방지합니다.",
-            "TikTok 및 GitHub Pages 배포 경로를 통일해 검증된 단일 HTML 소스를 어디서든 동일하게 열 수 있습니다."
+            "유튜브와 틱톡 버튼은 ASI 삐니와 동일한 크기·비율로 정렬해 하단과 도크 모두에서 줄 깨짐 없이 동작합니다.",
+            "GitHub Pages 배포 경로를 통일해 검증된 단일 HTML 소스를 어디서든 동일하게 열 수 있습니다."
           ]
         },
         {
@@ -588,8 +603,11 @@
         document.getElementById("thTerm").textContent = p.thTerm;
         document.getElementById("thBase").textContent = p.thBase;
         document.getElementById("thBoost").textContent = p.thBoost;
-        document.getElementById("dockYtLink").textContent = p.ytDirect;
-        document.getElementById("footerYtLink").textContent = p.ytFooter;
+        document.getElementById("footerAsiBtn").textContent = p.asiLbl;
+        document.getElementById("asiFab").textContent = p.asiLbl;
+        document.getElementById("asiTitle").textContent = p.asiLbl;
+        document.getElementById("dockYtBtn").textContent = p.ytLbl;
+        document.getElementById("dockTtBtn").textContent = p.ttLbl;
         document.getElementById("tabLegal").textContent = p.tabLegal;
         document.getElementById("tabWp").textContent = p.tabWp;
         document.getElementById("tabFaq").textContent = p.tabFaq;
@@ -695,7 +713,9 @@
       }
 
       const asiPanel = document.getElementById("asiPanel");
-      document.getElementById("asiFab").addEventListener("click", () => asiPanel.classList.toggle("open"));
+      function toggleAsi() { asiPanel.classList.toggle("open"); }
+      document.getElementById("asiFab").addEventListener("click", toggleAsi);
+      document.getElementById("footerAsiBtn").addEventListener("click", () => { asiPanel.classList.add("open"); });
       document.getElementById("asiCloseBtn").addEventListener("click", () => asiPanel.classList.remove("open"));
       document.getElementById("asiForm").addEventListener("submit", (e) => {
         e.preventDefault();
