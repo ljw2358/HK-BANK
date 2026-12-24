@@ -59,7 +59,7 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     select.lang-select {
       padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line);
-      background: var(--bg-2); color: var(--text); font-weight: 700; font-size: 0.82rem; max-width: 220px;
+      background: var(--bg-2); color: var(--text); font-weight: 700; font-size: 0.82rem; max-width: 230px;
     }
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 20, 0.74); z-index: 70; display: none; }
     .drawer-backdrop.open { display: block; }
@@ -237,7 +237,7 @@
 
     <section class="panel-box">
       <div class="section-title" style="margin-top:0;">
-        <span id="rateSectionTitle">기간별 예치 이율 (HK BANK vs HKWB.world +2%)</span>
+        <span id="rateSectionTitle">기간별 예치 이율 (기본 vs +2% 상향)</span>
         <span class="pill" id="ratePill">+2%</span>
       </div>
       <table>
@@ -292,7 +292,7 @@
   <button type="button" id="asiFab" class="asi-fab">ASI 삐니</button>
   <section id="asiPanel" class="asi-panel" aria-label="ASI Binnie Support">
     <div class="asi-head">
-      <span>ASI 삐니</span>
+      <span id="asiTitle">ASI 삐니</span>
       <button type="button" id="asiCloseBtn" class="btn btn-ghost" style="padding:4px 9px;font-size:0.76rem;">✕</button>
     </div>
     <div id="asiLog" class="asi-log">
@@ -328,7 +328,7 @@
         </div>
         <div class="summary-bar" id="summaryBar">
           <span id="summaryText"></span>
-          <button type="button" id="jumpStep1Btn" class="btn btn-ghost" style="padding:5px 10px;font-size:0.78rem;" id="editBtn">Edit</button>
+          <button type="button" id="jumpStep1Btn" class="btn btn-ghost" style="padding:5px 10px;font-size:0.78rem;">Edit</button>
         </div>
         <div id="stepPane1">
           <div class="field"><label for="txTarget" id="lblTarget">대상</label><input type="text" id="txTarget" /></div>
@@ -382,7 +382,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "hkbank_2026_12_24_60l_bone_deep";
+      const STORAGE_KEY = "hkbank_2026_12_24_60l_full_bone";
       const LANGS_60 = [
         ["ko","한국어"],["en","English"],["ja","日本語"],["zh-CN","简体中文"],["zh-TW","繁體中文"],
         ["ar","العربية"],["he","עברית"],["es","Español"],["fr","Français"],["de","Deutsch"],
@@ -398,103 +398,95 @@
         ["mn","Монгол"],["ne","नेपाली"],["si","සිංහල"],["sk","Slovenčina"],["sr","Српски"]
       ];
 
-      /* 캡처 원본 이율표 (6개월/1년/2년/3년/5년/중도 해지 2%) */
+      /* 원본 이율표: 6개월/1년/2년/3년/5년/중도 해지 2% */
       const RATE_ROWS = [
-        { key: "6m", ko: "6개월", en: "6M", base: "4% ~ 7%", boost: "6% ~ 9%" },
-        { key: "1y", ko: "1년", en: "1Y", base: "6% ~ 10%", boost: "8% ~ 12%" },
-        { key: "2y", ko: "2년", en: "2Y", base: "8% ~ 14%", boost: "10% ~ 16%" },
-        { key: "3y", ko: "3년", en: "3Y", base: "10% ~ 18%", boost: "12% ~ 20%" },
-        { key: "5y", ko: "5년", en: "5Y", base: "15% ~ 23%", boost: "17% ~ 25%" },
-        { key: "exit",ko: "중도 해지", en: "Early Exit",base: "2%", boost: "2%" }
+        { key: "6m", base: "4% ~ 7%", boost: "6% ~ 9%" },
+        { key: "1y", base: "6% ~ 10%", boost: "8% ~ 12%" },
+        { key: "2y", base: "8% ~ 14%", boost: "10% ~ 16%" },
+        { key: "3y", base: "10% ~ 18%", boost: "12% ~ 20%" },
+        { key: "5y", base: "15% ~ 23%", boost: "17% ~ 25%" },
+        { key: "exit", base: "2%", boost: "2%" }
       ];
 
-      const BASE_PACKS = {
-        ko: {
-          hero: "기회가 모두에게 흐르는 열린 금융 HK BANK", sub: "60개국어 · RTL · 2×3",
-          secBtn: "3×3 패턴 등록", balanceLbl: "가용 잔액", policy: "중도 해지 2% · 재발급 대기 5일",
-          bankingTitle: "2×3", rateTitle: "기간별 예치 이율 (기본 vs +2% 상향)",
-          thTerm: "예치 기간", thBase: "기본 구상 이율", thBoost: "+2% 상향 반영 이율",
-          historyTitle: "거래내역", thTime: "시각", thType: "구분", thTarget: "대상", thAmount: "금액", thAuth: "인증", thId: "영수증",
-          tabLegal: "법무·규제", tabWp: "백서 50", tabFaq: "FAQ 20", searchPh: "검색...",
-          st: ["입력","패턴","검증","완료"], target: "대상", amount: "금액 (KRW)", term: "기간",
-          patReg1: "1회차 패턴을 그리세요 (최소 3점)", patReg2: "2회차 확인 패턴을 그리세요",
-          patAuth: "등록된 패턴을 1회 그리세요", patMismatch: "불일치 — 다시 그리세요",
-          back: "이전", next: "다음", done: "완료", clear: "초기화", edit: "수정",
-          proc: ["한도 대사","AML / KYC","원장 반영"], asiTip: "이율(+2%)·3×3 패턴·60개국어 지원",
-          svc: {
-            transfer: ["송금","즉시 이체"], deposit_in: ["입금","잔액 반영"], withdraw: ["출금","한도 확인"],
-            time_deposit: ["예금","6M~5Y"], installment: ["적금","정기 적립"], loan: ["대출","신용 연계"]
-          }
-        },
-        en: {
-          hero: "Open Finance HK BANK", sub: "60L · RTL · 2×3",
-          secBtn: "3×3 Pattern", balanceLbl: "Balance", policy: "Early Exit 2% · Reissue 5d",
-          bankingTitle: "2×3", rateTitle: "Deposit Rates (Base vs +2%)",
-          thTerm: "Term", thBase: "Base Rate", thBoost: "+2% Rate",
-          historyTitle: "History", thTime: "Time", thType: "Type", thTarget: "Target", thAmount: "Amount", thAuth: "Auth", thId: "ID",
-          tabLegal: "Legal", tabWp: "Whitepaper 50", tabFaq: "FAQ 20", searchPh: "Search...",
-          st: ["Input","Pattern","Verify","Done"], target: "Target", amount: "Amount (KRW)", term: "Term",
-          patReg1: "Draw pattern #1 (3+ dots)", patReg2: "Confirm pattern #2",
-          patAuth: "Draw your pattern", patMismatch: "Mismatch — retry",
-          back: "Back", next: "Next", done: "Done", clear: "Clear", edit: "Edit",
-          proc: ["Limit Check","AML / KYC","Ledger Sync"], asiTip: "+2% rates · 3×3 pattern · 60L",
-          svc: {
-            transfer: ["Transfer","Send"], deposit_in: ["Deposit","In"], withdraw: ["Withdraw","Out"],
-            time_deposit: ["Deposit","6M–5Y"], installment: ["Savings","Plan"], loan: ["Loan","Credit"]
-          }
-        },
-        ja: {
-          hero: "機会がすべてに流れる開かれた金融 HK BANK", sub: "60言語 · RTL · 2×3",
-          secBtn: "3×3パターン", balanceLbl: "残高", policy: "中途解約2% · 再発行5日",
-          bankingTitle: "2×3", rateTitle: "期間別金利（基準 vs +2%）",
-          thTerm: "期間", thBase: "基準金利", thBoost: "+2%金利",
-          historyTitle: "取引履歴", thTime: "時刻", thType: "区分", thTarget: "対象", thAmount: "金額", thAuth: "認証", thId: "ID",
-          tabLegal: "法務", tabWp: "白書50", tabFaq: "FAQ20", searchPh: "検索...",
-          st: ["入力","パターン","検証","完了"], target: "対象", amount: "金額 (KRW)", term: "期間",
-          patReg1: "1回目パターン（3点以上）", patReg2: "2回目確認パターン",
-          patAuth: "登録パターンを入力", patMismatch: "不一致・再試行",
-          back: "戻る", next: "次へ", done: "完了", clear: "消去", edit: "修正",
-          proc: ["限度確認","AML/KYC","台帳反映"], asiTip: "+2%金利 · 3×3 · 60言語",
-          svc: {
-            transfer: ["送金","即時"], deposit_in: ["入金","反映"], withdraw: ["出金","確認"],
-            time_deposit: ["定期","6M〜5Y"], installment: ["積立","計画"], loan: ["融資","与信"]
-          }
-        },
-        "zh-CN": {
-          hero: "让机遇流向每个人的开放金融 HK BANK", sub: "60语 · RTL · 2×3",
-          secBtn: "3×3图案", balanceLbl: "余额", policy: "提前解约2% · 重发5天",
-          bankingTitle: "2×3", rateTitle: "期限利率（基准 vs +2%）",
-          thTerm: "期限", thBase: "基准利率", thBoost: "+2%利率",
-          historyTitle: "交易记录", thTime: "时间", thType: "类型", thTarget: "对象", thAmount: "金额", thAuth: "认证", thId: "单号",
-          tabLegal: "合规", tabWp: "白皮书50", tabFaq: "FAQ20", searchPh: "搜索...",
-          st: ["输入","图案","核验","完成"], target: "对象", amount: "金额 (KRW)", term: "期限",
-          patReg1: "绘制第1次图案（≥3点）", patReg2: "确认第2次图案",
-          patAuth: "绘制已注册图案", patMismatch: "不匹配·重试",
-          back: "上一步", next: "下一步", done: "完成", clear: "清除", edit: "修改",
-          proc: ["额度核对","AML/KYC","账本同步"], asiTip: "+2%利率 · 3×3 · 60语",
-          svc: {
-            transfer: ["转账","实时"], deposit_in: ["存款","入账"], withdraw: ["取款","审核"],
-            time_deposit: ["定期","6M-5Y"], installment: ["零存","计划"], loan: ["贷款","授信"]
-          }
-        },
-        ar: {
-          hero: "التمويل المفتوح HK BANK", sub: "60 لغة · RTL · 2×3",
-          secBtn: "نمط 3×3", balanceLbl: "الرصيد", policy: "إنهاء مبكر 2% · إعادة 5 أيام",
-          bankingTitle: "2×3", rateTitle: "أسعار الفائدة (الأساس مقابل +2%)",
-          thTerm: "المدة", thBase: "الأساس", thBoost: "+2%",
-          historyTitle: "السجل", thTime: "الوقت", thType: "النوع", thTarget: "الهدف", thAmount: "المبلغ", thAuth: "التحقق", thId: "المعرف",
-          tabLegal: "قانوني", tabWp: "الورقة 50", tabFaq: "الأسئلة 20", searchPh: "بحث...",
-          st: ["إدخال","نمط","تحقق","تم"], target: "الهدف", amount: "المبلغ (KRW)", term: "المدة",
-          patReg1: "ارسم النمط 1 (3+ نقاط)", patReg2: "تأكيد النمط 2",
-          patAuth: "ارسم النمط", patMismatch: "غير متطابق",
-          back: "رجوع", next: "التالي", done: "تم", clear: "مسح", edit: "تعديل",
-          proc: ["الحد","AML/KYC","السجل"], asiTip: "+2% · 3×3 · 60 لغة",
-          svc: {
-            transfer: ["تحويل","فوري"], deposit_in: ["إيداع","رصيد"], withdraw: ["سحب","حدود"],
-            time_deposit: ["وديعة","6M-5Y"], installment: ["ادخار","خطة"], loan: ["قرض","ائتمان"]
-          }
+      const TERM_LABELS = {
+        ko: { "6m":"6개월", "1y":"1년", "2y":"2년", "3y":"3년", "5y":"5년", "exit":"중도 해지" },
+        en: { "6m":"6M", "1y":"1Y", "2y":"2Y", "3y":"3Y", "5y":"5Y", "exit":"Early Exit" },
+        ja: { "6m":"6ヶ月", "1y":"1年", "2y":"2年", "3y":"3年", "5y":"5年", "exit":"中途解約" },
+        "zh-CN": { "6m":"6个月", "1y":"1年", "2y":"2年", "3y":"3年", "5y":"5年", "exit":"提前解约" },
+        "zh-TW": { "6m":"6個月", "1y":"1年", "2y":"2年", "3y":"3年", "5y":"5年", "exit":"提前解約" },
+        ar: { "6m":"6 أشهر", "1y":"سنة", "2y":"سنتان", "3y":"3 سنوات", "5y":"5 سنوات", "exit":"إنهاء مبكر" },
+        he: { "6m":"6 חודשים", "1y":"שנה", "2y":"שנתיים", "3y":"3 שנים", "5y":"5 שנים", "exit":"יציאה מוקדמת" },
+        fa: { "6m":"۶ ماه", "1y":"۱ سال", "2y":"۲ سال", "3y":"۳ سال", "5y":"۵ سال", "exit":"برداشت زودهنگام" },
+        ur: { "6m":"6 ماہ", "1y":"1 سال", "2y":"2 سال", "3y":"3 سال", "5y":"5 سال", "exit":"قبل از وقت" }
+      };
+
+      const PACK_KO = {
+        hero: "기회가 모두에게 흐르는 열린 금융 HK BANK", sub: "60개국어 · RTL · 2×3",
+        secBtn: "3×3 패턴 등록", balanceLbl: "가용 잔액", policy: "중도 해지 2% · 재발급 대기 5일",
+        bankingTitle: "2×3", rateTitle: "기간별 예치 이율 (기본 vs +2% 상향)",
+        thTerm: "예치 기간", thBase: "기본 구상 이율", thBoost: "+2% 상향 반영 이율",
+        historyTitle: "거래내역", thTime: "시각", thType: "구분", thTarget: "대상", thAmount: "금액", thAuth: "인증", thId: "영수증",
+        tabLegal: "법무·규제", tabWp: "백서 50", tabFaq: "FAQ 20", searchPh: "검색...",
+        st: ["입력","패턴","검증","완료"], target: "대상", amount: "금액 (KRW)", term: "기간",
+        patReg1: "1회차 패턴을 그리세요 (최소 3점)", patReg2: "2회차 확인 패턴을 그리세요",
+        patAuth: "등록된 패턴을 1회 그리세요", patMismatch: "불일치 — 다시 그리세요",
+        back: "이전", next: "다음", done: "완료", clear: "초기화", edit: "수정", csv: "CSV", reset: "초기화",
+        proc: ["한도 대사","AML / KYC","원장 반영"], asiTip: "이율(+2%)·3×3 패턴·60개국어 지원",
+        wpGroups: ["01. 비전","02. 이율","03. 보안","04. 생태계","05. 규제"],
+        svc: {
+          transfer: ["송금","즉시 이체"], deposit_in: ["입금","잔액 반영"], withdraw: ["출금","한도 확인"],
+          time_deposit: ["예금","6M~5Y"], installment: ["적금","정기 적립"], loan: ["대출","신용 연계"]
         }
       };
+
+      const PACK_EN = {
+        hero: "Open Finance HK BANK", sub: "60L · RTL · 2×3",
+        secBtn: "3×3 Pattern", balanceLbl: "Balance", policy: "Early Exit 2% · Reissue 5d",
+        bankingTitle: "2×3", rateTitle: "Deposit Rates (Base vs +2%)",
+        thTerm: "Term", thBase: "Base Rate", thBoost: "+2% Rate",
+        historyTitle: "History", thTime: "Time", thType: "Type", thTarget: "Target", thAmount: "Amount", thAuth: "Auth", thId: "ID",
+        tabLegal: "Legal", tabWp: "Whitepaper 50", tabFaq: "FAQ 20", searchPh: "Search...",
+        st: ["Input","Pattern","Verify","Done"], target: "Target", amount: "Amount (KRW)", term: "Term",
+        patReg1: "Draw pattern #1 (3+ dots)", patReg2: "Confirm pattern #2",
+        patAuth: "Draw your pattern", patMismatch: "Mismatch — retry",
+        back: "Back", next: "Next", done: "Done", clear: "Clear", edit: "Edit", csv: "CSV", reset: "Reset",
+        proc: ["Limit Check","AML / KYC","Ledger Sync"], asiTip: "+2% rates · 3×3 pattern · 60L",
+        wpGroups: ["01. Vision","02. Rates","03. Security","04. Ecosystem","05. Compliance"],
+        svc: {
+          transfer: ["Transfer","Send"], deposit_in: ["Deposit","In"], withdraw: ["Withdraw","Out"],
+          time_deposit: ["Deposit","6M–5Y"], installment: ["Savings","Plan"], loan: ["Loan","Credit"]
+        }
+      };
+
+      const EXTRA_PACKS = {
+        ja: { ...PACK_EN, hero: "開かれた金融 HK BANK", sub: "60言語 · RTL · 2×3", secBtn: "3×3パターン", balanceLbl: "残高", policy: "中途解約2% · 再発行5日", rateTitle: "期間別金利（基準 vs +2%）", thTerm: "期間", thBase: "基準金利", thBoost: "+2%金利", historyTitle: "取引履歴", tabLegal: "法務", tabWp: "白書50", tabFaq: "FAQ20", st: ["入力","パターン","検証","完了"], back: "戻る", next: "次へ", done: "完了", clear: "消去", edit: "修正", svc: { transfer:["送金","即時"], deposit_in:["入金","反映"], withdraw:["出金","確認"], time_deposit:["定期","6M〜5Y"], installment:["積立","計画"], loan:["融資","与信"] } },
+        "zh-CN": { ...PACK_EN, hero: "开放金融 HK BANK", sub: "60语 · RTL · 2×3", secBtn: "3×3图案", balanceLbl: "余额", policy: "提前解约2% · 重发5天", rateTitle: "期限利率（基准 vs +2%）", thTerm: "期限", thBase: "基准利率", thBoost: "+2%利率", historyTitle: "交易记录", tabLegal: "合规", tabWp: "白皮书50", tabFaq: "FAQ20", st: ["输入","图案","核验","完成"], back: "上一步", next: "下一步", done: "完成", clear: "清除", edit: "修改", svc: { transfer:["转账","实时"], deposit_in:["存款","入账"], withdraw:["取款","审核"], time_deposit:["定期","6M-5Y"], installment:["零存","计划"], loan:["贷款","授信"] } },
+        "zh-TW": { ...PACK_EN, hero: "開放金融 HK BANK", sub: "60語 · RTL · 2×3", secBtn: "3×3圖案", balanceLbl: "餘額", policy: "提前解約2% · 重發5天", rateTitle: "期限利率（基準 vs +2%）", thTerm: "期限", thBase: "基準利率", thBoost: "+2%利率", historyTitle: "交易紀錄", tabLegal: "合規", tabWp: "白皮書50", tabFaq: "FAQ20", st: ["輸入","圖案","核驗","完成"], back: "上一步", next: "下一步", done: "完成", clear: "清除", edit: "修改", svc: { transfer:["轉帳","即時"], deposit_in:["存款","入帳"], withdraw:["提款","審核"], time_deposit:["定期","6M-5Y"], installment:["零存","計畫"], loan:["貸款","授信"] } },
+        ar: { ...PACK_EN, hero: "التمويل المفتوح HK BANK", sub: "60 لغة · RTL · 2×3", secBtn: "نمط 3×3", balanceLbl: "الرصيد", policy: "إنهاء 2% · إعادة 5 أيام", rateTitle: "أسعار الفائدة (+2%)", thTerm: "المدة", thBase: "الأساس", thBoost: "+2%", historyTitle: "السجل", tabLegal: "قانوني", tabWp: "الورقة 50", tabFaq: "الأسئلة 20", st: ["إدخال","نمط","تحقق","تم"], back: "رجوع", next: "التالي", done: "تم", clear: "مسح", edit: "تعديل" },
+        he: { ...PACK_EN, hero: "פיננסים פתוחים HK BANK", sub: "60 שפות · RTL · 2×3", secBtn: "תבנית 3×3", balanceLbl: "יתרה", policy: "יציאה 2% · 5 ימים", rateTitle: "ריביות (+2%)", thTerm: "תקופה", thBase: "בסיס", thBoost: "+2%", historyTitle: "היסטוריה", tabLegal: "משפטי", tabWp: "מסמך 50", tabFaq: "שאלות 20", st: ["קלט","תבנית","אימות","סיום"], back: "חזור", next: "הבא", done: "סיום", clear: "נקה", edit: "ערוך" },
+        fa: { ...PACK_EN, hero: "بانکداری باز HK BANK", sub: "۶۰ زبان · RTL · 2×3", secBtn: "الگوی ۳×۳", balanceLbl: "موجودی", policy: "خروج ۲% · ۵ روز", rateTitle: "نرخ سود (+۲%)", thTerm: "مدت", thBase: "پایه", thBoost: "+۲%", historyTitle: "تاریخچه", tabLegal: "حقوقی", tabWp: "سند ۵۰", tabFaq: "سوالات ۲۰", st: ["ورود","الگو","تایید","پایان"], back: "قبلی", next: "بعدی", done: "پایان", clear: "پاک", edit: "ویرایش" },
+        ur: { ...PACK_EN, hero: "اوپن فنانس HK BANK", sub: "60 زبانیں · RTL · 2×3", secBtn: "پیٹرن 3×3", balanceLbl: "بیلنس", policy: "2% اخراج · 5 دن", rateTitle: "شرح سود (+2%)", thTerm: "مدت", thBase: "بنیادی", thBoost: "+2%", historyTitle: "تاریخ", tabLegal: "قانونی", tabWp: "وائٹ پیپر 50", tabFaq: "سوالات 20", st: ["اندراج","پیٹرن","تصدیق","مکمل"], back: "واپس", next: "اگلا", done: "مکمل", clear: "صاف", edit: "ترمیم" },
+        es: { ...PACK_EN, hero: "Finanzas Abiertas HK BANK", balanceLbl: "Saldo", historyTitle: "Historial", tabLegal: "Legal", tabWp: "Libro 50", st: ["Datos","Patrón","Verificar","Listo"], back: "Atrás", next: "Siguiente", done: "Listo" },
+        fr: { ...PACK_EN, hero: "Finance Ouverte HK BANK", balanceLbl: "Solde", historyTitle: "Historique", tabLegal: "Légal", tabWp: "Livre 50", st: ["Saisie","Motif","Vérifier","Terminé"], back: "Retour", next: "Suivant", done: "Terminé" },
+        de: { ...PACK_EN, hero: "Offene Finanzen HK BANK", balanceLbl: "Guthaben", historyTitle: "Verlauf", tabLegal: "Recht", tabWp: "Whitepaper 50", st: ["Eingabe","Muster","Prüfen","Fertig"], back: "Zurück", next: "Weiter", done: "Fertig" },
+        pt: { ...PACK_EN, hero: "Finanças Abertas HK BANK", balanceLbl: "Saldo", historyTitle: "Histórico", tabLegal: "Legal", tabWp: "Whitepaper 50", st: ["Dados","Padrão","Verificar","Concluído"], back: "Voltar", next: "Próximo", done: "Concluído" },
+        ru: { ...PACK_EN, hero: "Открытые финансы HK BANK", balanceLbl: "Баланс", historyTitle: "История", tabLegal: "Право", tabWp: "Отчёт 50", st: ["Ввод","Узор","Проверка","Готово"], back: "Назад", next: "Далее", done: "Готово" },
+        hi: { ...PACK_EN, hero: "ओपन फ़ाइनेंस HK BANK", balanceLbl: "शेष", historyTitle: "इतिहास", tabLegal: "क़ानूनी", tabWp: "श्वेतपत्र 50", st: ["इनपुट","पैटर्न","सत्यापन","पूर्ण"], back: "पीछे", next: "आगे", done: "पूर्ण" },
+        vi: { ...PACK_EN, hero: "Tài Chính Mở HK BANK", balanceLbl: "Số dư", historyTitle: "Lịch sử", tabLegal: "Pháp lý", tabWp: "Sách trắng 50", st: ["Nhập","Mẫu","Xác minh","Xong"], back: "Trước", next: "Tiếp", done: "Xong" },
+        th: { ...PACK_EN, hero: "การเงินเปิด HK BANK", balanceLbl: "ยอดคงเหลือ", historyTitle: "ประวัติ", tabLegal: "กฎหมาย", tabWp: "เอกสาร 50", st: ["กรอก","รูปแบบ","ตรวจ","เสร็จ"], back: "กลับ", next: "ถัดไป", done: "เสร็จ" },
+        id: { ...PACK_EN, hero: "Keuangan Terbuka HK BANK", balanceLbl: "Saldo", historyTitle: "Riwayat", tabLegal: "Hukum", tabWp: "Kertas 50", st: ["Input","Pola","Verifikasi","Selesai"], back: "Kembali", next: "Lanjut", done: "Selesai" },
+        ms: { ...PACK_EN, hero: "Kewangan Terbuka HK BANK", balanceLbl: "Baki", historyTitle: "Sejarah", tabLegal: "Undang-undang", tabWp: "Kertas 50", st: ["Input","Corak","Sahkan","Selesai"], back: "Kembali", next: "Seterusnya", done: "Selesai" },
+        tr: { ...PACK_EN, hero: "Açık Finans HK BANK", balanceLbl: "Bakiye", historyTitle: "Geçmiş", tabLegal: "Hukuk", tabWp: "Rapor 50", st: ["Giriş","Desen","Doğrula","Tamam"], back: "Geri", next: "İleri", done: "Tamam" },
+        it: { ...PACK_EN, hero: "Finanza Aperta HK BANK", balanceLbl: "Saldo", historyTitle: "Cronologia", tabLegal: "Legale", tabWp: "Libro 50", st: ["Dati","Schema","Verifica","Fatto"], back: "Indietro", next: "Avanti", done: "Fatto" },
+        nl: { ...PACK_EN, hero: "Open Financiën HK BANK", balanceLbl: "Saldo", historyTitle: "Geschiedenis", tabLegal: "Juridisch", tabWp: "Whitepaper 50", st: ["Invoer","Patroon","Verifiëren","Klaar"], back: "Terug", next: "Volgende", done: "Klaar" }
+      };
+
+      const PACKS_60 = {};
+      LANGS_60.forEach(([code, label]) => {
+        if (code === "ko") PACKS_60[code] = PACK_KO;
+        else if (EXTRA_PACKS[code]) PACKS_60[code] = EXTRA_PACKS[code];
+        else PACKS_60[code] = { ...PACK_EN, hero: `HK BANK · ${label}`, sub: `${code.toUpperCase()} · 60L · 2×3` };
+      });
 
       const RTL_LANGS = new Set(["ar", "he", "fa", "ur"]);
       const langSelect = document.getElementById("langSelect");
@@ -502,16 +494,7 @@
         `<option value="${code}">${String(idx + 1).padStart(2, "0")}. ${label}</option>`
       ).join("");
 
-      function getPack(code) {
-        if (BASE_PACKS[code]) return BASE_PACKS[code];
-        const label = (LANGS_60.find(x => x[0] === code) || ["en","English"])[1];
-        const isRtl = RTL_LANGS.has(code);
-        return {
-          ...BASE_PACKS.en,
-          hero: `HK BANK · ${label}`,
-          sub: `${code.toUpperCase()} · ${isRtl ? "RTL" : "60L"} · 2×3`
-        };
-      }
+      function getPack(code) { return PACKS_60[code] || PACK_EN; }
 
       const BANK_SERVICES = [
         { id: "transfer", icon: "💸", delta: -1 },
@@ -530,12 +513,12 @@
         { id: "L-05", badge: "CLARITY", ko: ["CLARITY Act","계류 중 (49-50)."], en: ["CLARITY Act","Pending (49-50)."] }
       ];
 
-      const WP_TOPICS = [
-        { ko: "01. 비전", en: "01. Vision", items: ["60L RTL","2×3 Grid","3×3 Pattern","5d Wait","SHA-256","No Plaintext","CSV Log","Receipt","HKWB +2%","HK-NEXUS"] },
-        { ko: "02. 이율", en: "02. Rates", items: ["6M 4~7%/6~9%","1Y 6~10%/8~12%","2Y 8~14%/10~16%","3Y 10~18%/12~20%","5Y 15~23%/17~25%","Exit 2%","Cap","Bridge","Ledger","Audit"] },
-        { ko: "03. 보안", en: "03. Security", items: ["Drag 3×3","2x Enroll","1x Verify","Shake","Clear","Storage","5d Reissue","FDS","AML","STR"] },
-        { ko: "04. 생태계", en: "04. Ecosystem", items: ["hkwb.world","HKWB","HK-BANK","HK-NEXUS","ASI 삐니","YouTube","TikTok","Nav","Pool","UBI"] },
-        { ko: "05. 규제", en: "05. Compliance", items: ["MiCA","CLARITY","FATF","GDPR","KCB","NICE","CSV","Reset","ARIA","Mobile"] }
+      const WP_ITEMS_50 = [
+        "60L RTL","2×3 Grid","3×3 Pattern","5d Wait","SHA-256","No Plaintext","CSV Log","Receipt","HKWB +2%","HK-NEXUS",
+        "6M 4~7%/6~9%","1Y 6~10%/8~12%","2Y 8~14%/10~16%","3Y 10~18%/12~20%","5Y 15~23%/17~25%","Exit 2%","Cap","Bridge","Ledger","Audit",
+        "Drag 3×3","2x Enroll","1x Verify","Shake","Clear","Storage","5d Reissue","FDS","AML","STR",
+        "hkwb.world","HKWB","HK-BANK","HK-NEXUS","ASI 삐니","YouTube","TikTok","Nav","Pool","UBI",
+        "MiCA","CLARITY","FATF","GDPR","KCB","NICE","CSV","Reset","ARIA","Mobile"
       ];
 
       const FAQ_20 = Array.from({ length: 20 }, (_, i) => ({
@@ -544,19 +527,20 @@
       }));
 
       let currentLang = "ko";
-      function tItem(obj) { return currentLang === "ko" ? obj.ko : obj.en; }
+      function termName(key) {
+        const map = TERM_LABELS[currentLang] || TERM_LABELS.en;
+        return map[key] || key;
+      }
 
       function renderRates() {
         const tbody = document.getElementById("rateBody");
-        tbody.innerHTML = RATE_ROWS.map(r => {
-          const termLabel = currentLang === "ko" ? r.ko : r.en;
-          return `<tr><td><strong>${termLabel}</strong></td><td>${r.base}</td><td class="rate-boost">${r.boost}</td></tr>`;
-        }).join("");
+        tbody.innerHTML = RATE_ROWS.map(r =>
+          `<tr><td><strong>${termName(r.key)}</strong></td><td>${r.base}</td><td class="rate-boost">${r.boost}</td></tr>`
+        ).join("");
         const sel = document.getElementById("txTerm");
-        sel.innerHTML = RATE_ROWS.map(r => {
-          const termLabel = currentLang === "ko" ? r.ko : r.en;
-          return `<option value="${r.key}">${termLabel} (${r.base} / ${r.boost})</option>`;
-        }).join("");
+        sel.innerHTML = RATE_ROWS.map(r =>
+          `<option value="${r.key}">${termName(r.key)} (${r.base} / ${r.boost})</option>`
+        ).join("");
       }
 
       function applyLanguage(code) {
@@ -582,6 +566,8 @@
         document.getElementById("thAmount").textContent = p.thAmount;
         document.getElementById("thAuth").textContent = p.thAuth;
         document.getElementById("thId").textContent = p.thId;
+        document.getElementById("exportCsvBtn").textContent = p.csv;
+        document.getElementById("resetDemoBtn").textContent = p.reset;
         document.getElementById("tabLegal").textContent = p.tabLegal;
         document.getElementById("tabWp").textContent = p.tabWp;
         document.getElementById("tabFaq").textContent = p.tabFaq;
@@ -619,7 +605,7 @@
         const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
       }
-      function formatKRW(n) { return Number(n).toLocaleString("ko-KR") + " KRW"; }
+      function formatKRW(n) { return Number(n).toLocaleString(currentLang) + " KRW"; }
 
       function renderBankingCards() {
         const p = getPack(currentLang);
@@ -644,7 +630,7 @@
           return;
         }
         tbody.innerHTML = state.history.map(h =>
-          `<tr><td>${h.time}</td><td><strong>${h.serviceName}</strong></td><td>${h.target} (${h.term})</td><td>${formatKRW(h.amount)}</td><td>${h.authMethod}</td><td><code>${h.receiptId}</code></td></tr>`
+          `<tr><td>${h.time}</td><td><strong>${h.serviceName}</strong></td><td>${h.target} (${termName(h.term)})</td><td>${formatKRW(h.amount)}</td><td>${h.authMethod}</td><td><code>${h.receiptId}</code></td></tr>`
         ).join("");
       }
 
@@ -665,22 +651,23 @@
       function renderDrawerList() {
         const q = document.getElementById("drawerSearch").value.trim().toLowerCase();
         const container = document.getElementById("drawerList");
+        const p = getPack(currentLang);
         if (drawerTab === "legal") {
-          const list = LEGAL_ITEMS.filter(it => { const [t, b] = tItem(it); return (t + b).toLowerCase().includes(q); });
+          const list = LEGAL_ITEMS.filter(it => { const [t, b] = currentLang === "ko" ? it.ko : it.en; return (t + b).toLowerCase().includes(q); });
           container.innerHTML = list.map((it, i) => {
-            const [t, b] = tItem(it);
+            const [t, b] = currentLang === "ko" ? it.ko : it.en;
             return `<div class="acc-item ${i === 0 && !q ? "open" : ""}"><button type="button" class="acc-btn"><span>[${it.id}] ${t}</span><span>${it.badge}</span></button><div class="acc-panel">${b}</div></div>`;
           }).join("");
           container.querySelectorAll(".acc-btn").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
         } else if (drawerTab === "wp") {
-          container.innerHTML = WP_TOPICS.map((g, i) => {
-            const title = currentLang === "ko" ? g.ko : g.en;
-            const filtered = g.items.filter(s => !q || (title + s).toLowerCase().includes(q));
+          container.innerHTML = p.wpGroups.map((title, gIdx) => {
+            const subs = WP_ITEMS_50.slice(gIdx * 10, gIdx * 10 + 10);
+            const filtered = subs.filter(s => !q || (title + s).toLowerCase().includes(q));
             if (q && !filtered.length) return "";
-            const isOpen = (i === 0 && !q) || Boolean(q);
+            const isOpen = (gIdx === 0 && !q) || Boolean(q);
             return `<div class="wp-group ${isOpen ? "open" : ""}">
               <button type="button" class="wp-group-header"><span>${title}</span><span>${isOpen ? "▲" : "▼"}</span></button>
-              <div class="wp-group-items">${filtered.map((s, idx) => `<div class="wp-subitem"><strong>${i*10+idx+1}.</strong> ${s}</div>`).join("")}</div>
+              <div class="wp-group-items">${filtered.map((s, idx) => `<div class="wp-subitem"><strong>${gIdx*10+idx+1}.</strong> ${s}</div>`).join("")}</div>
             </div>`;
           }).join("");
           container.querySelectorAll(".wp-group-header").forEach(h => h.addEventListener("click", () => {
@@ -689,9 +676,9 @@
             h.lastElementChild.textContent = open ? "▲" : "▼";
           }));
         } else {
-          const list = FAQ_20.filter(it => { const [t, b] = tItem(it); return (t + b).toLowerCase().includes(q); });
+          const list = FAQ_20.filter(it => { const [t, b] = currentLang === "ko" ? it.ko : it.en; return (t + b).toLowerCase().includes(q); });
           container.innerHTML = list.map((it, i) => {
-            const [t, b] = tItem(it);
+            const [t, b] = currentLang === "ko" ? it.ko : it.en;
             return `<div class="acc-item ${i === 0 && !q ? "open" : ""}"><button type="button" class="acc-btn"><span>${t}</span><span>FAQ</span></button><div class="acc-panel">${b}</div></div>`;
           }).join("");
           container.querySelectorAll(".acc-btn").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
@@ -871,4 +858,3 @@
   </script>
 </body>
 </html>
-
