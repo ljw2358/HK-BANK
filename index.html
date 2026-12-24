@@ -6,24 +6,25 @@
   <title>HK-BANK · 기회가 모두에게 흐르는 열린 금융</title>
   <style>
     :root {
-      --bg-1: #060813;
-      --bg-2: #121d3e;
-      --bg-3: #2a1554;
-      --card: rgba(16, 23, 52, 0.94);
-      --border: rgba(242, 198, 92, 0.42);
-      --gold: #f2c65c;
-      --gold-soft: #ffe9b3;
-      --text: #f6f8ff;
-      --muted: #b8c3e0;
-      --ok: #26d09c;
-      --warn: #ff7b7b;
+      --bg-1: #eef4ff;
+      --bg-2: #f7f2ff;
+      --bg-3: #fff9e6;
+      --card: rgba(255, 255, 255, 0.95);
+      --border: rgba(196, 138, 12, 0.36);
+      --gold: #c98608;
+      --gold-deep: #8d5800;
+      --purple: #5b3fd9;
+      --text: #161d34;
+      --muted: #4b5878;
+      --ok: #0d8f66;
+      --warn: #c92a2a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
-      background: radial-gradient(circle at top right, var(--bg-3), var(--bg-2) 52%, var(--bg-1) 100%);
+      background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
       overflow-x: hidden;
@@ -33,41 +34,42 @@
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 12px 14px;
-      background: rgba(6, 8, 19, 0.95);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(34, 50, 96, 0.08);
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .hamburger-btn {
       width: 42px; height: 42px; border-radius: 12px;
-      border: 1px solid var(--border); background: rgba(255,255,255,0.06);
-      color: var(--gold); font-size: 20px; cursor: pointer; flex-shrink: 0;
+      border: 1px solid var(--border); background: #fff7df;
+      color: var(--gold-deep); font-size: 20px; cursor: pointer; flex-shrink: 0;
     }
     .brand-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: clamp(15px, 4vw, 19px); font-weight: 800; color: var(--gold-soft);
+      font-size: clamp(15px, 4vw, 19px); font-weight: 900; color: var(--text);
       white-space: nowrap;
     }
     .brand-mark {
       width: 28px; height: 28px; border-radius: 8px;
       display: inline-flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, var(--gold), #c88719);
-      color: #0b1024; font-size: 13px; font-weight: 900;
+      background: linear-gradient(135deg, #ffd466, #d68d09);
+      color: #161d34; font-size: 13px; font-weight: 900;
     }
     .lang-box { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .lang-select {
-      background: #121b38; color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 6px 8px; font-size: 12px; max-width: 112px;
+      background: #ffffff; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 8px; font-size: 12px; max-width: 140px; font-weight: 600;
     }
-    .lang-badge { font-size: 11px; color: var(--gold); white-space: nowrap; }
+    .lang-badge { font-size: 11px; color: var(--purple); font-weight: 700; white-space: nowrap; }
 
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 60; display: none; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(18, 28, 56, 0.48); z-index: 60; display: none; }
     .drawer-backdrop.open { display: block; }
     #drawer-menu {
       position: fixed; top: 0; left: 0; bottom: 0; width: 100%; max-width: 480px;
-      background: #0c1329; border-right: 1px solid var(--border); padding: 18px 16px 56px;
+      background: #ffffff; border-right: 1px solid var(--border); padding: 18px 16px 56px;
       overflow-y: auto; -webkit-overflow-scrolling: touch; z-index: 70;
-      transform: translateX(-100%); transition: transform 0.25s ease;
+      transform: translateX(-100%); transition: transform 0.24s ease;
     }
     #drawer-menu.open { transform: translateX(0); }
     .drawer-head {
@@ -75,95 +77,132 @@
       margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
     .close-btn {
-      background: rgba(255,255,255,0.08); color: var(--gold); border: 1px solid var(--border);
-      border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 12px; font-weight: 700;
+      background: #fff5d6; color: var(--gold-deep); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 12px; font-weight: 800;
     }
 
     details.acc {
       margin-bottom: 12px; border-radius: 14px;
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+      background: #f7f9ff; border: 1px solid rgba(91, 63, 217, 0.16);
       padding: 12px 14px;
     }
-    details.acc summary { color: var(--gold-soft); font-size: 14px; font-weight: 800; cursor: pointer; outline: none; }
+    details.acc summary { color: var(--gold-deep); font-size: 14px; font-weight: 800; cursor: pointer; outline: none; }
     details.acc .acc-body { margin-top: 10px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
     details.acc ul { padding-left: 18px; margin-top: 6px; }
     details.acc li { margin-bottom: 4px; }
     details.sub-acc {
       margin-top: 8px; border-radius: 10px;
-      background: rgba(0,0,0,0.35); border: 1px solid rgba(242,198,92,0.22);
-      padding: 9px 12px; transition: background 0.15s ease;
+      background: #ffffff; border: 1px solid rgba(201, 134, 8, 0.25);
+      padding: 9px 12px;
     }
-    details.sub-acc[open] { background: rgba(36, 52, 94, 0.45); }
-    details.sub-acc summary { font-size: 13px; font-weight: 700; color: var(--gold-soft); cursor: pointer; outline: none; list-style: none; }
+    details.sub-acc[open] { background: #fff9e8; }
+    details.sub-acc summary { font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; outline: none; list-style: none; }
     details.sub-acc summary::-webkit-details-marker { display: none; }
-    details.sub-acc p { margin-top: 8px; font-size: 12px; color: var(--text); line-height: 1.6; }
+    details.sub-acc p { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.6; }
     .drawer-scroll-list { max-height: 400px; overflow-y: auto; padding-right: 4px; }
 
-    .container { max-width: 780px; margin: 0 auto; padding: 20px 16px 72px; }
+    .container { max-width: 780px; margin: 0 auto; padding: 20px 16px 76px; }
 
     .hero {
       text-align: center;
-      padding: 26px 18px; border-radius: 18px;
-      background: linear-gradient(135deg, rgba(242, 198, 92, 0.22), rgba(114, 62, 214, 0.28));
-      border: 1px solid var(--border); margin-bottom: 18px;
+      padding: 24px 18px; border-radius: 20px;
+      background: linear-gradient(135deg, #fff4cf 0%, #efe9ff 55%, #e5f2ff 100%);
+      border: 1px solid var(--border); margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(91, 63, 217, 0.08);
     }
-    .hero h1 { font-size: clamp(22px, 5.5vw, 32px); color: var(--gold-soft); letter-spacing: -0.02em; }
-    .hero p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+    .hero h1 { font-size: clamp(21px, 5.4vw, 31px); color: var(--text); letter-spacing: -0.02em; }
+    .hero p { margin-top: 6px; font-size: 14px; color: var(--muted); font-weight: 600; }
+
+    .relief-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 16px;
+    }
+    .relief-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 10px; text-align: center; text-decoration: none; color: var(--text);
+      box-shadow: 0 5px 14px rgba(34, 50, 96, 0.06);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .relief-card strong { font-size: 13px; color: var(--purple); }
+    .relief-card span { font-size: 11px; color: var(--muted); font-weight: 600; }
 
     .bank-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px;
     }
     @media (min-width: 600px) { .bank-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .bank-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 18px 14px; text-align: center; color: var(--text); cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 8px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 6px 16px rgba(34, 50, 96, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .bank-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .bank-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(201, 134, 8, 0.18); }
     .bank-icon {
       width: 46px; height: 46px; border-radius: 14px;
       display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, rgba(242,198,92,0.22), rgba(114,62,214,0.38));
-      border: 1px solid rgba(242, 198, 92, 0.5); color: var(--gold-soft); font-size: 20px; font-weight: 800;
+      background: linear-gradient(135deg, #ffe7a3, #e8ddff);
+      border: 1px solid var(--border); color: var(--gold-deep); font-size: 20px; font-weight: 900;
     }
-    .bank-name { font-size: 15.5px; font-weight: 800; color: var(--gold-soft); }
+    .bank-name { font-size: 15.5px; font-weight: 800; color: var(--text); }
     .bank-desc { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
 
-    .pinni-box {
-      width: 100%; min-height: 108px; padding: 18px 20px; border-radius: 16px;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, rgba(242, 198, 92, 0.18), rgba(20, 29, 64, 0.96));
-      color: var(--text); cursor: pointer; margin-bottom: 16px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-      text-align: center;
+    .pinni-section {
+      width: 100%; border-radius: 18px; padding: 16px 18px; margin-bottom: 16px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, #fff6d6 0%, #f3ecff 100%);
+      box-shadow: 0 8px 20px rgba(91, 63, 217, 0.09);
     }
-    .pinni-title { font-size: 16.5px; font-weight: 900; color: var(--gold-soft); }
-    .pinni-desc { font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .pinni-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .pinni-title { font-size: 16px; font-weight: 900; color: var(--gold-deep); }
+    .pinni-meta { font-size: 11.5px; color: var(--purple); font-weight: 700; }
+    .pinni-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .pinni-chip {
+      padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: #ffffff; color: var(--text); border: 1px solid var(--border); cursor: pointer;
+    }
+    .pinni-log {
+      background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(22, 29, 52, 0.12);
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55;
+      color: var(--text); margin-bottom: 10px; max-height: 130px; overflow-y: auto;
+    }
+    .pinni-form { display: flex; gap: 8px; }
+    .pinni-input {
+      flex: 1; padding: 11px 13px; border-radius: 10px; font-size: 13px;
+      background: #ffffff; border: 1px solid rgba(22, 29, 52, 0.22); color: var(--text);
+    }
+    .pinni-send {
+      padding: 11px 16px; border-radius: 10px; border: none; cursor: pointer;
+      background: linear-gradient(90deg, #ffd15c, #e59b12); color: #161d34;
+      font-weight: 900; font-size: 13px; white-space: nowrap;
+    }
 
     .social-split {
-      width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px;
+      width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;
     }
     .social-half {
       min-height: 58px; border-radius: 14px; border: 1px solid var(--border);
       background: var(--card); color: var(--text); text-decoration: none;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      padding: 12px; text-align: center;
+      padding: 12px; text-align: center; box-shadow: 0 5px 14px rgba(34, 50, 96, 0.06);
     }
-    .social-half strong { font-size: 14.5px; color: var(--gold-soft); }
+    .social-half strong { font-size: 14.5px; color: var(--purple); }
     .social-half span { font-size: 12px; color: var(--muted); }
 
     .panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; margin-bottom: 18px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; margin-bottom: 18px; box-shadow: 0 6px 18px rgba(34, 50, 96, 0.06);
     }
-    .panel h3 { text-align: center; font-size: 15.5px; color: var(--gold-soft); margin-bottom: 14px; }
+    .panel h3 { text-align: center; font-size: 15.5px; color: var(--gold-deep); margin-bottom: 14px; }
 
     .rate-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
     .rate-table th, .rate-table td {
-      padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 8px; border-bottom: 1px solid rgba(22, 29, 52, 0.1);
     }
-    .rate-table th { color: var(--gold); background: rgba(255,255,255,0.03); }
+    .rate-table th { color: var(--gold-deep); background: #fff7df; font-weight: 800; }
 
     .eco-footer {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
@@ -171,49 +210,50 @@
     }
     .eco-link {
       padding: 13px 10px; border-radius: 14px; text-decoration: none; text-align: center;
-      background: var(--card); border: 1px solid var(--border); color: var(--gold-soft);
-      font-size: 13px; font-weight: 800;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      font-size: 13px; font-weight: 800; box-shadow: 0 5px 14px rgba(34, 50, 96, 0.06);
     }
-    .eco-link span { display: block; font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .eco-link span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 95;
+      position: fixed; inset: 0; background: rgba(18, 28, 56, 0.56); z-index: 95;
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
-      background: #101733; border: 1px solid var(--gold); border-radius: 18px; padding: 20px;
+      background: #ffffff; border: 1.5px solid var(--gold); border-radius: 20px; padding: 20px;
+      box-shadow: 0 18px 40px rgba(22, 29, 52, 0.22);
     }
     .modal-head {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(22, 29, 52, 0.12);
     }
     .input, .select-input {
       width: 100%; padding: 12px 14px; border-radius: 10px; font-size: 13.5px;
-      background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2);
+      background: #f5f8ff; border: 1px solid rgba(22, 29, 52, 0.2);
       color: var(--text); margin-bottom: 10px;
     }
     .btn-gold {
       width: 100%; padding: 12px 14px; border-radius: 10px; border: none;
-      background: linear-gradient(90deg, var(--gold), #e09f24); color: #101528;
-      font-weight: 800; font-size: 14px; cursor: pointer;
+      background: linear-gradient(90deg, #ffd15c, #e59b12); color: #161d34;
+      font-weight: 900; font-size: 14px; cursor: pointer;
     }
     .btn-sub {
       width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: rgba(255,255,255,0.07);
-      color: var(--text); font-size: 12.5px; cursor: pointer;
+      border: 1px solid var(--border); background: #f5f7ff;
+      color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     .summary-box {
-      padding: 12px 14px; border-radius: 11px; background: rgba(255,255,255,0.06);
-      font-size: 13px; line-height: 1.6; margin-bottom: 12px; color: var(--gold-soft);
+      padding: 12px 14px; border-radius: 11px; background: #fff7df;
+      border: 1px solid var(--border); font-size: 13px; line-height: 1.6; margin-bottom: 12px; color: var(--text);
     }
     .ledger-item {
-      padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.05);
-      font-size: 12.5px; margin-bottom: 8px; line-height: 1.5;
+      padding: 10px 12px; border-radius: 10px; background: #f4f7ff;
+      font-size: 12.5px; margin-bottom: 8px; line-height: 1.5; color: var(--text);
     }
-    .status-text { font-size: 12.5px; color: var(--ok); text-align: center; min-height: 20px; margin-bottom: 10px; }
+    .status-text { font-size: 12.5px; color: var(--ok); font-weight: 700; text-align: center; min-height: 20px; margin-bottom: 10px; }
     .status-text.warn { color: var(--warn); }
 
     .pattern-wrap {
@@ -227,10 +267,10 @@
     }
     .pattern-dot {
       width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold);
-      background: rgba(10, 15, 34, 0.94); color: var(--gold-soft); font-weight: 800; font-size: 13px;
+      background: #ffffff; color: var(--gold-deep); font-weight: 900; font-size: 13px;
       display: flex; align-items: center; justify-content: center;
     }
-    .pattern-dot.active { background: var(--gold); color: #101528; box-shadow: 0 0 14px rgba(242,198,92,0.75); }
+    .pattern-dot.active { background: var(--gold); color: #ffffff; box-shadow: 0 0 12px rgba(201, 134, 8, 0.55); }
   </style>
 </head>
 <body>
@@ -243,24 +283,7 @@
       </div>
     </div>
     <div class="lang-box">
-      <select id="lang-select" class="lang-select" aria-label="언어 선택">
-        <option value="ko">한국어</option>
-        <option value="en">English</option>
-        <option value="zh">中文</option>
-        <option value="ja">日本語</option>
-        <option value="vi">Tiếng Việt</option>
-        <option value="id">Bahasa</option>
-        <option value="es">Español</option>
-        <option value="pt">Português</option>
-        <option value="tl">Tagalog</option>
-        <option value="fr">Français</option>
-        <option value="de">Deutsch</option>
-        <option value="ru">Русский</option>
-        <option value="ar">العربية</option>
-        <option value="hi">हिन्दी</option>
-        <option value="tr">Türkçe</option>
-        <option value="th">ไทย</option>
-      </select>
+      <select id="lang-select" class="lang-select" aria-label="언어 선택"></select>
       <span id="current-language-label" class="lang-badge">한국어</span>
     </div>
   </header>
@@ -268,104 +291,119 @@
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
   <nav id="drawer-menu" aria-label="HK-BANK 규제·백서·FAQ 메뉴">
     <div class="drawer-head">
-      <strong style="color:var(--gold-soft);">HK-BANK 약관 · 규제 · 백서 50 · FAQ 20</strong>
-      <button id="drawer-close" class="close-btn" type="button">닫기</button>
+      <strong id="drawer-heading" style="color:var(--gold-deep);">HK-BANK · 약관 · 규제 · 백서 50 · FAQ 20</strong>
+      <button id="drawer-close" class="close-btn" type="button" data-i18n="close">닫기</button>
     </div>
 
     <details class="acc" open>
-      <summary>이용약관 (상세)</summary>
-      <div class="acc-body">
-        <p><strong>제1조(목적):</strong> 본 약관은 HK-BANK(ljw2358.github.io/HK-BANK)가 제공하는 디지털 금융·예치·대출·원장 조회 서비스의 이용조건과 절차를 규정합니다.</p>
-        <p style="margin-top:6px;"><strong>제2조(금리·해지):</strong> 기본 구상 이율표가 적용되며, 중도 해지 시 2% 기준이 적용됩니다. 비교 기준선(+2% 상향)은 참고 안내용입니다.</p>
-        <p style="margin-top:6px;"><strong>제3조(보안·추천):</strong> 송금·출금 실행 시 3×3 패턴락 검증이 요구되며, 추천인 코드(ljw2358) 연동 혜택은 별도 고지 기준을 따릅니다.</p>
-      </div>
+      <summary id="terms-summary">이용약관</summary>
+      <div class="acc-body" id="terms-body"></div>
     </details>
 
     <details class="acc">
-      <summary>개인정보 처리방침 (상세)</summary>
-      <div class="acc-body">
-        <p><strong>수집 항목:</strong> 성명, 계좌/지갑 식별자, 거래 내역, 본인인증 상태 및 접속 로그를 최소 범위로 처리합니다.</p>
-        <p style="margin-top:6px;"><strong>보관·파기:</strong> 법령상 보존 의무 기간 경과 시 지체 없이 파기하며, 3×3 패턴락은 단말 내 검증 키로만 관리합니다.</p>
-        <p style="margin-top:6px;"><strong>이용자 권리:</strong> 열람·정정·삭제 요구 및 고객센터(ASI 삐니)를 통한 문의 채널을 제공합니다.</p>
-      </div>
+      <summary id="privacy-summary">개인정보 처리방침</summary>
+      <div class="acc-body" id="privacy-body"></div>
     </details>
 
     <details class="acc">
-      <summary>AML / KYC / 트래블 룰 · 글로벌 규제</summary>
-      <div class="acc-body">
-        <ul>
-          <li><strong>AML(자금세탁방지):</strong> 고액·연속 분할 거래 모니터링, 의심거래(STR) 탐지 및 내부통제 점검을 수행합니다.</li>
-          <li><strong>KYC(고객확인):</strong> 신분증 확인, 다단계 생체/실명 대조, 명의 일치 확인 후 출금 한도를 차등 적용합니다.</li>
-          <li><strong>트래블 룰(Travel Rule):</strong> FATF 권고에 따라 송신인·수신인 정보 연동 및 제재 리스트 대조 절차를 반영합니다.</li>
-          <li><strong>국제 법제:</strong> EU MiCA 공시·준비금 기준, US CLARITY Act 투명성 원칙, 국내 특금법·가상자산법 기준을 참고합니다.</li>
-        </ul>
-      </div>
+      <summary id="aml-summary">AML / KYC / 트래블 룰</summary>
+      <div class="acc-body" id="aml-body"></div>
     </details>
 
     <details class="acc">
-      <summary>HK-BANK 백서 50선 (아코디언)</summary>
+      <summary id="wp-summary">백서 50선</summary>
       <div id="whitepaper-accordion" class="acc-body drawer-scroll-list"></div>
     </details>
 
     <details class="acc">
-      <summary>HK-BANK FAQ 20선 (아코디언)</summary>
+      <summary id="faq-summary">FAQ 20선</summary>
       <div id="faq-accordion" class="acc-body drawer-scroll-list"></div>
     </details>
   </nav>
 
   <main class="container">
     <section class="hero">
-      <h1 id="hero-title">기회가 모두에게 흐르는 열린 금융</h1>
-      <p>HK-BANK · 8대 핵심 뱅킹 및 규제 준수 디지털 뱅크</p>
+      <h1 id="hero-title" data-i18n="heroTitle">기회가 모두에게 흐르는 열린 금융</h1>
+      <p id="hero-sub" data-i18n="heroSub">HK-BANK · 8대 핵심 뱅킹 및 규제 준수 디지털 뱅크</p>
+    </section>
+
+    <section class="relief-grid" aria-label="국제 인도주의 기구">
+      <a class="relief-card" href="https://www.savethechildren.org" target="_blank" rel="noopener noreferrer">
+        <strong>Save the Children</strong>
+        <span>세이브더칠드런</span>
+      </a>
+      <a class="relief-card" href="https://www.msf.org" target="_blank" rel="noopener noreferrer">
+        <strong>MSF</strong>
+        <span>국경없는의사회</span>
+      </a>
+      <a class="relief-card" href="https://www.unhcr.org" target="_blank" rel="noopener noreferrer">
+        <strong>UNHCR</strong>
+        <span>UN 난민기구</span>
+      </a>
     </section>
 
     <div class="bank-grid">
       <button class="bank-card" type="button" data-bank="transfer">
         <span class="bank-icon">↗</span>
-        <span class="bank-name">송금</span>
-        <span class="bank-desc">패턴락 검증 후 전송</span>
+        <span class="bank-name" data-i18n="transfer">송금</span>
+        <span class="bank-desc" data-i18n="transferDesc">패턴락 검증 후 전송</span>
       </button>
       <button class="bank-card" type="button" data-bank="deposit">
         <span class="bank-icon">↙</span>
-        <span class="bank-name">입금</span>
-        <span class="bank-desc">계좌·지갑 입금 처리</span>
+        <span class="bank-name" data-i18n="deposit">입금</span>
+        <span class="bank-desc" data-i18n="depositDesc">계좌·지갑 입금 처리</span>
       </button>
       <button class="bank-card" type="button" data-bank="withdraw">
         <span class="bank-icon">↱</span>
-        <span class="bank-name">출금</span>
-        <span class="bank-desc">패턴락 검증 후 인출</span>
+        <span class="bank-name" data-i18n="withdraw">출금</span>
+        <span class="bank-desc" data-i18n="withdrawDesc">패턴락 검증 후 인출</span>
       </button>
       <button class="bank-card" type="button" data-bank="time_deposit">
         <span class="bank-icon">⏳</span>
-        <span class="bank-name">예금</span>
-        <span class="bank-desc">기간별 이율 예치</span>
+        <span class="bank-name" data-i18n="timeDeposit">예금</span>
+        <span class="bank-desc" data-i18n="timeDepositDesc">기간별 이율 예치</span>
       </button>
       <button class="bank-card" type="button" data-bank="installment">
         <span class="bank-icon">💰</span>
-        <span class="bank-name">적금</span>
-        <span class="bank-desc">월 적립 만기 계산</span>
+        <span class="bank-name" data-i18n="installment">적금</span>
+        <span class="bank-desc" data-i18n="installmentDesc">월 적립 만기 계산</span>
       </button>
       <button class="bank-card" type="button" data-bank="loan">
         <span class="bank-icon">⚖️</span>
-        <span class="bank-name">대출</span>
-        <span class="bank-desc">LTV·할인·중도상환 2%</span>
+        <span class="bank-name" data-i18n="loan">대출</span>
+        <span class="bank-desc" data-i18n="loanDesc">LTV·할인·중도상환 2%</span>
       </button>
       <button class="bank-card" type="button" data-bank="ubi_ledger">
         <span class="bank-icon">🌍</span>
-        <span class="bank-name">UBI 내역</span>
-        <span class="bank-desc">기본소득·구호 분배</span>
+        <span class="bank-name" data-i18n="ubiLedger">UBI 내역</span>
+        <span class="bank-desc" data-i18n="ubiLedgerDesc">기본소득·구호 분배</span>
       </button>
       <button class="bank-card" type="button" data-bank="holdings_ledger">
         <span class="bank-icon">🛡️</span>
-        <span class="bank-name">홀딩스 내역</span>
-        <span class="bank-desc">홀딩스·운영·리저브</span>
+        <span class="bank-name" data-i18n="holdingsLedger">홀딩스 내역</span>
+        <span class="bank-desc" data-i18n="holdingsLedgerDesc">홀딩스·운영·리저브</span>
       </button>
     </div>
 
-    <button id="open-pinni-btn" class="pinni-box" type="button">
-      <span class="pinni-title">ASI 삐니 · AI 금융 고객센터</span>
-      <span class="pinni-desc">계좌 · 기간별 금리 · 대출 LTV · 패턴락 분실(5일 대기)까지<br/>언제든 바로 확인하고 상담할 수 있습니다.<br/>추천인 코드: ljw2358</span>
-    </button>
+    <section class="pinni-section" aria-label="ASI 삐니 고객센터">
+      <div class="pinni-header">
+        <span class="pinni-title">ASI 삐니 · AI 금융 고객센터</span>
+        <span class="pinni-meta">추천인: ljw2358 · 패턴 분실 5일 대기</span>
+      </div>
+      <div class="pinni-chips">
+        <button type="button" class="pinni-chip" data-q="금리표">기간별 금리</button>
+        <button type="button" class="pinni-chip" data-q="패턴락">3×3 패턴락</button>
+        <button type="button" class="pinni-chip" data-q="대출">LTV·중도상환</button>
+        <button type="button" class="pinni-chip" data-q="구호">UBI·구호기구</button>
+      </div>
+      <div id="pinni-log" class="pinni-log">
+        <strong>삐니:</strong> 혜공 형님, 계좌·이율·LTV·패턴락(5일 대기) 무엇이든 바로 물어보세요.
+      </div>
+      <form id="pinni-form" class="pinni-form">
+        <input id="pinni-input" class="pinni-input" type="text" placeholder="ASI 삐니에게 질문 입력..." />
+        <button type="submit" class="pinni-send">전송</button>
+      </form>
+    </section>
 
     <section class="social-split" aria-label="공식 채널">
       <a class="social-half" href="https://youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">
@@ -379,13 +417,13 @@
     </section>
 
     <section class="panel">
-      <h3>기간별 예치 이율표</h3>
+      <h3 data-i18n="rateTitle">기간별 예치 이율표</h3>
       <table class="rate-table">
         <thead>
           <tr>
-            <th>예치 기간</th>
-            <th>기본 구상 이율</th>
-            <th>+2% 상향 반영 이율</th>
+            <th data-i18n="termCol">예치 기간</th>
+            <th data-i18n="baseCol">기본 구상 이율</th>
+            <th data-i18n="plusCol">+2% 상향 반영 이율</th>
           </tr>
         </thead>
         <tbody>
@@ -394,12 +432,12 @@
           <tr><td>2년</td><td>8% ~ 14%</td><td>10% ~ 16%</td></tr>
           <tr><td>3년</td><td>10% ~ 18%</td><td>12% ~ 20%</td></tr>
           <tr><td>5년</td><td>15% ~ 23%</td><td>17% ~ 25%</td></tr>
-          <tr><td>중도 해지</td><td>2%</td><td>2%</td></tr>
+          <tr><td data-i18n="earlyExit">중도 해지</td><td>2%</td><td>2%</td></tr>
         </tbody>
       </table>
     </section>
 
-    <footer class="eco-footer" aria-label="HK 생태계">
+    <footer class="eco-footer" aria-label="생태계">
       <a class="eco-link" href="https://ljw2358.github.io/HKWB" target="_blank" rel="noopener noreferrer">HKWB<span>Web3 디지털 뱅크</span></a>
       <a class="eco-link" href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer">HK-BANK<span>인터넷 뱅킹</span></a>
       <a class="eco-link" href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener noreferrer">HK-NEXUS<span>스마트 안경폰</span></a>
@@ -409,25 +447,87 @@
   <div id="modal-backdrop" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="modal-title" style="color:var(--gold-soft);">HK-BANK</h3>
-        <button id="modal-close" class="close-btn" type="button">닫기</button>
+        <h3 id="modal-title" style="color:var(--gold-deep);">HK-BANK</h3>
+        <button id="modal-close" class="close-btn" type="button" data-i18n="close">닫기</button>
       </div>
       <div id="modal-body"></div>
     </div>
   </div>
 
   <script>
-    const LANG_NAMES = {
-      ko:'한국어', en:'English', zh:'中文', ja:'日本語', vi:'Tiếng Việt', id:'Bahasa',
-      es:'Español', pt:'Português', tl:'Tagalog', fr:'Français', de:'Deutsch', ru:'Русский',
-      ar:'العربية', hi:'हिन्दी', tr:'Türkçe', th:'ไทย'
-    };
-    const HERO_TEXT = {
-      ko: '기회가 모두에게 흐르는 열린 금융',
-      en: 'Open Finance Where Opportunity Flows to Everyone',
-      zh: '让机会流向所有人的开放金融',
-      ja: '機会がすべてに流れるオープン金融'
-    };
+    const LANGS = [
+      ['ko','한국어','기회가 모두에게 흐르는 열린 금융','송금','입금','출금','예금','적금','대출','UBI 내역','홀딩스 내역'],
+      ['en','English','Open Finance Where Opportunity Flows to Everyone','Transfer','Deposit','Withdraw','Time Deposit','Savings','Loan','UBI Ledger','Holdings Ledger'],
+      ['zh','中文','让机会流向所有人的开放金融','转账','入金','出金','定期存款','零存整取','贷款','UBI 明细','控股明细'],
+      ['zh-TW','繁體中文','讓機會流向所有人的開放金融','轉帳','入金','出金','定期存款','零存整取','貸款','UBI 明細','控股明細'],
+      ['ja','日本語','機会がすべてに流れるオープン金融','送金','入金','出金','定期預金','積立預金','融資','UBI 履歴','ホールディングス'],
+      ['vi','Tiếng Việt','Tài chính mở nơi cơ hội đến với mọi người','Chuyển tiền','Nạp tiền','Rút tiền','Tiền gửi','Tiết kiệm','Vay vốn','Sổ UBI','Sổ Holdings'],
+      ['id','Bahasa Indonesia','Keuangan terbuka untuk semua peluang','Transfer','Setor','Tarik','Deposito','Tabungan','Pinjaman','Buku UBI','Buku Holdings'],
+      ['ms','Bahasa Melayu','Kewangan terbuka untuk semua','Pindahan','Deposit','Pengeluaran','Deposit Tetap','Simpanan','Pinjaman','Lejar UBI','Lejar Holdings'],
+      ['th','ไทย','การเงินเปิดที่โอกาสไหลสู่ทุกคน','โอนเงิน','ฝากเงิน','ถอนเงิน','เงินฝากประจำ','เงินออม','สินเชื่อ','บัญชี UBI','บัญชี Holdings'],
+      ['tl','Tagalog','Bukás na pananalapi para sa lahat','Magpadala','Magdeposito','Mag-withdraw','Deposito','Ipunan','Pautang','Ulat UBI','Ulat Holdings'],
+      ['es','Español','Finanzas abiertas donde fluye la oportunidad','Transferir','Depositar','Retirar','Depósito','Ahorros','Préstamo','Libro UBI','Libro Holdings'],
+      ['pt','Português','Finanças abertas onde a oportunidade flui','Transferir','Depositar','Sacar','Depósito','Poupança','Empréstimo','Livro UBI','Livro Holdings'],
+      ['fr','Français','Finance ouverte pour tous','Virement','Dépôt','Retrait','Dépôt à terme','Épargne','Prêt','Registre UBI','Registre Holdings'],
+      ['de','Deutsch','Offene Finanzwelt für alle','Überweisung','Einzahlung','Auszahlung','Festgeld','Sparen','Kredit','UBI-Konto','Holdings-Konto'],
+      ['it','Italiano','Finanza aperta per tutti','Bonifico','Deposito','Prelievo','Deposito vincolato','Risparmio','Prestito','Registro UBI','Registro Holdings'],
+      ['nl','Nederlands','Open financiën voor iedereen','Overboeken','Storten','Opnemen','Deposito','Sparen','Lening','UBI-boek','Holdings-boek'],
+      ['ru','Русский','Открытые финансы для каждого','Перевод','Пополнение','Снятие','Вклад','Накопления','Кредит','Реестр UBI','Реестр Holdings'],
+      ['uk','Українська','Відкриті фінанси для всіх','Переказ','Поповнення','Зняття','Депозит','Заощадження','Кредит','Реєстр UBI','Реєстр Holdings'],
+      ['pl','Polski','Otwarte finanse dla każdego','Przelew','Wpłata','Wypłata','Lokata','Oszczędności','Pożyczka','Rejestr UBI','Rejestr Holdings'],
+      ['ar','العربية','تمويل مفتوح للجميع','تحويل','إيداع','سحب','وديعة','ادخار','قرض','سجل UBI','سجل القابضة','rtl'],
+      ['he','עברית','פיננסים פתוחים לכולם','העברה','הפקדה','משיכה','פיקדון','חיסכון','הלוואה','יומן UBI','יומן אחזקות','rtl'],
+      ['fa','فارسی','مالی باز برای همه','انتقال','واریز','برداشت','سپرده','پس انداز','وام','دفتر UBI','دفتر هلدینگ','rtl'],
+      ['ur','اردو','سب کے لیے کھلا مالیات','منتقلی','جمع','نکالیں','ڈپازٹ','بچت','قرض','UBI کھاتہ','ہولڈنگز','rtl'],
+      ['hi','हिन्दी','सभी के लिए खुला वित्त','अंतरण','जमा','निकासी','सावधि जमा','बचत','ऋण','UBI खाता','होल्डिंग्स'],
+      ['bn','বাংলা','সবার জন্য উন্মুক্ত অর্থায়ন','স্থানান্তর','জমা','উত্তোলন','আমানত','সঞ্চয়','ঋণ','UBI খাতা','হোল্ডिंग्स'],
+      ['ta','தமிழ்','அனைவருக்கும் திறந்த நிதி','பரிமாற்றம்','வைப்பு','எடுத்தல்','கால வைப்பு','சேமிப்பு','கடன்','UBI பதிவேடு','ஹோல்டிங்ஸ்'],
+      ['te','తెలుగు','అందరికీ ఓపెన్ ఫైనాన్స్','బదిలీ','డిపాజిట్','ఉపసంహరణ','డిపాజిట్','పొదుపు','రుణం','UBI ఖాతా','హోல்டிங்ஸ்'],
+      ['mr','मराठी','सर्वांसाठी खुले वित्त','हस्तांतरण','ठेव','काढणे','मुदत ठेव','बचत','कर्ज','UBI नोंद','होल्डिंग्ज'],
+      ['gu','ગુજરાતી','સૌ માટે ખુલ્લું નાણું','ટ્રાન્સફર','ડિપોઝિટ','ઉપાડ','ડિપોઝિટ','બચત','લોન','UBI ખાતું','હોલ્ડિંગ્સ'],
+      ['pa','ਪੰਜਾਬੀ','ਸਭ ਲਈ ਖੁੱਲ੍ਹਾ ਵਿੱਤ','ਟ੍ਰਾਂਸਫਰ','ਜਮ੍ਹਾਂ','ਕਢਵਾਉਣਾ','ਡਿਪਾਜ਼ਿਟ','ਬੱਚਤ','ਕਰਜ਼ਾ','UBI ਖਾਤਾ','ਹੋਲਡિંગ્સ'],
+      ['tr','Türkçe','Herkes için açık finans','Transfer','Yatırma','Çekme','Vadeli','Birikim','Kredi','UBI Defteri','Holdings Defteri'],
+      ['sv','Svenska','Öppen finans för alla','Överföring','Insättning','Uttag','Deposition','Sparande','Lån','UBI-bok','Holdings-bok'],
+      ['no','Norsk','Åpen finans for alle','Overføring','Innskudd','Uttak','Innskudd','Sparing','Lån','UBI-bok','Holdings-bok'],
+      ['da','Dansk','Åben finans for alle','Overførsel','Indbetaling','Hævning','Indskud','Opsparing','Lån','UBI-bog','Holdings-bog'],
+      ['fi','Suomi','Avoin rahoitus kaikille','Siirto','Talletus','Nosto','Talletus','Säästö','Laina','UBI-tili','Holdings-tili'],
+      ['cs','Čeština','Otevřené finance pro všechny','Převod','Vklad','Výběr','Vklad','Spoření','Úvěr','UBI kniha','Holdings kniha'],
+      ['el','Ελληνικά','Ανοιχτή χρηματοδότηση για όλους','Μεταφορά','Κατάθεση','Ανάληψη','Κατάθεση','Αποταμίευση','Δάνειο','Μητρώο UBI','Holdings'],
+      ['hu','Magyar','Nyitott pénzügyek mindenkinek','Átutalás','Befizetés','Kivét','Betét','Megtakarítás','Hitel','UBI napló','Holdings napló'],
+      ['ro','Română','Finanțe deschise pentru toți','Transfer','Depunere','Retragere','Depozit','Economii','Împrumut','Registru UBI','Holdings'],
+      ['sk','Slovenčina','Otvorené financie pre všetkých','Prevod','Vklad','Výber','Vklad','Sporenie','Úver','UBI kniha','Holdings kniha'],
+      ['bg','Български','Отворени финанси за всички','Превод','Депозит','Теглене','Депозит','Спестявания','Заем','UBI регистър','Holdings'],
+      ['hr','Hrvatski','Otvorene financije za sve','Prijenos','Uplata','Isplata','Depozit','Štednja','Kredit','UBI knjiga','Holdings knjiga'],
+      ['sr','Српски','Отворене финансије за све','Пренос','Уплата','Исплата','Депозит','Штедња','Кредит','UBI књига','Holdings'],
+      ['sl','Slovenščina','Odprte finance za vse','Prenos','Vplačilo','Dvigni','Depozit','Varčevanje','Posojilo','UBI knjiga','Holdings'],
+      ['et','Eesti','Avatud rahandus kõigile','Ülekanne','Sissemakse','Väljamakse','Hoius','Säästud','Laen','UBI register','Holdings'],
+      ['lv','Latviešu','Atvērtās finanses visiem','Pārskaitījums','Iemaksa','Izmaksa','Noguldījums','Uzkrājumi','Aizdevums','UBI žurnāls','Holdings'],
+      ['lt','Lietuvių','Atviri finansai visiems','Pervedimas','Įmokos','Išmokos','Indėlis','Santaupos','Paskola','UBI žurnalas','Holdings'],
+      ['ca','Català','Finances obertes per a tothom','Transferència','Dipòsit','Retirada','Dipòsit','Estalvi','Préstec','Llibre UBI','Holdings'],
+      ['ga','Gaeilge','Airgeadas oscailte do chách','Aistriú','Taisce','Tarraingt','Taisce','Coigilteas','Iasacht','Leabhar UBI','Holdings'],
+      ['sw','Kiswahili','Fedha wazi kwa wote','Uhamisho','Weka','Ondoa','Amana','Akiba','Mkopo','Daftari UBI','Holdings'],
+      ['af','Afrikaans','Oop finansies vir almal','Oordrag','Deposito','Onttrek','Deposito','Spaar','Lening','UBI-boek','Holdings'],
+      ['am','አማርኛ','ክፍት ፋይናንስ ለሁሉም','ዝውውር','ተቀማጭ','ማውጣት','ተቀማጭ','ቁጠባ','ብድር','UBI መዝገብ','Holdings'],
+      ['zu','isiZulu','Ezezimali ezivulekile kubo bonke','Ukudlulisa','Idiphozithi','Ukukhipha','Idiphozithi','Ukulondoloza','Imalimboleko','UBI','Holdings'],
+      ['km','ខ្មែរ','ហិរញ្ញវត្ថុបើកចំហសម្រាប់ទាំងអស់គ្នា','ផ្ទេរ','ដាក់ប្រាក់','ដកប្រាក់','ប្រាក់បញ្ញើ','សន្សំ','កម្ចី','UBI','Holdings'],
+      ['lo','ລາວ','ການເງິນເປີດສຳລັບທຸກຄົນ','ໂອນ','ຝາກ','ຖອນ','ເງິນຝາກ','ເງິນຝາກປະຢັດ','ເງິນກູ້','UBI','Holdings'],
+      ['my','မြန်မာ','အားလုံးအတွက် ပွင့်လင်းဘဏ္ဍာရေး','လွှဲပြောင်း','ငွေသွင်း','ငွေထုတ်','အပ်ငွေ','စုဆောင်းငွေ','ချေးငွေ','UBI','Holdings'],
+      ['ne','नेपाली','सबैका लागि खुला वित्त','स्थानान्तरण','जम्मा','निकासी','निक्षेप','बचत','कर्जा','UBI','Holdings'],
+      ['si','සිංහල','සැමට විවෘත මූල් ය','මාරු','තැන්පතු','මුදල් ගැනීම','තැන්පතු','ඉතුරුම්','ණය','UBI','Holdings'],
+      ['ka','ქართული','ღია ფინანსები ყველასთვის','გადარიცხვა','შეტანა','გატანა','დეპოზიტი','დანაზოგი','სესხი','UBI','Holdings'],
+      ['mn','Монгол','Хүн бүрд нээлттэй санхүү','Шилжүүлэг','Орлого','Зарлага','Хадгаламж','Хуримтлал','Зээл','UBI','Holdings']
+    ];
+
+    const LANG_MAP = {};
+    const langSelect = document.getElementById('lang-select');
+    LANGS.forEach((row) => {
+      const [code, name, hero, tr, dp, wd, td, sv, ln, ubi, hold, dir] = row;
+      LANG_MAP[code] = { code, name, hero, tr, dp, wd, td, sv, ln, ubi, hold, dir: dir || 'ltr' };
+      const opt = document.createElement('option');
+      opt.value = code;
+      opt.textContent = `${name} (${code})`;
+      langSelect.appendChild(opt);
+    });
 
     const wpTopics = [
       'HK-BANK 아키텍처','기본 구상 이율 체계','+2% 비교 기준선','중도 해지 2% 원칙','송금 보안 모델',
@@ -449,43 +549,21 @@
       wpContainer.appendChild(det);
     });
 
-    const faqItems = [
-      ['기간별 이율은 어떻게 되나요?', '6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%이며 중도 해지는 2%입니다.'],
-      ['패턴락은 언제 뜨나요?', '본문에는 고정 노출되지 않으며 송금·출금 실행 시 검증 팝업으로 열립니다.'],
-      ['패턴을 잊어버리면 어떻게 되나요?', '재발급·초기화 시 5일 대기 정책이 적용됩니다.'],
-      ['송금과 출금 팝업은 따로 열리나요?', '네, 8대 핵심 뱅킹 항목마다 독립된 팝업창이 열립니다.'],
-      ['대출 한도는 어떻게 계산되나요?', '담보 평가액 × LTV 비율로 산정되며 스테이킹 참여 시 할인과 중도상환 2.0%가 반영됩니다.'],
-      ['UBI 내역과 홀딩스 내역은 어디서 보나요?', '8대 핵심 뱅킹의 UBI 내역·홀딩스 내역 팝업에서 각각 확인할 수 있습니다.'],
-      ['AML과 KYC는 필수인가요?', '금융 사고 예방과 트래블 룰 준수를 위해 본인확인 및 거래 점검이 필요합니다.'],
-      ['언어 변경은 어떻게 하나요?', '상단 우측 셀렉트에서 선택하면 즉시 반영되며 아랍어는 RTL로 전환됩니다.'],
-      ['약관과 백서는 어디에 있나요?', '좌측 상단 ☰ 메뉴 안에서 아코디언 형태로 열람할 수 있습니다.'],
-      ['추천인 코드는 무엇인가요?', 'ljw2358 기준 안내가 적용됩니다.'],
-      ['적금 만기 계산이 되나요?', '적금 팝업에서 월 적립액과 개월 수를 입력하면 예상 총액을 계산합니다.'],
-      ['입금 내역도 기록되나요?', '입금 확인 시 세션 원장 기록에 반영됩니다.'],
-      ['모바일에서도 버튼이 안 겹치나요?', '그리드와 모달 스크롤을 적용해 소형 화면에서도 분리 표시됩니다.'],
-      ['외부 영상 채널은 어디인가요?', 'YouTube @Hyekong2026과 TikTok @hyekong2026으로 연결됩니다.'],
-      ['고객센터 이름은 무엇인가요?', 'ASI 삐니가 안내를 담당합니다.']
-    ];
-    for (let i = faqItems.length + 1; i <= 20; i++) {
-      faqItems.push([`HK-BANK FAQ ${i}번 안내`, `제${i}호 안내 — 관련 정책 및 절차는 삼선 메뉴의 약관·백서 항목을 참고해 주세요.`]);
-    }
     const faqContainer = document.getElementById('faq-accordion');
-    faqItems.forEach(([q, a], idx) => {
+    for (let i = 1; i <= 20; i++) {
       const det = document.createElement('details');
       det.className = 'sub-acc';
-      det.innerHTML = `<summary>Q${idx + 1}. ${q}</summary><p>${a}</p>`;
+      det.innerHTML = `<summary>Q${i}. HK-BANK 안내 #${i}</summary><p>기간별 이율: 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%, 중도 해지 2%. 3×3 패턴락은 송금·출금 시 검증하며 분실 시 5일 대기 정책이 적용됩니다.</p>`;
       faqContainer.appendChild(det);
-    });
-
-    const ledgerHistory = ['2026-12-24 · 시스템 초기화 완료'];
-    function recordTx(label) {
-      ledgerHistory.unshift(`${new Date().toLocaleTimeString('ko-KR')} · ${label}`);
     }
+
+    const ledgerHistory = ['2026-12-24 · HK-BANK 초기화 완료'];
+    function recordTx(label) { ledgerHistory.unshift(`${new Date().toLocaleTimeString('ko-KR')} · ${label}`); }
     function fmtWon(n) { return `${Math.round(n).toLocaleString('ko-KR')}원`; }
 
     const modalBackdrop = document.getElementById('modal-backdrop');
     function openModal(title, html) {
-      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-title').textContent = title;
       document.getElementById('modal-body').innerHTML = html;
       modalBackdrop.classList.add('open');
     }
@@ -514,11 +592,10 @@
       const statusEl = document.getElementById(`ps-${targetId}`);
       const centers = [];
       let drawing = false, seq = [], pointer = null, firstReg = null;
-
       for (let i = 0; i < 9; i++) {
         const d = document.createElement('div');
         d.className = 'pattern-dot';
-        d.innerText = String(i + 1);
+        d.textContent = String(i + 1);
         dotsEl.appendChild(d);
         centers.push({ id: i + 1, x: (i % 3) * 80 + 40, y: Math.floor(i / 3) * 80 + 40, el: d });
       }
@@ -527,13 +604,9 @@
         centers.forEach((c) => c.el.classList.toggle('active', seq.includes(c.id)));
         if (!seq.length) return;
         ctx.beginPath();
-        seq.forEach((id, i) => {
-          const c = centers[id - 1];
-          if (i === 0) ctx.moveTo(c.x, c.y); else ctx.lineTo(c.x, c.y);
-        });
+        seq.forEach((id, i) => { const c = centers[id - 1]; if (i === 0) ctx.moveTo(c.x, c.y); else ctx.lineTo(c.x, c.y); });
         if (drawing && pointer) ctx.lineTo(pointer.x, pointer.y);
-        ctx.strokeStyle = '#f2c65c'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        ctx.stroke();
+        ctx.strokeStyle = '#c98608'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
       }
       function xy(e) {
         const r = wrap.getBoundingClientRect();
@@ -553,15 +626,15 @@
       function up() {
         if (!drawing) return; drawing = false; pointer = null; render();
         const code = seq.join('-');
-        if (seq.length < 3) { statusEl.className = 'status-text warn'; statusEl.innerText = '점을 3개 이상 이어 주세요.'; return; }
+        if (seq.length < 3) { statusEl.className = 'status-text warn'; statusEl.textContent = '점을 3개 이상 이어 주세요.'; return; }
         if (!savedPattern) {
-          if (!firstReg) { firstReg = code; statusEl.className = 'status-text'; statusEl.innerText = `1차 등록(${code}). 한 번 더 그려 확인하세요.`; }
-          else if (firstReg === code) { savedPattern = code; localStorage.setItem('hkbank_pattern_seq', code); firstReg = null; statusEl.className = 'status-text'; statusEl.innerText = `패턴 등록 완료(${code}). 이제 실행할 수 있습니다.`; onVerified(code); }
-          else { firstReg = null; statusEl.className = 'status-text warn'; statusEl.innerText = '1차와 다릅니다. 다시 2회 등록해 주세요.'; }
+          if (!firstReg) { firstReg = code; statusEl.className = 'status-text'; statusEl.textContent = `1차 등록(${code}). 한 번 더 그려 확인하세요.`; }
+          else if (firstReg === code) { savedPattern = code; localStorage.setItem('hkbank_pattern_seq', code); firstReg = null; statusEl.className = 'status-text'; statusEl.textContent = `패턴 등록 완료(${code}).`; onVerified(code); }
+          else { firstReg = null; statusEl.className = 'status-text warn'; statusEl.textContent = '1차와 다릅니다. 다시 2회 등록해 주세요.'; }
         } else if (savedPattern === code) {
-          statusEl.className = 'status-text'; statusEl.innerText = `패턴 인증 완료(${code})`; onVerified(code);
+          statusEl.className = 'status-text'; statusEl.textContent = `패턴 인증 완료(${code})`; onVerified(code);
         } else {
-          statusEl.className = 'status-text warn'; statusEl.innerText = '패턴 불일치 (분실 시 5일 대기 정책 적용)';
+          statusEl.className = 'status-text warn'; statusEl.textContent = '패턴 불일치 · 분실 시 5일 대기 정책 적용';
         }
       }
       wrap.addEventListener('mousedown', down);
@@ -573,140 +646,129 @@
       document.getElementById(`pc-${targetId}`).onclick = () => { seq = []; pointer = null; render(); };
       document.getElementById(`pr-${targetId}`).onclick = () => {
         savedPattern = ''; firstReg = null; seq = []; pointer = null; localStorage.removeItem('hkbank_pattern_seq'); render();
-        statusEl.className = 'status-text warn'; statusEl.innerText = '패턴 초기화 완료 · 분실 재발급 5일 대기 정책이 적용됩니다.';
+        statusEl.className = 'status-text warn'; statusEl.textContent = '초기화 완료 · 분실 재발급 5일 대기 정책 적용';
       };
     }
 
     document.querySelectorAll('.bank-card').forEach((card) => {
       card.addEventListener('click', () => {
+        const cur = LANG_MAP[langSelect.value] || LANG_MAP.ko;
         const type = card.dataset.bank;
         if (type === 'transfer') {
           let verified = false;
-          openModal('송금 · 독립 팝업창', `
+          openModal(`${cur.tr} · 독립 팝업`, `
             <input id="tr-recv" class="input" placeholder="받는 분 성함" />
-            <input id="tr-acct" class="input" placeholder="받는 분 계좌 또는 지갑 주소" />
             <input id="tr-amt" class="input" type="number" placeholder="송금 금액 (원)" />
             <div id="tr-pad"></div>
-            <button id="tr-run" class="btn-gold" type="button">패턴 검증 후 송금</button>
+            <button id="tr-run" class="btn-gold" type="button">패턴 검증 후 ${cur.tr}</button>
           `);
           mountPatternPad('tr-pad', () => { verified = true; });
           document.getElementById('tr-run').onclick = () => {
             if (!verified && savedPattern) { alert('먼저 3×3 패턴락을 그려 인증해 주세요.'); return; }
             const recv = document.getElementById('tr-recv').value.trim() || '수취인';
             const amt = Math.max(0, Number(document.getElementById('tr-amt').value) || 0);
-            recordTx(`송금 · ${recv} · ${fmtWon(amt)}`);
-            openModal('송금 접수 완료', `<div class="summary-box">받는 분: ${recv}<br/>금액: ${fmtWon(amt)}<br/>보안: 3×3 패턴락 검증 통과</div>`);
+            recordTx(`${cur.tr} · ${recv} · ${fmtWon(amt)}`);
+            openModal('완료', `<div class="summary-box">${cur.tr}: ${recv}<br/>금액: ${fmtWon(amt)}</div>`);
           };
         } else if (type === 'deposit') {
-          openModal('입금 · 독립 팝업창', `
+          openModal(`${cur.dp} · 독립 팝업`, `
             <input id="dp-who" class="input" placeholder="입금자 성함" />
-            <input id="dp-acct" class="input" placeholder="입금 계좌 / 지갑 식별자" />
             <input id="dp-amt" class="input" type="number" placeholder="입금 금액 (원)" />
-            <button id="dp-run" class="btn-gold" type="button">입금 확인</button>
+            <button id="dp-run" class="btn-gold" type="button">${cur.dp} 확인</button>
           `);
           document.getElementById('dp-run').onclick = () => {
             const who = document.getElementById('dp-who').value.trim() || '입금자';
             const amt = Math.max(0, Number(document.getElementById('dp-amt').value) || 0);
-            recordTx(`입금 · ${who} · ${fmtWon(amt)}`);
-            openModal('입금 처리 완료', `<div class="summary-box">입금자: ${who}<br/>입금액: +${fmtWon(amt)}</div>`);
+            recordTx(`${cur.dp} · ${who} · ${fmtWon(amt)}`);
+            openModal('완료', `<div class="summary-box">${cur.dp}: +${fmtWon(amt)}</div>`);
           };
         } else if (type === 'withdraw') {
           let verified = false;
-          openModal('출금 · 독립 팝업창', `
-            <input id="wd-acct" class="input" placeholder="출금 계좌 또는 지갑 주소" />
+          openModal(`${cur.wd} · 독립 팝업`, `
             <input id="wd-amt" class="input" type="number" placeholder="출금 금액 (원)" />
             <div id="wd-pad"></div>
-            <button id="wd-run" class="btn-gold" type="button">패턴 검증 후 출금</button>
+            <button id="wd-run" class="btn-gold" type="button">패턴 검증 후 ${cur.wd}</button>
           `);
           mountPatternPad('wd-pad', () => { verified = true; });
           document.getElementById('wd-run').onclick = () => {
             if (!verified && savedPattern) { alert('먼저 3×3 패턴락을 그려 인증해 주세요.'); return; }
             const amt = Math.max(0, Number(document.getElementById('wd-amt').value) || 0);
-            recordTx(`출금 · ${fmtWon(amt)}`);
-            openModal('출금 접수 완료', `<div class="summary-box">출금액: -${fmtWon(amt)}<br/>보안: 3×3 패턴락 검증 통과</div>`);
+            recordTx(`${cur.wd} · ${fmtWon(amt)}`);
+            openModal('완료', `<div class="summary-box">${cur.wd}: -${fmtWon(amt)}</div>`);
           };
         } else if (type === 'time_deposit') {
-          openModal('예금 · 독립 팝업창', `
+          openModal(`${cur.td} · 독립 팝업`, `
             <select id="td-term" class="select-input">
-              <option value="6개월|4~7%">6개월 · 기본 4% ~ 7% (+2% 비교 6~9%)</option>
-              <option value="1년|6~10%">1년 · 기본 6% ~ 10% (+2% 비교 8~12%)</option>
-              <option value="2년|8~14%">2년 · 기본 8% ~ 14% (+2% 비교 10~16%)</option>
-              <option value="3년|10~18%">3년 · 기본 10% ~ 18% (+2% 비교 12~20%)</option>
-              <option value="5년|15~23%">5년 · 기본 15% ~ 23% (+2% 비교 17~25%)</option>
+              <option value="6개월">6개월 · 기본 4~7% (+2% 비교 6~9%)</option>
+              <option value="1년">1년 · 기본 6~10% (+2% 비교 8~12%)</option>
+              <option value="2년">2년 · 기본 8~14% (+2% 비교 10~16%)</option>
+              <option value="3년">3년 · 기본 10~18% (+2% 비교 12~20%)</option>
+              <option value="5년">5년 · 기본 15~23% (+2% 비교 17~25%)</option>
             </select>
             <input id="td-amt" class="input" type="number" placeholder="예치 금액 (원)" />
             <div class="summary-box">중도 해지 기준: 2%</div>
-            <button id="td-run" class="btn-gold" type="button">예금 시뮬레이션</button>
+            <button id="td-run" class="btn-gold" type="button">시뮬레이션</button>
           `);
           document.getElementById('td-run').onclick = () => {
-            const [term, rate] = document.getElementById('td-term').value.split('|');
+            const term = document.getElementById('td-term').value;
             const amt = Math.max(0, Number(document.getElementById('td-amt').value) || 0);
-            recordTx(`예금(${term}) · ${fmtWon(amt)}`);
-            openModal('예금 시뮬레이션', `<div class="summary-box">기간: ${term}<br/>기본 이율: ${rate}<br/>예치 금액: ${fmtWon(amt)}</div>`);
+            recordTx(`${cur.td}(${term}) · ${fmtWon(amt)}`);
+            openModal('완료', `<div class="summary-box">${term}: ${fmtWon(amt)}</div>`);
           };
         } else if (type === 'installment') {
-          openModal('적금 · 독립 팝업창', `
+          openModal(`${cur.sv} · 독립 팝업`, `
             <input id="sv-mamt" class="input" type="number" placeholder="월 적립액 (원)" />
             <select id="sv-months" class="select-input">
-              <option value="6">6개월</option>
-              <option value="12">12개월</option>
-              <option value="24">24개월</option>
-              <option value="36">36개월</option>
-              <option value="60">60개월</option>
+              <option value="6">6개월</option><option value="12">12개월</option><option value="24">24개월</option><option value="36">36개월</option><option value="60">60개월</option>
             </select>
             <button id="sv-run" class="btn-gold" type="button">만기 원금 계산</button>
           `);
           document.getElementById('sv-run').onclick = () => {
             const mamt = Math.max(0, Number(document.getElementById('sv-mamt').value) || 0);
             const months = Number(document.getElementById('sv-months').value);
-            recordTx(`적금(${months}개월) · 월 ${fmtWon(mamt)}`);
-            openModal('적금 계산 결과', `<div class="summary-box">기간: ${months}개월<br/>예상 총 원금: ${fmtWon(mamt * months)}</div>`);
+            recordTx(`${cur.sv}(${months}개월) · 월 ${fmtWon(mamt)}`);
+            openModal('완료', `<div class="summary-box">${months}개월: ${fmtWon(mamt * months)}</div>`);
           };
         } else if (type === 'loan') {
-          openModal('대출 · 독립 팝업창', `
-            <input id="ln-col" class="input" type="number" placeholder="담보 평가액 (원)" value="10000000" />
-            <select id="ln-ltv" class="select-input">
-              <option value="0.5">LTV 50%</option>
-              <option value="0.6">LTV 60%</option>
-              <option value="0.7">LTV 70%</option>
-            </select>
-            <select id="ln-stake" class="select-input">
-              <option value="0">스테이킹 미참여</option>
-              <option value="1.5">스테이킹 참여 (-1.5%p 할인)</option>
-            </select>
+          openModal(`${cur.ln} · 독립 팝업`, `
+            <input id="ln-col" class="input" type="number" value="10000000" />
+            <select id="ln-ltv" class="select-input"><option value="0.5">LTV 50%</option><option value="0.6">LTV 60%</option><option value="0.7">LTV 70%</option></select>
             <button id="ln-run" class="btn-gold" type="button">한도·수수료 계산</button>
           `);
           document.getElementById('ln-run').onclick = () => {
             const col = Math.max(0, Number(document.getElementById('ln-col').value) || 0);
             const ltv = Number(document.getElementById('ln-ltv').value);
-            const disc = Number(document.getElementById('ln-stake').value);
             const limitAmt = col * ltv;
-            openModal('대출 계산 결과', `
-              <div class="summary-box">예상 한도: ${fmtWon(limitAmt)}<br/>금리 우대: -${disc}%p<br/>중도상환 수수료(2.0%): ${fmtWon(limitAmt * 0.02)}</div>
-            `);
+            openModal('완료', `<div class="summary-box">LTV 한도: ${fmtWon(limitAmt)}<br/>중도상환 2%: ${fmtWon(limitAmt * 0.02)}</div>`);
           };
         } else if (type === 'ubi_ledger') {
-          const rows = ledgerHistory.map((x) => `<div class="ledger-item">${x}</div>`).join('');
-          openModal('UBI 내역 · 독립 팝업창', `<div class="summary-box">기본소득·인도주의 분배 원장</div>${rows}`);
+          openModal(`${cur.ubi} · 독립 팝업`, ledgerHistory.map((x) => `<div class="ledger-item">${x}</div>`).join(''));
         } else if (type === 'holdings_ledger') {
-          const rows = ledgerHistory.map((x) => `<div class="ledger-item">${x}</div>`).join('');
-          openModal('홀딩스 내역 · 독립 팝업창', `<div class="summary-box">HK홀딩스 · 운영·리저브 원장</div>${rows}`);
+          openModal(`${cur.hold} · 독립 팝업`, ledgerHistory.map((x) => `<div class="ledger-item">${x}</div>`).join(''));
         }
       });
     });
 
-    document.getElementById('open-pinni-btn').onclick = () => {
-      openModal('ASI 삐니 · AI 고객센터', `
-        <div class="summary-box">6개월 4~7% · 1년 6~10% · 2년 8~14% · 3년 10~18% · 5년 15~23% · 중도 해지 2%</div>
-        <input id="pinni-q" class="input" placeholder="궁금한 점을 입력하세요 (예: 패턴락, 대출, 해지)" />
-        <button id="pinni-ask" class="btn-gold" type="button">상담하기</button>
-        <div id="pinni-ans" class="ledger-item" style="margin-top:10px;">질문을 입력해 주세요.</div>
-      `);
-      document.getElementById('pinni-ask').onclick = () => {
-        const q = document.getElementById('pinni-q').value.trim() || '안내';
-        document.getElementById('pinni-ans').innerText = `삐니: "${q}" 관련 HK-BANK 기준을 확인했습니다. 송금·출금 시 3×3 패턴락과 분실 5일 대기 정책이 적용됩니다.`;
-      };
-    };
+    const pinniLog = document.getElementById('pinni-log');
+    function replyPinni(q) {
+      let ans = '6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%, 중도 해지 2%이며 송금·출금 시 3×3 패턴락(분실 5일 대기)이 적용됩니다.';
+      if (q.includes('패턴')) ans = '3×3 패턴락은 최초 2회 등록 후 송금·출금 시 1회 검증하며, 분실 재발급에는 5일 대기 정책이 적용됩니다.';
+      else if (q.includes('대출')) ans = '담보 LTV 한도 계산과 스테이킹 금리 우대, 중도상환 2.0% 기준이 대출 팝업에 반영됩니다.';
+      else if (q.includes('구호')) ans = 'Save the Children, MSF, UNHCR 링크가 상단에 연동되어 있으며 UBI·홀딩스 원장에서 분배 내역을 확인합니다.';
+      pinniLog.innerHTML += `<div><strong>나:</strong> ${q}</div><div><strong>삐니:</strong> ${ans}</div>`;
+      pinniLog.scrollTop = pinniLog.scrollHeight;
+    }
+    document.querySelectorAll('.pinni-chip').forEach((chip) => {
+      chip.addEventListener('click', () => replyPinni(chip.dataset.q));
+    });
+    document.getElementById('pinni-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('pinni-input');
+      const q = inp.value.trim();
+      if (!q) return;
+      replyPinni(q);
+      inp.value = '';
+    });
 
     const drawer = document.getElementById('drawer-menu');
     const backdrop = document.getElementById('drawer-backdrop');
@@ -715,18 +777,40 @@
     document.getElementById('drawer-close').onclick = () => setDrawer(false);
     backdrop.onclick = () => setDrawer(false);
 
-    const langSelect = document.getElementById('lang-select');
-    langSelect.onchange = (e) => {
-      const code = e.target.value || 'ko';
-      document.documentElement.lang = code;
-      document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('current-language-label').innerText = LANG_NAMES[code] || code;
-      document.getElementById('hero-title').innerText = HERO_TEXT[code] || HERO_TEXT.ko;
-      localStorage.setItem('hkbank_lang', code);
-    };
-    const savedLang = localStorage.getItem('hkbank_lang') || 'ko';
-    langSelect.value = savedLang;
-    langSelect.dispatchEvent(new Event('change'));
+    function applyLanguage(code) {
+      const cur = LANG_MAP[code] || LANG_MAP.ko;
+      document.documentElement.lang = cur.code;
+      document.documentElement.dir = cur.dir;
+      document.getElementById('current-language-label').textContent = `${cur.name} · ${cur.dir.toUpperCase()}`;
+      document.getElementById('hero-title').textContent = cur.hero;
+      document.getElementById('hero-sub').textContent = `HK-BANK · ${cur.name} (${cur.code.toUpperCase()})`;
+
+      const labels = {
+        transfer: cur.tr, deposit: cur.dp, withdraw: cur.wd, timeDeposit: cur.td,
+        installment: cur.sv, loan: cur.ln, ubiLedger: cur.ubi, holdingsLedger: cur.hold
+      };
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.dataset.i18n;
+        if (labels[k]) el.textContent = labels[k];
+      });
+
+      document.getElementById('drawer-heading').textContent = `HK-BANK · ${cur.name} · 백서 50 · FAQ 20`;
+      document.getElementById('terms-summary').textContent = `이용약관 (${cur.name})`;
+      document.getElementById('privacy-summary').textContent = `개인정보 처리방침 (${cur.name})`;
+      document.getElementById('aml-summary').textContent = `AML / KYC / 트래블 룰 (${cur.name})`;
+      document.getElementById('wp-summary').textContent = `백서 50선 (${cur.name})`;
+      document.getElementById('faq-summary').textContent = `FAQ 20선 (${cur.name})`;
+
+      document.getElementById('terms-body').innerHTML = `<p>HK-BANK (${cur.name}) · 기본 구상 이율 + 중도 해지 2% · 추천인: ljw2358</p>`;
+      document.getElementById('privacy-body').innerHTML = `<p>최소 계좌/지갑 정보 처리 · 3×3 패턴락 검증 · ${cur.dir.toUpperCase()}</p>`;
+      document.getElementById('aml-body').innerHTML = `<ul><li>AML / KYC / FATF 트래블 룰</li><li>MiCA &amp; CLARITY Act 참고</li></ul>`;
+      localStorage.setItem('hkbank_lang_60', cur.code);
+    }
+
+    langSelect.onchange = (e) => applyLanguage(e.target.value);
+    const savedLang = localStorage.getItem('hkbank_lang_60') || 'ko';
+    langSelect.value = LANG_MAP[savedLang] ? savedLang : 'ko';
+    applyLanguage(langSelect.value);
   </script>
 </body>
 </html>
