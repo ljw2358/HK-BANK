@@ -1116,6 +1116,7 @@
           verifyTitle: "線描きパターン認証（1回）", verifyDesc: "登録済みの線を1回描いて［完了］を押してください。",
           resetDone: "パターンを初期化しました。次回は2回登録が必要です。",
           authEnrollDone: "初回2回登録・認証完了", authVerifyDone: "1回線描き認証完了", txDoneSuffix: "完了しました。",
+          pinniGreeting: "こんにちは！HK-BANK ASIカスタマーセンターのピーニーです。6大バンキング・実名確認・線描き認証をご利用いただけます。",
           footerText: "HK-BANK · 機会がすべてに流れる開かれた金融 HK銀行 | 紹介: ljw2358 | support@hkwb.world"
         },
         "zh-CN": {
@@ -1149,6 +1150,7 @@
           verifyTitle: "连线图案验证（1次）", verifyDesc: "绘制已保存的连线后点击［完成］。",
           resetDone: "图案已重置，下次执行需录入2次。",
           authEnrollDone: "首次2次录入并验证完成", authVerifyDone: "1次连线验证完成", txDoneSuffix: "已完成。",
+          pinniGreeting: "您好！我是HK-BANK ASI客服彬妮。六大银行弹窗、实名认证与连线图案已就绪。",
           footerText: "HK-BANK · 让机会流向所有人的开放金融 HK银行 | 推荐码: ljw2358 | support@hkwb.world"
         },
         "zh-TW": {
@@ -1234,7 +1236,6 @@
         if (ov) {
           return Object.assign({}, BASE_DICT, ov);
         }
-        // 나머지 60개국어 전체를 언어·통화·방향 기준으로 뼈속까지 변환
         const tag = `[${meta.native} · ${meta.currency}]`;
         const en = OVERRIDES.en;
         return Object.assign({}, en, {
@@ -1362,6 +1363,15 @@
         }).join("");
       }
 
+      function syncWelcomeMessage(dict) {
+        const welcomeEl = asiChatLog.querySelector('[data-welcome="1"]');
+        if (welcomeEl) {
+          welcomeEl.textContent = dict.pinniGreeting;
+        } else {
+          asiChatLog.innerHTML = `<div class="msg-bot" data-welcome="1">${dict.pinniGreeting}</div>`;
+        }
+      }
+
       function applyLanguage(code, keepStatus) {
         currentLang = code;
         const meta = getLangMeta(code);
@@ -1398,11 +1408,11 @@
           modalKycInfo.textContent = realNameVerified ? dict.kycVerified : dict.kycPending;
         }
 
-        if (!keepStatus) bankingStatus.textContent = dict.defaultStatus;
-        if (!asiChatLog.dataset.initialized) {
-          asiChatLog.innerHTML = `<div class="msg-bot">${dict.pinniGreeting}</div>`;
-          asiChatLog.dataset.initialized = "1";
+        if (!keepStatus || !bankingStatus.dataset.userTx) {
+          bankingStatus.textContent = dict.defaultStatus;
         }
+
+        syncWelcomeMessage(dict);
       }
 
       langSelect.addEventListener("change", (e) => applyLanguage(e.target.value, true));
@@ -1671,6 +1681,7 @@
 
         refreshBalances();
         realNameVerified = false;
+        bankingStatus.dataset.userTx = "1";
         bankingStatus.textContent = `[${authMsg}] ${srvTitle} · ${rec} (${formatMoney(amt, currentLang)}) · ${dict.txDoneSuffix}`;
       }
 
@@ -1679,6 +1690,7 @@
         savedPattern = "";
         firstEnrollPattern = "";
         patternPhase = "enroll_1";
+        delete bankingStatus.dataset.userTx;
         bankingStatus.textContent = buildFullDict(currentLang).resetDone;
       });
 
