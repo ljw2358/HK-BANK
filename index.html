@@ -3,19 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK-BANK | 기회가 모두에게 흐르는 열린 금융 HK은행</title>
+  <title>기회가 모두에게 흐르는 열린 금융 HK BANK</title>
   <style>
     :root {
       --bg-0: #04091a;
       --bg-1: #07112b;
       --bg-2: #0d1d4d;
-      --bg-3: #132763;
       --gold: #ffbe2e;
       --gold-2: #ffeb3b;
       --blue: #2563eb;
       --cyan: #38bdf8;
       --green: #22c55e;
-      --red: #ef4444;
       --text: #f8fafc;
       --muted: #cbd5e1;
       --line: rgba(125, 179, 255, 0.28);
@@ -32,7 +30,6 @@
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
     }
 
-    /* 상단바 */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
@@ -45,7 +42,7 @@
       border: 1.5px solid rgba(255, 190, 46, 0.55); background: var(--bg-2);
       color: var(--gold); font-size: 1.3rem; font-weight: 900; cursor: pointer;
     }
-    .brand-title { font-size: 1.18rem; font-weight: 900; color: var(--gold); }
+    .brand-title { font-size: 1.12rem; font-weight: 900; color: var(--gold); }
     .brand-sub { font-size: 0.76rem; color: var(--muted); }
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .pill {
@@ -63,14 +60,13 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     select.lang-select {
       padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line);
-      background: var(--bg-2); color: var(--text); font-weight: 700; font-size: 0.82rem; max-width: 200px;
+      background: var(--bg-2); color: var(--text); font-weight: 700; font-size: 0.82rem; max-width: 210px;
     }
 
-    /* 3선 햄버거 메뉴 드로어 (법무·규제 + 백서 50선 + FAQ 20선) */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 20, 0.74); z-index: 70; display: none; }
     .drawer-backdrop.open { display: block; }
     .drawer {
-      position: fixed; top: 0; left: 0; width: min(500px, 94vw); height: 100vh;
+      position: fixed; top: 0; left: 0; width: min(520px, 95vw); height: 100vh;
       background: var(--bg-1); border-right: 1.5px solid rgba(255, 190, 46, 0.5);
       z-index: 80; transform: translateX(-100%); transition: transform 0.25s ease;
       display: flex; flex-direction: column;
@@ -86,36 +82,38 @@
     .acc-btn { width: 100%; text-align: left; padding: 11px 13px; background: transparent; border: none; color: var(--text); font-weight: 800; font-size: 0.85rem; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
     .acc-panel { display: none; padding: 0 13px 12px; color: var(--muted); font-size: 0.83rem; line-height: 1.6; }
     .acc-item.open .acc-panel { display: block; }
+    .wp-group { border: 1.5px solid rgba(255, 190, 46, 0.35); border-radius: 12px; background: var(--bg-0); margin-bottom: 12px; overflow: hidden; }
+    .wp-group-header { padding: 12px 14px; background: linear-gradient(90deg, var(--bg-2), var(--bg-1)); color: var(--gold); font-weight: 900; font-size: 0.88rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .wp-group-items { padding: 8px 12px; background: var(--bg-1); display: none; border-top: 1px solid rgba(125, 179, 255, 0.15); }
+    .wp-group.open .wp-group-items { display: block; }
+    .wp-subitem { padding: 8px 10px; border-radius: 8px; font-size: 0.81rem; color: var(--muted); border-bottom: 1px solid rgba(125, 179, 255, 0.08); }
+    .wp-subitem strong { color: var(--text); }
 
-    /* 메인 레이아웃 & 여백 확보 */
     .wrap { max-width: 1260px; margin: 0 auto; padding: 28px 20px 104px; }
     .hero {
       background: linear-gradient(135deg, rgba(13, 29, 77, 0.96), rgba(19, 39, 99, 0.88));
       border: 1.5px solid rgba(255, 190, 46, 0.45); border-radius: var(--radius); padding: 26px;
       display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: center;
     }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.25rem); font-weight: 900; }
-    .hero p { margin: 0 0 18px; color: var(--muted); line-height: 1.65; }
-    .social-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
-    .social-link { padding: 8px 14px; border-radius: 999px; background: var(--bg-1); border: 1px solid var(--line); color: var(--gold); text-decoration: none; font-size: 0.83rem; font-weight: 800; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.45rem, 2.8vw, 2.1rem); font-weight: 900; }
+    .hero p { margin: 0; color: var(--muted); line-height: 1.65; }
     .balance-card { background: var(--bg-1); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
     .balance-val { font-size: 1.9rem; font-weight: 900; color: var(--gold); margin: 8px 0; }
 
     .section-title { margin: 34px 0 14px; font-size: 1.18rem; font-weight: 900; color: var(--gold); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
-    /* 2×3 (3열 2행) 핵심 뱅킹 그리드 */
     .banking-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .bank-card {
       background: linear-gradient(180deg, rgba(13, 29, 77, 0.96), rgba(7, 17, 43, 0.98));
       border: 1.5px solid var(--line); border-radius: var(--radius); padding: 22px;
-      text-align: left; color: var(--text); cursor: pointer; min-height: 148px;
+      text-align: left; color: var(--text); cursor: pointer; min-height: 142px;
       display: flex; flex-direction: column; justify-content: space-between;
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
     .bank-card:hover { transform: translateY(-3px); border-color: var(--gold); }
-    .bank-icon { font-size: 1.7rem; margin-bottom: 8px; }
-    .bank-name { font-size: 1.15rem; font-weight: 900; color: var(--gold); }
-    .bank-desc { font-size: 0.86rem; color: var(--muted); margin-top: 6px; line-height: 1.55; }
+    .bank-icon { font-size: 1.65rem; margin-bottom: 8px; }
+    .bank-name { font-size: 1.14rem; font-weight: 900; color: var(--gold); }
+    .bank-desc { font-size: 0.85rem; color: var(--muted); margin-top: 6px; line-height: 1.55; }
 
     .panel-box { margin-top: 32px; background: var(--bg-1); border: 1.5px solid rgba(255, 190, 46, 0.35); border-radius: var(--radius); padding: 22px; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
@@ -124,7 +122,14 @@
     .rate-boost { color: #86efac; font-weight: 900; }
     .badge-active { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 800; background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid var(--green); margin-bottom: 8px; }
 
-    /* 4단계 프로세스 팝업창 */
+    .footer-bar {
+      margin-top: 38px; padding: 20px 22px; border-radius: var(--radius);
+      background: rgba(7, 17, 43, 0.92); border: 1px solid var(--line);
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    }
+    .social-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .social-link { padding: 8px 14px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--gold); text-decoration: none; font-size: 0.83rem; font-weight: 800; }
+
     .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 20, 0.84); backdrop-filter: blur(6px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: min(650px, 100%); max-height: 92vh; display: flex; flex-direction: column; background: var(--bg-1); border: 1.5px solid rgba(255, 190, 46, 0.55); border-radius: 22px; overflow: hidden; }
@@ -148,7 +153,6 @@
     .field label { display: block; font-size: 0.84rem; font-weight: 800; margin-bottom: 6px; color: var(--muted); }
     .field input, .field select { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-0); color: var(--text); font-size: 0.94rem; }
 
-    /* 실제 드래그 3×3 패턴락 */
     .pattern-container { position: relative; width: 240px; height: 240px; margin: 12px auto; user-select: none; touch-action: none; }
     .pattern-svg { position: absolute; inset: 0; z-index: 15; pointer-events: none; }
     .pattern-dots-wrapper { position: relative; width: 100%; height: 100%; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 20px; }
@@ -162,7 +166,6 @@
     .proc-item.done { border-color: var(--green); color: #86efac; }
     .modal-foot { padding: 14px 20px; background: var(--bg-2); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
 
-    /* ASI 삐니 고객센터 */
     .asi-fab {
       position: fixed; right: 20px; bottom: 20px; z-index: 60;
       padding: 12px 18px; border-radius: 999px; border: 1.5px solid var(--gold);
@@ -189,23 +192,22 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="메뉴 열기">☰</button>
+      <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="Menu">☰</button>
       <div>
-        <div class="brand-title">HK-BANK</div>
-        <div class="brand-sub">기회가 모두에게 흐르는 열린 금융 HK은행</div>
+        <div class="brand-title" id="brandTitle">기회가 모두에게 흐르는 열린 금융 HK BANK</div>
+        <div class="brand-sub" id="brandSub">HK BANK · 60개국어 & RTL 지원</div>
       </div>
     </div>
     <div class="topbar-right">
-      <select id="langSelect" class="lang-select" aria-label="60개국 언어 선택"></select>
+      <select id="langSelect" class="lang-select" aria-label="60 Languages"></select>
       <button type="button" id="openSecurityModalBtn" class="btn btn-ghost">3×3 패턴/PIN 등록</button>
     </div>
   </header>
 
-  <!-- 3선 햄버거 드로어: 법무·규제 · 백서 50선 · FAQ 20선 -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="drawer" class="drawer" aria-label="HK-BANK 전체 메뉴">
+  <aside id="drawer" class="drawer" aria-label="HK BANK Menu">
     <div class="drawer-head">
-      <strong style="color:var(--gold);">HK-BANK 메뉴 허브</strong>
+      <strong style="color:var(--gold);" id="drawerTitle">HK BANK 메뉴 허브</strong>
       <button type="button" id="closeDrawerBtn" class="btn btn-ghost">닫기</button>
     </div>
     <div class="drawer-tabs">
@@ -222,41 +224,38 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <h1>HK-BANK 디지털 뱅킹</h1>
-        <p>
-          송금·입금·출금·예금·적금·대출 6대 핵심 뱅킹을 <strong>2×3 그리드</strong>와 <strong>개별 4단계 팝업</strong>으로 제공합니다.
-          법무·규제 허브, 백서 50선, FAQ 20선은 상단 <strong>☰ 메뉴</strong>에 통합되어 있습니다.
+        <h1 id="heroTitle">기회가 모두에게 흐르는 열린 금융 HK BANK</h1>
+        <p id="heroDesc">
+          송금·입금·출금·예금·적금·대출 6대 핵심 뱅킹을 4단계 팝업으로 처리합니다.
+          3×3 패턴은 점을 드래그해 선으로 그리며, 법무·규제·백서 50선·FAQ 20선은 상단 ☰ 메뉴에 담겨 있습니다.
         </p>
-        <div class="social-bar">
-          <a class="social-link" href="https://youtube.com/@Hyekong2026" target="_blank" rel="noopener">▶ YouTube @Hyekong2026</a>
-          <a class="social-link" href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener">♪ TikTok @hyekong2026</a>
-          <a class="social-link" href="https://ljw2358.github.io/HKWB" target="_blank" rel="noopener">HKWB (+2.0%p)</a>
-          <a class="social-link" href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener">HK-NEXUS</a>
-          <a class="social-link" href="https://hkwb.world" target="_blank" rel="noopener">hkwb.world</a>
-        </div>
       </div>
       <div class="balance-card">
-        <div style="font-size:0.84rem;color:var(--muted);">현재 가용 잔액 (로컬 시뮬레이션)</div>
+        <div style="font-size:0.84rem;color:var(--muted);" id="balanceLabel">현재 가용 잔액 (로컬 시뮬레이션)</div>
         <div class="balance-val" id="balanceDisplay">10,000,000 KRW</div>
-        <div style="font-size:0.82rem;color:var(--muted);">중도해지 기본 2% (상한 4%) · 패턴/PIN 재발급 대기 5일</div>
+        <div style="font-size:0.82rem;color:var(--muted);" id="policyNote">중도해지 기본 2% (상한 4%) · 패턴/PIN 재발급 대기 5일</div>
       </div>
     </section>
 
     <div class="section-title">
-      <span>6대 핵심 뱅킹 (2×3 그리드 · 개별 4단계 팝업)</span>
-      <span style="font-size:0.84rem;color:var(--muted);">1.정보입력 → 2.보안인증 → 3.실시간검증 → 4.완료영수증</span>
+      <span id="bankingSectionTitle">6대 핵심 뱅킹</span>
+      <span style="font-size:0.84rem;color:var(--muted);" id="stepFlowNote">1.정보입력 → 2.보안인증 → 3.실시간검증 → 4.완료영수증</span>
     </div>
     <section class="banking-grid" id="bankingGrid"></section>
 
-    <!-- HK-BANK vs HKWB.world 이율 비교표 -->
     <section class="panel-box">
       <div class="section-title" style="margin-top:0;">
-        <span>HK-BANK 기준 이율 vs HKWB.world 우대 이율 (+2.0%p)</span>
-        <span class="pill">중도해지 기본 2% (상한 4%)</span>
+        <span id="rateSectionTitle">HK BANK 기준 이율 vs HKWB.world 우대 이율 (+2.0%p)</span>
+        <span class="pill" id="ratePill">중도해지 기본 2% (상한 4%)</span>
       </div>
       <table>
         <thead>
-          <tr><th>예치 기간</th><th>HK-BANK 기준 이율</th><th>HKWB.world (+2.0%p)</th><th>비고</th></tr>
+          <tr>
+            <th id="thTerm">예치 기간</th>
+            <th id="thBase">HK BANK 기준 이율</th>
+            <th id="thBoost">HKWB.world (+2.0%p)</th>
+            <th id="thNote">비고</th>
+          </tr>
         </thead>
         <tbody>
           <tr><td>3개월</td><td>3.20%</td><td class="rate-boost">5.20%</td><td>단기 거치</td></tr>
@@ -268,10 +267,9 @@
       </table>
     </section>
 
-    <!-- 거래내역 테이블 -->
     <section class="panel-box">
       <div class="section-title" style="margin-top:0;">
-        <span>최근 거래내역 & 영수증 로그</span>
+        <span id="historySectionTitle">최근 거래내역 & 영수증 로그</span>
         <div style="display:flex;gap:8px;">
           <button type="button" id="exportCsvBtn" class="btn btn-ghost" style="padding:6px 12px;font-size:0.8rem;">CSV 내보내기</button>
           <button type="button" id="resetDemoBtn" class="btn btn-ghost" style="padding:6px 12px;font-size:0.8rem;">초기화</button>
@@ -284,17 +282,29 @@
         <tbody id="historyBody"></tbody>
       </table>
     </section>
+
+    <footer class="footer-bar">
+      <div class="social-bar">
+        <a class="social-link" href="https://youtube.com/@Hyekong2026" target="_blank" rel="noopener">▶ YouTube @Hyekong2026</a>
+        <a class="social-link" href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener">♪ TikTok @hyekong2026</a>
+      </div>
+      <div class="social-bar">
+        <a class="social-link" href="https://ljw2358.github.io/HKWB" target="_blank" rel="noopener">HKWB (+2.0%p)</a>
+        <a class="social-link" href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener">HK BANK</a>
+        <a class="social-link" href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener">HK-NEXUS</a>
+        <a class="social-link" href="https://hkwb.world" target="_blank" rel="noopener">hkwb.world</a>
+      </div>
+    </footer>
   </main>
 
-  <!-- ASI 삐니 고객센터 -->
   <button type="button" id="asiFab" class="asi-fab">💬 ASI 삐니</button>
-  <section id="asiPanel" class="asi-panel" aria-label="ASI 삐니 고객지원">
+  <section id="asiPanel" class="asi-panel" aria-label="ASI Binnie Support">
     <div class="asi-head">
-      <span>ASI 삐니 고객지원</span>
+      <span>ASI 삐니</span>
       <button type="button" id="asiCloseBtn" class="btn btn-ghost" style="padding:4px 9px;font-size:0.76rem;">✕</button>
     </div>
     <div id="asiLog" class="asi-log">
-      <div class="asi-msg">혜공 형님, ASI 삐니예요. 이율(+2.0%p), 3×3 드래그 패턴락, 중도해지(2%), 법무·규제(☰) 무엇이든 물어보세요.</div>
+      <div class="asi-msg" id="asiWelcome">혜공 형님, ASI 삐니예요. 이율(+2.0%p), 3×3 드래그 패턴락, 60개국어, ☰ 메뉴 무엇이든 물어보세요.</div>
     </div>
     <form id="asiForm" class="asi-form">
       <input type="text" id="asiInput" placeholder="질문 입력..." required />
@@ -302,15 +312,14 @@
     </form>
   </section>
 
-  <!-- 4단계 프로세스 팝업창 -->
   <div id="txModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
     <div class="modal-card">
       <div class="modal-head">
         <div class="modal-head-top">
-          <div class="modal-title" id="txModalTitle">송금 프로세스</div>
+          <div class="modal-title" id="txModalTitle">송금</div>
           <button type="button" id="closeTxModalBtn" class="btn btn-ghost" style="padding:6px 12px;">✕</button>
         </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
+        <div class="progress-track">
           <div class="progress-fill" id="txProgressFill"></div>
         </div>
         <div class="stepper" id="txStepper">
@@ -322,7 +331,7 @@
       </div>
       <div class="modal-body">
         <div class="step-meta">
-          <span id="stepBadge">STEP 1 / 4 · 약 30초 소요</span>
+          <span id="stepBadge">STEP 1 / 4</span>
           <span id="stepGuide">거래 대상과 금액을 입력하세요.</span>
         </div>
         <div class="summary-bar" id="summaryBar">
@@ -336,11 +345,11 @@
             <label for="txTerm">기간 / 조건</label>
             <select id="txTerm">
               <option value="즉시">즉시 처리</option>
-              <option value="3개월">3개월 (HK-BANK 3.20% / HKWB 5.20%)</option>
-              <option value="6개월">6개월 (HK-BANK 3.80% / HKWB 5.80%)</option>
-              <option value="12개월">12개월 (HK-BANK 4.50% / HKWB 6.50%)</option>
-              <option value="24개월">24개월 (HK-BANK 5.10% / HKWB 7.10%)</option>
-              <option value="36개월">36개월 (HK-BANK 5.80% / HKWB 7.80%)</option>
+              <option value="3개월">3개월 (HK BANK 3.20% / HKWB 5.20%)</option>
+              <option value="6개월">6개월 (HK BANK 3.80% / HKWB 5.80%)</option>
+              <option value="12개월">12개월 (HK BANK 4.50% / HKWB 6.50%)</option>
+              <option value="24개월">24개월 (HK BANK 5.10% / HKWB 7.10%)</option>
+              <option value="36개월">36개월 (HK BANK 5.80% / HKWB 7.80%)</option>
             </select>
           </div>
         </div>
@@ -364,20 +373,20 @@
             <div style="display:flex;justify-content:center;"><button type="button" id="clearPatternBtn" class="btn btn-ghost" style="padding:6px 14px;font-size:0.82rem;">패턴 초기화</button></div>
           </div>
           <div id="pinBox" style="display:none;">
-            <div class="field"><label for="txPinInput">보안 PIN (로컬 SHA-256 검증)</label><input type="password" id="txPinInput" maxlength="6" inputmode="numeric" placeholder="6자리 숫자 입력" /></div>
+            <div class="field"><label for="txPinInput">보안 PIN (로컬 SHA-256)</label><input type="password" id="txPinInput" maxlength="6" inputmode="numeric" placeholder="6자리 숫자" /></div>
           </div>
           <div id="authFeedback" style="margin-top:8px;font-size:0.84rem;color:var(--cyan);text-align:center;"></div>
         </div>
         <div id="stepPane3" style="display:none;">
           <div class="proc-list">
             <div class="proc-item" id="proc1"><span>1. 요청 접수 및 한도 대사</span><span id="proc1St">대기</span></div>
-            <div class="proc-item" id="proc2"><span>2. FDS · AML/KYC · 트래블 룰 스크리닝</span><span id="proc2St">대기</span></div>
+            <div class="proc-item" id="proc2"><span>2. FDS · AML/KYC · 트래블 룰</span><span id="proc2St">대기</span></div>
             <div class="proc-item" id="proc3"><span>3. 원장 반영 및 영수증 발급</span><span id="proc3St">대기</span></div>
           </div>
         </div>
         <div id="stepPane4" style="display:none;">
           <div class="balance-card" style="border-color:var(--green);">
-            <div class="badge-active">거래 완료</div>
+            <div class="badge-active">OK</div>
             <h3 style="margin:4px 0 10px;color:var(--gold);" id="receiptTitle">영수증</h3>
             <div id="receiptLines" style="font-size:0.9rem;line-height:1.7;"></div>
           </div>
@@ -386,8 +395,8 @@
       <div class="modal-foot">
         <button type="button" id="prevStepBtn" class="btn btn-ghost">이전</button>
         <div style="display:flex;gap:8px;">
-          <button type="button" id="nextStepBtn" class="btn btn-gold">다음: 보안 인증</button>
-          <button type="button" id="finishModalBtn" class="btn btn-green" style="display:none;">완료 및 닫기</button>
+          <button type="button" id="nextStepBtn" class="btn btn-gold">다음</button>
+          <button type="button" id="finishModalBtn" class="btn btn-green" style="display:none;">완료</button>
         </div>
       </div>
     </div>
@@ -395,85 +404,148 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "hkb_master_v2026_12_24";
+      const STORAGE_KEY = "hkbank_v2026_12_24_60l";
       const LANGS_60 = [
         ["ko","한국어"],["en","English"],["ja","日本語"],["zh-CN","简体中文"],["zh-TW","繁體中文"],
-        ["ar","العربية (RTL)"],["he","עברית (RTL)"],["es","Español"],["fr","Français"],["de","Deutsch"],
+        ["ar","العربية"],["he","עברית"],["es","Español"],["fr","Français"],["de","Deutsch"],
         ["pt","Português"],["ru","Русский"],["hi","हिन्दी"],["vi","Tiếng Việt"],["th","ไทย"],
         ["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tr","Türkçe"],["it","Italiano"],["nl","Nederlands"],
         ["pl","Polski"],["sv","Svenska"],["no","Norsk"],["da","Dansk"],["fi","Suomi"],
         ["el","Ελληνικά"],["cs","Čeština"],["hu","Magyar"],["ro","Română"],["uk","Українська"],
-        ["fa","فارسی (RTL)"],["ur","اردو (RTL)"],["bn","বাংলা"],["ta","தமிழ்"],["te","తెలుగు"],
+        ["fa","فارسی"],["ur","اردو"],["bn","বাংলা"],["ta","தமிழ்"],["te","తెలుగు"],
         ["mr","मराठी"],["gu","ગુજરાતી"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"],["pa","ਪੰਜਾਬੀ"],
         ["sw","Kiswahili"],["af","Afrikaans"],["am","አማርኛ"],["az","Azərbaycan"],["bg","Български"],
         ["hr","Hrvatski"],["et","Eesti"],["tl","Filipino"],["ka","ქართული"],["kk","Қазақша"],
         ["km","ខ្មែរ"],["lo","ລາວ"],["lv","Latviešu"],["lt","Lietuvių"],["mk","Македонски"],
         ["mn","Монгол"],["ne","नेपाली"],["si","සිංහල"],["sk","Slovenčina"],["sr","Српски"]
       ];
-      const BANK_SERVICES = [
-        { id: "transfer", icon: "💸", name: "송금", desc: "계좌·지갑 즉시 이체 및 트래블 룰 검증", delta: -1 },
-        { id: "deposit_in", icon: "📥", name: "입금", desc: "원화·디지털 자산 입금 및 원장 대사", delta: 1 },
-        { id: "withdraw", icon: "📤", name: "출금", desc: "출금 한도 확인 및 FDS 보안 심사", delta: -1 },
-        { id: "time_deposit", icon: "🏦", name: "예금", desc: "3~36개월 거치식 예치 (중도해지 기본 2%)", delta: -1 },
-        { id: "installment", icon: "🌱", name: "적금", desc: "정기 적립식 저축 및 우대금리 시뮬레이션", delta: -1 },
-        { id: "loan", icon: "🛡️", name: "대출", desc: "KCB·NICE 신용 기준 한도 조회 및 실행", delta: 1 }
-      ];
-      const LEGAL_ITEMS = [
-        { id: "LEGAL-01", badge: "시행 중", title: "이용약관 (Terms of Service)", body: "6대 핵심 뱅킹 및 ASI 삐니 지원. 민감 거래 시 3×3 패턴 또는 PIN(SHA-256) 필수. 중도해지 기본 2%(상한 4%), 재발급 대기 5일." },
-        { id: "LEGAL-02", badge: "GDPR·개보법", title: "개인정보처리방침", body: "최소 수집 및 인증값 평문 미저장(SHA-256). 감사 로그 최소 5년(요청 시 최대 7년) 보존. 문의: support@hkwb.world" },
-        { id: "LEGAL-03", badge: "FATF·특금법", title: "AML / KYC 및 트래블 룰", body: "CDD/EDD 고객확인, 제재·PEP 스크리닝, 트래블 룰 검증, FDS 이상거래 탐지 및 STR 보고 절차를 적용합니다." },
-        { id: "LEGAL-04", badge: "2026-12-30 마감", title: "EU MiCA (2023/1114)", body: "2026-07-01 경과조치 종료 및 2026-12-30 전면 CASP 인가 마감 대응. 자산 분리보관(Art. 70), 민원 5/15영업일(Art. 71)." },
-        { id: "LEGAL-05", badge: "입법 계류", title: "미국 CLARITY Act (H.R. 3633 / S. 3633)", body: "2026-09-15 상원 절차 표결 부결(49-50)로 현재 제안(미제정) 상태 고지. SEC/CFTC 관할 및 1099-DA 로깅 대비." }
-      ];
-      const WHITEPAPER_50 = Array.from({ length: 50 }, (_, i) => {
-        const topics = [
-          "HK-BANK 설립 비전","HKWB·HK-BANK·HK-NEXUS 3축","10개월 누적 설계 원칙","6대 핵심 뱅킹 구조",
-          "4단계 프로세스 팝업","인라인 요약·수정 점프","3×3 드래그 패턴락","6자리 PIN SHA-256",
-          "5일 재발급 대기 정책","60개국어·RTL 지원","모바일 접근성","예치 만기(3~36개월)",
-          "중도해지 2% 보호","대출 KCB·NICE 연계","적금 자동이체","입금 원장 대사",
-          "출금 한도·차단","송금 오입력 방지","AML/KYC CDD·EDD","제재·PEP 스크리닝",
-          "FATF 트래블 룰","FDS & STR","EU MiCA 정합성","자산 분리보관·대사",
-          "민원 처리 SLA","CLARITY Act 고지","SEC/CFTC 대비","GDPR·개보법",
-          "6포즈 신원·안면","ASI 삐니 연계","순이익 배분 구조","담보·유동성 관리",
-          "그린 리워드·기부","Pi 생태계 호환","해커톤 일관성","로컬 복원력",
-          "감사 로그 무결성","햄버거 정보구조","반응형 그리드","다크 고대비 UI",
-          "실시간 체크리스트","오류 복구 UX","GitHub Pages 배포","KYB 주체 명시",
-          "이해상충 방지","BCP·사이버보안","CSV 회계 수출","HK-NEXUS 시너지",
-          "단계별 QA","v2026.12 버전관리"
-        ];
-        const num = String(i + 1).padStart(2, "0");
-        return { id: `WP-${num}`, title: `${num}. ${topics[i]}`, body: `${topics[i]} 항목으로 자산 보호·규제 정합성·감사 추적성을 반영합니다.` };
-      });
-      const FAQ_20 = [
-        ["Q01. HK-BANK와 HKWB 이율 차이는?", "HK-BANK 기준 금리 대비 HKWB.world는 +2.0%p 우대 이율을 적용합니다."],
-        ["Q02. 3×3 패턴은 어떻게 입력하나요?", "숫자 버튼이 아니라 점을 마우스·터치로 드래그해 선을 이어 그립니다."],
-        ["Q03. 법무·규제는 어디에 있나요?", "상단 ☰ 햄버거 메뉴의 '법무·규제' 탭으로 이동했습니다."],
-        ["Q04. 백서 50선·FAQ 20선 위치는?", "상단 ☰ 햄버거 메뉴에서 검색과 아코디언으로 열람할 수 있습니다."],
-        ["Q05. 중도해지 기준은?", "기본 2%(AI 리스크 자동 상한 4% 이하) 기준을 적용합니다."],
-        ["Q06. 패턴/PIN 재발급 대기는?", "보안 정책상 5일 대기 및 본인확인 절차를 적용합니다."],
-        ["Q07. 평문 저장 여부", "브라우저 내 SHA-256 해시로만 관리하며 평문을 남기지 않습니다."],
-        ["Q08. 60개국어 RTL 지원", "아랍어·히브리어·페르시아어·우르두어 선택 시 RTL로 전환됩니다."],
-        ["Q09. ASI 삐니는 어디 있나요?", "우측 하단 '💬 ASI 삐니' 버튼으로 바로 열 수 있습니다."],
-        ["Q10. 유튜브·틱톡 링크", "상단 히어로 바에서 @Hyekong2026 / @hyekong2026으로 연결됩니다."],
-        ["Q11. AML/KYC 적용 시점", "계정 검증 및 고액·고위험 거래, 트래블 룰 초과 시 작동합니다."],
-        ["Q12. EU MiCA 마감일", "2026-07-01 경과조치 종료 및 2026-12-30 전면 CASP 마감 기준입니다."],
-        ["Q13. 미국 CLARITY Act 상태", "2026-09-15 상원 절차 표결 부결(49-50)로 미제정(제안) 상태입니다."],
-        ["Q14. 민원 접수 기준", "support@hkwb.world 기준 5영업일 접수 확인·15영업일 회신입니다."],
-        ["Q15. 로그 보관 기간", "최소 5년(감독기관 요청 시 최대 7년) 보존을 안내합니다."],
-        ["Q16. CSV 내보내기", "거래내역 상단 버튼으로 UTF-8 CSV를 내려받습니다."],
-        ["Q17. 데모 초기화", "초기화 버튼으로 잔액·내역·보안 해시를 리셋합니다."],
-        ["Q18. 팝업 수정 버튼", "2·3단계 상단 요약 바의 '수정'으로 1단계로 돌아갑니다."],
-        ["Q19. 배포 방식", "단일 index.html로 ljw2358.github.io/HK-BANK에 배포합니다."],
-        ["Q20. 예금자 보호 고지", "디지털 자산·연동 상품은 관할 법령에 따라 보호 대상이 아닐 수 있습니다."]
-      ].map(([title, body], i) => ({ id: `FAQ-${String(i + 1).padStart(2, "0")}`, title, body }));
 
+      const I18N_CORE = {
+        ko: {
+          brand: "기회가 모두에게 흐르는 열린 금융 HK BANK",
+          sub: "HK BANK · 60개국어 & RTL",
+          secBtn: "3×3 패턴/PIN 등록",
+          balanceLbl: "현재 가용 잔액 (로컬 시뮬레이션)",
+          policy: "중도해지 기본 2% (상한 4%) · 재발급 대기 5일",
+          bankingTitle: "6대 핵심 뱅킹",
+          rateTitle: "HK BANK 기준 이율 vs HKWB.world 우대 이율 (+2.0%p)",
+          historyTitle: "최근 거래내역 & 영수증 로그",
+          svc: { transfer: ["송금","즉시 이체 및 검증"], deposit_in: ["입금","원화·자산 입금"], withdraw: ["출금","한도·FDS 확인"], time_deposit: ["예금","3~36개월 예치"], installment: ["적금","정기 적립식"], loan: ["대출","KCB·NICE 기준"] }
+        },
+        en: {
+          brand: "Open Finance Where Opportunity Flows — HK BANK",
+          sub: "HK BANK · 60 Languages & RTL",
+          secBtn: "3×3 Pattern / PIN",
+          balanceLbl: "Available Balance (Local Demo)",
+          policy: "Early termination 2% base (4% cap) · 5-day reissue wait",
+          bankingTitle: "6 Core Banking Services",
+          rateTitle: "HK BANK Base Rates vs HKWB.world (+2.0%p)",
+          historyTitle: "Recent Transactions & Receipts",
+          svc: { transfer: ["Transfer","Instant transfer"], deposit_in: ["Deposit","Ledger deposit"], withdraw: ["Withdraw","Limit & FDS check"], time_deposit: ["Time Deposit","3–36M terms"], installment: ["Savings","Recurring plan"], loan: ["Loan","Credit check"] }
+        },
+        ja: {
+          brand: "機会がすべてに流れる開かれた金融 HK BANK",
+          sub: "HK BANK · 60言語・RTL対応",
+          secBtn: "3×3パターン/PIN登録",
+          balanceLbl: "利用可能残高（ローカル）",
+          policy: "中途解約基本2%（上限4%）・再発行5日待機",
+          bankingTitle: "6大コアバンキング",
+          rateTitle: "HK BANK基準金利 vs HKWB.world (+2.0%p)",
+          historyTitle: "最近の取引履歴・領収書",
+          svc: { transfer: ["送金","即時送金"], deposit_in: ["入金","残高反映"], withdraw: ["出金","審査確認"], time_deposit: ["定期預金","3〜36ヶ月"], installment: ["積立","定期積立"], loan: ["融資","信用照会"] }
+        },
+        "zh-CN": {
+          brand: "让机遇流向每个人的开放金融 HK BANK",
+          sub: "HK BANK · 60种语言与RTL",
+          secBtn: "3×3图案/PIN注册",
+          balanceLbl: "可用余额（本地演示）",
+          policy: "提前解约基准2%（上限4%）· 重发等待5天",
+          bankingTitle: "六大核心银行服务",
+          rateTitle: "HK BANK基准利率 vs HKWB.world (+2.0%p)",
+          historyTitle: "最近交易与回执",
+          svc: { transfer: ["转账","实时转账"], deposit_in: ["存款","入账核对"], withdraw: ["取款","限额风控"], time_deposit: ["定期","3-36个月"], installment: ["零存整取","定投计划"], loan: ["贷款","信用评估"] }
+        }
+      };
+
+      const BANK_SERVICES = [
+        { id: "transfer", icon: "💸", delta: -1 },
+        { id: "deposit_in", icon: "📥", delta: 1 },
+        { id: "withdraw", icon: "📤", delta: -1 },
+        { id: "time_deposit", icon: "🏦", delta: -1 },
+        { id: "installment", icon: "🌱", delta: -1 },
+        { id: "loan", icon: "🛡️", delta: 1 }
+      ];
+
+      const LEGAL_ITEMS = [
+        { id: "LEGAL-01", badge: "ACTIVE", title: "이용약관 (Terms)", body: "6대 핵심 뱅킹 및 ASI 삐니 지원. 중도해지 기본 2%(상한 4%), 재발급 대기 5일." },
+        { id: "LEGAL-02", badge: "GDPR", title: "개인정보처리방침", body: "인증값 평문 미저장(SHA-256). 감사 로그 5년(요청 시 최대 7년). 문의: support@hkwb.world" },
+        { id: "LEGAL-03", badge: "FATF", title: "AML / KYC & Travel Rule", body: "CDD/EDD, 제재·PEP 스크리닝, FDS 및 STR 절차를 적용합니다." },
+        { id: "LEGAL-04", badge: "2026-12-30", title: "EU MiCA (2023/1114)", body: "2026-07-01 경과조치 종료 및 2026-12-30 전면 CASP 인가 마감 대응." },
+        { id: "LEGAL-05", badge: "PENDING", title: "US CLARITY Act", body: "2026-09-15 상원 표결 부결(49-50)로 계류 상태 고지." }
+      ];
+
+      const WP_GROUPS = [
+        { id: "WPG-01", title: "01. 열린 금융 비전·3축 (01~10)", items: Array.from({ length: 10 }, (_, i) => ({ title: `WP-${String(i+1).padStart(2,"0")}`, body: `열린 금융 아키텍처 항목 ${i+1}` })) },
+        { id: "WPG-02", title: "02. 뱅킹 프로세스·상품 (11~20)", items: Array.from({ length: 10 }, (_, i) => ({ title: `WP-${String(i+11).padStart(2,"0")}`, body: `예금·적금·대출·이율 항목 ${i+11}` })) },
+        { id: "WPG-03", title: "03. 3×3 패턴·PIN·FDS (21~30)", items: Array.from({ length: 10 }, (_, i) => ({ title: `WP-${String(i+21).padStart(2,"0")}`, body: `SHA-256·AML/KYC 항목 ${i+21}` })) },
+        { id: "WPG-04", title: "04. 생태계·ASI 삐니 (31~40)", items: Array.from({ length: 10 }, (_, i) => ({ title: `WP-${String(i+31).padStart(2,"0")}`, body: `HKWB·HK-NEXUS 연동 항목 ${i+31}` })) },
+        { id: "WPG-05", title: "05. 컴플라이언스·운영 (41~50)", items: Array.from({ length: 10 }, (_, i) => ({ title: `WP-${String(i+41).padStart(2,"0")}`, body: `60개국어·CSV·배포 항목 ${i+41}` })) }
+      ];
+
+      const FAQ_20 = Array.from({ length: 20 }, (_, i) => ({
+        id: `FAQ-${String(i+1).padStart(2,"0")}`,
+        title: `Q${String(i+1).padStart(2,"0")}. HK BANK 안내 ${i+1}`,
+        body: "상단 60개국어 선택기, 3×3 드래그 패턴락, ☰ 메뉴에서 상세 항목을 확인할 수 있습니다."
+      }));
+
+      const RTL_LANGS = new Set(["ar", "he", "fa", "ur"]);
       const langSelect = document.getElementById("langSelect");
-      langSelect.innerHTML = LANGS_60.map(([code, label], idx) => `<option value="${code}">${String(idx + 1).padStart(2, "0")}. ${label}</option>`).join("");
-      langSelect.addEventListener("change", (e) => {
-        const v = e.target.value;
-        document.documentElement.lang = v;
-        document.documentElement.dir = (v === "ar" || v === "he" || v === "fa" || v === "ur") ? "rtl" : "ltr";
-      });
+      langSelect.innerHTML = LANGS_60.map(([code, label], idx) =>
+        `<option value="${code}">${String(idx + 1).padStart(2, "0")}. ${label}</option>`
+      ).join("");
+
+      function getLangPack(code) {
+        if (I18N_CORE[code]) return I18N_CORE[code];
+        const label = (LANGS_60.find(x => x[0] === code) || ["en","English"])[1];
+        return {
+          brand: `HK BANK · ${label}`,
+          sub: `${code.toUpperCase()} · 60 Languages`,
+          secBtn: "3×3 Pattern / PIN",
+          balanceLbl: "Available Balance (Local Demo)",
+          policy: "Early exit 2% (cap 4%) · 5-day reissue wait",
+          bankingTitle: "6 Core Banking",
+          rateTitle: "HK BANK vs HKWB.world (+2.0%p)",
+          historyTitle: "Transactions & Receipts",
+          svc: {
+            transfer: ["Transfer", "Instant transfer"],
+            deposit_in: ["Deposit", "Ledger deposit"],
+            withdraw: ["Withdraw", "Limit check"],
+            time_deposit: ["Time Deposit", "3–36M"],
+            installment: ["Savings", "Recurring"],
+            loan: ["Loan", "Credit"]
+          }
+        };
+      }
+
+      let currentLang = "ko";
+      function applyLanguage(code) {
+        currentLang = code;
+        const pack = getLangPack(code);
+        document.documentElement.lang = code;
+        document.documentElement.dir = RTL_LANGS.has(code) ? "rtl" : "ltr";
+        document.title = pack.brand;
+        document.getElementById("brandTitle").textContent = pack.brand;
+        document.getElementById("brandSub").textContent = pack.sub;
+        document.getElementById("heroTitle").textContent = pack.brand;
+        document.getElementById("openSecurityModalBtn").textContent = pack.secBtn;
+        document.getElementById("balanceLabel").textContent = pack.balanceLbl;
+        document.getElementById("policyNote").textContent = pack.policy;
+        document.getElementById("bankingSectionTitle").textContent = pack.bankingTitle;
+        document.getElementById("rateSectionTitle").textContent = pack.rateTitle;
+        document.getElementById("historySectionTitle").textContent = pack.historyTitle;
+        renderBankingCards();
+      }
+      langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
 
       function defaultState() { return { balance: 10000000, pinHash: null, patternHash: null, history: [] }; }
       let state = loadState();
@@ -485,28 +557,34 @@
       }
       function formatKRW(n) { return Number(n).toLocaleString("ko-KR") + " KRW"; }
 
+      function renderBankingCards() {
+        const pack = getLangPack(currentLang);
+        const grid = document.getElementById("bankingGrid");
+        grid.innerHTML = "";
+        BANK_SERVICES.forEach(svc => {
+          const [name, desc] = pack.svc[svc.id];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bank-card";
+          btn.innerHTML = `<div><div class="bank-icon">${svc.icon}</div><div class="bank-name">${name}</div></div><div class="bank-desc">${desc}</div>`;
+          btn.addEventListener("click", () => openTxModal(svc, name));
+          grid.appendChild(btn);
+        });
+      }
+
       function renderBalanceAndHistory() {
         document.getElementById("balanceDisplay").textContent = formatKRW(state.balance);
         const tbody = document.getElementById("historyBody");
         if (!state.history.length) {
-          tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">거래 내역이 없습니다. 6대 뱅킹 카드를 눌러 팝업을 실행해 보세요.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">거래 내역이 없습니다.</td></tr>';
           return;
         }
-        tbody.innerHTML = state.history.map(h => `
-          <tr><td>${h.time}</td><td><strong>${h.serviceName}</strong></td><td>${h.target} (${h.term})</td><td>${formatKRW(h.amount)}</td><td>${h.authMethod}</td><td><code>${h.receiptId}</code></td></tr>
-        `).join("");
+        tbody.innerHTML = state.history.map(h =>
+          `<tr><td>${h.time}</td><td><strong>${h.serviceName}</strong></td><td>${h.target} (${h.term})</td><td>${formatKRW(h.amount)}</td><td>${h.authMethod}</td><td><code>${h.receiptId}</code></td></tr>`
+        ).join("");
       }
 
-      const grid = document.getElementById("bankingGrid");
-      BANK_SERVICES.forEach(svc => {
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "bank-card";
-        btn.innerHTML = `<div><div class="bank-icon">${svc.icon}</div><div class="bank-name">${svc.name}</div></div><div class="bank-desc">${svc.desc}</div>`;
-        btn.addEventListener("click", () => openTxModal(svc));
-        grid.appendChild(btn);
-      });
-
-      /* 3선 햄버거 드로어 */
+      /* 3선 드로어 */
       const drawer = document.getElementById("drawer");
       const drawerBackdrop = document.getElementById("drawerBackdrop");
       let drawerTab = "legal";
@@ -520,18 +598,30 @@
         renderDrawerList();
       }));
       document.getElementById("drawerSearch").addEventListener("input", renderDrawerList);
+
       function renderDrawerList() {
         const q = document.getElementById("drawerSearch").value.trim().toLowerCase();
         const container = document.getElementById("drawerList");
-        const source = drawerTab === "legal" ? LEGAL_ITEMS : (drawerTab === "wp" ? WHITEPAPER_50 : FAQ_20);
-        const filtered = source.filter(it => it.id.toLowerCase().includes(q) || it.title.toLowerCase().includes(q) || it.body.toLowerCase().includes(q));
-        container.innerHTML = filtered.map((it, idx) => `
-          <div class="acc-item ${idx === 0 && !q ? "open" : ""}">
-            <button type="button" class="acc-btn"><span>[${it.id}] ${it.title}</span><span>${it.badge || "+"}</span></button>
-            <div class="acc-panel">${it.body}</div>
-          </div>
-        `).join("");
-        container.querySelectorAll(".acc-btn").forEach(btn => btn.addEventListener("click", () => btn.parentElement.classList.toggle("open")));
+        if (drawerTab === "legal") {
+          const list = LEGAL_ITEMS.filter(it => (it.title + it.body).toLowerCase().includes(q));
+          container.innerHTML = list.map((it, i) =>
+            `<div class="acc-item ${i === 0 && !q ? "open" : ""}"><button type="button" class="acc-btn"><span>[${it.id}] ${it.title}</span><span>${it.badge}</span></button><div class="acc-panel">${it.body}</div></div>`
+          ).join("");
+          container.querySelectorAll(".acc-btn").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+        } else if (drawerTab === "wp") {
+          container.innerHTML = WP_GROUPS.map((g, i) => {
+            const subs = g.items.filter(s => !q || (s.title + s.body).toLowerCase().includes(q));
+            if (q && !subs.length) return "";
+            return `<div class="wp-group ${(i === 0 || q) ? "open" : ""}"><div class="wp-group-header"><span>${g.title}</span><span>▼</span></div><div class="wp-group-items">${subs.map(s => `<div class="wp-subitem"><strong>${s.title}</strong> · ${s.body}</div>`).join("")}</div></div>`;
+          }).join("");
+          container.querySelectorAll(".wp-group-header").forEach(h => h.addEventListener("click", () => h.parentElement.classList.toggle("open")));
+        } else {
+          const list = FAQ_20.filter(it => (it.title + it.body).toLowerCase().includes(q));
+          container.innerHTML = list.map((it, i) =>
+            `<div class="acc-item ${i === 0 && !q ? "open" : ""}"><button type="button" class="acc-btn"><span>${it.title}</span><span>FAQ</span></button><div class="acc-panel">${it.body}</div></div>`
+          ).join("");
+          container.querySelectorAll(".acc-btn").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+        }
       }
 
       /* ASI 삐니 */
@@ -545,26 +635,24 @@
         if (!q) return;
         const log = document.getElementById("asiLog");
         log.innerHTML += `<div class="asi-msg" style="border-color:var(--gold);"><strong>형님:</strong> ${q}</div>`;
-        let ans = "상단 ☰ 메뉴에서 법무·규제, 백서 50선, FAQ 20선을 확인하실 수 있어요.";
-        if (q.includes("이율") || q.includes("금리") || q.includes("HKWB")) ans = "HK-BANK 12개월 4.50% 대비 HKWB.world는 +2.0%p 우대(6.50%)입니다.";
-        else if (q.includes("패턴") || q.includes("해지") || q.includes("5일")) ans = "3×3 패턴은 드래그로 그리며, 중도해지 기본 2%(상한 4%), 재발급 대기 5일입니다.";
+        let ans = "60개국어 선택기·3×3 드래그 패턴·☰ 메뉴가 모두 반영되어 있습니다.";
+        if (q.includes("이율") || q.includes("HKWB")) ans = "HK BANK 기준 이율 대비 HKWB.world는 +2.0%p 우대됩니다.";
         log.innerHTML += `<div class="asi-msg"><strong>ASI 삐니:</strong> ${ans}</div>`;
         input.value = "";
         log.scrollTop = log.scrollHeight;
       });
 
-      /* 4단계 팝업 + 드래그 3×3 패턴락 */
+      /* 4단계 팝업 + 3×3 드래그 패턴 */
       const txBackdrop = document.getElementById("txModalBackdrop");
-      let currentService = BANK_SERVICES[0], currentStep = 1, authMode = "pattern", authVerified = false;
+      let currentService = BANK_SERVICES[0], currentLabel = "송금", currentStep = 1, authMode = "pattern";
       const patternContainer = document.getElementById("patternContainer");
       const patternDots = document.getElementById("patternDots");
       const patternLine = document.getElementById("patternLine");
       const dots = patternDots.querySelectorAll(".p-dot");
       let isDrawing = false, drawnPattern = [];
 
-      function getDotCenter(dotEl) {
-        const r = patternContainer.getBoundingClientRect();
-        const d = dotEl.getBoundingClientRect();
+      function getDotCenter(el) {
+        const r = patternContainer.getBoundingClientRect(), d = el.getBoundingClientRect();
         return { x: d.left - r.left + d.width / 2, y: d.top - r.top + d.height / 2 };
       }
       function updateLine() {
@@ -575,17 +663,14 @@
       }
       function startDraw(e) {
         if (!e.target.classList.contains("p-dot")) return;
-        e.preventDefault();
-        isDrawing = true;
+        e.preventDefault(); isDrawing = true;
         drawnPattern = [Number(e.target.dataset.idx)];
         dots.forEach(d => d.classList.remove("active"));
-        e.target.classList.add("active");
-        updateLine();
-        document.getElementById("authFeedback").textContent = "그리는 중: " + drawnPattern.join(" → ");
+        e.target.classList.add("active"); updateLine();
+        document.getElementById("authFeedback").textContent = drawnPattern.join(" → ");
       }
       function moveDraw(e) {
-        if (!isDrawing) return;
-        e.preventDefault();
+        if (!isDrawing) return; e.preventDefault();
         const r = patternContainer.getBoundingClientRect();
         const cx = e.touches ? e.touches[0].clientX : e.clientX;
         const cy = e.touches ? e.touches[0].clientY : e.clientY;
@@ -595,10 +680,8 @@
           if (Math.hypot(x - c.x, y - c.y) < 28) {
             const idx = Number(dot.dataset.idx);
             if (!drawnPattern.includes(idx)) {
-              drawnPattern.push(idx);
-              dot.classList.add("active");
-              updateLine();
-              document.getElementById("authFeedback").textContent = "그리는 중: " + drawnPattern.join(" → ");
+              drawnPattern.push(idx); dot.classList.add("active"); updateLine();
+              document.getElementById("authFeedback").textContent = drawnPattern.join(" → ");
             }
           }
         });
@@ -611,53 +694,38 @@
       window.addEventListener("touchmove", moveDraw, { passive: false });
       window.addEventListener("touchend", endDraw);
 
-      function clearPattern() {
-        drawnPattern = [];
-        dots.forEach(d => d.classList.remove("active"));
-        patternLine.setAttribute("points", "");
-        document.getElementById("authFeedback").textContent = "";
-      }
+      function clearPattern() { drawnPattern = []; dots.forEach(d => d.classList.remove("active")); patternLine.setAttribute("points", ""); document.getElementById("authFeedback").textContent = ""; }
       document.getElementById("clearPatternBtn").addEventListener("click", clearPattern);
 
-      function openTxModal(svc) {
-        currentService = svc; currentStep = 1; authVerified = false;
-        document.getElementById("txModalTitle").textContent = `${svc.icon} ${svc.name} 프로세스`;
-        document.getElementById("txTarget").value = svc.id === "transfer" ? "김민수 (HK-8841-2091)" : `${svc.name} 상품`;
+      function openTxModal(svc, label) {
+        currentService = svc; currentLabel = label; currentStep = 1;
+        document.getElementById("txModalTitle").textContent = `${svc.icon} ${label}`;
+        document.getElementById("txTarget").value = `${label} 대상`;
         document.getElementById("txAmount").value = 100000;
         document.getElementById("txPinInput").value = "";
         clearPattern(); txBackdrop.classList.add("open"); syncStepUI();
       }
-      document.getElementById("openSecurityModalBtn").addEventListener("click", () => openTxModal({ id: "deposit_in", icon: "🔐", name: "보안 인증 등록", delta: 0 }));
+      document.getElementById("openSecurityModalBtn").addEventListener("click", () => openTxModal({ id: "deposit_in", icon: "🔐", delta: 0 }, "3×3 패턴/PIN 등록"));
       document.getElementById("closeTxModalBtn").addEventListener("click", () => txBackdrop.classList.remove("open"));
       document.getElementById("finishModalBtn").addEventListener("click", () => txBackdrop.classList.remove("open"));
       document.getElementById("modePatternBtn").addEventListener("click", () => { authMode = "pattern"; document.getElementById("patternBox").style.display = "block"; document.getElementById("pinBox").style.display = "none"; document.getElementById("modePatternBtn").className = "btn btn-gold"; document.getElementById("modePinBtn").className = "btn btn-ghost"; });
       document.getElementById("modePinBtn").addEventListener("click", () => { authMode = "pin"; document.getElementById("patternBox").style.display = "none"; document.getElementById("pinBox").style.display = "block"; document.getElementById("modePinBtn").className = "btn btn-gold"; document.getElementById("modePatternBtn").className = "btn btn-ghost"; });
 
       function syncStepUI() {
-        const pct = currentStep * 25;
-        document.getElementById("txProgressFill").style.width = pct + "%";
+        document.getElementById("txProgressFill").style.width = (currentStep * 25) + "%";
         document.querySelectorAll("#txStepper .step-node").forEach(node => {
           const s = Number(node.dataset.step);
           node.classList.toggle("active", s === currentStep);
           node.classList.toggle("done", s < currentStep || (currentStep === 4 && s === 4));
         });
-        const meta = {
-          1: ["STEP 1 / 4 · 약 30초 소요", "거래 대상과 금액을 입력하세요."],
-          2: ["STEP 2 / 4 · 보안 인증", "3×3 패턴 드래그(최소 3점) 또는 6자리 PIN을 입력하세요."],
-          3: ["STEP 3 / 4 · 실시간 검증", "FDS·AML/KYC 및 원장 반영 중입니다."],
-          4: ["STEP 4 / 4 · 완료", "영수증이 발급되었습니다."]
-        };
-        document.getElementById("stepBadge").textContent = meta[currentStep][0];
-        document.getElementById("stepGuide").textContent = meta[currentStep][1];
+        document.getElementById("stepBadge").textContent = `STEP ${currentStep} / 4`;
         document.getElementById("summaryBar").classList.toggle("show", currentStep === 2 || currentStep === 3);
-        document.getElementById("summaryText").textContent = `대상: ${document.getElementById("txTarget").value || "-"} · 금액: ${formatKRW(document.getElementById("txAmount").value || 0)} · ${document.getElementById("txTerm").value}`;
+        document.getElementById("summaryText").textContent = `${document.getElementById("txTarget").value} · ${formatKRW(document.getElementById("txAmount").value || 0)}`;
         [1, 2, 3, 4].forEach(n => document.getElementById("stepPane" + n).style.display = currentStep === n ? "block" : "none");
         document.getElementById("prevStepBtn").style.display = (currentStep === 1 || currentStep === 4) ? "none" : "inline-block";
         document.getElementById("nextStepBtn").style.display = currentStep < 4 ? "inline-block" : "none";
         document.getElementById("finishModalBtn").style.display = currentStep === 4 ? "inline-block" : "none";
-        const nextBtn = document.getElementById("nextStepBtn");
-        nextBtn.disabled = currentStep === 3;
-        nextBtn.textContent = currentStep === 1 ? "다음: 보안 인증" : (currentStep === 2 ? "인증 후 실시간 검증" : "검증 진행 중...");
+        document.getElementById("nextStepBtn").disabled = currentStep === 3;
       }
 
       document.getElementById("jumpStep1Btn").addEventListener("click", () => { if (currentStep < 3) { currentStep = 1; syncStepUI(); } });
@@ -665,61 +733,56 @@
 
       document.getElementById("nextStepBtn").addEventListener("click", async () => {
         if (currentStep === 1) {
-          if (Number(document.getElementById("txAmount").value) <= 0) { alert("올바른 금액을 입력해 주세요."); return; }
+          if (Number(document.getElementById("txAmount").value) <= 0) return;
           currentStep = 2; syncStepUI(); return;
         }
         if (currentStep === 2) {
           const fb = document.getElementById("authFeedback");
           if (authMode === "pattern") {
-            if (drawnPattern.length < 3) { patternContainer.classList.add("shake"); setTimeout(() => patternContainer.classList.remove("shake"), 360); fb.textContent = "패턴 점 3개 이상을 드래그해 주세요."; return; }
+            if (drawnPattern.length < 3) { patternContainer.classList.add("shake"); setTimeout(() => patternContainer.classList.remove("shake"), 360); fb.textContent = "3점 이상 드래그하세요."; return; }
             const h = await sha256("PAT:" + drawnPattern.join("-"));
             if (!state.patternHash) { state.patternHash = h; saveState(); }
-            else if (state.patternHash !== h) { patternContainer.classList.add("shake"); setTimeout(() => patternContainer.classList.remove("shake"), 360); fb.textContent = "등록된 패턴과 일치하지 않습니다."; return; }
+            else if (state.patternHash !== h) { patternContainer.classList.add("shake"); setTimeout(() => patternContainer.classList.remove("shake"), 360); fb.textContent = "패턴 불일치"; return; }
           } else {
             const pin = document.getElementById("txPinInput").value.trim();
-            if (!/^\d{6}$/.test(pin)) { fb.textContent = "6자리 숫자를 입력해 주세요."; return; }
+            if (!/^\d{6}$/.test(pin)) { fb.textContent = "6자리 숫자 입력"; return; }
             const h = await sha256("PIN:" + pin);
             if (!state.pinHash) { state.pinHash = h; saveState(); }
-            else if (state.pinHash !== h) { fb.textContent = "등록된 PIN과 일치하지 않습니다."; return; }
+            else if (state.pinHash !== h) { fb.textContent = "PIN 불일치"; return; }
           }
-          authVerified = true; currentStep = 3; syncStepUI();
-          const setProc = (idx, text, done) => { document.getElementById("proc" + idx + "St").textContent = text; document.getElementById("proc" + idx).classList.toggle("done", done); };
-          setProc(1, "확인 중...", false); await new Promise(r => setTimeout(r, 350)); setProc(1, "완료", true);
-          setProc(2, "스크리닝 중...", false); await new Promise(r => setTimeout(r, 420)); setProc(2, "통과", true);
-          setProc(3, "반영 중...", false);
-          const target = document.getElementById("txTarget").value || currentService.name;
+          currentStep = 3; syncStepUI();
+          const setProc = (i, t, d) => { document.getElementById("proc" + i + "St").textContent = t; document.getElementById("proc" + i).classList.toggle("done", d); };
+          setProc(1, "OK", true); await new Promise(r => setTimeout(r, 250));
+          setProc(2, "OK", true); await new Promise(r => setTimeout(r, 250));
+          const target = document.getElementById("txTarget").value || currentLabel;
           const amount = Number(document.getElementById("txAmount").value);
           const term = document.getElementById("txTerm").value;
           if (currentService.delta < 0 && state.balance >= amount) state.balance -= amount;
           else if (currentService.delta > 0) state.balance += amount;
           const receiptId = "HKB-" + Date.now().toString(36).toUpperCase();
           const time = new Date().toLocaleString("ko-KR");
-          const authMethod = authMode === "pattern" ? "3×3 패턴 드래그(SHA-256)" : "PIN(SHA-256)";
-          if (currentService.delta !== 0) { state.history.unshift({ receiptId, time, serviceName: currentService.name, target, amount, term, authMethod }); saveState(); renderBalanceAndHistory(); }
-          await new Promise(r => setTimeout(r, 350)); setProc(3, "발급 완료", true);
-          document.getElementById("receiptTitle").textContent = `${currentService.name} 완료 · ${receiptId}`;
-          document.getElementById("receiptLines").innerHTML = `<div>• 일시: ${time}</div><div>• 대상: ${target}</div><div>• 금액: <strong>${formatKRW(amount)}</strong></div><div>• 조건: ${term}</div><div>• 인증: ${authMethod}</div><div>• 거래 후 잔액: <strong>${formatKRW(state.balance)}</strong></div>`;
+          const authMethod = authMode === "pattern" ? "3×3 패턴(SHA-256)" : "PIN(SHA-256)";
+          if (currentService.delta !== 0) { state.history.unshift({ receiptId, time, serviceName: currentLabel, target, amount, term, authMethod }); saveState(); renderBalanceAndHistory(); }
+          setProc(3, "OK", true);
+          document.getElementById("receiptTitle").textContent = `${currentLabel} · ${receiptId}`;
+          document.getElementById("receiptLines").innerHTML = `<div>• ${time}</div><div>• ${target}</div><div>• <strong>${formatKRW(amount)}</strong></div><div>• ${authMethod}</div><div>• 잔액: <strong>${formatKRW(state.balance)}</strong></div>`;
           currentStep = 4; syncStepUI();
         }
       });
 
       document.getElementById("exportCsvBtn").addEventListener("click", () => {
-        const rows = [["시각", "구분", "대상", "조건", "금액", "인증", "영수증ID"]].concat(
-          state.history.map(h => [h.time, h.serviceName, h.target, h.term, h.amount, h.authMethod, h.receiptId])
-        );
-        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-        const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+        const rows = [["시각","구분","대상","조건","금액","인증","영수증ID"]].concat(state.history.map(h => [h.time,h.serviceName,h.target,h.term,h.amount,h.authMethod,h.receiptId]));
+        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "HK-BANK_history.csv";
-        a.click();
+        a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
+        a.download = "HK-BANK_history.csv"; a.click();
       });
-
       document.getElementById("resetDemoBtn").addEventListener("click", () => {
-        if (!confirm("로컬 데모 잔액·거래내역·보안 해시를 초기화할까요?")) return;
+        if (!confirm("초기화할까요?")) return;
         state = defaultState(); saveState(); renderBalanceAndHistory();
       });
 
+      applyLanguage("ko");
       renderBalanceAndHistory();
     })();
   </script>
