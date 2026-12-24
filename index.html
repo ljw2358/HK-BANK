@@ -10,8 +10,8 @@
       --bg-2: #0f1f44;
       --bg-3: #1b1748;
       --navy: #122e66;
-      --card: rgba(16, 28, 60, 0.9);
-      --card-border: rgba(125, 178, 255, 0.24);
+      --card: rgba(16, 28, 60, 0.92);
+      --card-border: rgba(125, 178, 255, 0.25);
       --text: #f3f7ff;
       --muted: #9eb3dc;
       --radius: 18px;
@@ -30,7 +30,7 @@
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 14px 18px;
-      background: rgba(9, 19, 44, 0.94);
+      background: rgba(9, 19, 44, 0.95);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--card-border);
     }
@@ -43,7 +43,7 @@
     .brand-title { font-size: 18px; font-weight: 800; }
     .brand-sub { font-size: 11px; color: var(--muted); }
     .lang-wrap select {
-      background: rgba(255,255,255,0.09); color: #fff;
+      background: rgba(255,255,255,0.1); color: #fff;
       border: 1px solid rgba(255,255,255,0.35); border-radius: 999px;
       padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
@@ -84,7 +84,7 @@
     @media (max-width: 920px) { .sibini-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 520px) { .sibini-grid-4 { grid-template-columns: 1fr; } }
     .sibini-card {
-      min-height: 200px; padding: 20px; border-radius: 18px;
+      min-height: 205px; padding: 20px; border-radius: 18px;
       background: linear-gradient(150deg, rgba(34,211,238,0.2), rgba(37,99,235,0.24) 52%, rgba(12,20,45,0.94));
       border: 1px solid rgba(103,232,249,0.36); display: flex; flex-direction: column; justify-content: space-between;
     }
@@ -93,7 +93,7 @@
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 11px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: left; }
-    th { color: #93c5fd; font-weight: 800; background: rgba(255,255,255,0.04); }
+    th { color: #93c5fd; font-weight: 800; background: rgba(255,255,255,0.05); }
     .rate-highlight { color: #67e8f9; font-weight: 900; }
     .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     .footer {
@@ -153,7 +153,7 @@
       <button class="hamburger-btn" id="openDrawerBtn" aria-label="햄버거 메뉴">☰</button>
       <div>
         <div class="brand-title">HK-BANK</div>
-        <div class="brand-sub">웹2 인터넷 뱅킹 · 기준금리 체계</div>
+        <div class="brand-sub" id="heroSub">웹2 인터넷 뱅킹 · 기준금리 체계</div>
       </div>
     </div>
     <div class="lang-wrap">
@@ -221,7 +221,7 @@
 
     <section class="card">
       <div class="section-head">
-        <h2 class="section-title">핵심 뱅킹 서비스 (6대 기능)</h2>
+        <h2 class="section-title" id="servicesTitle">핵심 뱅킹 서비스 (6대 기능)</h2>
         <span class="badge">대상 계좌 · 수취인 분리</span>
       </div>
       <div class="action-grid">
@@ -267,10 +267,9 @@
       </div>
     </section>
 
-    <!-- 기간별 예치이율 표 -->
     <section class="card" id="rate-section">
       <div class="section-head">
-        <h2 class="section-title">기간별 예치이율 표 (HK-BANK 기준금리)</h2>
+        <h2 class="section-title" id="rateTitle">기간별 예치이율 표 (HK-BANK 기준금리)</h2>
         <span class="badge">HKWB 웹3 은행은 +2%p</span>
       </div>
       <div class="table-wrap">
@@ -285,34 +284,10 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>1개월</td>
-              <td class="rate-highlight">3.20%</td>
-              <td>5.20%</td>
-              <td>만기 일시지급</td>
-              <td>단기 운용 적합</td>
-            </tr>
-            <tr>
-              <td>3개월</td>
-              <td class="rate-highlight">3.65%</td>
-              <td>5.65%</td>
-              <td>만기 일시지급</td>
-              <td>분기별 재예치 가능</td>
-            </tr>
-            <tr>
-              <td>6개월</td>
-              <td class="rate-highlight">4.10%</td>
-              <td>6.10%</td>
-              <td>월복리 / 만기지급</td>
-              <td>중기 주력 상품</td>
-            </tr>
-            <tr>
-              <td>12개월</td>
-              <td class="rate-highlight">4.60%</td>
-              <td>6.60%</td>
-              <td>월복리 / 만기지급</td>
-              <td>최고 기준금리 구간</td>
-            </tr>
+            <tr><td>1개월</td><td class="rate-highlight">3.20%</td><td>5.20%</td><td>만기 일시지급</td><td>단기 운용 적합</td></tr>
+            <tr><td>3개월</td><td class="rate-highlight">3.65%</td><td>5.65%</td><td>만기 일시지급</td><td>분기별 재예치 가능</td></tr>
+            <tr><td>6개월</td><td class="rate-highlight">4.10%</td><td>6.10%</td><td>월복리 / 만기지급</td><td>중기 주력 상품</td></tr>
+            <tr><td>12개월</td><td class="rate-highlight">4.60%</td><td>6.60%</td><td>월복리 / 만기지급</td><td>최고 기준금리 구간</td></tr>
           </tbody>
         </table>
       </div>
@@ -361,6 +336,18 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const i18n = {
+      ko: { dir: 'ltr', heroSub: '웹2 인터넷 뱅킹 · 기준금리 체계', servicesTitle: '핵심 뱅킹 서비스 (6대 기능)', rateTitle: '기간별 예치이율 표 (HK-BANK 기준금리)' },
+      en: { dir: 'ltr', heroSub: 'Web2 Internet Banking · Base Rate', servicesTitle: 'Core Banking Services (6 Functions)', rateTitle: 'Deposit Rate Table by Term (HK-BANK)' },
+      ja: { dir: 'ltr', heroSub: 'Web2 インターネットバンキング · 基準金利', servicesTitle: '主要バンキングサービス（6機能）', rateTitle: '期間別預金金利表（HK-BANK）' },
+      zh: { dir: 'ltr', heroSub: 'Web2 网上银行 · 基准利率', servicesTitle: '核心银行服务（6大功能）', rateTitle: '分期存款利率表（HK-BANK）' },
+      vi: { dir: 'ltr', heroSub: 'Ngân hàng Web2 · Lãi suất cơ bản', servicesTitle: 'Dịch vụ ngân hàng cốt lõi (6 chức năng)', rateTitle: 'Bảng lãi suất tiền gửi theo kỳ hạn' },
+      es: { dir: 'ltr', heroSub: 'Banca Web2 · Tasa base', servicesTitle: 'Servicios bancarios principales (6)', rateTitle: 'Tabla de tasas de depósito por plazo' },
+      fr: { dir: 'ltr', heroSub: 'Banque Web2 · Taux de base', servicesTitle: 'Services bancaires clés (6)', rateTitle: 'Tableau des taux de dépôt par durée' },
+      de: { dir: 'ltr', heroSub: 'Web2-Internetbanking · Basiszinssatz', servicesTitle: 'Kernbankdienste (6 Funktionen)', rateTitle: 'Einlagenzinssätze nach Laufzeit' },
+      ar: { dir: 'rtl', heroSub: 'خدمات مصرفية ويب 2 · السعر الأساسي', servicesTitle: 'الخدمات المصرفية الأساسية (6)', rateTitle: 'جدول أسعار الودائع حسب المدة' }
+    };
+
     const state = {
       balance: 12500000,
       masked: false,
@@ -477,8 +464,22 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
     }
-    document.getElementById('langSelect').onchange = e => {
-      showToast(`언어 선택: ${e.target.options[e.target.selectedIndex].text}`);
+    function applyLang(code) {
+      const pack = i18n[code] || i18n.ko;
+      document.documentElement.lang = code;
+      document.documentElement.dir = pack.dir;
+      document.getElementById('heroSub').textContent = pack.heroSub;
+      document.getElementById('servicesTitle').textContent = pack.servicesTitle;
+      document.getElementById('rateTitle').textContent = pack.rateTitle;
+      localStorage.setItem('hk_bank_lang', code);
+    }
+    const langSelect = document.getElementById('langSelect');
+    const savedLang = localStorage.getItem('hk_bank_lang') || 'ko';
+    langSelect.value = savedLang;
+    applyLang(savedLang);
+    langSelect.onchange = e => {
+      applyLang(e.target.value);
+      showToast(`언어 변경: ${e.target.options[e.target.selectedIndex].text}`);
     };
     render();
   </script>
